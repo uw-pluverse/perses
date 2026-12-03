@@ -49,17 +49,28 @@ parts:
     stage:
       - jar/perses_deploy.jar
       - completion/perses-complete.bash
+      - usr/share/doc/perses/THIRD_PARTY_LICENSES
     # The bash completion script is printed by the jar itself, so it always
     # matches the flags of the jar it ships with. Generating it here, with the
     # build VM's java, works the same for release and source builds and needs
-    # no java on the host.
+    # no java on the host. THIRD_PARTY_LICENSES is taken from the jar for the
+    # same reason; it sits beside the copyright files of the bundled JDK's
+    # packages.
     build-packages:
       - openjdk-17-jre-headless
+      - unzip
     override-build: |
       craftctl default
       mkdir -p "$CRAFT_PART_INSTALL/completion"
       java -jar "$CRAFT_PART_BUILD/perses_deploy.jar" --help-completion \
         > "$CRAFT_PART_INSTALL/completion/perses-complete.bash"
+      doc_dir="$CRAFT_PART_INSTALL/usr/share/doc/perses"
+      mkdir -p "$doc_dir"
+      if ! unzip -p "$CRAFT_PART_BUILD/perses_deploy.jar" THIRD_PARTY_LICENSES \
+          > "$doc_dir/THIRD_PARTY_LICENSES" || [ ! -s "$doc_dir/THIRD_PARTY_LICENSES" ]; then
+        echo "error: perses_deploy.jar has no THIRD_PARTY_LICENSES" >&2
+        exit 1
+      fi
     override-pull: |
       craftctl default
       # The VERSION file is the single source the jar's Version class is generated

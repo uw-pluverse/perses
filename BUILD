@@ -163,7 +163,10 @@ define_kt_toolchain(
     language_version = "2.1",
 )
 
-exports_files(["README.md"])
+exports_files([
+    "README.md",
+    "THIRD_PARTY_LICENSES",
+])
 
 golden_test(
     name = "readme_golden_test",

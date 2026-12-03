@@ -164,6 +164,9 @@ java_binary(
     name = "perses",
     jvm_flags = ["-ea"],
     main_class = "org.perses.Main",
+    # The deploy jar keeps only one of the bundled libraries' license files;
+    # this carries all of them. snapcraft.yaml extracts it from the jar.
+    resources = ["//:THIRD_PARTY_LICENSES"],
     runtime_deps = [
         ":perses_lib",
     ],

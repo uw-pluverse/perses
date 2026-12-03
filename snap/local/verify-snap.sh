@@ -19,6 +19,7 @@
 #      equals the version the bundled jar reports.
 #   5. The packaged bash completion script completes `--tes` to the test-script
 #      flag, and snapd installed the completion hook that loads it.
+#   6. The snap ships THIRD_PARTY_LICENSES, identical to the copy in the jar.
 set -uo pipefail
 
 ROOT="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
@@ -145,6 +146,15 @@ if [ -L "$hook" ]; then
   ok "snapd installed the completion hook $hook"
 else
   bad "snapd did not install the completion hook $hook"
+fi
+
+# --- 6. Third-party licenses -----------------------------------------------
+licenses="/snap/$SNAP_NAME/current/usr/share/doc/perses/THIRD_PARTY_LICENSES"
+jar="/snap/$SNAP_NAME/current/jar/perses_deploy.jar"
+if [ -s "$licenses" ] && cmp -s "$licenses" <(unzip -p "$jar" THIRD_PARTY_LICENSES 2>/dev/null); then
+  ok "snap ships THIRD_PARTY_LICENSES, identical to the jar's copy"
+else
+  bad "THIRD_PARTY_LICENSES missing from $licenses or different from the jar's copy"
 fi
 
 # --- Summary ---------------------------------------------------------------
