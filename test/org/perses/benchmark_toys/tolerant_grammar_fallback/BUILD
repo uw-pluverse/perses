@@ -5,7 +5,7 @@ package(default_visibility = ["//test/org/perses:__subpackages__"])
 # t.c is deliberately not valid C (a top-level brace block), but its delimiters are balanced, so the
 # reduction falls back from the C grammar to the tolerant Dyck grammar -- the ladder's only rung --
 # instead of bailing out, and the adaptive facade there enables every delimiter kind because they all
-# nest. See internal_doc/tolerant_grammar_fallback_design.md.
+# nest. See internal_doc/error_tolerant/tolerant_grammar_fallback_design.md.
 sanity_test(
     name = "sanity_test",
     source_files = ["t.c"],

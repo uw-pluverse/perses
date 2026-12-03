@@ -7,7 +7,7 @@ package(default_visibility = ["//test/org/perses:__subpackages__"])
 # so --dyck-node-reducer=auto schedules the extra Dyck pass: it reparses under the Dyck grammar (all
 # three delimiter kinds here, since all of them pair) and deletes the balanced-but-grammar-illegal
 # { ... } group as one subtree -- structure the tolerant-real parse leaves as flat sibling leaves.
-# See internal_doc/error_tolerant_multi_grammar_passes.md.
+# See internal_doc/error_tolerant/multi_grammar_passes.md.
 sanity_test(
     name = "sanity_test",
     source_files = ["t.c"],

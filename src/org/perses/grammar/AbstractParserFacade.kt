@@ -342,7 +342,7 @@ abstract class AbstractParserFacade protected constructor(
     // some inputs (e.g. a fabricated token with a null source, which then NPEs deep in the generated
     // parser). Surface that as a clean AntlrFailureException so callers fall back / skip gracefully
     // (as they do for any unparsable program) instead of an opaque RuntimeException escaping to the
-    // top-level handler. See internal_doc/error_tolerant_multi_grammar_passes.md.
+    // top-level handler. See internal_doc/error_tolerant/multi_grammar_passes.md.
     val tree =
       try {
         parseWithMethod(parser, parsingMethod)

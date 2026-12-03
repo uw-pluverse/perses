@@ -38,8 +38,9 @@ import org.perses.util.ImmutableListBuilderExt
  * character scanner from miscounting braces and to preserve layout. Neither concern survives the
  * move to tokens: the language's own lexer has already resolved quoting and comments, so a `}`
  * inside a string literal is not a `}` token, and there is no layout to preserve. That makes this
- * port strictly more robust than the original, which `internal_doc/topformflat_vs_dyck.md` notes
- * "can be fooled by a `}` hidden in a macro".
+ * port strictly more robust than the original, which
+ * `internal_doc/other_reducers/topformflat_vs_dyck.md` notes "can be fooled by a `}` hidden in a
+ * macro".
  */
 object TopFormFlatChunker {
   fun computeChunks(

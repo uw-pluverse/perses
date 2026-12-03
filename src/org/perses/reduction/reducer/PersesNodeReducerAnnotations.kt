@@ -109,7 +109,7 @@ object PersesNodeReducerAnnotations {
    * Perses node reducer that reparses the file under a Dyck grammar before reducing. The Dyck tree
    * nests balanced delimiter groups (e.g. a `{ ... }` pocket the real grammar could not place), so the
    * inherited node reduction can delete such a group as a single subtree -- structure the
-   * tolerant-real spine leaves flat. See internal_doc/error_tolerant_multi_grammar_passes.md.
+   * tolerant-real spine leaves flat. See internal_doc/error_tolerant/multi_grammar_passes.md.
    */
   object Dyck : NodeReducerAnnotation(
     shortName = "dyck_node_reducer",

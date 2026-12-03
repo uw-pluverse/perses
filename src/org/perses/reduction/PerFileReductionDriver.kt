@@ -58,7 +58,7 @@ import org.perses.program.SourceFile
  * reduces each file with the facade and format that fit it (a single-language set resolves every
  * file the same way, matching the previous whole-set behavior). The single-file case builds one full
  * driver and reduces; the multi-file case builds fresh per-file drivers across the two sweeps.
- * See internal_doc/multifile_reduction_design.md.
+ * See internal_doc/multifile/reduction_design.md.
  */
 class PerFileReductionDriver(
   // All the inputs needed to build a per-file driver except which file it reduces; reused for every
@@ -122,7 +122,7 @@ class PerFileReductionDriver(
    * accepts any input, so this never throws for a real file; reduction continues on a tolerant
    * grammar instead of bailing out. Re-resolving here (rather than reusing a once-resolved facade)
    * lets a file climb back to its real grammar once reduction makes it parse again. See
-   * internal_doc/tolerant_grammar_fallback_design.md.
+   * internal_doc/error_tolerant/tolerant_grammar_fallback_design.md.
    *
    * With `--enable-error-tolerant-grammar`, a most-specific rung is inserted above Dyck: an
    * error-tolerant parse of the file's own real grammar, which keeps structure the grammar-agnostic
@@ -168,7 +168,7 @@ class PerFileReductionDriver(
     // This ladder is the *spine* selector: it picks one grammar for the file's main reduction. Running
     // a coarser grammar as an extra reduction pass -- rather than descending the ladder -- is done
     // separately, as flag-gated passes, so a coarser grammar can still permit deletions a finer one's
-    // rules forbid. See internal_doc/error_tolerant_multi_grammar_passes.md.
+    // rules forbid. See internal_doc/error_tolerant/multi_grammar_passes.md.
     var fallback = TolerantFallbackParserFacades.nextTolerantFallbackOrNull(realFacades.first())
     while (fallback != null) {
       val facade = fallback

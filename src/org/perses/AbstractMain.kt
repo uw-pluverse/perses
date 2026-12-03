@@ -189,10 +189,10 @@ abstract class AbstractMain<
    * (reduce it to a form that drops its cross-file constraints) and unlock the same survivor
    * reductions. Interleaving therefore produced byte-identical results across every multi-file and
    * grammar configuration tested, while running extra rounds; terminal deletion is simpler and
-   * slightly faster. (Full rationale: `internal_doc/why_file_deletion_is_terminal.md`.) The folder
-   * readers still derive their live set from disk ([ReductionFolder.sequenceOfLiveMutableFiles] /
-   * [ReductionFolder.readLiveMutableFileContents]), so the final size metrics over the post-deletion
-   * subset folder are correct.
+   * slightly faster. (Full rationale: `internal_doc/multifile/why_file_deletion_is_terminal.md`.)
+   * The folder readers still derive their live set from disk
+   * ([ReductionFolder.sequenceOfLiveMutableFiles] / [ReductionFolder.readLiveMutableFileContents]),
+   * so the final size metrics over the post-deletion subset folder are correct.
    */
   override fun internalRun() {
     runInitialSanityCheck()

@@ -698,7 +698,7 @@ abstract class AbstractProgramReductionDriver(
   // recovered by tolerant parsing) -- exactly where a coarser grammar adds value; on always; off never.
   // Read off the current tree rather than a construction-time snapshot, so a mid-reduction reparse
   // keeps it accurate. Only consulted at plan-build time, by which point inputRepresentation is set.
-  // See internal_doc/error_tolerant_multi_grammar_passes.md.
+  // See internal_doc/error_tolerant/multi_grammar_passes.md.
   private fun passScheduled(mode: EnumPassMode): Boolean =
     when (mode) {
       EnumPassMode.OFF -> false

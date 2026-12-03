@@ -22,7 +22,7 @@ import org.perses.grammar.onetoken.OneTokenParserFacade
 
 /**
  * The tolerant-grammar fallback ladder used to keep reducing a program that does not parse under its
- * real grammar. See internal_doc/tolerant_grammar_fallback_design.md.
+ * real grammar. See internal_doc/error_tolerant/tolerant_grammar_fallback_design.md.
  *
  * The ladder is two rungs, ordered most-specific to most-general:
  *

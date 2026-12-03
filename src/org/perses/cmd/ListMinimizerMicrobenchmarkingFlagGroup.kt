@@ -24,7 +24,7 @@ import java.nio.file.Path
 
 /**
  * Records list-minimization problems from a real reduction, and measures list minimizers against
- * one recorded problem. See `internal_doc/list_minimizer_microbenchmarking.md`.
+ * one recorded problem. See `internal_doc/list_minimizer/microbenchmarking.md`.
  *
  * A group of its own rather than more knobs on [ProfilingFlagGroup]: this is a self-contained
  * research feature with its own validation rules, and that group is already ten unrelated dump-file

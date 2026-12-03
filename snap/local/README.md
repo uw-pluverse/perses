@@ -148,7 +148,7 @@ Run both scripts on every snap before uploading it.
 ## Publish to the Snap Store
 
 First-time publishers must create a Snap Store developer account — see
-`internal_doc/snap_publishing_account_setup.md`.
+`internal_doc/release/snap_publishing_account_setup.md`.
 
 ### Always package the GitHub release jar
 
@@ -188,7 +188,7 @@ version exist, in that order, so the VERSION file and the tag agree.
 ### One-time: classic-confinement approval
 
 A classic snap cannot be released until a store reviewer approves it. Post the
-justification in `internal_doc/snap_classic_confinement_request.md` to the
+justification in `internal_doc/release/snap_classic_confinement_request.md` to the
 [Snapcraft forum](https://forum.snapcraft.io/c/store-requests/classic-confinement/26)
 under *store-requests / classic-confinement*, using the mandatory template that
 doc already follows. This is a one-time gate, not per-release. The forum does not accept
