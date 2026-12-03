@@ -65,8 +65,6 @@ fi
 # be a no-op. Build failures of non-test targets therefore still fail presubmit.
 ./scripts/build-binaries.sh || exit 1
 
-./scripts/generate_third_party_licenses.py --check || exit 1
-
 "$@"
 
 echo "============================================"

@@ -9,6 +9,7 @@ py_library(
     srcs = [
         "bump_version.py",
         "generate_release_notes.py",
+        "generate_third_party_licenses.py",
         "release.py",
     ],
     imports = ["."],

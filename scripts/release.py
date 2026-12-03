@@ -8,6 +8,7 @@ from typing import List
 
 # release.py is run as a script, so its directory is on sys.path.
 import generate_release_notes
+import generate_third_party_licenses
 
 
 def check_tools() -> None:
@@ -92,6 +93,17 @@ def check_version(jar_path: str, release_version: str):
     return
 
 
+def check_third_party_licenses() -> None:
+    # The release jar embeds the committed THIRD_PARTY_LICENSES and the snap is
+    # packed from that jar, so a stale file would ship in both.
+    if not generate_third_party_licenses.is_up_to_date():
+        raise Exception(
+            "ERROR: THIRD_PARTY_LICENSES is out of date. Run "
+            "./scripts/generate_third_party_licenses.py, review the diff, and "
+            "commit and push it first.")
+    print("===== * PASSED : THIRD_PARTY_LICENSES is up to date")
+
+
 def check_repository():
     # return True if repository is not clean (has uncommitted changes)
     # Note: the following command ignores untracked files (newly added files)
@@ -157,6 +169,7 @@ def main():
 
     check_repository()
     target_commit = check_head_is_pushed()
+    check_third_party_licenses()
 
     tag_name = create_tag()
     check_version_file(tag_name)

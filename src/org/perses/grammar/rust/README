@@ -1,4 +1,6 @@
 The original Rust ANTLR4 grammar is from [1], dual-licensed under the MIT
-license and the Apache license.
+license and the Apache license. Perses uses it under the MIT license;
+LICENSE-MIT is copied from [2].
 
 [1] https://github.com/jorendorff/rust-grammar
+[2] https://github.com/jorendorff/rust-grammar/blob/372f1aa092a298d789c620ee0e0717d8166a4829/LICENSE-MIT
