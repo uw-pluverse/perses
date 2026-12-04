@@ -76,7 +76,6 @@ kt_jvm_library(
         ":exceptions",
         "//:antlr_runtime",
         "//:antlr_tool",
-        "//:arrow_kt",
         "//latra/src/org/perses/reduction/reducer/latra/language",
         "//src/org/perses/antlr:util",
         "//src/org/perses/grammar:parser_facade_interface",

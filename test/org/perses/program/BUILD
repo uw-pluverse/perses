@@ -52,7 +52,6 @@ kt_jvm_test(
         "//test_data/delta_1",
     ],
     deps = DEFAULT_DEPS + [
-        "//:kotlin_stdib",
         "//src/org/perses/program:language_kind",
     ],
 )

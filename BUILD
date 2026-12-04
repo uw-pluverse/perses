@@ -31,10 +31,9 @@ java_library(
 )
 
 java_library(
-    name = "kotlin_stdib",
+    name = "kotlin_reflect",
     exports = [
-        "@maven//:org_jetbrains_kotlin_kotlin_reflect",
-        "@maven//:org_jetbrains_kotlin_kotlin_stdlib_jdk8",
+        "@io_bazel_rules_kotlin//kotlin/compiler:kotlin-reflect",
     ],
 )
 
@@ -43,14 +42,6 @@ java_library(
     exports = [
         "@maven//:org_eclipse_lsp4j_org_eclipse_lsp4j",
         "@maven//:org_eclipse_lsp4j_org_eclipse_lsp4j_jsonrpc",
-    ],
-)
-
-java_library(
-    name = "arrow_kt",
-    exports = [
-        "@maven//:io_arrow_kt_arrow_core",
-        "@maven//:io_arrow_kt_arrow_fx_coroutines",
     ],
 )
 

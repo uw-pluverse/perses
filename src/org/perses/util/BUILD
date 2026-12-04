@@ -78,7 +78,7 @@ kt_jvm_library(
     deps = [
         ":AtomicSequenceGenerator",
         "//:guava",
-        "//:kotlin_stdib",
+        "//:kotlin_reflect",
     ],
 )
 

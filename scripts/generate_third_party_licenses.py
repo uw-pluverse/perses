@@ -189,6 +189,9 @@ class ToolchainLibrary:
     # A jar in the repository whose manifest gives the version; without it the
     # version is read from the repository's MODULE.bazel.
     versioned_jar: Optional[str] = None
+    # Bazel targets that wrap its jars. The query reports them when a target
+    # depends on one directly; they are covered by this entry.
+    target_prefix: Optional[str] = None
 
 
 TOOLCHAIN_LIBRARIES: List[ToolchainLibrary] = [
@@ -196,14 +199,15 @@ TOOLCHAIN_LIBRARIES: List[ToolchainLibrary] = [
         'Protocol Buffers (protobuf-java)', r'^protobuf\+$',
         class_prefix='com/google/protobuf/',
         license_files=('LICENSE',)),
-    # Also on the classpath as Maven's kotlin-stdlib; the deploy jar keeps
-    # whichever copy of each class it meets first, so both are listed.
+    # MODULE.bazel overrides Maven's kotlin-stdlib and kotlin-reflect with these
+    # toolchain jars, so they are the only Kotlin runtime in the deploy jar.
     ToolchainLibrary(
-        'Kotlin standard library (bundled with rules_kotlin)',
+        'Kotlin standard library and kotlin-reflect (bundled with rules_kotlin)',
         r'^rules_kotlin\+\+.*com_github_jetbrains_kotlin_git$',
         class_prefix='kotlin/',
         license_files=('license/LICENSE.txt', 'license/NOTICE.txt'),
-        versioned_jar='lib/kotlin-stdlib.jar'),
+        versioned_jar='lib/kotlin-stdlib.jar',
+        target_prefix='@io_bazel_rules_kotlin//kotlin/compiler:'),
 ]
 
 # Matches LICENSE, NOTICE, COPYING and variants such as META-INF/LICENSE.txt or
@@ -502,7 +506,9 @@ def resolve_libraries(rules: List[dict], output_base: str) -> List[ResolvedLibra
             seen_coordinates.add(library.display_name)
         elif label in VENDORED_LIBRARIES:
             library = resolve_vendored(rule, VENDORED_LIBRARIES[label])
-        elif is_project_label(label):
+        elif is_project_label(label) or any(
+                t.target_prefix and label.startswith(t.target_prefix)
+                for t in TOOLCHAIN_LIBRARIES):
             continue
         else:
             raise LicenseError(
@@ -536,8 +542,11 @@ def check_deploy_jar_is_covered(libraries: List[ResolvedLibrary]) -> None:
             raise LicenseError(
                 f'{library.display_name}: no class under {library.class_prefix} is in '
                 f'{DEPLOY_JAR_PATH} any more. Remove it from TOOLCHAIN_LIBRARIES.')
+    # A multi-release jar keeps per-Java-version copies of a class under
+    # META-INF/versions/<n>/; they belong to whatever owns the class itself.
     missing = sorted(c for c in classes
-                     if c not in known and not c.startswith(tuple(prefixes)))
+                     if c not in known
+                     and not re.sub(r'^META-INF/versions/\d+/', '', c).startswith(tuple(prefixes)))
     if missing:
         sample = '\n  '.join(missing[:10])
         raise LicenseError(

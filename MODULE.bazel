@@ -51,8 +51,6 @@ maven.install(
         "dev.langchain4j:langchain4j-core:1.14.0",
         "dev.langchain4j:langchain4j-google-ai-gemini:1.14.0",
         "dev.langchain4j:langchain4j:1.14.0",
-        "io.arrow-kt:arrow-core:2.1.0",
-        "io.arrow-kt:arrow-fx-coroutines:2.1.0",
         "io.gitlab.arturbosch.detekt:detekt-cli:1.23.1",
         "io.joern:eclipse-cdt-core:8.4.0.202401242025_1",
         "io.netty:netty-all:4.1.66.Final",
@@ -75,8 +73,6 @@ maven.install(
         "org.eclipse.platform:org.eclipse.equinox.common:3.20.100",
         "org.eclipse.platform:org.eclipse.osgi:3.23.100",
         "org.jcommander:jcommander:2.0",
-        "org.jetbrains.kotlin:kotlin-reflect:2.1.21",
-        "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.1.21",
         "org.jfree:jfreechart:1.5.2",
         "org.jgrapht:jgrapht-core:1.5.1",
         "org.ow2.asm:asm-commons:9.3",
@@ -93,6 +89,31 @@ maven.install(
     ],
     fetch_sources = True,
 )
+
+# rules_kotlin already puts its compiler's kotlin-stdlib on every Kotlin target's
+# runtime classpath. jackson-module-kotlin also pulls in Maven's kotlin-reflect
+# and kotlin-stdlib (1.9.25 and 2.1.21 as of this writing), so the deploy jar
+# would carry two stdlib versions, keeping whichever copy of each class it met
+# first, and a kotlin-reflect that does not match the stdlib it runs on.
+# Sending the Maven coordinates to the toolchain's jars leaves one stdlib, and a
+# kotlin-reflect that always matches it, at the version of the Kotlin compiler.
+maven.override(
+    coordinates = "org.jetbrains.kotlin:kotlin-reflect",
+    target = "@io_bazel_rules_kotlin//kotlin/compiler:kotlin-reflect",
+)
+maven.override(
+    coordinates = "org.jetbrains.kotlin:kotlin-stdlib",
+    target = "@io_bazel_rules_kotlin//kotlin/compiler:kotlin-stdlib",
+)
+maven.override(
+    coordinates = "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+    target = "@io_bazel_rules_kotlin//kotlin/compiler:kotlin-stdlib-jdk7",
+)
+maven.override(
+    coordinates = "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+    target = "@io_bazel_rules_kotlin//kotlin/compiler:kotlin-stdlib-jdk8",
+)
+
 use_repo(maven, "maven")
 
 # Go SDK

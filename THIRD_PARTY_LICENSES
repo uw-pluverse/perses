@@ -48,11 +48,11 @@ com.github.ben-manes.caffeine:caffeine 3.2.2
     License: Apache-2.0
     Texts:   [1]
 
-com.google.code.gson:gson 2.14.0
+com.google.code.gson:gson 2.15.0
     License: Apache-2.0
     Texts:   [1]
 
-com.google.errorprone:error_prone_annotations 2.48.0
+com.google.errorprone:error_prone_annotations 2.50.0
     License: Apache-2.0
     Texts:   [1]
 
@@ -84,39 +84,11 @@ com.ibm.icu:icu4j 72.1
     License: Unicode-DFS-2016
     Texts:   [13]
 
-io.arrow-kt:arrow-annotations-jvm 2.1.0
-    License: Apache-2.0
-    Texts:   [1]
-
-io.arrow-kt:arrow-atomic-jvm 2.1.0
-    License: Apache-2.0
-    Texts:   [1]
-
-io.arrow-kt:arrow-autoclose-jvm 2.1.0
-    License: Apache-2.0
-    Texts:   [1]
-
-io.arrow-kt:arrow-core 2.1.0
-    License: Apache-2.0
-    Texts:   [1]
-
-io.arrow-kt:arrow-core-jvm 2.1.0
-    License: Apache-2.0
-    Texts:   [1]
-
-io.arrow-kt:arrow-fx-coroutines 2.1.0
-    License: Apache-2.0
-    Texts:   [1]
-
-io.arrow-kt:arrow-fx-coroutines-jvm 2.1.0
-    License: Apache-2.0
-    Texts:   [1]
-
 it.unimi.dsi:fastutil 8.5.12
     License: Apache-2.0
     Texts:   [1]
 
-Kotlin standard library (bundled with rules_kotlin) 2.3.20-release-208
+Kotlin standard library and kotlin-reflect (bundled with rules_kotlin) 2.3.20-release-208
     License: Apache-2.0
     Texts:   [1] [14]
 
@@ -184,30 +156,6 @@ org.eclipse.lsp4j:org.eclipse.lsp4j.jsonrpc 0.24.0
     Texts:   [27]
 
 org.jcommander:jcommander 2.0
-    License: Apache-2.0
-    Texts:   [1]
-
-org.jetbrains.kotlin:kotlin-reflect 2.1.21
-    License: Apache-2.0
-    Texts:   [1]
-
-org.jetbrains.kotlin:kotlin-stdlib 2.1.21
-    License: Apache-2.0
-    Texts:   [1]
-
-org.jetbrains.kotlin:kotlin-stdlib-jdk7 2.1.21
-    License: Apache-2.0
-    Texts:   [1]
-
-org.jetbrains.kotlin:kotlin-stdlib-jdk8 2.1.21
-    License: Apache-2.0
-    Texts:   [1]
-
-org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm 1.10.2
-    License: Apache-2.0
-    Texts:   [1]
-
-org.jetbrains:annotations 23.0.0
     License: Apache-2.0
     Texts:   [1]
 
@@ -340,7 +288,7 @@ LICENSE AND NOTICE TEXTS
 
 ===============================================================================
 [1] Apache License 2.0
-    Applies to: com.fasterxml.jackson.core:jackson-annotations, com.fasterxml.jackson.core:jackson-core, com.fasterxml.jackson.core:jackson-databind, com.fasterxml.jackson.dataformat:jackson-dataformat-csv, com.fasterxml.jackson.dataformat:jackson-dataformat-yaml, com.fasterxml.jackson.datatype:jackson-datatype-guava, com.fasterxml.jackson.module:jackson-module-kotlin, com.github.ben-manes.caffeine:caffeine, com.google.code.gson:gson, com.google.errorprone:error_prone_annotations, com.google.flogger:flogger, com.google.flogger:flogger-system-backend, com.google.guava:failureaccess, com.google.guava:guava, com.google.guava:listenablefuture, com.google.j2objc:j2objc-annotations, io.arrow-kt:arrow-annotations-jvm, io.arrow-kt:arrow-atomic-jvm, io.arrow-kt:arrow-autoclose-jvm, io.arrow-kt:arrow-core, io.arrow-kt:arrow-core-jvm, io.arrow-kt:arrow-fx-coroutines, io.arrow-kt:arrow-fx-coroutines-jvm, it.unimi.dsi:fastutil, Kotlin standard library (bundled with rules_kotlin), me.lemire.integercompression:JavaFastPFOR, object-explorer (memory-measurer), org.apache.commons:commons-csv, org.apache.commons:commons-exec, org.apache.commons:commons-lang3, org.apache.commons:commons-text, org.jcommander:jcommander, org.jetbrains.kotlin:kotlin-reflect, org.jetbrains.kotlin:kotlin-stdlib, org.jetbrains.kotlin:kotlin-stdlib-jdk7, org.jetbrains.kotlin:kotlin-stdlib-jdk8, org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm, org.jetbrains:annotations, org.jheaps:jheaps, org.jspecify:jspecify, org.yaml:snakeyaml, glsl grammar, sysverilog grammar
+    Applies to: com.fasterxml.jackson.core:jackson-annotations, com.fasterxml.jackson.core:jackson-core, com.fasterxml.jackson.core:jackson-databind, com.fasterxml.jackson.dataformat:jackson-dataformat-csv, com.fasterxml.jackson.dataformat:jackson-dataformat-yaml, com.fasterxml.jackson.datatype:jackson-datatype-guava, com.fasterxml.jackson.module:jackson-module-kotlin, com.github.ben-manes.caffeine:caffeine, com.google.code.gson:gson, com.google.errorprone:error_prone_annotations, com.google.flogger:flogger, com.google.flogger:flogger-system-backend, com.google.guava:failureaccess, com.google.guava:guava, com.google.guava:listenablefuture, com.google.j2objc:j2objc-annotations, it.unimi.dsi:fastutil, Kotlin standard library and kotlin-reflect (bundled with rules_kotlin), me.lemire.integercompression:JavaFastPFOR, object-explorer (memory-measurer), org.apache.commons:commons-csv, org.apache.commons:commons-exec, org.apache.commons:commons-lang3, org.apache.commons:commons-text, org.jcommander:jcommander, org.jheaps:jheaps, org.jspecify:jspecify, org.yaml:snakeyaml, glsl grammar, sysverilog grammar
 ===============================================================================
 
                                  Apache License
@@ -1868,8 +1816,8 @@ suitability of this software for any purpose.  It is provided "as is"
 without express or implied warranty.
 
 ===============================================================================
-[14] NOTICE.txt for Kotlin standard library (bundled with rules_kotlin)
-    Applies to: Kotlin standard library (bundled with rules_kotlin)
+[14] NOTICE.txt for Kotlin standard library and kotlin-reflect (bundled with rules_kotlin)
+    Applies to: Kotlin standard library and kotlin-reflect (bundled with rules_kotlin)
 ===============================================================================
 
    =========================================================================

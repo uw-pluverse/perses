@@ -9,7 +9,6 @@ kt_jvm_test(
     ],
     deps = [
         "//:guava",
-        "//:kotlin_stdib",
         "//:truth",
         "//src/org/perses/util",
     ],

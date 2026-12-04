@@ -83,7 +83,6 @@ kt_jvm_test(
     srcs = ["CollectionUtilTest.kt"],
     deps = [
         "//:guava",
-        "//:kotlin_stdib",
         "//:truth",
         "//src/org/perses/util",
     ],
@@ -94,7 +93,6 @@ kt_jvm_test(
     srcs = ["FileStreamPoolTest.kt"],
     deps = [
         "//:guava",
-        "//:kotlin_stdib",
         "//:truth",
         "//src/org/perses/util",
     ],
@@ -105,7 +103,6 @@ kt_jvm_test(
     srcs = ["FileSystemUtilTest.kt"],
     deps = [
         "//:guava",
-        "//:kotlin_stdib",
         "//:truth",
         "//src/org/perses/util",
     ],
@@ -116,7 +113,6 @@ kt_jvm_test(
     srcs = ["FixpointTest.kt"],
     deps = [
         "//:guava",
-        "//:kotlin_stdib",
         "//:truth",
         "//src/org/perses/util",
     ],
@@ -128,7 +124,6 @@ kt_jvm_test(
     deps = [
         ":dummy_class_with_resources",
         "//:guava",
-        "//:kotlin_stdib",
         "//:truth",
         "//src/org/perses/util",
     ],
@@ -139,7 +134,6 @@ kt_jvm_test(
     srcs = ["ThreadUtilTest.kt"],
     deps = [
         "//:guava",
-        "//:kotlin_stdib",
         "//:truth",
         "//src/org/perses/util",
     ],
@@ -150,7 +144,6 @@ kt_jvm_test(
     srcs = ["LazyAssertTest.kt"],
     deps = [
         "//:guava",
-        "//:kotlin_stdib",
         "//:truth",
         "//src/org/perses/util",
     ],
@@ -161,7 +154,6 @@ kt_jvm_test(
     srcs = ["SpaceSizeTest.kt"],
     deps = [
         "//:guava",
-        "//:kotlin_stdib",
         "//:truth",
         "//src/org/perses/util",
     ],
@@ -172,7 +164,6 @@ kt_jvm_test(
     srcs = ["StringUtilTest.kt"],
     deps = [
         "//:guava",
-        "//:kotlin_stdib",
         "//:truth",
         "//src/org/perses/util",
     ],
