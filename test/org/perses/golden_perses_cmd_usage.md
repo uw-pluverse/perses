@@ -153,6 +153,12 @@ Usage: org.perses.Main [options]
 | `--sfc-subtree-token-count-limit` | Skip a subtree whose token count exceeds this limit: the number of structures of a subtree grows with the number of its reusable pieces. | `64` |
 | `--sfc-candidate-limit` | The maximum number of candidate structures to test for a single subtree. | `64` |
 
+## Astra Reducer Control
+
+| Flag | Description | Default |
+| --- | --- | --- |
+| `--enable-astra` | Enable the astra reducers (program transformations on the AST of the language, to produce smaller reduction output at the cost of more property tests). It has no effect on a language that has no astra reducers. | `false` |
+
 ## Verbosity
 
 | Flag | Description | Default |

@@ -149,6 +149,9 @@ mimirFlags:
   enableMimirDeleteDefWithAllItsConcreteUses: false
   javaLanguageServerCmd: "start_jdtls.sh"
   clanguageServerCmd: "clangd-18"
+astraFlags:
+  groupName: "Astra Reducer Control"
+  enableAstra: false
 treeDiffInputFlags:
   groupName: "Inputs"
   testScript: "r.sh"

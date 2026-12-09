@@ -109,4 +109,5 @@ recordingContext:
     \ true\n  bottomUpReductionMaxDepth: 5\n  mimirReductionAlgorithm: \"FINE_DAG_AS_LIST\"\
     \n  enableMimirForRegularNode: true\n  enableMimirDeleteDefWithAllItsConcreteUses:\
     \ false\n  javaLanguageServerCmd: \"start_jdtls.sh\"\n  clanguageServerCmd: \"\
-    clangd-18\"\n"
+    clangd-18\"\nastraFlags:\n  groupName: \"Astra Reducer Control\"\n  enableAstra:\
+    \ false\n"

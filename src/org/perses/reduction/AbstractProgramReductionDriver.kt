@@ -1082,7 +1082,7 @@ abstract class AbstractProgramReductionDriver(
           "${others.toList()}. Turn the other stages off -- --enable-latra false " +
           "--enable-trec false --dyck-node-reducer OFF --line-slicer OFF, and " +
           "--enable-token-slicer, --enable-tree-slicer, --enable-vulcan, --enable-sfc, " +
-          "--enable-lpr and --cleanup-reduction-algorithm if set -- or unset " +
+          "--enable-astra, --enable-lpr and --cleanup-reduction-algorithm if set -- or unset " +
           "--list-minimizer-microbenchmarking-mode."
       }
     }

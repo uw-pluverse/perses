@@ -270,6 +270,14 @@ Usage: org.perses.Main [options]
       The maximum number of candidate structures to test for a single subtree.
       Default: 64
 
+[Astra Reducer Control]  Options:
+    --enable-astra
+      Enable the astra reducers (program transformations on the AST of the 
+      language, to produce smaller reduction output at the cost of more 
+      property tests). It has no effect on a language that has no astra 
+      reducers. 
+      Default: false
+
 [Verbosity]  Options:
     --verbosity
       verbosity of logging

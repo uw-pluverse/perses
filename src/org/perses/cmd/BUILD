@@ -17,6 +17,7 @@ kt_jvm_library(
 kt_jvm_library(
     name = "reduction_flags",
     srcs = [
+        "AstraFlagGroup.kt",
         "CacheControlFlagGroup.kt",
         "EnumListMinimizerMicrobenchmarkingMode.kt",
         "EnumPassMode.kt",

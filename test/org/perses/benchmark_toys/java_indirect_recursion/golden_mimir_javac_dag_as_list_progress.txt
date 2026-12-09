@@ -148,6 +148,9 @@ mimirFlags:
   enableMimirDeleteDefWithAllItsConcreteUses: false
   javaLanguageServerCmd: "javac"
   clanguageServerCmd: "clangd-18"
+astraFlags:
+  groupName: "Astra Reducer Control"
+  enableAstra: false
 
 ------------------------------------------------------------
 

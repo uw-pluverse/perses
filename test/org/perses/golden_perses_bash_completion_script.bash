@@ -114,6 +114,7 @@ PERSES_COMPLETION_FLAGS="
 --default-sha-alg-type={SHA512,SHA256}
 --deps=path
 --dyck-node-reducer={AUTO,ON,OFF}
+--enable-astra={true,false}
 --enable-error-tolerant-grammar={true,false}
 --enable-latra={true,false}
 --enable-lpr={true,false}
