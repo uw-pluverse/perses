@@ -1,0 +1,9 @@
+class D {
+  D a() {
+    return this;
+  }
+
+  void use() {
+    a().a().a();
+  }
+}

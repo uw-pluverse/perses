@@ -1,0 +1,27 @@
+// number of variants: 1
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+int f(int);
+int g(int);
+int h(void);
+int defined(int x) { return x; }
+int main() { return f(1) + g(2) + h() + defined(3); }
+
+
+// ============================================================
+// ==================  variant 1 / 1 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 1
+@@ -1,6 +1,6 @@
+ int f(int);
+-int g(int);
++
+ int h(void);
+ int defined(int x) { return x; }
+-int main() { return f(1) + g(2) + h() + defined(3); }
++int main() { return f(1) + f(2) + h() + defined(3); }
+ 

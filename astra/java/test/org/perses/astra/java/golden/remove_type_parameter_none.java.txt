@@ -1,0 +1,5 @@
+class Plain {
+  int x;
+
+  void m(Plain p) {}
+}

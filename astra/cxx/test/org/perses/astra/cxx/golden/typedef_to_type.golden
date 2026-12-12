@@ -1,0 +1,96 @@
+// number of variants: 4
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+typedef int myint;
+typedef int *intptr;
+struct Point { int x; };
+typedef struct Point PointT;
+typedef int unusedtd;
+int main() {
+  myint a = 10;
+  intptr p = 0;
+  PointT pt;
+  return a;
+}
+
+
+// ============================================================
+// ==================  variant 1 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 4
+@@ -1,10 +1,10 @@
+-typedef int myint;
++
+ typedef int *intptr;
+ struct Point { int x; };
+ typedef struct Point PointT;
+ typedef int unusedtd;
+ int main() {
+-  myint a = 10;
++  int a = 10;
+   intptr p = 0;
+   PointT pt;
+   return a;
+
+
+// ============================================================
+// ==================  variant 2 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 4
+@@ -1,11 +1,11 @@
+ typedef int myint;
+-typedef int *intptr;
++
+ struct Point { int x; };
+ typedef struct Point PointT;
+ typedef int unusedtd;
+ int main() {
+   myint a = 10;
+-  intptr p = 0;
++  int * p = 0;
+   PointT pt;
+   return a;
+ }
+
+
+// ============================================================
+// ==================  variant 3 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 4
+@@ -1,12 +1,12 @@
+ typedef int myint;
+ typedef int *intptr;
+ struct Point { int x; };
+-typedef struct Point PointT;
++
+ typedef int unusedtd;
+ int main() {
+   myint a = 10;
+   intptr p = 0;
+-  PointT pt;
++  Point pt;
+   return a;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 4 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 4
+@@ -2,7 +2,7 @@
+ typedef int *intptr;
+ struct Point { int x; };
+ typedef struct Point PointT;
+-typedef int unusedtd;
++
+ int main() {
+   myint a = 10;
+   intptr p = 0;

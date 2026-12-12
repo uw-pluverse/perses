@@ -1,0 +1,89 @@
+// number of variants: 3
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+// ===== file: RtpBox.java =====
+class RtpBox<A, B> {
+  RtpBox<A, B> self;
+}
+// ===== file: RtpPair.java =====
+class RtpPair<T> {}
+// ===== file: RtpUser.java =====
+class RtpUser {
+  RtpBox<RtpUser, RtpUser> box;
+  RtpPair<RtpUser> pair;
+  RtpBox<RtpBox<RtpUser, RtpUser>, RtpUser> nested;
+}
+
+
+// ============================================================
+// ==================  variant 1 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 3
+@@ -1,13 +1,13 @@
+ // ===== file: RtpBox.java =====
+-class RtpBox<A, B> {
+-  RtpBox<A, B> self;
++class RtpBox<B> {
++  RtpBox<B> self;
+ }
+ // ===== file: RtpPair.java =====
+ class RtpPair<T> {}
+ // ===== file: RtpUser.java =====
+ class RtpUser {
+-  RtpBox<RtpUser, RtpUser> box;
++  RtpBox<RtpUser> box;
+   RtpPair<RtpUser> pair;
+-  RtpBox<RtpBox<RtpUser, RtpUser>, RtpUser> nested;
++  RtpBox<RtpUser> nested;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 2 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 3
+@@ -1,13 +1,13 @@
+ // ===== file: RtpBox.java =====
+-class RtpBox<A, B> {
+-  RtpBox<A, B> self;
++class RtpBox<A> {
++  RtpBox<A> self;
+ }
+ // ===== file: RtpPair.java =====
+ class RtpPair<T> {}
+ // ===== file: RtpUser.java =====
+ class RtpUser {
+-  RtpBox<RtpUser, RtpUser> box;
++  RtpBox<RtpUser> box;
+   RtpPair<RtpUser> pair;
+-  RtpBox<RtpBox<RtpUser, RtpUser>, RtpUser> nested;
++  RtpBox<RtpBox<RtpUser, RtpUser>> nested;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 3 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 3
+@@ -3,11 +3,11 @@
+   RtpBox<A, B> self;
+ }
+ // ===== file: RtpPair.java =====
+-class RtpPair<T> {}
++class RtpPair {}
+ // ===== file: RtpUser.java =====
+ class RtpUser {
+   RtpBox<RtpUser, RtpUser> box;
+-  RtpPair<RtpUser> pair;
++  RtpPair pair;
+   RtpBox<RtpBox<RtpUser, RtpUser>, RtpUser> nested;
+ }
+ 

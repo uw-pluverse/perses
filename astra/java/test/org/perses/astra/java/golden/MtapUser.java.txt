@@ -1,0 +1,3 @@
+package p;
+import q.MtapHelper;
+class MtapUser { MtapHelper h; }

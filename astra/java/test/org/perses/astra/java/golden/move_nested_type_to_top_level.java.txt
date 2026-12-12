@@ -1,0 +1,7 @@
+class Outer {
+  int field;
+
+  class Inner {
+    void m() {}
+  }
+}

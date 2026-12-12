@@ -1,0 +1,5 @@
+class RoafBase {
+  void foo() {}
+
+  void bar() {}
+}

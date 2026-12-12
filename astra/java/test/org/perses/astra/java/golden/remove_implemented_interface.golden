@@ -1,0 +1,34 @@
+// number of variants: 1
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+import java.util.Iterator;
+
+class C implements Iterable {
+  public Iterator iterator() {
+    return null;
+  }
+
+  void other() {}
+}
+
+
+// ============================================================
+// ==================  variant 1 / 1 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 1
+@@ -1,9 +1,7 @@
+ import java.util.Iterator;
+ 
+-class C implements Iterable {
+-  public Iterator iterator() {
+-    return null;
+-  }
++class C  {
++  
+ 
+   void other() {}
+ }

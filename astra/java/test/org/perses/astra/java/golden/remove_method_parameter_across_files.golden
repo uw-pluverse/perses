@@ -1,0 +1,148 @@
+// number of variants: 4
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+// ===== file: RmpBase.java =====
+class RmpBase {
+  void foo(RmpBase a, RmpBase b, RmpBase c) {}
+
+  void onlyHere(RmpBase x) {}
+}
+// ===== file: RmpCaller.java =====
+class RmpCaller {
+  void run(RmpSub s) {
+    s.foo(null, null, null);
+    s.onlyHere(null);
+  }
+}
+// ===== file: RmpSub.java =====
+class RmpSub extends RmpBase {
+  @Override
+  void foo(RmpBase a, RmpBase b, RmpBase c) {}
+
+  { foo(null, null, null); }
+}
+
+
+// ============================================================
+// ==================  variant 1 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 4
+@@ -1,21 +1,21 @@
+ // ===== file: RmpBase.java =====
+ class RmpBase {
+-  void foo(RmpBase a, RmpBase b, RmpBase c) {}
++  void foo(RmpBase b, RmpBase c) {}
+ 
+   void onlyHere(RmpBase x) {}
+ }
+ // ===== file: RmpCaller.java =====
+ class RmpCaller {
+   void run(RmpSub s) {
+-    s.foo(null, null, null);
++    s.foo(null, null);
+     s.onlyHere(null);
+   }
+ }
+ // ===== file: RmpSub.java =====
+ class RmpSub extends RmpBase {
+   @Override
+-  void foo(RmpBase a, RmpBase b, RmpBase c) {}
++  void foo(RmpBase b, RmpBase c) {}
+ 
+-  { foo(null, null, null); }
++  { foo(null, null); }
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 2 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 4
+@@ -1,21 +1,21 @@
+ // ===== file: RmpBase.java =====
+ class RmpBase {
+-  void foo(RmpBase a, RmpBase b, RmpBase c) {}
++  void foo(RmpBase a, RmpBase c) {}
+ 
+   void onlyHere(RmpBase x) {}
+ }
+ // ===== file: RmpCaller.java =====
+ class RmpCaller {
+   void run(RmpSub s) {
+-    s.foo(null, null, null);
++    s.foo(null, null);
+     s.onlyHere(null);
+   }
+ }
+ // ===== file: RmpSub.java =====
+ class RmpSub extends RmpBase {
+   @Override
+-  void foo(RmpBase a, RmpBase b, RmpBase c) {}
++  void foo(RmpBase a, RmpBase c) {}
+ 
+-  { foo(null, null, null); }
++  { foo(null, null); }
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 3 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 4
+@@ -1,21 +1,21 @@
+ // ===== file: RmpBase.java =====
+ class RmpBase {
+-  void foo(RmpBase a, RmpBase b, RmpBase c) {}
++  void foo(RmpBase a, RmpBase b) {}
+ 
+   void onlyHere(RmpBase x) {}
+ }
+ // ===== file: RmpCaller.java =====
+ class RmpCaller {
+   void run(RmpSub s) {
+-    s.foo(null, null, null);
++    s.foo(null, null);
+     s.onlyHere(null);
+   }
+ }
+ // ===== file: RmpSub.java =====
+ class RmpSub extends RmpBase {
+   @Override
+-  void foo(RmpBase a, RmpBase b, RmpBase c) {}
++  void foo(RmpBase a, RmpBase b) {}
+ 
+-  { foo(null, null, null); }
++  { foo(null, null); }
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 4 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 4
+@@ -2,13 +2,13 @@
+ class RmpBase {
+   void foo(RmpBase a, RmpBase b, RmpBase c) {}
+ 
+-  void onlyHere(RmpBase x) {}
++  void onlyHere() {}
+ }
+ // ===== file: RmpCaller.java =====
+ class RmpCaller {
+   void run(RmpSub s) {
+     s.foo(null, null, null);
+-    s.onlyHere(null);
++    s.onlyHere();
+   }
+ }
+ // ===== file: RmpSub.java =====

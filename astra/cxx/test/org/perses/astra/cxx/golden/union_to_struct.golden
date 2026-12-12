@@ -1,0 +1,32 @@
+// number of variants: 1
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+union U { int a; int *b; };
+union U global;
+struct S { int x; };
+int main() {
+  union U local;
+  return 0;
+}
+
+
+// ============================================================
+// ==================  variant 1 / 1 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 1
+@@ -1,8 +1,8 @@
+-union U { int a; int *b; };
+-union U global;
++struct U { int a; int *b; };
++struct U global;
+ struct S { int x; };
+ int main() {
+-  union U local;
++  struct U local;
+   return 0;
+ }
+ 

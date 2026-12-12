@@ -1,0 +1,3 @@
+class RbcSub extends RbcBase {
+  { wrapList(null); }
+}

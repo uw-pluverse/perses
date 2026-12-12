@@ -1,0 +1,18 @@
+// number of variants: 0
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+// ===== file: RmpNoneA.java =====
+class RmpNoneA {
+  void local(RmpNoneA x) {}
+
+  { local(null); }
+}
+// ===== file: RmpNoneB.java =====
+class RmpNoneB {
+  void noParams() {}
+
+  { noParams(); }
+}

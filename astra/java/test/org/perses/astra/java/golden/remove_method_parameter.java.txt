@@ -1,0 +1,24 @@
+class Base {
+  Base(int a, int b) {}
+
+  void m(int x, int y, int z) {}
+
+  void only(int p) {}
+}
+
+class Derived extends Base {
+  Derived() {
+    super(1, 2);
+  }
+
+  Derived(int dummy) {
+    this();
+  }
+
+  void caller() {
+    m(7, 8, 9);
+    super.m(1, 2, 3);
+    only(5);
+    new Base(4, 5);
+  }
+}

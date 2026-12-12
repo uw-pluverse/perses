@@ -11,12 +11,8 @@ set -o nounset
 readonly BINARIES_SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &> /dev/null && pwd)
 source "${BINARIES_SCRIPT_DIR}/constants.sh" || exit 1
 
-# Only targets this repository actually contains. //astra/... used to be here, but astra is not
-# part of the public tree: it reaches a build through the wrapper's symlink overlay, so naming it
-# here made this script fail on any checkout that has only the public repo -- with
-# "no such package 'astra/cxx/src'", which points nowhere near the cause. Nothing in the benchmark
-# harnesses consumes the astra jars; build them from the wrapper when you want the perses_java or
-# perses_cxx CLI.
+# The astra binaries (//astra/cxx/src:perses_cxx, //astra/java/src:perses_java) are not built here:
+# nothing in the benchmark harnesses consumes their jars.
 declare -A target_hashmap
 target_hashmap["//src/org/perses:perses_deploy.jar"]="bazel-bin/src/org/perses/perses_deploy.jar"
 target_hashmap["//src/org/perses:token_counter_deploy.jar"]="bazel-bin/src/org/perses/token_counter_deploy.jar"

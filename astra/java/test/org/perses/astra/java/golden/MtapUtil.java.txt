@@ -1,0 +1,2 @@
+package r;
+public class MtapUtil { static boolean flag() { throw null; } }

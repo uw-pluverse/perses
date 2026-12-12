@@ -1,0 +1,3 @@
+class RtpNoneBox<T> {
+  RtpNoneBox<T> self;
+}

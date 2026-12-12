@@ -1,0 +1,120 @@
+// number of variants: 4
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+struct S { int f; };
+struct T { int *pf; };
+
+int sink;
+struct T t;
+
+void take_pp(int **q);
+
+void use(void) {
+  int x;
+  int **pp;
+  struct S *sp;
+  int *arr[3];
+
+  *pp = &x;
+  sink = **pp;
+  take_pp(pp);
+  sink = sp->f;
+  sink = *arr[0];
+  sink = *t.pf;
+}
+
+
+// ============================================================
+// ==================  variant 1 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 4
+@@ -1,5 +1,5 @@
+ struct S { int f; };
+-struct T { int *pf; };
++struct T { int pf; };
+ 
+ int sink;
+ struct T t;
+@@ -17,6 +17,6 @@
+   take_pp(pp);
+   sink = sp->f;
+   sink = *arr[0];
+-  sink = *t.pf;
++  sink = t.pf;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 2 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 4
+@@ -8,13 +8,13 @@
+ 
+ void use(void) {
+   int x;
+-  int **pp;
++  int *pp;
+   struct S *sp;
+   int *arr[3];
+ 
+-  *pp = &x;
+-  sink = **pp;
+-  take_pp(pp);
++  pp = &x;
++  sink = *pp;
++  take_pp(&pp);
+   sink = sp->f;
+   sink = *arr[0];
+   sink = *t.pf;
+
+
+// ============================================================
+// ==================  variant 3 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 4
+@@ -9,13 +9,13 @@
+ void use(void) {
+   int x;
+   int **pp;
+-  struct S *sp;
++  struct S sp;
+   int *arr[3];
+ 
+   *pp = &x;
+   sink = **pp;
+   take_pp(pp);
+-  sink = sp->f;
++  sink = sp.f;
+   sink = *arr[0];
+   sink = *t.pf;
+ }
+
+
+// ============================================================
+// ==================  variant 4 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 4
+@@ -10,13 +10,13 @@
+   int x;
+   int **pp;
+   struct S *sp;
+-  int *arr[3];
++  int arr[3];
+ 
+   *pp = &x;
+   sink = **pp;
+   take_pp(pp);
+   sink = sp->f;
+-  sink = *arr[0];
++  sink = *&arr[0];
+   sink = *t.pf;
+ }
+ 

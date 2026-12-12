@@ -1,0 +1,23 @@
+// number of variants: 1
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+int f(int aa, int bb) { return aa + bb; }
+int g(int cc) { return cc; }
+int main() { return f(1, 2) + g(3); }
+
+
+// ============================================================
+// ==================  variant 1 / 1 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 1
+@@ -1,4 +1,4 @@
+-int f(int aa, int bb) { return aa + bb; }
+-int g(int cc) { return cc; }
++int f(int p1, int p2) { return p1 + p2; }
++int g(int p1) { return p1; }
+ int main() { return f(1, 2) + g(3); }
+ 

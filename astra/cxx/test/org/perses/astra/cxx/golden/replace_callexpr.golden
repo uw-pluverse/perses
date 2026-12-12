@@ -1,0 +1,195 @@
+// number of variants: 10
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+int g;
+struct S { int m; };
+struct S gs;
+int arr[3];
+
+int add(int a, int b) { return a + b; }
+int konst(void) { return 5; }
+int glob(void) { return g; }
+int multi(int a) { return a; return g; }
+int cond(int a, int b) { return a ? b : g; }
+int un(int a) { return -a; }
+int cst(int a) { return (long)a; }
+int fld(void) { return gs.m; }
+int idx(int a) { return arr[a]; }
+int pick(int a, int b) { return b; }
+
+int sink;
+void use(void) {
+  sink = add(sink, 1);
+  sink = konst();
+  sink = glob();
+  sink = multi(sink);
+  sink = cond(sink, 1);
+  sink = un(sink);
+  sink = cst(sink);
+  sink = fld();
+  sink = idx(sink);
+  sink = pick(sink);
+}
+
+
+// ============================================================
+// ==================  variant 1 / 10 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 10
+@@ -16,7 +16,7 @@
+ 
+ int sink;
+ void use(void) {
+-  sink = add(sink, 1);
++  sink = ((sink) + (1));
+   sink = konst();
+   sink = glob();
+   sink = multi(sink);
+
+
+// ============================================================
+// ==================  variant 2 / 10 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 10
+@@ -17,7 +17,7 @@
+ int sink;
+ void use(void) {
+   sink = add(sink, 1);
+-  sink = konst();
++  sink = (5);
+   sink = glob();
+   sink = multi(sink);
+   sink = cond(sink, 1);
+
+
+// ============================================================
+// ==================  variant 3 / 10 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 10
+@@ -18,7 +18,7 @@
+ void use(void) {
+   sink = add(sink, 1);
+   sink = konst();
+-  sink = glob();
++  sink = (g);
+   sink = multi(sink);
+   sink = cond(sink, 1);
+   sink = un(sink);
+
+
+// ============================================================
+// ==================  variant 4 / 10 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 10
+@@ -19,7 +19,7 @@
+   sink = add(sink, 1);
+   sink = konst();
+   sink = glob();
+-  sink = multi(sink);
++  sink = ((sink));
+   sink = cond(sink, 1);
+   sink = un(sink);
+   sink = cst(sink);
+
+
+// ============================================================
+// ==================  variant 5 / 10 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 10
+@@ -19,7 +19,7 @@
+   sink = add(sink, 1);
+   sink = konst();
+   sink = glob();
+-  sink = multi(sink);
++  sink = (g);
+   sink = cond(sink, 1);
+   sink = un(sink);
+   sink = cst(sink);
+
+
+// ============================================================
+// ==================  variant 6 / 10 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 6 / 10
+@@ -20,7 +20,7 @@
+   sink = konst();
+   sink = glob();
+   sink = multi(sink);
+-  sink = cond(sink, 1);
++  sink = ((sink) ? (1) : g);
+   sink = un(sink);
+   sink = cst(sink);
+   sink = fld();
+
+
+// ============================================================
+// ==================  variant 7 / 10 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 7 / 10
+@@ -21,7 +21,7 @@
+   sink = glob();
+   sink = multi(sink);
+   sink = cond(sink, 1);
+-  sink = un(sink);
++  sink = (-(sink));
+   sink = cst(sink);
+   sink = fld();
+   sink = idx(sink);
+
+
+// ============================================================
+// ==================  variant 8 / 10 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 8 / 10
+@@ -22,7 +22,7 @@
+   sink = multi(sink);
+   sink = cond(sink, 1);
+   sink = un(sink);
+-  sink = cst(sink);
++  sink = ((long)(sink));
+   sink = fld();
+   sink = idx(sink);
+   sink = pick(sink);
+
+
+// ============================================================
+// ==================  variant 9 / 10 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 9 / 10
+@@ -23,7 +23,7 @@
+   sink = cond(sink, 1);
+   sink = un(sink);
+   sink = cst(sink);
+-  sink = fld();
++  sink = (gs.m);
+   sink = idx(sink);
+   sink = pick(sink);
+ }
+
+
+// ============================================================
+// ==================  variant 10 / 10 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 10 / 10
+@@ -24,7 +24,7 @@
+   sink = un(sink);
+   sink = cst(sink);
+   sink = fld();
+-  sink = idx(sink);
++  sink = (arr[(sink)]);
+   sink = pick(sink);
+ }
+ 

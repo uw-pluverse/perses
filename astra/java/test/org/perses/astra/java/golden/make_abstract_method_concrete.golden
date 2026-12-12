@@ -1,0 +1,49 @@
+// number of variants: 2
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+abstract class Shape {
+  abstract int area();
+
+  abstract void scale(int factor);
+
+  void describe() {}
+
+  Shape() {}
+}
+
+interface Drawable {
+  void draw();
+}
+
+
+// ============================================================
+// ==================  variant 1 / 2 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 2
+@@ -1,5 +1,5 @@
+ abstract class Shape {
+-  abstract int area();
++   int area() {}
+ 
+   abstract void scale(int factor);
+ 
+
+
+// ============================================================
+// ==================  variant 2 / 2 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 2
+@@ -1,7 +1,7 @@
+ abstract class Shape {
+   abstract int area();
+ 
+-  abstract void scale(int factor);
++   void scale(int factor) {}
+ 
+   void describe() {}
+ 

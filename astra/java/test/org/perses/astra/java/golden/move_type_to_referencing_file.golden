@@ -1,0 +1,35 @@
+// number of variants: 1
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+// ===== file: MttrfHelper.java =====
+package p;
+class MttrfHelper<B> {}
+// ===== file: MttrfUser.java =====
+package p;
+class MttrfUser {
+  <A> void m() { new MttrfHelper<A>() {}; }
+}
+
+
+// ============================================================
+// ==================  variant 1 / 1 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 1
+@@ -1,9 +1,11 @@
+ // ===== file: MttrfHelper.java =====
+-package p;
+-class MttrfHelper<B> {}
++
+ // ===== file: MttrfUser.java =====
+ package p;
+ class MttrfUser {
+   <A> void m() { new MttrfHelper<A>() {}; }
+ }
+ 
++class MttrfHelper<B> {
++}
++

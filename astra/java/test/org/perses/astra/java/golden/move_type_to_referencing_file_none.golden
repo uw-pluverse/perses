@@ -1,0 +1,12 @@
+// number of variants: 0
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+// ===== file: MttrfPublic.java =====
+package p;
+public class MttrfPublic<B> {}
+// ===== file: MttrfPublicUser.java =====
+package p;
+class MttrfPublicUser { MttrfPublic<String> h; }

@@ -1,0 +1,5 @@
+interface Marker {}
+
+class C implements Marker {
+  void m() {}
+}

@@ -1,0 +1,6 @@
+class RmpCaller {
+  void run(RmpSub s) {
+    s.foo(null, null, null);
+    s.onlyHere(null);
+  }
+}

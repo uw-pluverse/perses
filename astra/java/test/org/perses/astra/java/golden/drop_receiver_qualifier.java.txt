@@ -1,0 +1,12 @@
+class D {
+  D other;
+
+  void m() {
+    other.m();
+    m();
+  }
+
+  D make() {
+    return other.make();
+  }
+}

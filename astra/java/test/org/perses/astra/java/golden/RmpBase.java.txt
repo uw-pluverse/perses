@@ -1,0 +1,5 @@
+class RmpBase {
+  void foo(RmpBase a, RmpBase b, RmpBase c) {}
+
+  void onlyHere(RmpBase x) {}
+}

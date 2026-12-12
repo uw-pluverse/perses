@@ -1,0 +1,99 @@
+// number of variants: 6
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+public final class Example {
+  private static int field = 0;
+
+  public void method() {
+    final int local = field;
+  }
+}
+
+
+// ============================================================
+// ==================  variant 1 / 6 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 6
+@@ -1,4 +1,4 @@
+-public final class Example {
++ final class Example {
+   private static int field = 0;
+ 
+   public void method() {
+
+
+// ============================================================
+// ==================  variant 2 / 6 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 6
+@@ -1,4 +1,4 @@
+-public final class Example {
++public  class Example {
+   private static int field = 0;
+ 
+   public void method() {
+
+
+// ============================================================
+// ==================  variant 3 / 6 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 6
+@@ -1,5 +1,5 @@
+ public final class Example {
+-  private static int field = 0;
++   static int field = 0;
+ 
+   public void method() {
+     final int local = field;
+
+
+// ============================================================
+// ==================  variant 4 / 6 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 6
+@@ -1,5 +1,5 @@
+ public final class Example {
+-  private static int field = 0;
++  private  int field = 0;
+ 
+   public void method() {
+     final int local = field;
+
+
+// ============================================================
+// ==================  variant 5 / 6 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 6
+@@ -1,7 +1,7 @@
+ public final class Example {
+   private static int field = 0;
+ 
+-  public void method() {
++   void method() {
+     final int local = field;
+   }
+ }
+
+
+// ============================================================
+// ==================  variant 6 / 6 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 6 / 6
+@@ -2,7 +2,7 @@
+   private static int field = 0;
+ 
+   public void method() {
+-    final int local = field;
++     int local = field;
+   }
+ }
+ 

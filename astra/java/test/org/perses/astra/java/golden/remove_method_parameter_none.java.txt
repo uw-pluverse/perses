@@ -1,0 +1,9 @@
+class Example {
+  Example() {}
+
+  void f() {}
+
+  void g() {
+    f();
+  }
+}

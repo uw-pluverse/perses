@@ -1,0 +1,13 @@
+abstract class Shape {
+  abstract int area();
+
+  abstract void scale(int factor);
+
+  void describe() {}
+
+  Shape() {}
+}
+
+interface Drawable {
+  void draw();
+}

@@ -1,0 +1,5 @@
+class RbcBase {
+  int field;
+
+  void wrapList(RbcBase c) {}
+}

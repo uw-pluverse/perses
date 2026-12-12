@@ -1,0 +1,186 @@
+// number of variants: 8
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+typedef int ScalarUsed;
+ScalarUsed a;
+ScalarUsed b;
+
+typedef int ScalarUnused;
+
+typedef int *PtrScalar;
+PtrScalar p;
+
+enum E { X, Y };
+typedef enum E EnumT;
+EnumT e;
+
+union U { int i; float f; };
+typedef union U UnionT;
+UnionT u;
+
+struct S { int m; };
+typedef struct S StructT;
+StructT s;
+
+typedef struct S2 { int m; } S2;
+
+typedef struct S *PtrStruct;
+PtrStruct ps;
+
+typedef int FuncT(int);
+
+typedef int ArrT[3];
+
+typedef void VoidT;
+
+typedef int M1, M2;
+M1 m1;
+M2 m2;
+
+
+// ============================================================
+// ==================  variant 1 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 8
+@@ -1,7 +1,7 @@
+-typedef int ScalarUsed;
+-ScalarUsed a;
+-ScalarUsed b;
+ 
++int a;
++int b;
++
+ typedef int ScalarUnused;
+ 
+ typedef int *PtrScalar;
+
+
+// ============================================================
+// ==================  variant 2 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 8
+@@ -2,8 +2,8 @@
+ ScalarUsed a;
+ ScalarUsed b;
+ 
+-typedef int ScalarUnused;
+ 
++
+ typedef int *PtrScalar;
+ PtrScalar p;
+ 
+
+
+// ============================================================
+// ==================  variant 3 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 8
+@@ -4,9 +4,9 @@
+ 
+ typedef int ScalarUnused;
+ 
+-typedef int *PtrScalar;
+-PtrScalar p;
+ 
++int * p;
++
+ enum E { X, Y };
+ typedef enum E EnumT;
+ EnumT e;
+
+
+// ============================================================
+// ==================  variant 4 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 8
+@@ -8,9 +8,9 @@
+ PtrScalar p;
+ 
+ enum E { X, Y };
+-typedef enum E EnumT;
+-EnumT e;
+ 
++enum E e;
++
+ union U { int i; float f; };
+ typedef union U UnionT;
+ UnionT u;
+
+
+// ============================================================
+// ==================  variant 5 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 8
+@@ -12,9 +12,9 @@
+ EnumT e;
+ 
+ union U { int i; float f; };
+-typedef union U UnionT;
+-UnionT u;
+ 
++union U u;
++
+ struct S { int m; };
+ typedef struct S StructT;
+ StructT s;
+
+
+// ============================================================
+// ==================  variant 6 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 6 / 8
+@@ -16,9 +16,9 @@
+ UnionT u;
+ 
+ struct S { int m; };
+-typedef struct S StructT;
+-StructT s;
+ 
++struct S s;
++
+ typedef struct S2 { int m; } S2;
+ 
+ typedef struct S *PtrStruct;
+
+
+// ============================================================
+// ==================  variant 7 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 7 / 8
+@@ -30,7 +30,7 @@
+ 
+ typedef void VoidT;
+ 
+-typedef int M1, M2;
+-M1 m1;
++typedef int M2;
++int m1;
+ M2 m2;
+ 
+
+
+// ============================================================
+// ==================  variant 8 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 8 / 8
+@@ -30,7 +30,7 @@
+ 
+ typedef void VoidT;
+ 
+-typedef int M1, M2;
++typedef int M1;
+ M1 m1;
+-M2 m2;
++int m2;
+ 

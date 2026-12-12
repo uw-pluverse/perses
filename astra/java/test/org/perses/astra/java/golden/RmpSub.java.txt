@@ -1,0 +1,6 @@
+class RmpSub extends RmpBase {
+  @Override
+  void foo(RmpBase a, RmpBase b, RmpBase c) {}
+
+  { foo(null, null, null); }
+}

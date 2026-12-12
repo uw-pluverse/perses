@@ -1,0 +1,19 @@
+// number of variants: 0
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+// ===== file: MtapNonePkg.java =====
+package q;
+class MtapNonePkg {}
+// ===== file: MtapNonePkgUser.java =====
+package p;
+import q.MtapNonePkg;
+class MtapNonePkgUser { MtapNonePkg p; }
+// ===== file: MtapNoneSame.java =====
+package p;
+public class MtapNoneSame {}
+// ===== file: MtapNoneUser.java =====
+package p;
+class MtapNoneUser { MtapNoneSame s; }

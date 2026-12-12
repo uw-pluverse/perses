@@ -1,0 +1,21 @@
+class D {
+  D make() {
+    return new D();
+  }
+
+  int n() {
+    return 5;
+  }
+
+  void already() {}
+
+  D() {}
+
+  Runnable wrap() {
+    return new Runnable() {
+      public void run() {
+        return;
+      }
+    };
+  }
+}

@@ -1,0 +1,9 @@
+class Concrete {
+  void f() {}
+
+  Concrete() {}
+}
+
+interface I {
+  void g();
+}

@@ -1,0 +1,76 @@
+// number of variants: 2
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+// ===== file: RbcBase.java =====
+class RbcBase {
+  int field;
+
+  void wrapList(RbcBase c) {}
+}
+// ===== file: RbcEmptyBase.java =====
+class RbcEmptyBase {}
+// ===== file: RbcEmptySub.java =====
+class RbcEmptySub extends RbcEmptyBase {}
+// ===== file: RbcSub.java =====
+class RbcSub extends RbcBase {
+  { wrapList(null); }
+}
+// ===== file: RbcSub2.java =====
+class RbcSub2 extends RbcBase {}
+
+
+// ============================================================
+// ==================  variant 1 / 2 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 2
+@@ -1,17 +1,21 @@
+ // ===== file: RbcBase.java =====
+-class RbcBase {
+-  int field;
+ 
+-  void wrapList(RbcBase c) {}
+-}
+ // ===== file: RbcEmptyBase.java =====
+ class RbcEmptyBase {}
+ // ===== file: RbcEmptySub.java =====
+ class RbcEmptySub extends RbcEmptyBase {}
+ // ===== file: RbcSub.java =====
+-class RbcSub extends RbcBase {
++class RbcSub  {
+   { wrapList(null); }
++
++int field;
++void wrapList(RbcBase c){
+ }
++}
+ // ===== file: RbcSub2.java =====
+-class RbcSub2 extends RbcBase {}
++class RbcSub2  {
++int field;
++void wrapList(RbcBase c){
++}
++}
+ 
+
+
+// ============================================================
+// ==================  variant 2 / 2 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 2
+@@ -5,9 +5,9 @@
+   void wrapList(RbcBase c) {}
+ }
+ // ===== file: RbcEmptyBase.java =====
+-class RbcEmptyBase {}
++
+ // ===== file: RbcEmptySub.java =====
+-class RbcEmptySub extends RbcEmptyBase {}
++class RbcEmptySub  {}
+ // ===== file: RbcSub.java =====
+ class RbcSub extends RbcBase {
+   { wrapList(null); }

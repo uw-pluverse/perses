@@ -1,0 +1,182 @@
+// number of variants: 10
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+int foo(void);
+int bar(int);
+int baz(int, int);
+int qux(void);
+
+void test(int x) {
+  bar(foo());
+  baz(foo(), bar(qux()));
+  int y = bar(foo());
+  if (bar(foo()))
+    bar(foo());
+  while (bar(foo()))
+    baz(foo(), x);
+  for (y = qux(); bar(foo()); y = qux())
+    ;
+}
+
+
+// ============================================================
+// ==================  variant 1 / 10 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 10
+@@ -4,7 +4,7 @@
+ int qux(void);
+ 
+ void test(int x) {
+-  bar(foo());
++  int __rnf_tmp_1 = foo(); bar(__rnf_tmp_1);
+   baz(foo(), bar(qux()));
+   int y = bar(foo());
+   if (bar(foo()))
+
+
+// ============================================================
+// ==================  variant 2 / 10 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 10
+@@ -5,7 +5,7 @@
+ 
+ void test(int x) {
+   bar(foo());
+-  baz(foo(), bar(qux()));
++  int __rnf_tmp_2 = foo(); baz(__rnf_tmp_2, bar(qux()));
+   int y = bar(foo());
+   if (bar(foo()))
+     bar(foo());
+
+
+// ============================================================
+// ==================  variant 3 / 10 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 10
+@@ -5,7 +5,7 @@
+ 
+ void test(int x) {
+   bar(foo());
+-  baz(foo(), bar(qux()));
++  int __rnf_tmp_3 = bar(qux()); baz(foo(), __rnf_tmp_3);
+   int y = bar(foo());
+   if (bar(foo()))
+     bar(foo());
+
+
+// ============================================================
+// ==================  variant 4 / 10 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 10
+@@ -5,7 +5,7 @@
+ 
+ void test(int x) {
+   bar(foo());
+-  baz(foo(), bar(qux()));
++  int __rnf_tmp_4 = qux(); baz(foo(), bar(__rnf_tmp_4));
+   int y = bar(foo());
+   if (bar(foo()))
+     bar(foo());
+
+
+// ============================================================
+// ==================  variant 5 / 10 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 10
+@@ -6,7 +6,7 @@
+ void test(int x) {
+   bar(foo());
+   baz(foo(), bar(qux()));
+-  int y = bar(foo());
++  int __rnf_tmp_5 = foo(); int y = bar(__rnf_tmp_5);
+   if (bar(foo()))
+     bar(foo());
+   while (bar(foo()))
+
+
+// ============================================================
+// ==================  variant 6 / 10 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 6 / 10
+@@ -7,7 +7,7 @@
+   bar(foo());
+   baz(foo(), bar(qux()));
+   int y = bar(foo());
+-  if (bar(foo()))
++  int __rnf_tmp_6 = foo(); if (bar(__rnf_tmp_6))
+     bar(foo());
+   while (bar(foo()))
+     baz(foo(), x);
+
+
+// ============================================================
+// ==================  variant 7 / 10 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 7 / 10
+@@ -8,7 +8,7 @@
+   baz(foo(), bar(qux()));
+   int y = bar(foo());
+   if (bar(foo()))
+-    bar(foo());
++    { int __rnf_tmp_7 = foo(); bar(__rnf_tmp_7); }
+   while (bar(foo()))
+     baz(foo(), x);
+   for (y = qux(); bar(foo()); y = qux())
+
+
+// ============================================================
+// ==================  variant 8 / 10 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 8 / 10
+@@ -9,7 +9,7 @@
+   int y = bar(foo());
+   if (bar(foo()))
+     bar(foo());
+-  while (bar(foo()))
++  int __rnf_tmp_8 = foo(); while (bar(__rnf_tmp_8))
+     baz(foo(), x);
+   for (y = qux(); bar(foo()); y = qux())
+     ;
+
+
+// ============================================================
+// ==================  variant 9 / 10 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 9 / 10
+@@ -10,7 +10,7 @@
+   if (bar(foo()))
+     bar(foo());
+   while (bar(foo()))
+-    baz(foo(), x);
++    { int __rnf_tmp_9 = foo(); baz(__rnf_tmp_9, x); }
+   for (y = qux(); bar(foo()); y = qux())
+     ;
+ }
+
+
+// ============================================================
+// ==================  variant 10 / 10 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 10 / 10
+@@ -11,7 +11,7 @@
+     bar(foo());
+   while (bar(foo()))
+     baz(foo(), x);
+-  for (y = qux(); bar(foo()); y = qux())
++  int __rnf_tmp_10 = foo(); for (y = qux(); bar(__rnf_tmp_10); y = qux())
+     ;
+ }
+ 

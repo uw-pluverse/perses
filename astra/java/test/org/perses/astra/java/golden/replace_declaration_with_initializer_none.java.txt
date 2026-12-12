@@ -1,0 +1,7 @@
+class D {
+  int f = 0;
+
+  void use() {
+    int x = 1;
+  }
+}

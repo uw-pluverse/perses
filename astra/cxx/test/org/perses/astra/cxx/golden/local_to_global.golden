@@ -1,0 +1,95 @@
+// number of variants: 4
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+int helper(int a) {
+  int z;
+  z = a;
+  return z;
+}
+int main() {
+  int x = 5;
+  int *p, y = 2;
+  return x + *p + y + helper(1);
+}
+
+
+// ============================================================
+// ==================  variant 1 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 4
+@@ -1,7 +1,8 @@
++int helper_z;
+ int helper(int a) {
+-  int z;
+-  z = a;
+-  return z;
++  
++  helper_z = a;
++  return helper_z;
+ }
+ int main() {
+   int x = 5;
+
+
+// ============================================================
+// ==================  variant 2 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 4
+@@ -3,9 +3,10 @@
+   z = a;
+   return z;
+ }
++int main_x = 5;
+ int main() {
+-  int x = 5;
++  
+   int *p, y = 2;
+-  return x + *p + y + helper(1);
++  return main_x + *p + y + helper(1);
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 3 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 4
+@@ -3,9 +3,10 @@
+   z = a;
+   return z;
+ }
++int *main_p;
+ int main() {
+   int x = 5;
+-  int *p, y = 2;
+-  return x + *p + y + helper(1);
++  int y = 2;
++  return x + *main_p + y + helper(1);
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 4 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 4
+@@ -3,9 +3,10 @@
+   z = a;
+   return z;
+ }
++int main_y = 2;
+ int main() {
+   int x = 5;
+-  int *p, y = 2;
+-  return x + *p + y + helper(1);
++  int *p;
++  return x + *p + main_y + helper(1);
+ }
+ 

@@ -1,0 +1,214 @@
+// number of variants: 11
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+struct S { int x; int y; };
+union U { int m; int n; };
+struct Pair { int a; int b; };
+
+int vars(int a) {
+  int b = a;
+  int c;
+  c = b;
+  int d = 7;
+  int e = a;
+  c += a;
+  return b + c + d;
+}
+
+int members(void) {
+  struct S s = {1, 2};
+  int arr[3] = {10, 20, 30};
+  return s.x + s.y + arr[1] + arr[2];
+}
+
+int onions(void) {
+  union U u = {5};
+  return u.m + u.n;
+}
+
+int nested(void) {
+  struct Pair pr[2] = {{1, 2}, {3, 4}};
+  return pr[0].a + pr[1].b;
+}
+
+
+// ============================================================
+// ==================  variant 1 / 11 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 11
+@@ -5,11 +5,11 @@
+ int vars(int a) {
+   int b = a;
+   int c;
+-  c = b;
++  c = a;
+   int d = 7;
+   int e = a;
+   c += a;
+-  return b + c + d;
++  return a + c + d;
+ }
+ 
+ int members(void) {
+
+
+// ============================================================
+// ==================  variant 2 / 11 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 11
+@@ -9,7 +9,7 @@
+   int d = 7;
+   int e = a;
+   c += a;
+-  return b + c + d;
++  return b + b + d;
+ }
+ 
+ int members(void) {
+
+
+// ============================================================
+// ==================  variant 3 / 11 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 11
+@@ -9,7 +9,7 @@
+   int d = 7;
+   int e = a;
+   c += a;
+-  return b + c + d;
++  return b + c + 7;
+ }
+ 
+ int members(void) {
+
+
+// ============================================================
+// ==================  variant 4 / 11 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 11
+@@ -9,7 +9,7 @@
+   int d = 7;
+   int e = a;
+   c += a;
+-  return b + c + d;
++  return b + a + d;
+ }
+ 
+ int members(void) {
+
+
+// ============================================================
+// ==================  variant 5 / 11 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 11
+@@ -15,7 +15,7 @@
+ int members(void) {
+   struct S s = {1, 2};
+   int arr[3] = {10, 20, 30};
+-  return s.x + s.y + arr[1] + arr[2];
++  return 1 + s.y + arr[1] + arr[2];
+ }
+ 
+ int onions(void) {
+
+
+// ============================================================
+// ==================  variant 6 / 11 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 6 / 11
+@@ -15,7 +15,7 @@
+ int members(void) {
+   struct S s = {1, 2};
+   int arr[3] = {10, 20, 30};
+-  return s.x + s.y + arr[1] + arr[2];
++  return s.x + 2 + arr[1] + arr[2];
+ }
+ 
+ int onions(void) {
+
+
+// ============================================================
+// ==================  variant 7 / 11 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 7 / 11
+@@ -15,7 +15,7 @@
+ int members(void) {
+   struct S s = {1, 2};
+   int arr[3] = {10, 20, 30};
+-  return s.x + s.y + arr[1] + arr[2];
++  return s.x + s.y + 20 + arr[2];
+ }
+ 
+ int onions(void) {
+
+
+// ============================================================
+// ==================  variant 8 / 11 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 8 / 11
+@@ -15,7 +15,7 @@
+ int members(void) {
+   struct S s = {1, 2};
+   int arr[3] = {10, 20, 30};
+-  return s.x + s.y + arr[1] + arr[2];
++  return s.x + s.y + arr[1] + 30;
+ }
+ 
+ int onions(void) {
+
+
+// ============================================================
+// ==================  variant 9 / 11 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 9 / 11
+@@ -20,7 +20,7 @@
+ 
+ int onions(void) {
+   union U u = {5};
+-  return u.m + u.n;
++  return 5 + 5;
+ }
+ 
+ int nested(void) {
+
+
+// ============================================================
+// ==================  variant 10 / 11 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 10 / 11
+@@ -25,6 +25,6 @@
+ 
+ int nested(void) {
+   struct Pair pr[2] = {{1, 2}, {3, 4}};
+-  return pr[0].a + pr[1].b;
++  return 1 + pr[1].b;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 11 / 11 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 11 / 11
+@@ -25,6 +25,6 @@
+ 
+ int nested(void) {
+   struct Pair pr[2] = {{1, 2}, {3, 4}};
+-  return pr[0].a + pr[1].b;
++  return pr[0].a + 4;
+ }
+ 

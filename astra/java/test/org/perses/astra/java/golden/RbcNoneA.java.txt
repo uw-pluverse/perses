@@ -1,0 +1,1 @@
+class RbcNoneA extends java.util.ArrayList {}

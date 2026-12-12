@@ -1,0 +1,31 @@
+// number of variants: 1
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+int alpha;
+int beta;
+int main() {
+  int gamma = alpha;
+  return gamma + beta;
+}
+
+
+// ============================================================
+// ==================  variant 1 / 1 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 1
+@@ -1,7 +1,7 @@
+-int alpha;
+-int beta;
++int a;
++int b;
+ int main() {
+-  int gamma = alpha;
+-  return gamma + beta;
++  int c = a;
++  return c + b;
+ }
+ 

@@ -1,0 +1,9 @@
+class D {
+  Object make() {
+    return null;
+  }
+
+  static int n() {
+    return 1 + 2;
+  }
+}

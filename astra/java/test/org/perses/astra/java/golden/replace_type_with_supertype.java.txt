@@ -1,0 +1,11 @@
+interface A {}
+
+interface B extends A {}
+
+class D {
+  B field;
+
+  B make() {
+    return new B() {};
+  }
+}

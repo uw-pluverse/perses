@@ -1,0 +1,95 @@
+// number of variants: 3
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+class Box<T> {
+  void put(T t) {}
+}
+
+class Pair<A, B> {
+  A first;
+  B second;
+}
+
+class Use {
+  Box<int[]> single;
+  Box<Box<int[]>> nested;
+  Pair<String, int[]> two;
+  Pair raw;
+}
+
+
+// ============================================================
+// ==================  variant 1 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 3
+@@ -1,4 +1,4 @@
+-class Box<T> {
++class Box {
+   void put(T t) {}
+ }
+ 
+@@ -8,8 +8,8 @@
+ }
+ 
+ class Use {
+-  Box<int[]> single;
+-  Box<Box<int[]>> nested;
++  Box single;
++  Box nested;
+   Pair<String, int[]> two;
+   Pair raw;
+ }
+
+
+// ============================================================
+// ==================  variant 2 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 3
+@@ -2,7 +2,7 @@
+   void put(T t) {}
+ }
+ 
+-class Pair<A, B> {
++class Pair<B> {
+   A first;
+   B second;
+ }
+@@ -10,7 +10,7 @@
+ class Use {
+   Box<int[]> single;
+   Box<Box<int[]>> nested;
+-  Pair<String, int[]> two;
++  Pair<int[]> two;
+   Pair raw;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 3 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 3
+@@ -2,7 +2,7 @@
+   void put(T t) {}
+ }
+ 
+-class Pair<A, B> {
++class Pair<A> {
+   A first;
+   B second;
+ }
+@@ -10,7 +10,7 @@
+ class Use {
+   Box<int[]> single;
+   Box<Box<int[]>> nested;
+-  Pair<String, int[]> two;
++  Pair<String> two;
+   Pair raw;
+ }
+ 

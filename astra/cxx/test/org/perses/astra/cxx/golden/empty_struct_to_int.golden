@@ -1,0 +1,51 @@
+// number of variants: 2
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+struct E { };
+struct E global;
+struct F { int used; };
+struct G { int unusedf; };
+int main() {
+  struct E local;
+  struct F f;
+  return f.used;
+}
+
+
+// ============================================================
+// ==================  variant 1 / 2 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 2
+@@ -1,9 +1,9 @@
+-struct E { };
+-struct E global;
++int;
++int global;
+ struct F { int used; };
+ struct G { int unusedf; };
+ int main() {
+-  struct E local;
++  int local;
+   struct F f;
+   return f.used;
+ }
+
+
+// ============================================================
+// ==================  variant 2 / 2 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 2
+@@ -1,7 +1,7 @@
+ struct E { };
+ struct E global;
+ struct F { int used; };
+-struct G { int unusedf; };
++int;
+ int main() {
+   struct E local;
+   struct F f;

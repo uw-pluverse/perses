@@ -1,0 +1,60 @@
+// number of variants: 3
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+int main() {
+  int a = 1, b = 2, c = 3, d = 4, x;
+  x = a + (b + c);
+  x = (a + b) + (c + d);
+  x = a + b;
+  return x;
+}
+
+
+// ============================================================
+// ==================  variant 1 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 3
+@@ -1,6 +1,6 @@
+ int main() {
+   int a = 1, b = 2, c = 3, d = 4, x;
+-  x = a + (b + c);
++  int __astra_binop_value = b + c; x = a + (__astra_binop_value);
+   x = (a + b) + (c + d);
+   x = a + b;
+   return x;
+
+
+// ============================================================
+// ==================  variant 2 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 3
+@@ -1,7 +1,7 @@
+ int main() {
+   int a = 1, b = 2, c = 3, d = 4, x;
+   x = a + (b + c);
+-  x = (a + b) + (c + d);
++  int __astra_binop_value = a + b; x = (__astra_binop_value) + (c + d);
+   x = a + b;
+   return x;
+ }
+
+
+// ============================================================
+// ==================  variant 3 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 3
+@@ -1,7 +1,7 @@
+ int main() {
+   int a = 1, b = 2, c = 3, d = 4, x;
+   x = a + (b + c);
+-  x = (a + b) + (c + d);
++  int __astra_binop_value = c + d; x = (a + b) + (__astra_binop_value);
+   x = a + b;
+   return x;
+ }

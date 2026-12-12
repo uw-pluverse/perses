@@ -1,0 +1,3 @@
+class RoafNoneB {
+  void foo() {}
+}

@@ -1,0 +1,58 @@
+// number of variants: 3
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+int first(void);
+int g = 5;
+struct S { int x; };
+int h;
+int main() { return g + h; }
+
+
+// ============================================================
+// ==================  variant 1 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 3
+@@ -1,5 +1,6 @@
+-int first(void);
+ int g = 5;
++int first(void);
++
+ struct S { int x; };
+ int h;
+ int main() { return g + h; }
+
+
+// ============================================================
+// ==================  variant 2 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 3
+@@ -1,6 +1,7 @@
++struct S { int x; };
+ int first(void);
+ int g = 5;
+-struct S { int x; };
++
+ int h;
+ int main() { return g + h; }
+ 
+
+
+// ============================================================
+// ==================  variant 3 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 3
+@@ -1,6 +1,7 @@
++int h;
+ int first(void);
+ int g = 5;
+ struct S { int x; };
+-int h;
++
+ int main() { return g + h; }
+ 

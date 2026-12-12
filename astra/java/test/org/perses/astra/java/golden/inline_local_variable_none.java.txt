@@ -1,0 +1,10 @@
+class D {
+  int compute() {
+    return 0;
+  }
+
+  void use() {
+    int x = compute();
+    System.out.println(x);
+  }
+}

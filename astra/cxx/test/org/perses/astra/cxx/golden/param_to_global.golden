@@ -1,0 +1,36 @@
+// number of variants: 2
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+int f(int x, int y) { return x + y; }
+int main() { return f(1, 2); }
+
+
+// ============================================================
+// ==================  variant 1 / 2 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 2
+@@ -1,3 +1,4 @@
+-int f(int x, int y) { return x + y; }
+-int main() { return f(1, 2); }
++int x;
++int f(int y) { return x + y; }
++int main() { return f(2); }
+ 
+
+
+// ============================================================
+// ==================  variant 2 / 2 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 2
+@@ -1,3 +1,4 @@
+-int f(int x, int y) { return x + y; }
+-int main() { return f(1, 2); }
++int y;
++int f(int x) { return x + y; }
++int main() { return f(1); }
+ 

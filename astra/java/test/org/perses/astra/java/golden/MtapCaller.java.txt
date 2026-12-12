@@ -1,0 +1,3 @@
+package s;
+import static r.MtapUtil.flag;
+class MtapCaller { { assert flag(); } }

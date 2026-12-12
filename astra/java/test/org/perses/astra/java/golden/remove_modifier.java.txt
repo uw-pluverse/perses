@@ -1,0 +1,7 @@
+public final class Example {
+  private static int field = 0;
+
+  public void method() {
+    final int local = field;
+  }
+}

@@ -1,0 +1,10 @@
+// number of variants: 0
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+// ===== file: RbcNoneA.java =====
+class RbcNoneA extends java.util.ArrayList {}
+// ===== file: RbcNoneB.java =====
+class RbcNoneB {}

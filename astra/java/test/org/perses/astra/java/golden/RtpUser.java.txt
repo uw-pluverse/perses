@@ -1,0 +1,5 @@
+class RtpUser {
+  RtpBox<RtpUser, RtpUser> box;
+  RtpPair<RtpUser> pair;
+  RtpBox<RtpBox<RtpUser, RtpUser>, RtpUser> nested;
+}

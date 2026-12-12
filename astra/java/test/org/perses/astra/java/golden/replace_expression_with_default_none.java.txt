@@ -1,0 +1,6 @@
+class D {
+  int n = 0;
+
+  void m() {
+  }
+}

@@ -1,0 +1,63 @@
+// number of variants: 2
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+abstract class Base {
+  abstract void m(int a, int b);
+}
+
+class Derived extends Base {
+  void m(int a, int b) {}
+
+  void caller() {
+    m(1, 2);
+  }
+}
+
+
+// ============================================================
+// ==================  variant 1 / 2 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 2
+@@ -1,12 +1,12 @@
+ abstract class Base {
+-  abstract void m(int a, int b);
++  abstract void m(int b);
+ }
+ 
+ class Derived extends Base {
+-  void m(int a, int b) {}
++  void m(int b) {}
+ 
+   void caller() {
+-    m(1, 2);
++    m(2);
+   }
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 2 / 2 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 2
+@@ -1,12 +1,12 @@
+ abstract class Base {
+-  abstract void m(int a, int b);
++  abstract void m(int a);
+ }
+ 
+ class Derived extends Base {
+-  void m(int a, int b) {}
++  void m(int a) {}
+ 
+   void caller() {
+-    m(1, 2);
++    m(1);
+   }
+ }
+ 

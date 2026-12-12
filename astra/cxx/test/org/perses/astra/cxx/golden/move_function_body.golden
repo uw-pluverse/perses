@@ -1,0 +1,78 @@
+// number of variants: 3
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+int adjacent(void);
+int adjacent(void) { return 0; }
+
+int moved(void);
+int filler(void) { return 1; }
+int moved(void) { return 2; }
+
+int (*fp)(void);
+int standalone(void) { return 3; }
+
+int g;
+int late(void);
+int separator;
+int late(void) { return 5; }
+
+int p(void), q(void);
+int mid(void) { return 6; }
+int p(void) { return 7; }
+
+
+// ============================================================
+// ==================  variant 1 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 3
+@@ -2,9 +2,10 @@
+ int adjacent(void) { return 0; }
+ 
+ int moved(void);
+-int filler(void) { return 1; }
+ int moved(void) { return 2; }
++int filler(void) { return 1; }
+ 
++
+ int (*fp)(void);
+ int standalone(void) { return 3; }
+ 
+
+
+// ============================================================
+// ==================  variant 2 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 3
+@@ -10,9 +10,10 @@
+ 
+ int g;
+ int late(void);
+-int separator;
+ int late(void) { return 5; }
++int separator;
+ 
++
+ int p(void), q(void);
+ int mid(void) { return 6; }
+ int p(void) { return 7; }
+
+
+// ============================================================
+// ==================  variant 3 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 3
+@@ -14,6 +14,7 @@
+ int late(void) { return 5; }
+ 
+ int p(void), q(void);
+-int mid(void) { return 6; }
+ int p(void) { return 7; }
++int mid(void) { return 6; }
+ 
++

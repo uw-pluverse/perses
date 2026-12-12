@@ -1,0 +1,14 @@
+// number of variants: 0
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+// ===== file: RoafNoneA.java =====
+class RoafNoneA {
+  void foo() {}
+}
+// ===== file: RoafNoneB.java =====
+class RoafNoneB {
+  void foo() {}
+}

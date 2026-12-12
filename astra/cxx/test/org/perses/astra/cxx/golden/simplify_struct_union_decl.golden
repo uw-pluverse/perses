@@ -1,0 +1,60 @@
+// number of variants: 3
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+struct S { int x; };
+struct S g;
+struct S *p;
+union U { int a; };
+union U u;
+int main() { return g.x + u.a; }
+
+
+// ============================================================
+// ==================  variant 1 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 3
+@@ -1,5 +1,5 @@
+-struct S { int x; };
+-struct S g;
++struct S { int x; } g;
++
+ struct S *p;
+ union U { int a; };
+ union U u;
+
+
+// ============================================================
+// ==================  variant 2 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 3
+@@ -1,6 +1,6 @@
+-struct S { int x; };
++struct S { int x; } *p;
+ struct S g;
+-struct S *p;
++
+ union U { int a; };
+ union U u;
+ int main() { return g.x + u.a; }
+
+
+// ============================================================
+// ==================  variant 3 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 3
+@@ -1,7 +1,7 @@
+ struct S { int x; };
+ struct S g;
+ struct S *p;
+-union U { int a; };
+-union U u;
++union U { int a; } u;
++
+ int main() { return g.x + u.a; }
+ 

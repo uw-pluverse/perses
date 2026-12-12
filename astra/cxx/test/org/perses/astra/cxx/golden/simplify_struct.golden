@@ -1,0 +1,30 @@
+// number of variants: 1
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+struct Inner { int x; };
+struct Wrapper { struct Inner inner; };
+struct Wrapper w;
+struct Plain { int a; int b; };
+struct Plain p;
+int main() { return w.inner.x + p.a; }
+
+
+// ============================================================
+// ==================  variant 1 / 1 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 1
+@@ -1,7 +1,7 @@
+ struct Inner { int x; };
+-struct Wrapper { struct Inner inner; };
+-struct Wrapper w;
++struct Inner;
++struct Inner w;
+ struct Plain { int a; int b; };
+ struct Plain p;
+-int main() { return w.inner.x + p.a; }
++int main() { return w.x + p.a; }
+ 

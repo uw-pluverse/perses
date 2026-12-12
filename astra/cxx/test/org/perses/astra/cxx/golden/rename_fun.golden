@@ -1,0 +1,24 @@
+// number of variants: 1
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+int foo() { return 1; }
+int bar() { return foo(); }
+int main() { return bar(); }
+
+
+// ============================================================
+// ==================  variant 1 / 1 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 1
+@@ -1,4 +1,4 @@
+-int foo() { return 1; }
+-int bar() { return foo(); }
+-int main() { return bar(); }
++int fn1() { return 1; }
++int fn2() { return fn1(); }
++int main() { return fn2(); }
+ 

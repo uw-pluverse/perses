@@ -1,0 +1,11 @@
+// number of variants: 0
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+typedef int Twice;
+typedef int Unused;
+Twice a;
+Twice b;
+int main(void) { return a + b; }

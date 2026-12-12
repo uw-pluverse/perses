@@ -1,0 +1,123 @@
+// number of variants: 6
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+int sink;
+int g;
+
+int sq(int a) { return a * a; }
+int two(int a, int b) { return a + b; }
+int noparam(void) { return 7; }
+void voidf(int a) { sink = a; return; }
+int multiret(int a) { if (a) return a; return g; }
+int self(int a) { return self(a); }
+int undef(int a);
+
+void use(void) {
+  sink = sq(sink);
+  sink = two(sink, g);
+  sink = noparam();
+  voidf(sink);
+  sink = multiret(sink);
+  sink = sq(sink + 1);
+  sink = undef(sink);
+  if (g)
+    sink = sq(g);
+}
+
+
+// ============================================================
+// ==================  variant 1 / 6 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 6
+@@ -10,7 +10,7 @@
+ int undef(int a);
+ 
+ void use(void) {
+-  sink = sq(sink);
++  int __inl_tmp_1; { int a = (sink); __inl_tmp_1 = a * a; } sink = __inl_tmp_1;
+   sink = two(sink, g);
+   sink = noparam();
+   voidf(sink);
+
+
+// ============================================================
+// ==================  variant 2 / 6 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 6
+@@ -11,7 +11,7 @@
+ 
+ void use(void) {
+   sink = sq(sink);
+-  sink = two(sink, g);
++  int __inl_tmp_2; { int a = (sink); int b = (g); __inl_tmp_2 = a + b; } sink = __inl_tmp_2;
+   sink = noparam();
+   voidf(sink);
+   sink = multiret(sink);
+
+
+// ============================================================
+// ==================  variant 3 / 6 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 6
+@@ -12,7 +12,7 @@
+ void use(void) {
+   sink = sq(sink);
+   sink = two(sink, g);
+-  sink = noparam();
++  int __inl_tmp_3; { __inl_tmp_3 = 7; } sink = __inl_tmp_3;
+   voidf(sink);
+   sink = multiret(sink);
+   sink = sq(sink + 1);
+
+
+// ============================================================
+// ==================  variant 4 / 6 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 6
+@@ -13,7 +13,7 @@
+   sink = sq(sink);
+   sink = two(sink, g);
+   sink = noparam();
+-  voidf(sink);
++  { int a = (sink); sink = a; ; } ;
+   sink = multiret(sink);
+   sink = sq(sink + 1);
+   sink = undef(sink);
+
+
+// ============================================================
+// ==================  variant 5 / 6 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 6
+@@ -14,7 +14,7 @@
+   sink = two(sink, g);
+   sink = noparam();
+   voidf(sink);
+-  sink = multiret(sink);
++  int __inl_tmp_5; { int a = (sink); if (a) __inl_tmp_5 = a; __inl_tmp_5 = g; } sink = __inl_tmp_5;
+   sink = sq(sink + 1);
+   sink = undef(sink);
+   if (g)
+
+
+// ============================================================
+// ==================  variant 6 / 6 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 6 / 6
+@@ -18,6 +18,6 @@
+   sink = sq(sink + 1);
+   sink = undef(sink);
+   if (g)
+-    sink = sq(g);
++    { int __inl_tmp_6; { int a = (g); __inl_tmp_6 = a * a; } sink = __inl_tmp_6; }
+ }
+ 

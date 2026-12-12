@@ -1,0 +1,75 @@
+/*
+ * Copyright (C) 2018-2026 University of Waterloo.
+ *
+ * This file is part of Perses.
+ *
+ * Perses is free software; you can redistribute it and/or modify it under the
+ * terms of the GNU General Public License as published by the Free Software
+ * Foundation; either version 3, or (at your option) any later version.
+ *
+ * Perses is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with
+ * Perses; see the file LICENSE.  If not see <http://www.gnu.org/licenses/>.
+ */
+package org.perses.astra.cxx
+
+import com.google.common.collect.ImmutableList
+import org.eclipse.cdt.core.dom.ast.IASTIfStatement
+import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
+import org.perses.astra.SingleTextReplacement
+import org.perses.astra.Transformation
+
+/**
+ * A translation of CReduce's `SimplifyIf` (clang_delta) transformation.
+ *
+ * It peels one level off an if statement: the condition is hoisted out as its own statement, the
+ * `if (cond)` head is removed (so the then branch runs unconditionally), and a trailing `else`
+ * keyword, if any, is removed (so the else branch becomes the following statement). For example
+ * `if (g) { a } else { b }` becomes `g; { a } { b }`. One variant is produced per if statement.
+ *
+ * Like CReduce, this is intentionally unsound (both branches end up running); validity is not
+ * required, since variants are filtered downstream by property testing. The condition is hoisted
+ * before the nearest enclosing block statement, so only ifs inside a function body are handled.
+ */
+class SimplifyIfTransformation : AbstractCdtTransformation() {
+  override fun collectTransformations(
+    translationUnit: IASTTranslationUnit,
+  ): ImmutableList<Transformation> {
+    val transformations = ImmutableList.builder<Transformation>()
+    translationUnit.forEachStatement { statement ->
+      if (statement is IASTIfStatement) {
+        buildReplacement(statement)?.let { transformations.add(it) }
+      }
+    }
+    return transformations.build()
+  }
+
+  private fun buildReplacement(ifStatement: IASTIfStatement): Transformation? {
+    // A condition that is a declaration (C++ `if (int x = ...)`) has no expression; skip it.
+    val condition = ifStatement.conditionExpression ?: return null
+    val thenClause = ifStatement.thenClause ?: return null
+    val ifOffset = ifStatement.fileLocation?.nodeOffset ?: return null
+    val thenLocation = thenClause.fileLocation ?: return null
+    val hoistTarget = enclosingBlockStatement(ifStatement) ?: return null
+
+    val replacements = ArrayList<SingleTextReplacement>()
+    // Hoist the condition as a statement before the enclosing block statement (listed first so it
+    // sorts ahead of the `if (...)` removal when the if is itself the block statement).
+    insertBeforeNode(hoistTarget, "${condition.rawSignature}; ")?.let { replacements.add(it) }
+    // Remove `if (cond)` -- everything from the if keyword up to the then branch.
+    deletion(ifOffset, thenLocation.nodeOffset - ifOffset)?.let { replacements.add(it) }
+    // Remove the `else` keyword between the then and else branches, if present.
+    val elseClause = ifStatement.elseClause
+    if (elseClause != null) {
+      val elseOffset = elseClause.fileLocation?.nodeOffset
+      val thenEnd = thenLocation.nodeEnd
+      if (elseOffset != null && elseOffset > thenEnd) {
+        deletion(thenEnd, elseOffset - thenEnd)?.let { replacements.add(it) }
+      }
+    }
+    return multiReplacementOrNull(replacements)
+  }
+}

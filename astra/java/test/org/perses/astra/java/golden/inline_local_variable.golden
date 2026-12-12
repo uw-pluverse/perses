@@ -1,0 +1,87 @@
+// number of variants: 4
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+class D {
+  Object use() {
+    Class c = null;
+    return c.getEnumConstants()[0];
+  }
+
+  int twice() {
+    int x = 1;
+    return x + x;
+  }
+}
+
+
+// ============================================================
+// ==================  variant 1 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 4
+@@ -1,7 +1,7 @@
+ class D {
+   Object use() {
+-    Class c = null;
+-    return c.getEnumConstants()[0];
++    
++    return null.getEnumConstants()[0];
+   }
+ 
+   int twice() {
+
+
+// ============================================================
+// ==================  variant 2 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 4
+@@ -1,7 +1,7 @@
+ class D {
+   Object use() {
+-    Class c = null;
+-    return c.getEnumConstants()[0];
++    
++    return ((Class) null).getEnumConstants()[0];
+   }
+ 
+   int twice() {
+
+
+// ============================================================
+// ==================  variant 3 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 4
+@@ -5,8 +5,8 @@
+   }
+ 
+   int twice() {
+-    int x = 1;
+-    return x + x;
++    
++    return 1 + 1;
+   }
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 4 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 4
+@@ -5,8 +5,8 @@
+   }
+ 
+   int twice() {
+-    int x = 1;
+-    return x + x;
++    
++    return ((int) 1) + ((int) 1);
+   }
+ }
+ 

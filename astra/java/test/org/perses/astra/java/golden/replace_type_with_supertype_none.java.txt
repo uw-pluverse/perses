@@ -1,0 +1,9 @@
+class D {
+  int x;
+
+  Object y;
+
+  void m() {
+    int z = 0;
+  }
+}

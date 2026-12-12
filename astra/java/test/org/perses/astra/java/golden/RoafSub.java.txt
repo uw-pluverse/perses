@@ -1,0 +1,4 @@
+class RoafSub extends RoafBase {
+  @Override
+  void foo() {}
+}

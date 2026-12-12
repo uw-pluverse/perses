@@ -1,0 +1,14 @@
+class D {
+  Object f = make();
+
+  int n = 0;
+
+  static Object make() {
+    return null;
+  }
+
+  void use() {
+    Object x = make();
+    int y = 1;
+  }
+}

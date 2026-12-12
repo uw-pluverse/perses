@@ -1,0 +1,37 @@
+// number of variants: 2
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+int decl_unused();
+int def_unused() { return 1; }
+int used() { return 2; }
+int main() { return used(); }
+
+
+// ============================================================
+// ==================  variant 1 / 2 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 2
+@@ -1,4 +1,4 @@
+-int decl_unused();
++
+ int def_unused() { return 1; }
+ int used() { return 2; }
+ int main() { return used(); }
+
+
+// ============================================================
+// ==================  variant 2 / 2 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 2
+@@ -1,5 +1,5 @@
+ int decl_unused();
+-int def_unused() { return 1; }
++
+ int used() { return 2; }
+ int main() { return used(); }
+ 

@@ -1,0 +1,154 @@
+// number of variants: 7
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+typedef int Once;
+Once a;
+
+typedef int Twice;
+Twice b;
+Twice c;
+
+typedef int Unused;
+
+typedef int *PtrOnce;
+PtrOnce p;
+
+struct S { int m; };
+typedef struct S StructOnce;
+StructOnce s;
+
+typedef int Chain1;
+typedef Chain1 Chain2;
+Chain2 ch;
+
+typedef int A, B;
+A ma;
+B mb;
+
+
+// ============================================================
+// ==================  variant 1 / 7 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 7
+@@ -1,6 +1,6 @@
+-typedef int Once;
+-Once a;
+ 
++int a;
++
+ typedef int Twice;
+ Twice b;
+ Twice c;
+
+
+// ============================================================
+// ==================  variant 2 / 7 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 7
+@@ -7,9 +7,9 @@
+ 
+ typedef int Unused;
+ 
+-typedef int *PtrOnce;
+-PtrOnce p;
+ 
++int * p;
++
+ struct S { int m; };
+ typedef struct S StructOnce;
+ StructOnce s;
+
+
+// ============================================================
+// ==================  variant 3 / 7 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 7
+@@ -11,9 +11,9 @@
+ PtrOnce p;
+ 
+ struct S { int m; };
+-typedef struct S StructOnce;
+-StructOnce s;
+ 
++struct S s;
++
+ typedef int Chain1;
+ typedef Chain1 Chain2;
+ Chain2 ch;
+
+
+// ============================================================
+// ==================  variant 4 / 7 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 7
+@@ -14,8 +14,8 @@
+ typedef struct S StructOnce;
+ StructOnce s;
+ 
+-typedef int Chain1;
+-typedef Chain1 Chain2;
++
++typedef int Chain2;
+ Chain2 ch;
+ 
+ typedef int A, B;
+
+
+// ============================================================
+// ==================  variant 5 / 7 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 7
+@@ -15,9 +15,9 @@
+ StructOnce s;
+ 
+ typedef int Chain1;
+-typedef Chain1 Chain2;
+-Chain2 ch;
+ 
++int ch;
++
+ typedef int A, B;
+ A ma;
+ B mb;
+
+
+// ============================================================
+// ==================  variant 6 / 7 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 6 / 7
+@@ -18,7 +18,7 @@
+ typedef Chain1 Chain2;
+ Chain2 ch;
+ 
+-typedef int A, B;
+-A ma;
++typedef int B;
++int ma;
+ B mb;
+ 
+
+
+// ============================================================
+// ==================  variant 7 / 7 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 7 / 7
+@@ -18,7 +18,7 @@
+ typedef Chain1 Chain2;
+ Chain2 ch;
+ 
+-typedef int A, B;
++typedef int A;
+ A ma;
+-B mb;
++int mb;
+ 

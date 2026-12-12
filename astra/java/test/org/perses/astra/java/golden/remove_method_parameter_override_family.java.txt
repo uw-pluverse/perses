@@ -1,0 +1,11 @@
+abstract class Base {
+  abstract void m(int a, int b);
+}
+
+class Derived extends Base {
+  void m(int a, int b) {}
+
+  void caller() {
+    m(1, 2);
+  }
+}

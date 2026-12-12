@@ -1,0 +1,75 @@
+// number of variants: 2
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+// ===== file: MtapCaller.java =====
+package s;
+import static r.MtapUtil.flag;
+class MtapCaller { { assert flag(); } }
+// ===== file: MtapHelper.java =====
+package q;
+public class MtapHelper {}
+// ===== file: MtapUser.java =====
+package p;
+import q.MtapHelper;
+class MtapUser { MtapHelper h; }
+// ===== file: MtapUtil.java =====
+package r;
+public class MtapUtil { static boolean flag() { throw null; } }
+
+
+// ============================================================
+// ==================  variant 1 / 2 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 2
+@@ -3,12 +3,14 @@
+ import static r.MtapUtil.flag;
+ class MtapCaller { { assert flag(); } }
+ // ===== file: MtapHelper.java =====
+-package q;
+-public class MtapHelper {}
++
+ // ===== file: MtapUser.java =====
+ package p;
+-import q.MtapHelper;
++
+ class MtapUser { MtapHelper h; }
++
++class MtapHelper {
++}
+ // ===== file: MtapUtil.java =====
+ package r;
+ public class MtapUtil { static boolean flag() { throw null; } }
+
+
+// ============================================================
+// ==================  variant 2 / 2 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 2
+@@ -1,7 +1,13 @@
+ // ===== file: MtapCaller.java =====
+ package s;
+-import static r.MtapUtil.flag;
++import static s.MtapUtil.flag;
+ class MtapCaller { { assert flag(); } }
++
++class MtapUtil {
++  static boolean flag(){
++    throw null;
++  }
++}
+ // ===== file: MtapHelper.java =====
+ package q;
+ public class MtapHelper {}
+@@ -10,6 +16,5 @@
+ import q.MtapHelper;
+ class MtapUser { MtapHelper h; }
+ // ===== file: MtapUtil.java =====
+-package r;
+-public class MtapUtil { static boolean flag() { throw null; } }
+ 
++

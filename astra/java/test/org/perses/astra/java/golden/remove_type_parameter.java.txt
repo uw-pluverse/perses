@@ -1,0 +1,15 @@
+class Box<T> {
+  void put(T t) {}
+}
+
+class Pair<A, B> {
+  A first;
+  B second;
+}
+
+class Use {
+  Box<int[]> single;
+  Box<Box<int[]>> nested;
+  Pair<String, int[]> two;
+  Pair raw;
+}

@@ -1,0 +1,9 @@
+import java.util.Iterator;
+
+class C implements Iterable {
+  public Iterator iterator() {
+    return null;
+  }
+
+  void other() {}
+}

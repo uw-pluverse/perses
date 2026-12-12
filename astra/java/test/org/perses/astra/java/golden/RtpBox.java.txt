@@ -1,0 +1,3 @@
+class RtpBox<A, B> {
+  RtpBox<A, B> self;
+}
