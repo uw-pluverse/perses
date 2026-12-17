@@ -42,31 +42,26 @@ sanity_test(
 # leaves in place) for replace-simple-typedef.
 #
 # Only the astra reducer should run: the token reducer (trec) is off by default and latra is disabled
-# (--enable-latra false), so the progress dump reflects astra's transformations alone.
-# --enable-astra true is what registers astra_cxx_reducer for --alg.
+# (--enable-latra false), so the progress dump reflects astra's transformations alone. --alg selects
+# astra without --enable-astra, which only adds astra to the default pipeline.
 reduction_golden_test(
     name = "astra_cxx_reducer_integration",
     enable_token_reducer = False,
     golden_progress_file = "golden_progress_with_astra_as_main_reducer.txt",
     golden_reduced_file = "golden_reduced_with_astra_as_main_reducer.c",
-    other_flags = {
-        "--enable-astra": "true",
-        "--enable-latra": "false",
-    },
-    perses_bin = "//astra/cxx/src:perses_cxx",
+    other_flags = {"--enable-latra": "false"},
     progress_dump_file = "progress_with_astra_as_main_reducer.txt",
-    # Select astra by its short name (not the FQCN) so this also covers the ReducerFactory short-name
-    # registration path wired up by AstraCxxLanguageProfile.extraReducerAnnotations().
+    # Select astra by its short name (not the FQCN) so this also covers its registration in
+    # ReducerFactory.
     reduction_algorithm = "astra_cxx_reducer",
     source_file = "prog.c",
     test_script = "r.sh",
 )
 
 # Companion to the above, but with the DEFAULT main reduction algorithm (no --alg) and, apart from
-# --enable-astra true, the default flags. It proves the flag makes astra both run AND matter in perses_cxx:
-# AstraCxxLanguageProfile weaves astra_cxx_reducer into the default pipeline (right after the main tree
-# reducer), and the value-dependent property in default_main_r.sh (compile-clean + print exactly "42")
-# forces a `int base = 42; int copy = base; printf("%d\n", copy);` value flow to survive the
+# --enable-astra true, the default flags. It proves the flag makes astra both run AND matter: the
+# ASTRA stage runs astra_cxx_reducer right after the main tree reducer, and the value-dependent
+# property in default_main_r.sh (compile-clean + print exactly "42") forces a `int base = 42; int copy = base; printf("%d\n", copy);` value flow to survive the
 # deletion-based tree reducer -- which only astra's copy-propagation can simplify further. So the
 # progress golden shows astra in the plan AND producing accepted variants (non-zero candidates), not
 # just running on an already-minimal program. latra is left enabled (its default) so the plan reflects
@@ -78,7 +73,6 @@ reduction_golden_test(
     golden_progress_file = "golden_progress_with_default_main_reducer.txt",
     golden_reduced_file = "golden_reduced_with_default_main_reducer.c",
     other_flags = {"--enable-astra": "true"},
-    perses_bin = "//astra/cxx/src:perses_cxx",
     progress_dump_file = "progress_with_default_main_reducer.txt",
     source_file = "default_main_prog.c",
     test_script = "default_main_r.sh",
@@ -93,7 +87,6 @@ reduction_golden_test(
     name = "astra_disabled_by_default",
     golden_progress_file = "golden_progress_with_astra_disabled.txt",
     golden_reduced_file = "golden_reduced_with_astra_disabled.c",
-    perses_bin = "//astra/cxx/src:perses_cxx",
     progress_dump_file = "progress_with_astra_disabled.txt",
     source_file = "default_main_prog.c",
     test_script = "default_main_r.sh",

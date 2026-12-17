@@ -25,12 +25,11 @@ import org.perses.grammar.adhoc.AdhocParserFacadeFactoryUtil.createParserFacadeF
 import org.perses.listminimizer.EnumListMinimizerType
 import org.perses.listminimizer.microbenchmark.ListMinimizationMicrobenchmark
 import org.perses.listminimizer.microbenchmark.RecordedRangeParserFacade
+import org.perses.program.LanguageKind
 import org.perses.reduction.AsyncReductionListenerManager
 import org.perses.reduction.GlobalContext
-import org.perses.reduction.LanguageProfile
 import org.perses.reduction.MicrobenchmarkEvaluation
 import org.perses.reduction.PerFileReductionDriver
-import org.perses.reduction.ReducerFactory
 import org.perses.reduction.crossfile.CrossFileOutputManagerFactory
 import org.perses.reduction.crossfile.CrossFileReducerFactory
 import org.perses.reduction.crossfile.CrossFileReductionDriver
@@ -38,6 +37,7 @@ import org.perses.reduction.crossfile.CrossFileReductionIOManager
 import org.perses.reduction.event.ReductionStartEvent
 import org.perses.reduction.io.AbstractOutputManager
 import org.perses.reduction.io.DefaultLanguageOriginalReductionInputs
+import org.perses.reduction.reducer.astra.AstraRegistry
 import org.perses.util.IoUtil
 import org.perses.util.cmd.CommandLineProcessor
 import org.perses.util.cmd.CommandLineProcessor.HelpRequestProcessingDecision
@@ -46,13 +46,6 @@ import java.nio.file.Path
 class Main(
   cmd: PersesCommandOptions,
   globalContext: GlobalContext,
-  /**
-   * The language profile that customizes this binary's reducer set and default pipeline. The plain
-   * `perses` binary passes [LanguageProfile.DEFAULT] (no customization); a language-specific binary
-   * (e.g. `perses_cxx`) passes its own profile. Injected as a value rather than overridden, so the
-   * choice is made once and explicitly at the entry point.
-   */
-  override val languageProfile: LanguageProfile,
 ) : AbstractMain<
     PersesCommandOptions,
     PerFileReductionDriver,
@@ -61,13 +54,6 @@ class Main(
     cmd,
     globalContext,
   ) {
-  // The reducers selectable by name (`--alg`, `--list-algs`): the built-ins plus the ones the profile
-  // registers. (Weaving into the pipeline is separate — see languageProfile.customizeReductionPipeline.)
-  override val reducerFactory =
-    ReducerFactory.createWithExtra(
-      languageProfile.extraReducerAnnotations(),
-    )
-
   override fun createExtFacadeFactory(): AbstractParserFacadeFactory {
     // Cannot close this file, as the file has class loader to load the parser facade classes.
     return createParserFacadeFactory(
@@ -168,11 +154,16 @@ class Main(
   ): PerFileReductionDriver =
     PerFileReductionDriver(createReductionDriverParams(reductionStartEvent))
 
-  // After per-file reduction completes, run the profile's cross-file transformations (if any) over
-  // the already-reduced result folder as a whole-set pass. The base `perses` binary's profile
-  // contributes none, so this is a no-op there; `perses_java` runs the override-removal pass.
+  // After per-file reduction completes, run the astra cross-file transformations of the inputs'
+  // languages (if any) over the already-reduced result folder as a whole-set pass.
   override fun runCrossFileReductionToFixpoint(reductionStartEvent: ReductionStartEvent) {
-    val transformations = languageProfile.crossFileTransformations()
+    if (!cmd.astraFlags.enableAstra) {
+      return
+    }
+    val transformations =
+      AstraRegistry.crossFileTransformationsFor(
+        originalReductionInputs.mutableFiles.mapNotNull { it.dataKind as? LanguageKind },
+      )
     if (transformations.isEmpty()) {
       return
     }
@@ -327,27 +318,10 @@ class Main(
 
     @JvmStatic
     fun main(args: Array<String>) {
-      launch(args, programName = Main::class.qualifiedName!!) { cmd, globalContext ->
-        Main(cmd, globalContext, LanguageProfile.DEFAULT)
-      }
-    }
-
-    /**
-     * Shared entry point: parse the command line, build the [Main] via [mainFactory], and run. A
-     * language-specific binary calls this from its own `main`, passing a [mainFactory] that supplies
-     * its [LanguageProfile] (which contributes the profile's reducers via the [ReducerFactory] [Main]
-     * builds from it).
-     */
-    @JvmStatic
-    fun launch(
-      args: Array<String>,
-      programName: String,
-      mainFactory: (PersesCommandOptions, GlobalContext) -> Main,
-    ) {
       val processor =
         CommandLineProcessor(
           cmdCreator = { PersesCommandOptions() },
-          programName = programName,
+          programName = Main::class.qualifiedName!!,
           args = args,
         )
       if (processor.process() == HelpRequestProcessingDecision.EXIT) {
@@ -363,7 +337,7 @@ class Main(
             shaAlgorithm = cmd.cacheControlFlags.defaultShaAlgorithm,
           )
         },
-        { globalContext -> mainFactory(cmd, globalContext) },
+        { globalContext -> Main(cmd, globalContext) },
       ) { _, main ->
         main.run()
       }

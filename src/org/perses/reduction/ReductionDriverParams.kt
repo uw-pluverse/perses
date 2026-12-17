@@ -46,7 +46,6 @@ class ReductionDriverParams(
   val codeFormatFor: (LanguageKind) -> EnumFormatControl,
   val listenerManager: AsyncReductionListenerManager,
   val shaAlgorithm: EnumShaAlgorithm,
-  val languageProfile: LanguageProfile,
   val reducerFactory: ReducerFactory,
   // One query cache shared by every per-file driver: an uninteresting whole-set state recorded while
   // reducing one file is reused when a later file reaches the same state. Owned and closed by the

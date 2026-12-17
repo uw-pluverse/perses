@@ -22,6 +22,7 @@ import com.google.common.collect.ImmutableSet
 import com.google.common.flogger.FluentLogger
 import org.perses.reduction.reducer.NonSyntacticSingleTreeNodeReducer
 import org.perses.reduction.reducer.PersesNodeReducerAnnotations
+import org.perses.reduction.reducer.astra.AstraRegistry
 import org.perses.reduction.reducer.hdd.HDDReducerAnnotations
 import org.perses.reduction.reducer.hdd.PristineHDDReducer
 import org.perses.reduction.reducer.latra.CoarseGritLatraReducerAnnotation
@@ -59,7 +60,7 @@ import kotlin.reflect.full.createInstance
 
 /**
  * Resolves reduction algorithms by name. An instance exposes the built-in algorithms plus any extra
- * reducers it was created with (e.g. an active [LanguageProfile]'s) -- so it is immutable and holds no
+ * reducers it was created with -- so it is immutable and holds no
  * global mutable state. Create one per run with [create] (or use [DEFAULT] for built-ins only).
  */
 class ReducerFactory private constructor(
@@ -82,7 +83,7 @@ class ReducerFactory private constructor(
 
   fun getReductionAlgorithm(reducerName: String): ReducerAnnotation {
     // Prefer an available annotation, addressed either by its short name or by its class name, so a
-    // profile-contributed reducer is returned as the same instance however it is referenced -- rather
+    // registered reducer is returned as the same instance however it is referenced -- rather
     // than re-instantiated via Class.forName below.
     registeredReductionAlgorithms[reducerName]?.let { return it }
     registeredReductionAlgorithms.values
@@ -169,6 +170,7 @@ class ReducerFactory private constructor(
         .add(DEFAULT_REDUCTION_ALG)
         .add(FineGritLatraReducerAnnotation)
         .add(CoarseGritLatraReducerAnnotation)
+        .addAll(AstraRegistry.allReducers)
         .add(LlmBasedFunctionInliningReducer.META)
         .add(LlmBasedLoopUnrollingReducer.META)
         .add(LlmBasedDataTypeEliminationReducer.META)
@@ -191,10 +193,10 @@ class ReducerFactory private constructor(
           valueFunc = { it },
         )
 
-    /** A factory exposing only the built-in algorithms (no profile contributions). */
+    /** A factory exposing only the built-in algorithms. */
     val DEFAULT: ReducerFactory = ReducerFactory(builtinReductionAlgorithms)
 
-    /** A factory exposing the built-in algorithms plus [extraReducers] (e.g. an active profile's). */
+    /** A factory exposing the built-in algorithms plus [extraReducers]. */
     @JvmStatic
     fun createWithExtra(extraReducers: List<ReducerAnnotation>): ReducerFactory =
       DEFAULT.copyWithExtra(extraReducers)

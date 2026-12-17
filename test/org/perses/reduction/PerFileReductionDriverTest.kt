@@ -155,7 +155,6 @@ class PerFileReductionDriverTest {
           codeFormatFor = { it.defaultCodeFormatControl },
           listenerManager = listenerManager,
           shaAlgorithm = cmd.cacheControlFlags.defaultShaAlgorithm,
-          languageProfile = LanguageProfile.DEFAULT,
           reducerFactory = ReducerFactory.DEFAULT,
           queryCache = queryCacheManager.cache,
           reductionStartEvent =
@@ -259,7 +258,6 @@ class PerFileReductionDriverTest {
           codeFormatFor = { it.defaultCodeFormatControl },
           listenerManager = listenerManager,
           shaAlgorithm = mixedCmd.cacheControlFlags.defaultShaAlgorithm,
-          languageProfile = LanguageProfile.DEFAULT,
           reducerFactory = ReducerFactory.DEFAULT,
           queryCache = queryCacheManager.cache,
           reductionStartEvent =
@@ -360,7 +358,6 @@ class PerFileReductionDriverTest {
           codeFormatFor = { it.defaultCodeFormatControl },
           listenerManager = listenerManager,
           shaAlgorithm = cmd.cacheControlFlags.defaultShaAlgorithm,
-          languageProfile = LanguageProfile.DEFAULT,
           reducerFactory = ReducerFactory.DEFAULT,
           queryCache = queryCacheManager.cache,
           reductionStartEvent =

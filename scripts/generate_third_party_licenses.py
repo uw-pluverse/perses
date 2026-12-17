@@ -2,7 +2,8 @@
 """Generates THIRD_PARTY_LICENSES for perses_deploy.jar.
 
 The file lists the third-party libraries and ANTLR grammars in
-//src/org/perses:perses_deploy.jar, with the license Perses uses each under,
+//src/org/perses:perses_deploy.jar, and the code ported from other projects
+(PORTED_CODE), with the license Perses uses each under,
 followed by the license and notice texts those licenses require to ship with
 the binary. The deploy jar cannot carry these texts by itself: when Bazel
 merges jars it keeps only the first META-INF/LICENSE, META-INF/NOTICE,
@@ -77,13 +78,14 @@ LICENSES: Dict[str, License] = {
     'Apache-2.0': License('Apache License 2.0', 'Apache-2.0.txt'),
     'BSD-2-Clause': License('BSD 2-Clause License'),
     'BSD-3-Clause': License('BSD 3-Clause License'),
-    'EPL-2.0': License('Eclipse Public License 2.0'),
+    'EPL-2.0': License('Eclipse Public License 2.0', 'EPL-2.0.txt'),
     'GPL-2.0-with-classpath-exception': License(
         'GNU General Public License v2.0 with the Classpath Exception'),
     'GPL-3.0': License('GNU General Public License v3.0'),
     'LGPL-2.1-or-later': License(
         'GNU Lesser General Public License v2.1 or later', 'LGPL-2.1.txt'),
     'MIT': License('MIT License'),
+    'NCSA': License('University of Illinois/NCSA Open Source License'),
     # The SPDX id for "the license could not be determined". Only an override
     # can assign it, and its note must say what was checked.
     'NOASSERTION': License('No license stated', requires_text=False),
@@ -93,8 +95,8 @@ LICENSES: Dict[str, License] = {
 # License names in POM files.
 POM_LICENSE_PATTERNS: List[Tuple[str, str]] = [
     (r'apache', 'Apache-2.0'),
-    (r'lesser general public license.*2\.1', 'LGPL-2.1-or-later'),
-    (r'eclipse public license.*2\.0', 'EPL-2.0'),
+    (r'lesser general public license.*2\.1|lgpl-2\.1', 'LGPL-2.1-or-later'),
+    (r'eclipse public license.*2\.0|^epl-2\.0$', 'EPL-2.0'),
     (r'general public license.*classpath exception', 'GPL-2.0-with-classpath-exception'),
     (r'\bmit\b', 'MIT'),
     (r'bsd 2|simplified bsd', 'BSD-2-Clause'),
@@ -127,6 +129,12 @@ class Override:
 
 
 MAVEN_OVERRIDES: Dict[str, Override] = {
+    'net.java.dev.jna:jna': Override(
+        'Apache-2.0',
+        'Offered under LGPL-2.1-or-later or Apache-2.0; Perses uses it under '
+        'Apache-2.0.'),
+    'net.java.dev.jna:jna-platform': Override(
+        'Apache-2.0', 'See net.java.dev.jna:jna.'),
     'org.checkerframework:checker-compat-qual': Override(
         'MIT',
         'Offered under GPL-2.0 with the Classpath Exception or MIT; Perses uses '
@@ -174,6 +182,27 @@ VENDORED_LIBRARIES: Dict[str, VendoredLibrary] = {
         'object-explorer (memory-measurer)', 'unversioned',
         'third_party/memory_measurer/LICENSE.txt'),
 }
+
+
+@dataclass(frozen=True)
+class PortedCode:
+    name: str
+    license: str
+    # Where the ported code is, and what it was ported from.
+    note: str
+    license_file: str
+
+
+# Code in Perses's own sources that is a translation of another project's code.
+# No query can find it: it has no jar and no file type of its own, so each
+# entry is declared here, next to the license file its port keeps in the tree.
+PORTED_CODE: List[PortedCode] = [
+    PortedCode(
+        'C-Reduce (clang_delta)', 'NCSA',
+        'The C/C++ transformations in astra/cxx that are translations of '
+        'clang_delta passes, from https://github.com/csmith-project/creduce.',
+        'astra/cxx/LICENSE-CREDUCE'),
+]
 
 
 @dataclass(frozen=True)
@@ -681,7 +710,18 @@ def normalize(text: str) -> str:
     return '\n'.join(lines).strip('\n') + '\n'
 
 
-def render(libraries: List[ResolvedLibrary], grammars: List[ResolvedLibrary]) -> str:
+def resolve_ported_code() -> List[ResolvedLibrary]:
+    return [
+        ResolvedLibrary(
+            display_name=entry.name, version='', license=entry.license,
+            texts=[(entry.license_file, read_file(os.path.join(ROOT, entry.license_file)))],
+            notes=[entry.note])
+        for entry in PORTED_CODE
+    ]
+
+
+def render(libraries: List[ResolvedLibrary], grammars: List[ResolvedLibrary],
+           ported_code: List[ResolvedLibrary]) -> str:
     text_ids: Dict[str, int] = {}
     text_bodies: List[Tuple[str, str, List[str]]] = []
 
@@ -693,7 +733,7 @@ def render(libraries: List[ResolvedLibrary], grammars: List[ResolvedLibrary]) ->
             text_bodies.append((title, body, []))
         return text_ids[digest]
 
-    everything = libraries + grammars
+    everything = libraries + grammars + ported_code
     # Registered first so that a jar's verbatim copy of, say, the Apache
     # license is titled by the license's name, not by whichever jar came first.
     for spdx in sorted({library.license for library in everything}):
@@ -733,12 +773,13 @@ def render(libraries: List[ResolvedLibrary], grammars: List[ResolvedLibrary]) ->
         '',
         'Perses is licensed under the GNU General Public License, version 3 or',
         'later (see LICENSE). perses_deploy.jar also contains the third-party',
-        'libraries and grammars below, each under its own license. For each',
-        'grammar the jar holds the grammar files and the parser that ANTLR',
-        'generates from them; grammar paths are relative to',
-        f'{GRAMMAR_DIR}. Where something is offered under a choice of',
-        'licenses, the one listed is the license under which Perses uses it.',
-        'The numbers refer to the texts in the last part.',
+        'libraries and grammars below, and code ported from other projects,',
+        'each under its own license. For each grammar the jar holds the',
+        'grammar files and the parser that ANTLR generates from them; grammar',
+        f'paths are relative to {GRAMMAR_DIR}. Where something is',
+        'offered under a choice of licenses, the one listed is the license',
+        'under which Perses uses it. The numbers refer to the texts in the',
+        'last part.',
         '',
         '',
         'LIBRARIES',
@@ -750,6 +791,9 @@ def render(libraries: List[ResolvedLibrary], grammars: List[ResolvedLibrary]) ->
     out += ['', 'GRAMMARS', '-' * 79, '']
     for grammar in grammars:
         out += describe(grammar)
+    out += ['', 'PORTED CODE', '-' * 79, '']
+    for ported in ported_code:
+        out += describe(ported)
     out += ['', 'LICENSE AND NOTICE TEXTS', '-' * 79, '']
     for index, (title, body, users) in enumerate(text_bodies, start=1):
         out.append(rule)
@@ -765,7 +809,7 @@ def generate() -> str:
     run(['bazelisk', 'build', DEPLOY_JAR_TARGET])
     libraries = resolve_libraries(query_imports(), bazel_info('output_base'))
     check_deploy_jar_is_covered(libraries)
-    return render(libraries, resolve_grammars(query_grammars()))
+    return render(libraries, resolve_grammars(query_grammars()), resolve_ported_code())
 
 
 def is_up_to_date(output: str = DEFAULT_OUTPUT) -> bool:

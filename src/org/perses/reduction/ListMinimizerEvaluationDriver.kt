@@ -68,7 +68,6 @@ class ListMinimizerEvaluationDriver private constructor(
   mainFile: AbstractReductionFile<*, *>,
   configuration: ReductionConfiguration,
   listenerManager: AsyncReductionListenerManager,
-  languageProfile: LanguageProfile,
   reducerFactory: ReducerFactory,
   queryCache: AbstractQueryCache,
   outputManagerFactory: AbstractTokenOutputManagerFactory,
@@ -105,7 +104,6 @@ class ListMinimizerEvaluationDriver private constructor(
     listenerManager = listenerManager,
     // Inert here: evaluation runs one list minimizer, never the reducer pipeline. Threaded through
     // anyway so the driver is configured from the same params as every other one.
-    languageProfile = languageProfile,
     reducerFactory = reducerFactory,
     queryCache = queryCache,
     outputManagerFactory = outputManagerFactory,
@@ -309,7 +307,6 @@ class ListMinimizerEvaluationDriver private constructor(
         mainFile = mainFile,
         configuration = components.configuration,
         listenerManager = params.listenerManager,
-        languageProfile = params.languageProfile,
         reducerFactory = params.reducerFactory,
         queryCache = params.queryCache,
         outputManagerFactory = components.outputManagerFactory,

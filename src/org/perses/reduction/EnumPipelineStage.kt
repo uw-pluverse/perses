@@ -17,9 +17,8 @@
 package org.perses.reduction
 
 /**
- * The built-in stages of the default reduction pipeline, in their natural (coarse-to-fine) order, as
- * offered to [LanguageProfile.customizeReductionPipeline]. Each label identifies one step in the
- * sequence the framework assembles; a profile reorders/drops the pipeline by referring to these labels.
+ * The stages of the default reduction pipeline, in their natural (coarse-to-fine) order. The driver
+ * builds one step per stage, so this enum is the single source of truth for the pipeline's order.
  */
 enum class EnumPipelineStage {
   /** Coarse-grit latra, run before the main tree reducer. */
@@ -27,6 +26,9 @@ enum class EnumPipelineStage {
 
   /** The main tree reducer (and cleanup), the core of the reduction. */
   MAIN,
+
+  /** The astra reducer of the input's language, enabled by --enable-astra. */
+  ASTRA,
 
   /** Coarse-grit token/line/tree slicers and t-rec canonicalization. */
   COARSE_GRIT,

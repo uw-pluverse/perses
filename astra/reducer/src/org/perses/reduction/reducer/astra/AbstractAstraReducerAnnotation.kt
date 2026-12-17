@@ -16,21 +16,20 @@
  */
 package org.perses.reduction.reducer.astra
 
-import org.perses.program.LanguageKind
 import org.perses.reduction.AbstractNonDeletionBasedReducer.NonDeletionBasedReducerAnnotation
 import org.perses.reduction.ReducerAnnotation
 
 /**
  * The shared base for a language's astra reducer annotation (e.g. AstraCxxReducerAnnotation,
- * AstraJavaReducerAnnotation). It fixes the parts common to every language and leaves the
- * language-specific [isLanguageSupported] predicate, `shortName`, `description`, and reducer
- * construction (`create`, inherited abstract from [NonDeletionBasedReducerAnnotation]) to subclasses.
+ * AstraJavaReducerAnnotation). It fixes the parts common to every language and leaves `shortName`,
+ * `description`, and reducer construction (`create`, inherited abstract from
+ * [NonDeletionBasedReducerAnnotation]) to subclasses.
  *
  * Concrete subclasses are *top-level* objects on purpose so their fully-qualified name is free of the
  * `$` a nested object would add (which is awkward to pass through a Bazel genrule `cmd`; see the
- * reducer's integration golden test). They are registered into `ReducerFactory` and woven into the
- * default pipeline by an [AbstractAstraLanguageProfile], so they are normally selected by short name
- * or run by default rather than via the FQCN.
+ * reducer's integration golden test). [AstraRegistry] maps each language to its annotation, through
+ * which `ReducerFactory` registers it and the default pipeline runs it, so they are normally selected
+ * by short name or run by default rather than via the FQCN.
  */
 abstract class AbstractAstraReducerAnnotation(
   shortName: String,
@@ -44,10 +43,4 @@ abstract class AbstractAstraReducerAnnotation(
     // reducer through the framework's change-bounded scheduling (ContinueOnChange) plus a cleanup
     // fixpoint, rather than the size-progress-only path used by purely shrinking reducers.
     reductionResultSizeTrend = ReducerAnnotation.ReductionResultSizeTrend.BEST_RESULT_SIZE_INCREASE,
-  ) {
-  /**
-   * Whether astra applies to [language]. [AbstractAstraLanguageProfile] weaves astra into the
-   * pipeline only for supported languages, since astra operates on that language's AST.
-   */
-  abstract fun isLanguageSupported(language: LanguageKind): Boolean
-}
+  )

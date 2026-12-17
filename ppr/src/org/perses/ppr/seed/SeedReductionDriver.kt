@@ -29,7 +29,6 @@ import org.perses.reduction.AbstractProgramReductionDriver
 import org.perses.reduction.AsyncReductionListenerManager
 import org.perses.reduction.GlobalContext
 import org.perses.reduction.InputRepresentation
-import org.perses.reduction.LanguageProfile
 import org.perses.reduction.ReducerFactory
 import org.perses.reduction.ReductionConfiguration
 import org.perses.reduction.TestScriptExecutorService
@@ -61,7 +60,6 @@ class SeedReductionDriver private constructor(
     mainFile = mainFile,
     configuration = configuration,
     listenerManager = listenerManager,
-    languageProfile = LanguageProfile.DEFAULT,
     reducerFactory = ReducerFactory.DEFAULT,
     queryCache = queryCache,
     outputManagerFactory = outputManagerFactory,

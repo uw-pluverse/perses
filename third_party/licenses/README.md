@@ -6,6 +6,9 @@ does not carry the text itself.
 - `Apache-2.0.txt`, `LGPL-2.1.txt`: the canonical license texts, copied from
   Ubuntu's `/usr/share/common-licenses/`. One copy covers every library under
   the license.
+- `EPL-2.0.txt`: the canonical text of the Eclipse Public License 2.0, the
+  `LICENSE` file in `eclipse-cdt-core-8.4.0.202401242025_1-sources.jar`. Ubuntu
+  does not ship this one.
 - `maven/<groupId>/<artifactId>.txt`: the project's own LICENSE, for BSD and MIT
   libraries whose jars carry no license file. These licenses require the
   project's copyright line, so a generic text would not do. The script picks a

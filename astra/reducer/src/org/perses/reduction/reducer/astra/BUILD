@@ -21,19 +21,10 @@ kt_jvm_library(
     ],
 )
 
-# Language-agnostic base for a language's astra integration: its reducer annotation and its
-# LanguageProfile. A language module subclasses these with its own language predicate and reducer;
-# this target never depends on a language-specific module.
+# Language-agnostic base for a language's astra reducer annotation. A language module subclasses it
+# with its own reducer; this target never depends on a language-specific module.
 kt_jvm_library(
     name = "language_support",
-    srcs = [
-        "AbstractAstraLanguageProfile.kt",
-        "AbstractAstraReducerAnnotation.kt",
-    ],
-    deps = [
-        "//:guava",
-        "//src/org/perses/program:language_kind",
-        "//src/org/perses/reduction:abstract_reducer",
-        "//src/org/perses/reduction:reduction_driver",
-    ],
+    srcs = ["AbstractAstraReducerAnnotation.kt"],
+    deps = ["//src/org/perses/reduction:abstract_reducer"],
 )

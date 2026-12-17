@@ -17,24 +17,18 @@
 package org.perses.reduction.reducer.astra
 
 import com.google.common.collect.ImmutableList
-import org.perses.grammar.java.LanguageJava
-import org.perses.program.LanguageKind
 import org.perses.reduction.AbstractSparTreeReducer
 import org.perses.reduction.ReducerContext
 
 /**
  * The reducer annotation for [AstraJavaReducer], the Java analogue of [AstraCxxReducerAnnotation].
- * The common structure (the size trend and pipeline registration contract) lives in
- * [AbstractAstraReducerAnnotation]; this only supplies the Java specifics — the short name,
- * description, language predicate, and reducer construction.
+ * The common structure lives in [AbstractAstraReducerAnnotation]; this only supplies the Java
+ * specifics — the short name, description, and reducer construction.
  */
 object AstraJavaReducerAnnotation : AbstractAstraReducerAnnotation(
   shortName = "astra_java_reducer",
   description = "Apply Java AST transformations as a reduction step.",
 ) {
-  /** astra-java operates on the JDT (Java) AST, so it applies only to Java inputs. */
-  override fun isLanguageSupported(language: LanguageKind): Boolean = language == LanguageJava
-
   override fun create(reducerContext: ReducerContext): ImmutableList<AbstractSparTreeReducer> =
     ImmutableList.of(AstraJavaReducer(reducerContext))
 }

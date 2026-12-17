@@ -57,6 +57,7 @@ import org.perses.reduction.reducer.FormatReducer
 import org.perses.reduction.reducer.NonSyntacticSingleTreeNodeReducer
 import org.perses.reduction.reducer.PersesNodeReducerAnnotations
 import org.perses.reduction.reducer.SparTreeRootReplacementReducer
+import org.perses.reduction.reducer.astra.AstraRegistry
 import org.perses.reduction.reducer.hdd.HDDReducerAnnotations
 import org.perses.reduction.reducer.latra.CoarseGritLatraReducerAnnotation
 import org.perses.reduction.reducer.latra.FineGritLatraReducerAnnotation
@@ -94,7 +95,6 @@ import org.perses.util.ktFine
 import org.perses.util.ktSevere
 import org.perses.util.ktWarning
 import org.perses.util.shell.ShellCommandOnPath
-import org.perses.util.toImmutableList
 import org.perses.util.toImmutableMap
 import org.perses.util.transformToImmutableList
 import java.lang.ref.WeakReference
@@ -110,7 +110,6 @@ abstract class AbstractProgramReductionDriver(
   protected val mainFile: AbstractReductionFile<*, *>,
   val configuration: ReductionConfiguration,
   val listenerManager: AsyncReductionListenerManager,
-  protected val languageProfile: LanguageProfile,
   protected val reducerFactory: ReducerFactory,
   /** The query cache, shared across every per-file driver of the reduction. */
   protected val queryCache: AbstractQueryCache,
@@ -267,33 +266,11 @@ abstract class AbstractProgramReductionDriver(
     atomicMainReducerStep: AtomicReducerStep,
     cleanupReducerStep: AtomicReducerStep,
   ): ReducerExecutionPlan {
-    // The built-in stages in EnumPipelineStage declaration (coarse-to-fine) order; an inactive stage is
-    // still present, carrying a null step. The active LanguageProfile may reorder/drop these stages and
-    // weave its own reducers (via createReductionStep) at any position; the default profile returns them
-    // unchanged, leaving the core `perses` plan intact.
-    val defaultPipeline =
-      EnumPipelineStage.entries
-        .map { stage ->
-          LabeledPipelineStep(
-            stage,
-            buildBuiltinStage(stage, atomicMainReducerStep, cleanupReducerStep),
-          )
-        }.toImmutableList()
-    // Wraps the given reducers as one medium-grit transformative step, skipping any reducer already
-    // chosen as the main algorithm so it does not run twice; null when nothing is left to run.
-    val createReductionStep: (ImmutableList<ReducerAnnotation>) -> AbstractExecutionPlanStep? =
-      { reducers ->
-        createExecutionPlanForLanguageSpecificTransformativeReducers(
-          cleanupReducerStep = cleanupReducerStep,
-          reducerAnnotations = reducers.filter { it != atomicMainReducerStep.reducer },
-          overallFixpoint = true,
-        )
-      }
     val sequentialSteps =
       concatenate(
-        languageProfile
-          .customizeReductionPipeline(languageKind(), defaultPipeline, createReductionStep)
-          .filterNotNull(),
+        EnumPipelineStage.entries.mapNotNull {
+          buildBuiltinStage(it, atomicMainReducerStep, cleanupReducerStep)
+        },
       )
     val mainPlan =
       if (configuration.globalFixpoint) {
@@ -348,6 +325,19 @@ abstract class AbstractProgramReductionDriver(
         } else {
           atomicMainReducerStep
         }
+
+      EnumPipelineStage.ASTRA ->
+        createExecutionPlanForLanguageSpecificTransformativeReducers(
+          cleanupReducerStep = cleanupReducerStep,
+          reducerAnnotations =
+            listOfNotNull(
+              AstraRegistry
+                .reducerFor(languageKind())
+                // Already chosen as the main algorithm with --alg, so it must not run twice.
+                ?.takeIf { cmd.astraFlags.enableAstra && it != atomicMainReducerStep.reducer },
+            ),
+          overallFixpoint = true,
+        )
 
       EnumPipelineStage.COARSE_GRIT -> buildCoarseGritStage(cleanupReducerStep)
 

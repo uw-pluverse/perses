@@ -30,7 +30,6 @@ import org.perses.program.ProgramSize
 import org.perses.reduction.AsyncReductionListenerManager
 import org.perses.reduction.GlobalContext
 import org.perses.reduction.IReductionDriver
-import org.perses.reduction.LanguageProfile
 import org.perses.reduction.QueryCacheManager
 import org.perses.reduction.ReducerFactory
 import org.perses.reduction.ReductionDriverParams
@@ -519,12 +518,9 @@ abstract class AbstractMain<
   }
 
   /**
-   * The profile whose extra reducers a driver may run, and the factory that resolves `--alg`.
-   * Evaluation runs no reducer pipeline, so the defaults are inert; a reducing binary overrides them.
+   * The factory that resolves `--alg`. Evaluation runs no reducer pipeline, so the default is inert;
+   * a reducing binary overrides it.
    */
-  protected open val languageProfile: LanguageProfile
-    get() = LanguageProfile.DEFAULT
-
   protected open val reducerFactory: ReducerFactory
     get() = ReducerFactory.DEFAULT
 
@@ -543,7 +539,6 @@ abstract class AbstractMain<
       codeFormatFor = { languageKind -> getSpecifiedCodeFormatControl(languageKind) },
       listenerManager = listenerManager,
       shaAlgorithm = cmd.cacheControlFlags.defaultShaAlgorithm,
-      languageProfile = languageProfile,
       reducerFactory = reducerFactory,
       queryCache = queryCacheManager.cache,
       reductionStartEvent = reductionStartEvent,

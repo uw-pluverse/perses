@@ -10,25 +10,33 @@ variant they produce is checked by the property test, so a transformation may be
 | Directory | Content |
 | --- | --- |
 | `core/` | The language-agnostic contract of a transformation. |
-| `reducer/` | The language-agnostic engine that runs an ordered list of transformations as a Perses reducer, and the base classes that plug a language into Perses. |
+| `reducer/` | The language-agnostic engine that runs an ordered list of transformations as a Perses reducer, and the base class of the reducer annotations. |
 | `cxx/` | The C/C++ transformations, built on Eclipse CDT, and their reducer. |
 | `java/` | The Java transformations, built on Eclipse JDT, their reducer, and the cross-file transformations that edit several files at once. |
+| `registry/` | `AstraRegistry`, which maps each language to its astra reducer and cross-file transformations. |
 | `test/` | The golden-test macros shared by the languages. |
 
 ## Running
 
-Astra is off by default; `--enable-astra true` turns it on.
+Astra runs in the main `perses` binary. `--enable-astra true` adds the astra reducer of the input's
+language to the default pipeline, right after the main reducer, and runs the cross-file
+transformations of the inputs' languages after the per-file reduction.
 
 ```
-bazelisk run //astra/cxx/src:perses_cxx -- \
+bazelisk run //src/org/perses:perses -- \
     --test-script r.sh --input-file t.c --enable-astra true
-bazelisk run //astra/java/src:perses_java -- \
-    --test-script r.sh --input-file T.java --enable-astra true
 ```
 
-With the flag on, the astra reducer of the input's language runs right after the main reducer,
-and is also selectable as the main reducer with `--alg astra_cxx_reducer` or
-`--alg astra_java_reducer`.
+The flag has no effect on an input whose language has no astra reducer. Like the other reducers,
+the astra reducers can also be the main reducer, with `--alg astra_cxx_reducer` or
+`--alg astra_java_reducer`, with or without the flag.
+
+## Adding a language
+
+1. Create `astra/<language>/` with the transformations, a reducer that lists them in order, and a
+   reducer annotation that subclasses `AbstractAstraReducerAnnotation`; `java/` is the model to copy.
+2. Map the language to its annotation, and to its cross-file transformations if it has any, in
+   `AstraRegistry` in `registry/`.
 
 ## License of the C/C++ transformations
 

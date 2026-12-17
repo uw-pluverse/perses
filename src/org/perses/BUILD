@@ -119,6 +119,7 @@ kt_jvm_library(
         "//:flogger",
         "//:guava",
         "//:jcommander",
+        "//astra/registry/src/org/perses/reduction/reducer/astra:registry",
         "//src/org/perses/grammar:facade_factory",
         "//src/org/perses/grammar/adhoc:adhoc_grammar_configuration",
         "//src/org/perses/grammar/adhoc:adhoc_parser_facade_factory_util",

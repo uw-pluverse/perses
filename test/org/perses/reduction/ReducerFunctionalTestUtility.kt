@@ -22,7 +22,6 @@ import org.perses.Main
 import org.perses.PersesCommandOptions
 import org.perses.program.ProgramSize
 import org.perses.program.SourceFile
-import org.perses.reduction.LanguageProfile
 import org.perses.reduction.event.ReductionStartEvent
 import org.perses.reduction.io.PerFileSizeMetrics
 import org.perses.util.AutoDeletableFolder
@@ -67,7 +66,7 @@ class ReducerFunctionalTestUtility(
       pathToSaveUpdatedGlobalCache = null,
       shaAlgorithm = EnumShaAlgorithm.SHA512,
     )
-  val persesMain = Main(cmd, globalContext, LanguageProfile.DEFAULT)
+  val persesMain = Main(cmd, globalContext)
 
   val originalReductionInputs = persesMain.originalReductionInputs
 
