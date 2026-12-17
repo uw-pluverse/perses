@@ -1,0 +1,2948 @@
+The sanity check has been performed. The result is Passing
+=====================Reduction starts.======================
+
+The initial program size is 63
+The command line options are:
+---
+helpFlags:
+  groupName: "Help"
+  help: false
+  helpCompletion: false
+verbosityFlags:
+  groupName: "Verbosity"
+  verbosity: "INFO"
+  listVerbosity: false
+  hideTimestamps: true
+  fullyDeterministicMode: false
+versionFlags:
+  groupName: "Version"
+  version: false
+resultOutputFlags:
+  groupName: "Outputs"
+  outputDir: "result_reduction_golden_test_node_priority_HelloJava27.java.txt"
+inputFlags:
+  groupName: "Inputs"
+  testScript: "r.sh"
+  inputFiles:
+  - "HelloJava27.java.txt"
+  deps: []
+reductionControlFlags:
+  groupName: "General Reduction Control"
+  globalFixpoint: false
+  fixpointForMainReducer: true
+  numOfThreads: 1
+  codeFormat: "COMPACT_ORIG_FORMAT"
+  testScriptExecutionTimeoutInSeconds: 600
+  testScriptExecutionKeepWaitingAfterTimeout: true
+outputRefiningFlags:
+  groupName: "Output Refining Control"
+  callFormatter: false
+  formatCmd: ""
+  callCReduce: false
+  creduceCmd: "creduce"
+algorithmControlFlags:
+  groupName: "Reduction Algorithm Control"
+  mainReductionAlgorithm: "node_priority"
+  cleanupReductionAlgorithm: null
+  listAllReductionAlgorithms: false
+  listAllListMinimizers: false
+  rebuildParseTreeEachIteration: true
+  enableTokenSlicer: false
+  enableTreeSlicer: false
+  lineSlicer: "AUTO"
+  defaultListMinimizerTypeForHDD: "CDD"
+  minSlicingWindowSize: 1
+  maxSlicingWindowSize: 14
+languageControlFlags:
+  groupName: "Language Control"
+  languageName: "java"
+  listLangs: false
+  designatedParserFacadeClassName: ""
+  listParserFacades: false
+  languageJarFiles: []
+  underlyingLexerClassForDyckParser: ""
+persesFlags:
+  groupName: "Classical Perses Reducer Control"
+  enableTopDownReduction: true
+  enableReductionOnRegularNodes: true
+  maxEditCountForRegularRuleNode: 100
+  maxBfsDepthForRegularRuleNode: 5
+  enableLiteralReplacementForRegularRuleNode: false
+  enableLiteralReplacementForListMinimizer: false
+  stopAtFirstCompatibleChildForRegularRuleNode: false
+  listMinimizerTypeForKleene: "DFS"
+  enableReductionOnKleeneAndOptionalNodes: true
+  anticipatedTokenCountInResult: 150
+vulcanFlags:
+  groupName: "Vulcan Reducer Control"
+  enableVulcan: false
+  nonDeletionIterationLimit: 10
+  windowSize: 4
+  vulcanFixpoint: false
+trecFlags:
+  groupName: "T-Rec Reducer Control"
+  enableTRec: true
+profilingFlags:
+  groupName: "Profiling"
+  progressDumpFile: "reduction_progress.txt"
+  actionsetEffectProfile: null
+  statDumpFile: null
+  profileQueryCacheTime: null
+  profileQueryCacheTimeCSV: null
+  profileQueryCacheMemory: null
+  actionSetProfiler: null
+  profileListMinimizer: null
+  profileProgramSizeTrend: null
+  profileReductionProcessDifferentialAnalysis: null
+  enableWebUi: false
+  webUiPort: 9000
+cacheControlFlags:
+  groupName: "Cache Control"
+  queryCaching: true
+  nodeActionSetCaching: true
+  enablePassCache: true
+  enableGlobalCache: false
+  globalCacheFile: null
+  pathToSaveUpdatedGlobalCache: null
+  defaultShaAlgorithm: "SHA256"
+listMinimizerMicrobenchmarkingFlags:
+  groupName: "List Minimizer Microbenchmarking"
+  mode: null
+  microbenchmarkOutputDirectory: null
+  minListSizeToRecord: 6
+  maxMicrobenchmarksToRecord: null
+  microbenchmarkFile: null
+  listMinimizersToEvaluate: []
+  evaluationOutputDirectory: null
+experimentFlags:
+  groupName: "Experiment Control"
+  onDemandFineGritReducerAnnotationClasses: []
+  onDemandMediumGritReducerAnnotationClasses: []
+  onDemandCoarseGritReducerAnnotationClasses: []
+  keepReductionHistory: false
+  enableErrorTolerantGrammar: true
+  dyckNodeReducer: "AUTO"
+lprFlags:
+  groupName: "LPR Reducer Control"
+  enableLPR: false
+  lprFixpoint: false
+  llmClientPath: null
+latraFlags:
+  groupName: "Latra Reducer Control"
+  enableLatra: true
+  enableFixpoint: true
+  transformationListMinimizer: "WPROBDD"
+sfcFlags:
+  groupName: "SFC (Structure Form Conversion) Reducer Control"
+  enableSfc: false
+  enableFixpoint: true
+  subtreeTokenCountLimit: 64
+  candidateLimit: 64
+mimirFlags:
+  groupName: "Mimir Reducer Control"
+  nodeCountThresholdToUseOneByOne: 10
+  enableBottomUpReductionAfterMainReductionLoop: true
+  bottomUpReductionMaxDepth: 5
+  mimirReductionAlgorithm: "FINE_DAG_AS_LIST"
+  enableMimirForRegularNode: true
+  enableMimirDeleteDefWithAllItsConcreteUses: false
+  javaLanguageServerCmd: "start_jdtls.sh"
+  clanguageServerCmd: "clangd-18"
+astraFlags:
+  groupName: "Astra Reducer Control"
+  enableAstra: false
+
+------------------------------------------------------------
+
+
+Cache setting: query-caching=true, edit-caching=true, query-cache-type=CONTENT_SHA_HASH_FORMAT
+(63/63)  The reducer execution plan is listed below.
+    fixpoint (smaller) {
+        node_priority
+    }
+    fixpoint (10) {
+        if (token_canonicalizer) {
+            fixpoint (smaller) {
+                node_priority
+            }
+        }
+    }
+    fixpoint (10) {
+        if (FineGritLatraReducer) {
+            fixpoint (smaller) {
+                node_priority
+            }
+        }
+    }
+
+
+(63/63)  Rebuilding spar-tree: The spartree is not dirty, and thus the rebuilding is skipped.
+========Fixpoint iteration 1. Reducer: node_priority========
+
+Parser Facade: class org.perses.grammar.java.Java27ParserFacade
+The spar-tree is the following.
+start_{id=1,slot_type=start_}
+|___compactCompilationUnit{id=3,slot_type=[compilationUnit,compactCompilationUnit]}
+    |___(*){id=4,slot_type=kleene_star__ordinaryCompilationUnit_2}
+    |   |___singleTypeImportDeclaration{id=325,slot_type=[importDeclaration,singleTypeImportDeclaration]}
+    |       |___Token:import{id=326,slot_type=IMPORT}
+    |       |___packageName{id=329,slot_type=[typeName,packageName]}
+    |       |   |___(*){id=330,slot_type=kleene_star__packageName_3}
+    |       |   |   |___aux_rule__packageName_4{id=333,slot_type=aux_rule__packageName_4}
+    |       |   |   |   |___Token:java{id=344,slot_type=[identifier,Identifier]}
+    |       |   |   |   |___Token:.{id=343,slot_type=DOT}
+    |       |   |   |___aux_rule__packageName_4{id=334,slot_type=aux_rule__packageName_4}
+    |       |   |   |   |___Token:util{id=341,slot_type=[identifier,Identifier]}
+    |       |   |   |   |___Token:.{id=340,slot_type=DOT}
+    |       |   |   |___aux_rule__packageName_4{id=335,slot_type=aux_rule__packageName_4}
+    |       |   |       |___Token:function{id=338,slot_type=[identifier,Identifier]}
+    |       |   |       |___Token:.{id=337,slot_type=DOT}
+    |       |   |___Token:BiFunction{id=332,slot_type=[identifier,Identifier]}
+    |       |___Token:;{id=328,slot_type=SEMI}
+    |___methodDeclaration{id=5,slot_type=methodDeclaration}
+        |___methodHeader{id=6,slot_type=methodHeader}
+        |   |___Token:void{id=323,slot_type=[result,VOID]}
+        |   |___methodDeclarator{id=318,slot_type=methodDeclarator}
+        |       |___Token:main{id=322,slot_type=[identifier,Identifier]}
+        |       |___Token:({id=320,slot_type=LPAREN}
+        |       |___Token:){id=321,slot_type=RPAREN}
+        |___block{id=8,slot_type=[methodBody,block]}
+            |___Token:{{id=9,slot_type=LBRACE}
+            |___(?){id=10,slot_type=optional__block_1}
+            |   |___(+){id=13,slot_type=[blockStatements,kleene_plus__blockStatements_2]}
+            |       |___localVariableDeclarationStatement{id=279,slot_type=[blockStatement,localVariableDeclarationStatement]}
+            |       |   |___localVariableDeclaration{id=280,slot_type=localVariableDeclaration}
+            |       |   |   |___Token:var{id=316,slot_type=[localVariableType,VAR]}
+            |       |   |   |___variableDeclarator{id=284,slot_type=[variableDeclaratorList,variableDeclarator]}
+            |       |   |       |___Token:message{id=315,slot_type=[variableDeclaratorId,aux_rule__variableDeclaratorId_2,identifier,Identifier]}
+            |       |   |       |___(?){id=286,slot_type=optional__variableDeclarator_2}
+            |       |   |           |___aux_rule__variableDeclarator_1{id=287,slot_type=aux_rule__variableDeclarator_1}
+            |       |   |               |___Token:={id=288,slot_type=ASSIGN}
+            |       |   |               |___Token:"hello"{id=312,slot_type=[variableInitializer,expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
+            |       |   |___Token:;{id=281,slot_type=SEMI}
+            |       |___expressionStatement{id=240,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
+            |       |   |___methodInvocation{id=243,slot_type=[statementExpression,methodInvocation]}
+            |       |   |   |___aux_rule__methodInvocation_18{id=246,slot_type=[alt_block__methodInvocation_12,aux_rule__methodInvocation_18]}
+            |       |   |   |   |___Token:IO{id=278,slot_type=[typeName,packageName,identifier,Identifier]}
+            |       |   |   |   |___Token:.{id=248,slot_type=DOT}
+            |       |   |   |   |___alt_block__methodInvocation_13{id=249,slot_type=alt_block__methodInvocation_13}
+            |       |   |   |       |___Token:println{id=275,slot_type=[identifier,Identifier]}
+            |       |   |   |       |___Token:({id=251,slot_type=LPAREN}
+            |       |   |   |       |___(?){id=252,slot_type=optional__constructorInvocation_2}
+            |       |   |   |           |___Token:message{id=274,slot_type=[argumentList,expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,expressionName,identifier,Identifier]}
+            |       |   |   |___Token:){id=245,slot_type=RPAREN}
+            |       |   |___Token:;{id=242,slot_type=SEMI}
+            |       |___localVariableDeclarationStatement{id=155,slot_type=[blockStatement,localVariableDeclarationStatement]}
+            |       |   |___localVariableDeclaration{id=156,slot_type=localVariableDeclaration}
+            |       |   |   |___unannClassOrInterfaceType{id=210,slot_type=[localVariableType,unannType,unannClassOrInterfaceType]}
+            |       |   |   |   |___Token:BiFunction{id=237,slot_type=[typeIdentifier,Identifier]}
+            |       |   |   |   |___(?){id=212,slot_type=optional__classOrInterfaceType_4}
+            |       |   |   |       |___typeArguments{id=213,slot_type=typeArguments}
+            |       |   |   |           |___Token:<{id=214,slot_type=LT}
+            |       |   |   |           |___typeArgumentList{id=215,slot_type=typeArgumentList}
+            |       |   |   |           |   |___Token:String{id=236,slot_type=[typeArgument,referenceType,classOrInterfaceType,typeIdentifier,Identifier]}
+            |       |   |   |           |   |___(*){id=218,slot_type=kleene_star__typeArgumentList_2}
+            |       |   |   |           |       |___aux_rule__typeArgumentList_1{id=219,slot_type=aux_rule__typeArgumentList_1}
+            |       |   |   |           |       |   |___Token:,{id=227,slot_type=COMMA}
+            |       |   |   |           |       |   |___Token:String{id=232,slot_type=[typeArgument,referenceType,classOrInterfaceType,typeIdentifier,Identifier]}
+            |       |   |   |           |       |___aux_rule__typeArgumentList_1{id=220,slot_type=aux_rule__typeArgumentList_1}
+            |       |   |   |           |           |___Token:,{id=221,slot_type=COMMA}
+            |       |   |   |           |           |___Token:String{id=226,slot_type=[typeArgument,referenceType,classOrInterfaceType,typeIdentifier,Identifier]}
+            |       |   |   |           |___Token:>{id=216,slot_type=GT}
+            |       |   |   |___variableDeclarator{id=160,slot_type=[variableDeclaratorList,variableDeclarator]}
+            |       |   |       |___Token:second{id=208,slot_type=[variableDeclaratorId,aux_rule__variableDeclaratorId_2,identifier,Identifier]}
+            |       |   |       |___(?){id=162,slot_type=optional__variableDeclarator_2}
+            |       |   |           |___aux_rule__variableDeclarator_1{id=163,slot_type=aux_rule__variableDeclarator_1}
+            |       |   |               |___Token:={id=164,slot_type=ASSIGN}
+            |       |   |               |___lambdaExpression{id=167,slot_type=[variableInitializer,expression,lambdaExpression]}
+            |       |   |                   |___aux_rule__lambdaParameters_2{id=192,slot_type=[lambdaParameters,aux_rule__lambdaParameters_2]}
+            |       |   |                   |   |___Token:({id=193,slot_type=LPAREN}
+            |       |   |                   |   |___(?){id=194,slot_type=optional__lambdaParameters_1}
+            |       |   |                   |   |   |___aux_rule__lambdaParameterList_6{id=197,slot_type=[lambdaParameterList,aux_rule__lambdaParameterList_6]}
+            |       |   |                   |   |       |___Token:_{id=205,slot_type=[conciseLambdaParameter,UNDER_SCORE]}
+            |       |   |                   |   |       |___(*){id=199,slot_type=kleene_star__lambdaParameterList_4}
+            |       |   |                   |   |           |___aux_rule__lambdaParameterList_3{id=200,slot_type=aux_rule__lambdaParameterList_3}
+            |       |   |                   |   |               |___Token:,{id=201,slot_type=COMMA}
+            |       |   |                   |   |               |___Token:b{id=204,slot_type=[conciseLambdaParameter,identifier,Identifier]}
+            |       |   |                   |   |___Token:){id=195,slot_type=RPAREN}
+            |       |   |                   |___Token:->{id=169,slot_type=ARROW}
+            |       |   |                   |___Token:b{id=191,slot_type=[lambdaBody,expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,expressionName,identifier,Identifier]}
+            |       |   |___Token:;{id=157,slot_type=SEMI}
+            |       |___expressionStatement{id=62,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
+            |       |   |___assignment{id=65,slot_type=[statementExpression,assignment]}
+            |       |   |   |___Token:message{id=154,slot_type=[leftHandSide,expressionName,identifier,Identifier]}
+            |       |   |   |___Token:={id=151,slot_type=[assignmentOperator,ASSIGN]}
+            |       |   |   |___aux_rule__primaryNoNewArray_61{id=88,slot_type=[expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_61]}
+            |       |   |       |___Token:second{id=150,slot_type=[typeName,packageName,identifier,Identifier]}
+            |       |   |       |___Token:.{id=90,slot_type=DOT}
+            |       |   |       |___aux_rule__primaryNoNewArray_74{id=94,slot_type=[alt_block__primaryNoNewArray_44,aux_rule__primaryNoNewArray_67,alt_block__primaryNoNewArray_54,aux_rule__primaryNoNewArray_74]}
+            |       |   |           |___Token:apply{id=147,slot_type=[identifier,Identifier]}
+            |       |   |           |___Token:({id=96,slot_type=LPAREN}
+            |       |   |           |___(?){id=97,slot_type=optional__constructorInvocation_2}
+            |       |   |           |   |___argumentList{id=99,slot_type=argumentList}
+            |       |   |           |       |___Token:message{id=146,slot_type=[expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,expressionName,identifier,Identifier]}
+            |       |   |           |       |___(*){id=101,slot_type=kleene_star__argumentList_2}
+            |       |   |           |           |___aux_rule__argumentList_1{id=102,slot_type=aux_rule__argumentList_1}
+            |       |   |           |               |___Token:,{id=103,slot_type=COMMA}
+            |       |   |           |               |___Token:"!!world"{id=126,slot_type=[expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
+            |       |   |           |___Token:){id=98,slot_type=RPAREN}
+            |       |   |___Token:;{id=64,slot_type=SEMI}
+            |       |___expressionStatement{id=21,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
+            |           |___methodInvocation{id=24,slot_type=[statementExpression,methodInvocation]}
+            |           |   |___aux_rule__methodInvocation_18{id=27,slot_type=[alt_block__methodInvocation_12,aux_rule__methodInvocation_18]}
+            |           |   |   |___Token:IO{id=59,slot_type=[typeName,packageName,identifier,Identifier]}
+            |           |   |   |___Token:.{id=29,slot_type=DOT}
+            |           |   |   |___alt_block__methodInvocation_13{id=30,slot_type=alt_block__methodInvocation_13}
+            |           |   |       |___Token:println{id=56,slot_type=[identifier,Identifier]}
+            |           |   |       |___Token:({id=32,slot_type=LPAREN}
+            |           |   |       |___(?){id=33,slot_type=optional__constructorInvocation_2}
+            |           |   |           |___Token:message{id=55,slot_type=[argumentList,expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,expressionName,identifier,Identifier]}
+            |           |   |___Token:){id=26,slot_type=RPAREN}
+            |           |___Token:;{id=23,slot_type=SEMI}
+            |___Token:}{id=11,slot_type=RBRACE}
+------------------------------------------------------------
+
+
+FixPt[1][node_priority](63/63)  Starting to retrieve the semantics provider
+FixPt[1][node_priority](63/63)  Retrieved semantics provider null
+==================Reducing node 3, size=63==================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    import java.util.function.BiFunction;
+    void main() {
+      var message = "hello";
+      IO.println(message);
+      BiFunction<String, String, String> second = (_, b) -> b;
+      message = second.apply(message, "!!world");
+      IO.println(message);
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (0): fail===========
+
+// edit action set type: [regular_node]can be epsilon
+    --file: HelloJava27.java.txt--
+------------------------------------------------------------
+
+
+==========Testing the following program (1): fail===========
+
+// edit action set type: [regular node]compatible replacement
+    --file: HelloJava27.java.txt--
+    import java.util.function.BiFunction;
+------------------------------------------------------------
+
+
+==========Testing the following program (2): pass===========
+
+// edit action set type: [regular node]compatible replacement
+    --file: HelloJava27.java.txt--
+    void main() {
+      var message = "hello";
+      IO.println(message);
+      BiFunction<String, String, String> second = (_, b) -> b;
+      message = second.apply(message, "!!world");
+      IO.println(message);
+    }
+------------------------------------------------------------
+
+
+===========TestScriptExecutionCacheEntryEviction============
+
+0 entries are removed: 2 --> 2.
+------------------------------------------------------------
+
+
+===========Node edit action set cache is cleared.===========
+
+    size before clearance = 4
+------------------------------------------------------------
+
+
+================The best program is updated.================
+
+token count change 63 -> 54
+Edit: HoistEdit:[replace_3_with_5]
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Succeeded to reduce node 3 from 63 to 54
+------------------------------------------------------------
+
+
+==================Reducing node 5, size=54==================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      var message = "hello";
+      IO.println(message);
+      BiFunction<String, String, String> second = (_, b) -> b;
+      message = second.apply(message, "!!world");
+      IO.println(message);
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 5
+------------------------------------------------------------
+
+
+==================Reducing node 8, size=54==================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      var message = "hello";
+      IO.println(message);
+      BiFunction<String, String, String> second = (_, b) -> b;
+      message = second.apply(message, "!!world");
+      IO.println(message);
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 8
+------------------------------------------------------------
+
+
+=================Reducing node 10, size=54==================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      var message = "hello";
+      IO.println(message);
+      BiFunction<String, String, String> second = (_, b) -> b;
+      message = second.apply(message, "!!world");
+      IO.println(message);
+    }
+------------------------------------------------------------
+
+
+FixPt[1][node_priority][DFS](54/63)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:54/63=85.71%
+FixPt[1][node_priority][DFS](54/63)  Testing the empty input. Global ratio:54/63=85.71%
+==========Testing the following program (3): fail===========
+
+// edit action set type: DFS in node_priority(PersesNodeReducer)[optional:optional__block_1]dd@#nodes=1,#parts=1#total-parts=1
+    --file: HelloJava27.java.txt--
+    void main() {
+    }
+------------------------------------------------------------
+
+
+FixPt[1][node_priority][DFS](54/63)  Try deleting [0]#1: Uninteresting. Local ratio: 1/1=100.00%. Global ratio:54/63=85.71%
+FixPt[1][node_priority][DFS](54/63)  There is only one element in the input, and the empty input has been tested. Global ratio:54/63=85.71%
+FixPt[1][node_priority][DFS](54/63)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:54/63=85.71%
+===================Node reduction is done===================
+
+Failed to reduce node 10
+------------------------------------------------------------
+
+
+=================Reducing node 13, size=54==================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      var message = "hello";
+      IO.println(message);
+      BiFunction<String, String, String> second = (_, b) -> b;
+      message = second.apply(message, "!!world");
+      IO.println(message);
+    }
+------------------------------------------------------------
+
+
+==============Node edit action set cache hit.===============
+
+    structure: [delete_13]
+    context: [kleene_plus:kleene_plus__blockStatements_2]can be epsilon
+------------------------------------------------------------
+
+
+==========Testing the following program (4): fail===========
+
+// edit action set type: [kleene_plus:kleene_plus__blockStatements_2]remove all except first
+    --file: HelloJava27.java.txt--
+    void main() {
+      var message = "hello";
+    }
+------------------------------------------------------------
+
+
+FixPt[1][node_priority][DFS](54/63)  Minimizer UnweightedDfsListMinimizer starts. Input=[0-4]#5. Global ratio:54/63=85.71%
+FixPt[1][node_priority][DFS](54/63)  Testing the empty input. Global ratio:54/63=85.71%
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void main() {
+    }
+------------------------------------------------------------
+
+
+FixPt[1][node_priority][DFS](54/63)  Try deleting [0-4]#5: Uninteresting. Local ratio: 5/5=100.00%. Global ratio:54/63=85.71%
+==========Testing the following program (5): fail===========
+
+// edit action set type: DFS in node_priority(PersesNodeReducer)[kleene_plus:kleene_plus__blockStatements_2]dd@#nodes=2,#parts=2#total-parts=5
+    --file: HelloJava27.java.txt--
+    void main() {
+      var message = "hello";
+      IO.println(message);
+      BiFunction<String, String, String> second = (_, b) -> b;
+    }
+------------------------------------------------------------
+
+
+FixPt[1][node_priority][DFS](54/63)  Try deleting [3-4]#2: Uninteresting. Local ratio: 5/5=100.00%. Global ratio:54/63=85.71%
+==========Testing the following program (6): pass===========
+
+// edit action set type: DFS in node_priority(PersesNodeReducer)[kleene_plus:kleene_plus__blockStatements_2]dd@#nodes=1,#parts=1#total-parts=5
+    --file: HelloJava27.java.txt--
+    void main() {
+      var message = "hello";
+      IO.println(message);
+      BiFunction<String, String, String> second = (_, b) -> b;
+      message = second.apply(message, "!!world");
+    }
+------------------------------------------------------------
+
+
+FixPt[1][node_priority][DFS](54/63)  Try deleting [4]#1: Interesting. Local ratio: 5/5=100.00%. Global ratio:54/63=85.71%
+===========TestScriptExecutionCacheEntryEviction============
+
+0 entries are removed: 5 --> 5.
+------------------------------------------------------------
+
+
+===========Node edit action set cache is cleared.===========
+
+    size before clearance = 6
+------------------------------------------------------------
+
+
+================The best program is updated.================
+
+token count change 54 -> 47
+Edit: [delete_21]
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      var message = "hello";
+      IO.println(message);
+      BiFunction<String, String, String> second = (_, b) -> b;
+    }
+------------------------------------------------------------
+
+
+FixPt[1][node_priority][DFS](47/63)  Try deleting [3]#1: Uninteresting. Local ratio: 4/5=80.00%. Global ratio:47/63=74.60%
+==========Testing the following program (7): pass===========
+
+// edit action set type: DFS in node_priority(PersesNodeReducer)[kleene_plus:kleene_plus__blockStatements_2]dd@#nodes=3,#parts=3#total-parts=4
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(message, "!!world");
+    }
+------------------------------------------------------------
+
+
+FixPt[1][node_priority][DFS](47/63)  Try deleting [0-2]#3: Interesting. Local ratio: 4/5=80.00%. Global ratio:47/63=74.60%
+===========TestScriptExecutionCacheEntryEviction============
+
+1 entries are removed: 5 --> 4.
+------------------------------------------------------------
+
+
+===========Node edit action set cache is cleared.===========
+
+    size before clearance = 2
+------------------------------------------------------------
+
+
+================The best program is updated.================
+
+token count change 47 -> 17
+Edit: [delete: 155,240,279]
+------------------------------------------------------------
+
+
+FixPt[1][node_priority][DFS](17/63)  Minimizer UnweightedDfsListMinimizer ends. Result=[3]#1. Local ratio: 1/5=20.00%. Global ratio:17/63=26.98%
+===================Node reduction is done===================
+
+Succeeded to reduce node 13 from 54 to 17
+------------------------------------------------------------
+
+
+=================Reducing node 62, size=17==================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(message, "!!world");
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void main() {
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 62
+------------------------------------------------------------
+
+
+=================Reducing node 65, size=17==================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(message, "!!world");
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 65
+------------------------------------------------------------
+
+
+=================Reducing node 88, size=17==================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(message, "!!world");
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (8): fail===========
+
+// edit action set type: [regular node]compatible replacement
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =        apply                    ;
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (9): fail===========
+
+// edit action set type: [regular node]compatible replacement
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second                          ;
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (10): fail==========
+
+// edit action set type: [regular node]compatible replacement
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =              message            ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 88
+------------------------------------------------------------
+
+
+=================Reducing node 94, size=17==================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(message, "!!world");
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 94
+------------------------------------------------------------
+
+
+==================Reducing node 6, size=17==================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(message, "!!world");
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 6
+------------------------------------------------------------
+
+
+=================Reducing node 318, size=17=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(message, "!!world");
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 318
+------------------------------------------------------------
+
+
+=================Reducing node 97, size=17==================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(message, "!!world");
+    }
+------------------------------------------------------------
+
+
+FixPt[1][node_priority][DFS](17/63)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:17/63=26.98%
+FixPt[1][node_priority][DFS](17/63)  Testing the empty input. Global ratio:17/63=26.98%
+==========Testing the following program (11): fail==========
+
+// edit action set type: DFS in node_priority(PersesNodeReducer)[optional:optional__constructorInvocation_2]dd@#nodes=1,#parts=1#total-parts=1
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(                  );
+    }
+------------------------------------------------------------
+
+
+FixPt[1][node_priority][DFS](17/63)  Try deleting [0]#1: Uninteresting. Local ratio: 1/1=100.00%. Global ratio:17/63=26.98%
+FixPt[1][node_priority][DFS](17/63)  There is only one element in the input, and the empty input has been tested. Global ratio:17/63=26.98%
+FixPt[1][node_priority][DFS](17/63)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:17/63=26.98%
+===================Node reduction is done===================
+
+Failed to reduce node 97
+------------------------------------------------------------
+
+
+=================Reducing node 99, size=17==================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(message, "!!world");
+    }
+------------------------------------------------------------
+
+
+==============Node edit action set cache hit.===============
+
+    structure: [delete_99]
+    context: [regular_node]can be epsilon
+------------------------------------------------------------
+
+
+==========Testing the following program (12): fail==========
+
+// edit action set type: [regular node]compatible replacement
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(message           );
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (13): pass==========
+
+// edit action set type: [regular node]compatible replacement
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+===========TestScriptExecutionCacheEntryEviction============
+
+0 entries are removed: 9 --> 9.
+------------------------------------------------------------
+
+
+===========Node edit action set cache is cleared.===========
+
+    size before clearance = 7
+------------------------------------------------------------
+
+
+================The best program is updated.================
+
+token count change 17 -> 15
+Edit: HoistEdit:[replace_99_with_126]
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Succeeded to reduce node 99 from 17 to 15
+------------------------------------------------------------
+
+
+=================Reducing node 323, size=15=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 323
+------------------------------------------------------------
+
+
+=================Reducing node 322, size=15=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 322
+------------------------------------------------------------
+
+
+=================Reducing node 321, size=15=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 321
+------------------------------------------------------------
+
+
+=================Reducing node 320, size=15=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 320
+------------------------------------------------------------
+
+
+=================Reducing node 154, size=15=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 154
+------------------------------------------------------------
+
+
+=================Reducing node 151, size=15=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 151
+------------------------------------------------------------
+
+
+=================Reducing node 150, size=15=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 150
+------------------------------------------------------------
+
+
+=================Reducing node 147, size=15=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 147
+------------------------------------------------------------
+
+
+=================Reducing node 126, size=15=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 126
+------------------------------------------------------------
+
+
+=================Reducing node 98, size=15==================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 98
+------------------------------------------------------------
+
+
+=================Reducing node 96, size=15==================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 96
+------------------------------------------------------------
+
+
+=================Reducing node 90, size=15==================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 90
+------------------------------------------------------------
+
+
+=================Reducing node 64, size=15==================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 64
+------------------------------------------------------------
+
+
+=================Reducing node 11, size=15==================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 11
+------------------------------------------------------------
+
+
+==================Reducing node 9, size=15==================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 9
+------------------------------------------------------------
+
+
+(15/63)  Rebuilding spar-tree: The spartree is rebuilt.
+========Fixpoint iteration 2. Reducer: node_priority========
+
+Parser Facade: class org.perses.grammar.java.Java27ParserFacade
+The spar-tree is the following.
+start_{id=346,slot_type=start_}
+|___methodDeclaration{id=349,slot_type=[compilationUnit,compactCompilationUnit,methodDeclaration]}
+    |___methodHeader{id=350,slot_type=methodHeader}
+    |   |___Token:void{id=436,slot_type=[result,VOID]}
+    |   |___methodDeclarator{id=431,slot_type=methodDeclarator}
+    |       |___Token:main{id=435,slot_type=[identifier,Identifier]}
+    |       |___Token:({id=433,slot_type=LPAREN}
+    |       |___Token:){id=434,slot_type=RPAREN}
+    |___block{id=352,slot_type=[methodBody,block]}
+        |___Token:{{id=353,slot_type=LBRACE}
+        |___(?){id=354,slot_type=optional__block_1}
+        |   |___(+){id=357,slot_type=[blockStatements,kleene_plus__blockStatements_2]}
+        |       |___expressionStatement{id=361,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
+        |           |___assignment{id=364,slot_type=[statementExpression,assignment]}
+        |           |   |___Token:message{id=429,slot_type=[leftHandSide,expressionName,identifier,Identifier]}
+        |           |   |___Token:={id=426,slot_type=[assignmentOperator,ASSIGN]}
+        |           |   |___aux_rule__primaryNoNewArray_61{id=387,slot_type=[expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_61]}
+        |           |       |___Token:second{id=425,slot_type=[typeName,packageName,identifier,Identifier]}
+        |           |       |___Token:.{id=389,slot_type=DOT}
+        |           |       |___aux_rule__primaryNoNewArray_74{id=393,slot_type=[alt_block__primaryNoNewArray_44,aux_rule__primaryNoNewArray_67,alt_block__primaryNoNewArray_54,aux_rule__primaryNoNewArray_74]}
+        |           |           |___Token:apply{id=422,slot_type=[identifier,Identifier]}
+        |           |           |___Token:({id=395,slot_type=LPAREN}
+        |           |           |___(?){id=396,slot_type=optional__constructorInvocation_2}
+        |           |           |   |___Token:"!!world"{id=421,slot_type=[argumentList,expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
+        |           |           |___Token:){id=397,slot_type=RPAREN}
+        |           |___Token:;{id=363,slot_type=SEMI}
+        |___Token:}{id=355,slot_type=RBRACE}
+------------------------------------------------------------
+
+
+FixPt[2][node_priority](15/63)  Starting to retrieve the semantics provider
+FixPt[2][node_priority](15/63)  Retrieved semantics provider null
+=================Reducing node 349, size=15=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 349
+------------------------------------------------------------
+
+
+=================Reducing node 352, size=15=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 352
+------------------------------------------------------------
+
+
+=================Reducing node 354, size=15=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+FixPt[2][node_priority][DFS](15/63)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:15/63=23.81%
+FixPt[2][node_priority][DFS](15/63)  Testing the empty input. Global ratio:15/63=23.81%
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void main() {
+    }
+------------------------------------------------------------
+
+
+FixPt[2][node_priority][DFS](15/63)  Try deleting [0]#1: Uninteresting. Local ratio: 1/1=100.00%. Global ratio:15/63=23.81%
+FixPt[2][node_priority][DFS](15/63)  There is only one element in the input, and the empty input has been tested. Global ratio:15/63=23.81%
+FixPt[2][node_priority][DFS](15/63)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:15/63=23.81%
+===================Node reduction is done===================
+
+Failed to reduce node 354
+------------------------------------------------------------
+
+
+=================Reducing node 357, size=15=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+==============Node edit action set cache hit.===============
+
+    structure: [delete_357]
+    context: [kleene_plus:kleene_plus__blockStatements_2]can be epsilon
+------------------------------------------------------------
+
+
+FixPt[2][node_priority][DFS](15/63)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:15/63=23.81%
+FixPt[2][node_priority][DFS](15/63)  Testing the empty input. Global ratio:15/63=23.81%
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void main() {
+    }
+------------------------------------------------------------
+
+
+FixPt[2][node_priority][DFS](15/63)  Try deleting [0]#1: Uninteresting. Local ratio: 1/1=100.00%. Global ratio:15/63=23.81%
+FixPt[2][node_priority][DFS](15/63)  There is only one element in the input, and the empty input has been tested. Global ratio:15/63=23.81%
+FixPt[2][node_priority][DFS](15/63)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:15/63=23.81%
+===================Node reduction is done===================
+
+Failed to reduce node 357
+------------------------------------------------------------
+
+
+=================Reducing node 361, size=15=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+==============Node edit action set cache hit.===============
+
+    structure: [delete_361]
+    context: [regular_node]can be epsilon
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 361
+------------------------------------------------------------
+
+
+=================Reducing node 364, size=15=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 364
+------------------------------------------------------------
+
+
+=================Reducing node 387, size=15=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second.apply(         "!!world");
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =        apply                    ;
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message = second                          ;
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (14): pass==========
+
+// edit action set type: [regular node]compatible replacement
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===========TestScriptExecutionCacheEntryEviction============
+
+4 entries are removed: 9 --> 5.
+------------------------------------------------------------
+
+
+===========Node edit action set cache is cleared.===========
+
+    size before clearance = 6
+------------------------------------------------------------
+
+
+================The best program is updated.================
+
+token count change 15 -> 10
+Edit: HoistEdit:[replace_387_with_421]
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Succeeded to reduce node 387 from 15 to 10
+------------------------------------------------------------
+
+
+=================Reducing node 350, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 350
+------------------------------------------------------------
+
+
+=================Reducing node 431, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 431
+------------------------------------------------------------
+
+
+=================Reducing node 436, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 436
+------------------------------------------------------------
+
+
+=================Reducing node 435, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 435
+------------------------------------------------------------
+
+
+=================Reducing node 434, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 434
+------------------------------------------------------------
+
+
+=================Reducing node 433, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 433
+------------------------------------------------------------
+
+
+=================Reducing node 429, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 429
+------------------------------------------------------------
+
+
+=================Reducing node 426, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 426
+------------------------------------------------------------
+
+
+=================Reducing node 421, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 421
+------------------------------------------------------------
+
+
+=================Reducing node 363, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 363
+------------------------------------------------------------
+
+
+=================Reducing node 355, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 355
+------------------------------------------------------------
+
+
+=================Reducing node 353, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 353
+------------------------------------------------------------
+
+
+(10/63)  Rebuilding spar-tree: The spartree is rebuilt.
+========Fixpoint iteration 3. Reducer: node_priority========
+
+Parser Facade: class org.perses.grammar.java.Java27ParserFacade
+The spar-tree is the following.
+start_{id=438,slot_type=start_}
+|___methodDeclaration{id=441,slot_type=[compilationUnit,compactCompilationUnit,methodDeclaration]}
+    |___methodHeader{id=442,slot_type=methodHeader}
+    |   |___Token:void{id=492,slot_type=[result,VOID]}
+    |   |___methodDeclarator{id=487,slot_type=methodDeclarator}
+    |       |___Token:main{id=491,slot_type=[identifier,Identifier]}
+    |       |___Token:({id=489,slot_type=LPAREN}
+    |       |___Token:){id=490,slot_type=RPAREN}
+    |___block{id=444,slot_type=[methodBody,block]}
+        |___Token:{{id=445,slot_type=LBRACE}
+        |___(?){id=446,slot_type=optional__block_1}
+        |   |___(+){id=449,slot_type=[blockStatements,kleene_plus__blockStatements_2]}
+        |       |___expressionStatement{id=453,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
+        |           |___assignment{id=456,slot_type=[statementExpression,assignment]}
+        |           |   |___Token:message{id=485,slot_type=[leftHandSide,expressionName,identifier,Identifier]}
+        |           |   |___Token:={id=482,slot_type=[assignmentOperator,ASSIGN]}
+        |           |   |___Token:"!!world"{id=481,slot_type=[expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
+        |           |___Token:;{id=455,slot_type=SEMI}
+        |___Token:}{id=447,slot_type=RBRACE}
+------------------------------------------------------------
+
+
+FixPt[3][node_priority](10/63)  Starting to retrieve the semantics provider
+FixPt[3][node_priority](10/63)  Retrieved semantics provider null
+=================Reducing node 441, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 441
+------------------------------------------------------------
+
+
+=================Reducing node 444, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 444
+------------------------------------------------------------
+
+
+=================Reducing node 446, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+FixPt[3][node_priority][DFS](10/63)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:10/63=15.87%
+FixPt[3][node_priority][DFS](10/63)  Testing the empty input. Global ratio:10/63=15.87%
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void main() {
+    }
+------------------------------------------------------------
+
+
+FixPt[3][node_priority][DFS](10/63)  Try deleting [0]#1: Uninteresting. Local ratio: 1/1=100.00%. Global ratio:10/63=15.87%
+FixPt[3][node_priority][DFS](10/63)  There is only one element in the input, and the empty input has been tested. Global ratio:10/63=15.87%
+FixPt[3][node_priority][DFS](10/63)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:10/63=15.87%
+===================Node reduction is done===================
+
+Failed to reduce node 446
+------------------------------------------------------------
+
+
+=================Reducing node 449, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+==============Node edit action set cache hit.===============
+
+    structure: [delete_449]
+    context: [kleene_plus:kleene_plus__blockStatements_2]can be epsilon
+------------------------------------------------------------
+
+
+FixPt[3][node_priority][DFS](10/63)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:10/63=15.87%
+FixPt[3][node_priority][DFS](10/63)  Testing the empty input. Global ratio:10/63=15.87%
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void main() {
+    }
+------------------------------------------------------------
+
+
+FixPt[3][node_priority][DFS](10/63)  Try deleting [0]#1: Uninteresting. Local ratio: 1/1=100.00%. Global ratio:10/63=15.87%
+FixPt[3][node_priority][DFS](10/63)  There is only one element in the input, and the empty input has been tested. Global ratio:10/63=15.87%
+FixPt[3][node_priority][DFS](10/63)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:10/63=15.87%
+===================Node reduction is done===================
+
+Failed to reduce node 449
+------------------------------------------------------------
+
+
+=================Reducing node 453, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+==============Node edit action set cache hit.===============
+
+    structure: [delete_453]
+    context: [regular_node]can be epsilon
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 453
+------------------------------------------------------------
+
+
+=================Reducing node 442, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 442
+------------------------------------------------------------
+
+
+=================Reducing node 487, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 487
+------------------------------------------------------------
+
+
+=================Reducing node 456, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 456
+------------------------------------------------------------
+
+
+=================Reducing node 492, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 492
+------------------------------------------------------------
+
+
+=================Reducing node 491, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 491
+------------------------------------------------------------
+
+
+=================Reducing node 490, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 490
+------------------------------------------------------------
+
+
+=================Reducing node 489, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 489
+------------------------------------------------------------
+
+
+=================Reducing node 485, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 485
+------------------------------------------------------------
+
+
+=================Reducing node 482, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 482
+------------------------------------------------------------
+
+
+=================Reducing node 481, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 481
+------------------------------------------------------------
+
+
+=================Reducing node 455, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 455
+------------------------------------------------------------
+
+
+=================Reducing node 447, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 447
+------------------------------------------------------------
+
+
+=================Reducing node 445, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void main() {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 445
+------------------------------------------------------------
+
+
+(10/63)  Rebuilding spar-tree: The spartree is not dirty, and thus the rebuilding is skipped.
+=====Fixpoint iteration 4. Reducer: token_canonicalizer=====
+
+Parser Facade: class org.perses.grammar.java.Java27ParserFacade
+The spar-tree is the following.
+start_{id=438,slot_type=start_}
+|___methodDeclaration{id=441,slot_type=[compilationUnit,compactCompilationUnit,methodDeclaration]}
+    |___methodHeader{id=442,slot_type=methodHeader}
+    |   |___Token:void{id=492,slot_type=[result,VOID]}
+    |   |___methodDeclarator{id=487,slot_type=methodDeclarator}
+    |       |___Token:main{id=491,slot_type=[identifier,Identifier]}
+    |       |___Token:({id=489,slot_type=LPAREN}
+    |       |___Token:){id=490,slot_type=RPAREN}
+    |___block{id=444,slot_type=[methodBody,block]}
+        |___Token:{{id=445,slot_type=LBRACE}
+        |___(?){id=446,slot_type=optional__block_1}
+        |   |___(+){id=449,slot_type=[blockStatements,kleene_plus__blockStatements_2]}
+        |       |___expressionStatement{id=453,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
+        |           |___assignment{id=456,slot_type=[statementExpression,assignment]}
+        |           |   |___Token:message{id=485,slot_type=[leftHandSide,expressionName,identifier,Identifier]}
+        |           |   |___Token:={id=482,slot_type=[assignmentOperator,ASSIGN]}
+        |           |   |___Token:"!!world"{id=481,slot_type=[expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
+        |           |___Token:;{id=455,slot_type=SEMI}
+        |___Token:}{id=447,slot_type=RBRACE}
+------------------------------------------------------------
+
+
+==========Testing the following program (15): pass==========
+
+// edit action set type: replace 1 lexer nodes with new lexeme 'a'
+    --file: HelloJava27.java.txt--
+    void a   () {
+      message =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+===========TestScriptExecutionCacheEntryEviction============
+
+2 entries are removed: 5 --> 3.
+------------------------------------------------------------
+
+
+===========Node edit action set cache is cleared.===========
+
+    size before clearance = 3
+------------------------------------------------------------
+
+
+================The best program is updated.================
+
+token count change 10 -> 10
+Edit: AnyNodeReplace:[replace_491_with_494]
+------------------------------------------------------------
+
+
+==========Testing the following program (16): pass==========
+
+// edit action set type: replace 1 lexer nodes with new lexeme 'a'
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "!!world" ;
+    }
+------------------------------------------------------------
+
+
+============Test script execution is cancelled.=============
+
+It took less than 1 second to cancel the task.
+
+------------------------------------------------------------
+
+
+===========TestScriptExecutionCacheEntryEviction============
+
+1 entries are removed: 3 --> 2.
+------------------------------------------------------------
+
+
+===========Node edit action set cache is cleared.===========
+
+    size before clearance = 0
+------------------------------------------------------------
+
+
+================The best program is updated.================
+
+token count change 10 -> 10
+Edit: AnyNodeReplace:[replace_485_with_496]
+------------------------------------------------------------
+
+
+==========Testing the following program (17): fail==========
+
+// edit action set type: replace 1 lexer nodes with new lexeme '""'
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       ""        ;
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       ""        ;
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (18): pass==========
+
+// edit action set type: replace 1 lexer nodes with new lexeme '"!world"'
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "!world"  ;
+    }
+------------------------------------------------------------
+
+
+============Test script execution is cancelled.=============
+
+It took less than 1 second to cancel the task.
+
+------------------------------------------------------------
+
+
+============Test script execution is cancelled.=============
+
+It took less than 1 second to cancel the task.
+
+------------------------------------------------------------
+
+
+============Test script execution is cancelled.=============
+
+It took less than 1 second to cancel the task.
+
+------------------------------------------------------------
+
+
+============Test script execution is cancelled.=============
+
+It took less than 1 second to cancel the task.
+
+------------------------------------------------------------
+
+
+============Test script execution is cancelled.=============
+
+It took less than 1 second to cancel the task.
+
+------------------------------------------------------------
+
+
+===========TestScriptExecutionCacheEntryEviction============
+
+0 entries are removed: 3 --> 3.
+------------------------------------------------------------
+
+
+===========Node edit action set cache is cleared.===========
+
+    size before clearance = 0
+------------------------------------------------------------
+
+
+================The best program is updated.================
+
+token count change 10 -> 10
+Edit: AnyNodeReplace:[replace_481_with_504]
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       ""        ;
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (19): pass==========
+
+// edit action set type: replace 1 lexer nodes with new lexeme '"world"'
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "world"   ;
+    }
+------------------------------------------------------------
+
+
+============Test script execution is cancelled.=============
+
+It took less than 1 second to cancel the task.
+
+------------------------------------------------------------
+
+
+============Test script execution is cancelled.=============
+
+It took less than 1 second to cancel the task.
+
+------------------------------------------------------------
+
+
+============Test script execution is cancelled.=============
+
+It took less than 1 second to cancel the task.
+
+------------------------------------------------------------
+
+
+============Test script execution is cancelled.=============
+
+It took less than 1 second to cancel the task.
+
+------------------------------------------------------------
+
+
+============Test script execution is cancelled.=============
+
+It took less than 1 second to cancel the task.
+
+------------------------------------------------------------
+
+
+===========TestScriptExecutionCacheEntryEviction============
+
+0 entries are removed: 3 --> 3.
+------------------------------------------------------------
+
+
+===========Node edit action set cache is cleared.===========
+
+    size before clearance = 0
+------------------------------------------------------------
+
+
+================The best program is updated.================
+
+token count change 10 -> 10
+Edit: AnyNodeReplace:[replace_504_with_520]
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       ""        ;
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (20): fail==========
+
+// edit action set type: replace 1 lexer nodes with new lexeme '"orld"'
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "orld"    ;
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (21): fail==========
+
+// edit action set type: replace 1 lexer nodes with new lexeme '"wrld"'
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "wrld"    ;
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (22): fail==========
+
+// edit action set type: replace 1 lexer nodes with new lexeme '"wold"'
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "wold"    ;
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (23): fail==========
+
+// edit action set type: replace 1 lexer nodes with new lexeme '"word"'
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "word"    ;
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (24): fail==========
+
+// edit action set type: replace 1 lexer nodes with new lexeme '"worl"'
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "worl"    ;
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (25): fail==========
+
+// edit action set type: replace 1 lexer nodes with new lexeme '" orld"'
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       " orld"   ;
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (26): fail==========
+
+// edit action set type: replace 1 lexer nodes with new lexeme '"!orld"'
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "!orld"   ;
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (27): fail==========
+
+// edit action set type: replace 1 lexer nodes with new lexeme '"w rld"'
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "w rld"   ;
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (28): fail==========
+
+// edit action set type: replace 1 lexer nodes with new lexeme '"w!rld"'
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "w!rld"   ;
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (29): fail==========
+
+// edit action set type: replace 1 lexer nodes with new lexeme '"wo ld"'
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "wo ld"   ;
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (30): fail==========
+
+// edit action set type: replace 1 lexer nodes with new lexeme '"wo!ld"'
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "wo!ld"   ;
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (31): fail==========
+
+// edit action set type: replace 1 lexer nodes with new lexeme '"wor d"'
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "wor d"   ;
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (32): fail==========
+
+// edit action set type: replace 1 lexer nodes with new lexeme '"wor!d"'
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "wor!d"   ;
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (33): fail==========
+
+// edit action set type: replace 1 lexer nodes with new lexeme '"worl "'
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "worl "   ;
+    }
+------------------------------------------------------------
+
+
+==========Testing the following program (34): fail==========
+
+// edit action set type: replace 1 lexer nodes with new lexeme '"worl!"'
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "worl!"   ;
+    }
+------------------------------------------------------------
+
+
+(10/63)  Rebuilding spar-tree: The spartree is rebuilt.
+========Fixpoint iteration 5. Reducer: node_priority========
+
+Parser Facade: class org.perses.grammar.java.Java27ParserFacade
+The spar-tree is the following.
+start_{id=564,slot_type=start_}
+|___methodDeclaration{id=567,slot_type=[compilationUnit,compactCompilationUnit,methodDeclaration]}
+    |___methodHeader{id=568,slot_type=methodHeader}
+    |   |___Token:void{id=618,slot_type=[result,VOID]}
+    |   |___methodDeclarator{id=613,slot_type=methodDeclarator}
+    |       |___Token:a{id=617,slot_type=[identifier,Identifier]}
+    |       |___Token:({id=615,slot_type=LPAREN}
+    |       |___Token:){id=616,slot_type=RPAREN}
+    |___block{id=570,slot_type=[methodBody,block]}
+        |___Token:{{id=571,slot_type=LBRACE}
+        |___(?){id=572,slot_type=optional__block_1}
+        |   |___(+){id=575,slot_type=[blockStatements,kleene_plus__blockStatements_2]}
+        |       |___expressionStatement{id=579,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
+        |           |___assignment{id=582,slot_type=[statementExpression,assignment]}
+        |           |   |___Token:a{id=611,slot_type=[leftHandSide,expressionName,identifier,Identifier]}
+        |           |   |___Token:={id=608,slot_type=[assignmentOperator,ASSIGN]}
+        |           |   |___Token:"world"{id=607,slot_type=[expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
+        |           |___Token:;{id=581,slot_type=SEMI}
+        |___Token:}{id=573,slot_type=RBRACE}
+------------------------------------------------------------
+
+
+FixPt[5][node_priority](10/63)  Starting to retrieve the semantics provider
+FixPt[5][node_priority](10/63)  Retrieved semantics provider null
+=================Reducing node 567, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "world"   ;
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 567
+------------------------------------------------------------
+
+
+=================Reducing node 570, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "world"   ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 570
+------------------------------------------------------------
+
+
+=================Reducing node 572, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "world"   ;
+    }
+------------------------------------------------------------
+
+
+FixPt[5][node_priority][DFS](10/63)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:10/63=15.87%
+FixPt[5][node_priority][DFS](10/63)  Testing the empty input. Global ratio:10/63=15.87%
+==========Testing the following program (35): fail==========
+
+// edit action set type: DFS in node_priority(PersesNodeReducer)[optional:optional__block_1]dd@#nodes=1,#parts=1#total-parts=1
+    --file: HelloJava27.java.txt--
+    void a   () {
+    }
+------------------------------------------------------------
+
+
+FixPt[5][node_priority][DFS](10/63)  Try deleting [0]#1: Uninteresting. Local ratio: 1/1=100.00%. Global ratio:10/63=15.87%
+FixPt[5][node_priority][DFS](10/63)  There is only one element in the input, and the empty input has been tested. Global ratio:10/63=15.87%
+FixPt[5][node_priority][DFS](10/63)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:10/63=15.87%
+===================Node reduction is done===================
+
+Failed to reduce node 572
+------------------------------------------------------------
+
+
+=================Reducing node 575, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "world"   ;
+    }
+------------------------------------------------------------
+
+
+==============Node edit action set cache hit.===============
+
+    structure: [delete_575]
+    context: [kleene_plus:kleene_plus__blockStatements_2]can be epsilon
+------------------------------------------------------------
+
+
+FixPt[5][node_priority][DFS](10/63)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:10/63=15.87%
+FixPt[5][node_priority][DFS](10/63)  Testing the empty input. Global ratio:10/63=15.87%
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+    }
+------------------------------------------------------------
+
+
+FixPt[5][node_priority][DFS](10/63)  Try deleting [0]#1: Uninteresting. Local ratio: 1/1=100.00%. Global ratio:10/63=15.87%
+FixPt[5][node_priority][DFS](10/63)  There is only one element in the input, and the empty input has been tested. Global ratio:10/63=15.87%
+FixPt[5][node_priority][DFS](10/63)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:10/63=15.87%
+===================Node reduction is done===================
+
+Failed to reduce node 575
+------------------------------------------------------------
+
+
+=================Reducing node 579, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "world"   ;
+    }
+------------------------------------------------------------
+
+
+==============Node edit action set cache hit.===============
+
+    structure: [delete_579]
+    context: [regular_node]can be epsilon
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 579
+------------------------------------------------------------
+
+
+=================Reducing node 568, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "world"   ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 568
+------------------------------------------------------------
+
+
+=================Reducing node 613, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "world"   ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 613
+------------------------------------------------------------
+
+
+=================Reducing node 582, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "world"   ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 582
+------------------------------------------------------------
+
+
+=================Reducing node 618, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "world"   ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 618
+------------------------------------------------------------
+
+
+=================Reducing node 617, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "world"   ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 617
+------------------------------------------------------------
+
+
+=================Reducing node 616, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "world"   ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 616
+------------------------------------------------------------
+
+
+=================Reducing node 615, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "world"   ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 615
+------------------------------------------------------------
+
+
+=================Reducing node 611, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "world"   ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 611
+------------------------------------------------------------
+
+
+=================Reducing node 608, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "world"   ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 608
+------------------------------------------------------------
+
+
+=================Reducing node 607, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "world"   ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 607
+------------------------------------------------------------
+
+
+=================Reducing node 581, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "world"   ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 581
+------------------------------------------------------------
+
+
+=================Reducing node 573, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "world"   ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 573
+------------------------------------------------------------
+
+
+=================Reducing node 571, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "world"   ;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 571
+------------------------------------------------------------
+
+
+(10/63)  Rebuilding spar-tree: The spartree is not dirty, and thus the rebuilding is skipped.
+=====Fixpoint iteration 6. Reducer: token_canonicalizer=====
+
+Parser Facade: class org.perses.grammar.java.Java27ParserFacade
+The spar-tree is the following.
+start_{id=564,slot_type=start_}
+|___methodDeclaration{id=567,slot_type=[compilationUnit,compactCompilationUnit,methodDeclaration]}
+    |___methodHeader{id=568,slot_type=methodHeader}
+    |   |___Token:void{id=618,slot_type=[result,VOID]}
+    |   |___methodDeclarator{id=613,slot_type=methodDeclarator}
+    |       |___Token:a{id=617,slot_type=[identifier,Identifier]}
+    |       |___Token:({id=615,slot_type=LPAREN}
+    |       |___Token:){id=616,slot_type=RPAREN}
+    |___block{id=570,slot_type=[methodBody,block]}
+        |___Token:{{id=571,slot_type=LBRACE}
+        |___(?){id=572,slot_type=optional__block_1}
+        |   |___(+){id=575,slot_type=[blockStatements,kleene_plus__blockStatements_2]}
+        |       |___expressionStatement{id=579,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
+        |           |___assignment{id=582,slot_type=[statementExpression,assignment]}
+        |           |   |___Token:a{id=611,slot_type=[leftHandSide,expressionName,identifier,Identifier]}
+        |           |   |___Token:={id=608,slot_type=[assignmentOperator,ASSIGN]}
+        |           |   |___Token:"world"{id=607,slot_type=[expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
+        |           |___Token:;{id=581,slot_type=SEMI}
+        |___Token:}{id=573,slot_type=RBRACE}
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       ""        ;
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       ""        ;
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "orld"    ;
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "wrld"    ;
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "wold"    ;
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "word"    ;
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "worl"    ;
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       " orld"   ;
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "!orld"   ;
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "w rld"   ;
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "w!rld"   ;
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "wo ld"   ;
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "wo!ld"   ;
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "wor d"   ;
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "wor!d"   ;
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "worl "   ;
+    }
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: HelloJava27.java.txt--
+    void a   () {
+      a       =                       "worl!"   ;
+    }
+------------------------------------------------------------
+
+
+(10/63)  Rebuilding spar-tree: The spartree is not dirty, and thus the rebuilding is skipped.
+====Fixpoint iteration 7. Reducer: FineGritLatraReducer=====
+
+Parser Facade: class org.perses.grammar.java.Java27ParserFacade
+The spar-tree is the following.
+start_{id=564,slot_type=start_}
+|___methodDeclaration{id=567,slot_type=[compilationUnit,compactCompilationUnit,methodDeclaration]}
+    |___methodHeader{id=568,slot_type=methodHeader}
+    |   |___Token:void{id=618,slot_type=[result,VOID]}
+    |   |___methodDeclarator{id=613,slot_type=methodDeclarator}
+    |       |___Token:a{id=617,slot_type=[identifier,Identifier]}
+    |       |___Token:({id=615,slot_type=LPAREN}
+    |       |___Token:){id=616,slot_type=RPAREN}
+    |___block{id=570,slot_type=[methodBody,block]}
+        |___Token:{{id=571,slot_type=LBRACE}
+        |___(?){id=572,slot_type=optional__block_1}
+        |   |___(+){id=575,slot_type=[blockStatements,kleene_plus__blockStatements_2]}
+        |       |___expressionStatement{id=579,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
+        |           |___assignment{id=582,slot_type=[statementExpression,assignment]}
+        |           |   |___Token:a{id=611,slot_type=[leftHandSide,expressionName,identifier,Identifier]}
+        |           |   |___Token:={id=608,slot_type=[assignmentOperator,ASSIGN]}
+        |           |   |___Token:"world"{id=607,slot_type=[expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
+        |           |___Token:;{id=581,slot_type=SEMI}
+        |___Token:}{id=573,slot_type=RBRACE}
+------------------------------------------------------------
+
+
+FixPt[7][FineGritLatraReducer](10/63)  Latra does not support LanguageJava{name=java, extensions=[java], defaultCodeFormatControl=COMPACT_ORIG_FORMAT} langauge yet.
+----------------------- Reduction History and Statistics -----------------------
+----------------------------------- History ------------------------------------
+ID              Reducer Worked #NonDeletions #Tokens #NonBlankChars Queries Duration(sec)
+ 0        node_priority      4             0     -48           -151      14   time-hidden
+ 1        node_priority      1             0      -5            -14       1   time-hidden
+ 2        node_priority      0             0       0              0       0   time-hidden
+ 3  token_canonicalizer      4             4       0            -11      20   time-hidden
+ 4        node_priority      0             0       0              0       1   time-hidden
+ 5  token_canonicalizer      0             0       0              0       0   time-hidden
+ 6 FineGritLatraReducer      0             0       0              0       0   time-hidden
+
+----------------------------------- Summary ------------------------------------
+             Reducer Times Worked #NonDeletions #Tokens #NonBlankChars Queries Duration(sec)
+       node_priority     4      5             0     -53           -165      16   time-hidden
+FineGritLatraReducer     1      0             0       0              0       0   time-hidden
+ token_canonicalizer     2      4             4       0            -11      20   time-hidden
+
+------------------------------- Transformations --------------------------------
+                 Transformation Worked #NonDeletions #Tokens #NonBlankChars
+         node_priority.Deletion      2             0     -37           -107
+      node_priority.Replacement      3             0     -16            -58
+token_canonicalizer.Replacement      4             4       0            -11
+------------------------------------- End --------------------------------------
+#test success = 9
+#test failure = 27
+#test result cache hits = 34
+#test execution cancelled = 11
+#node edit action set cache hits = 8
+#external test execution cache hits = 0

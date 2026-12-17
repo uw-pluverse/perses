@@ -1,0 +1,9 @@
+import java.util.function.BiFunction;
+
+void main() {
+  var message = "hello";
+  IO.println(message);
+  BiFunction<String, String, String> second = (_, b) -> b;
+  message = second.apply(message, "!!world");
+  IO.println(message);
+}

@@ -38,6 +38,7 @@ import org.perses.grammar.go.PnfGoParserFacade
 import org.perses.grammar.jackson.JacksonParserFacade
 import org.perses.grammar.jackson.LanguageJackson
 import org.perses.grammar.java.Java20ParserFacade
+import org.perses.grammar.java.Java27ParserFacade
 import org.perses.grammar.java.Java8ParserFacade
 import org.perses.grammar.java.LanguageJava
 import org.perses.grammar.javascript.JavaScriptParserFacade
@@ -124,7 +125,11 @@ class SingleParserFacadeFactory private constructor(
           .add(
             LanguageJava,
             defaultFacadeClass = Java8ParserFacade::class,
-            otherParserFacades = ImmutableList.of(Java20ParserFacade::class),
+            otherParserFacades =
+              ImmutableList.of(
+                Java20ParserFacade::class,
+                Java27ParserFacade::class,
+              ),
           ).add(
             LanguageC,
             PnfCParserFacade::class,

@@ -288,81 +288,81 @@ go grammar
     Files:   go/GoLexer.g4, go/GoParser.g4
     Texts:   [37]
 
-java grammar (Java20Lexer.g4, Java20Parser.g4)
+java grammar (Java20Lexer.g4, Java20Parser.g4, Java27Lexer.g4, Java27Parser.g4)
     License: MIT
-    Files:   java/Java20Lexer.g4, java/Java20Parser.g4
-    Texts:   [38]
+    Files:   java/Java20Lexer.g4, java/Java20Parser.g4, java/Java27Lexer.g4, java/Java27Parser.g4
+    Texts:   [38] [39]
 
 java grammar (Java8Lexer.g4, Java8Parser.g4)
     License: BSD-3-Clause
     Files:   java/Java8Lexer.g4, java/Java8Parser.g4
-    Texts:   [39] [40]
+    Texts:   [40] [41]
 
 javascript grammar
     License: MIT
     Files:   javascript/JavaScriptLexer.g4, javascript/JavaScriptParser.g4
-    Texts:   [41]
+    Texts:   [42]
 
 php grammar
     License: MIT
     Files:   php/PhpLexer.g4, php/PhpParser.g4
-    Texts:   [42] [43]
+    Texts:   [43] [44]
 
 python3 grammar
     License: MIT
     Files:   python3/Python3Lexer.g4, python3/Python3Parser.g4
-    Texts:   [44]
+    Texts:   [45]
 
 ruby grammar
     License: MIT
     Files:   ruby/RubyLexer.g4, ruby/RubyParser.g4
-    Texts:   [45] [46]
+    Texts:   [46] [47]
 
 rust grammar
     License: MIT
     Files:   rust/Rust.g4
-    Texts:   [47]
+    Texts:   [48]
 
 scala grammar
     License: BSD-3-Clause
     Files:   scala/Scala.g4
-    Texts:   [48]
+    Texts:   [49]
 
 smtlibv2 grammar
     License: MIT
     Files:   smtlibv2/SMTLIBv2.g4
-    Texts:   [49]
+    Texts:   [50]
 
 solidity grammar
     License: GPL-3.0
     Files:   solidity/preprocessed/Solidity.g4, solidity/preprocessed/SolidityLexer.g4
-    Texts:   [50]
+    Texts:   [51]
 
 sql/mysql grammar
     License: MIT
     Files:   sql/mysql/preprocessed/MySqlLexer.g4, sql/mysql/preprocessed/MySqlParser.g4
     Note:    MySqlParser.g4 has no header of its own; the header of MySqlLexer.g4 covers it.
-    Texts:   [51]
+    Texts:   [52]
 
 sql/sqlite grammar
     License: MIT
     Files:   sql/sqlite/SQLiteLexer.g4, sql/sqlite/SQLiteParser.g4
-    Texts:   [52] [53]
+    Texts:   [53] [54]
 
 sysverilog grammar
     License: Apache-2.0
     Files:   sysverilog/SV3_1aLexer.g4, sysverilog/SV3_1aParser.g4
-    Texts:   [54] [1]
+    Texts:   [55] [1]
 
 wasm grammar
     License: BSD-3-Clause
     Files:   wasm/WatLexer.g4, wasm/WatParser.g4
-    Texts:   [55]
+    Texts:   [56]
 
 xml grammar
     License: BSD-3-Clause
     Files:   xml/XMLLexer.g4, xml/XMLParser.g4
-    Texts:   [56]
+    Texts:   [57]
 
 
 PORTED CODE
@@ -371,7 +371,7 @@ PORTED CODE
 C-Reduce (clang_delta)
     License: NCSA
     Note:    The C/C++ transformations in astra/cxx that are translations of clang_delta passes, from https://github.com/csmith-project/creduce.
-    Texts:   [57]
+    Texts:   [58]
 
 
 LICENSE AND NOTICE TEXTS
@@ -4010,7 +4010,7 @@ support library is itself covered by the above license.
 
 ===============================================================================
 [38] Header of java/Java20Lexer.g4
-    Applies to: java grammar (Java20Lexer.g4, Java20Parser.g4)
+    Applies to: java grammar (Java20Lexer.g4, Java20Parser.g4, Java27Lexer.g4, Java27Parser.g4)
 ===============================================================================
 
 /*
@@ -4037,7 +4037,35 @@ support library is itself covered by the above license.
  */
 
 ===============================================================================
-[39] Header of java/Java8Lexer.g4
+[39] Header of java/Java27Lexer.g4
+    Applies to: java grammar (Java20Lexer.g4, Java20Parser.g4, Java27Lexer.g4, Java27Parser.g4)
+===============================================================================
+
+/*
+ * MIT License
+ * Copyright (c) 2026 Ken Domino and contributors
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+===============================================================================
+[40] Header of java/Java8Lexer.g4
     Applies to: java grammar (Java8Lexer.g4, Java8Parser.g4)
 ===============================================================================
 
@@ -4073,7 +4101,7 @@ support library is itself covered by the above license.
  */
 
 ===============================================================================
-[40] Header of java/Java8Parser.g4
+[41] Header of java/Java8Parser.g4
     Applies to: java grammar (Java8Lexer.g4, Java8Parser.g4)
 ===============================================================================
 
@@ -4108,7 +4136,7 @@ support library is itself covered by the above license.
  */
 
 ===============================================================================
-[41] Header of javascript/JavaScriptLexer.g4
+[42] Header of javascript/JavaScriptLexer.g4
     Applies to: javascript grammar
 ===============================================================================
 
@@ -4144,7 +4172,7 @@ support library is itself covered by the above license.
  */
 
 ===============================================================================
-[42] Header of php/PhpLexer.g4
+[43] Header of php/PhpLexer.g4
     Applies to: php grammar
 ===============================================================================
 
@@ -4175,7 +4203,7 @@ THE SOFTWARE.
 */
 
 ===============================================================================
-[43] Header of php/PhpParser.g4
+[44] Header of php/PhpParser.g4
     Applies to: php grammar
 ===============================================================================
 
@@ -4205,7 +4233,7 @@ THE SOFTWARE.
 */
 
 ===============================================================================
-[44] Header of python3/Python3Lexer.g4
+[45] Header of python3/Python3Lexer.g4
     Applies to: python3 grammar
 ===============================================================================
 
@@ -4241,7 +4269,7 @@ THE SOFTWARE.
  */
 
 ===============================================================================
-[45] Header of ruby/RubyLexer.g4
+[46] Header of ruby/RubyLexer.g4
     Applies to: ruby grammar
 ===============================================================================
 
@@ -4274,7 +4302,7 @@ SOFTWARE.
 */
 
 ===============================================================================
-[46] Header of ruby/RubyParser.g4
+[47] Header of ruby/RubyParser.g4
     Applies to: ruby grammar
 ===============================================================================
 
@@ -4307,7 +4335,7 @@ History: 2019/01/06 Initial version
 */
 
 ===============================================================================
-[47] rust/LICENSE-MIT
+[48] rust/LICENSE-MIT
     Applies to: rust grammar
 ===============================================================================
 
@@ -4336,7 +4364,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ===============================================================================
-[48] Header of scala/Scala.g4
+[49] Header of scala/Scala.g4
     Applies to: scala grammar
 ===============================================================================
 
@@ -4370,7 +4398,7 @@ DEALINGS IN THE SOFTWARE.
 */
 
 ===============================================================================
-[49] Header of smtlibv2/SMTLIBv2.g4
+[50] Header of smtlibv2/SMTLIBv2.g4
     Applies to: smtlibv2 grammar
 ===============================================================================
 
@@ -4404,7 +4432,7 @@ DEALINGS IN THE SOFTWARE.
  **/
 
 ===============================================================================
-[50] solidity/LICENSE.txt
+[51] solidity/LICENSE.txt
     Applies to: solidity grammar
 ===============================================================================
 
@@ -5084,7 +5112,7 @@ Public License instead of this License.  But first, please read
 <http://www.gnu.org/philosophy/why-not-lgpl.html>.
 
 ===============================================================================
-[51] Header of sql/mysql/preprocessed/MySqlLexer.g4
+[52] Header of sql/mysql/preprocessed/MySqlLexer.g4
     Applies to: sql/mysql grammar
 ===============================================================================
 
@@ -5114,7 +5142,7 @@ THE SOFTWARE.
 */
 
 ===============================================================================
-[52] Header of sql/sqlite/SQLiteLexer.g4
+[53] Header of sql/sqlite/SQLiteLexer.g4
     Applies to: sql/sqlite grammar
 ===============================================================================
 
@@ -5143,7 +5171,7 @@ THE SOFTWARE.
  */
 
 ===============================================================================
-[53] Header of sql/sqlite/SQLiteParser.g4
+[54] Header of sql/sqlite/SQLiteParser.g4
     Applies to: sql/sqlite grammar
 ===============================================================================
 
@@ -5175,7 +5203,7 @@ THE SOFTWARE.
  */
 
 ===============================================================================
-[54] Header of sysverilog/SV3_1aLexer.g4
+[55] Header of sysverilog/SV3_1aLexer.g4
     Applies to: sysverilog grammar
 ===============================================================================
 
@@ -5196,7 +5224,7 @@ THE SOFTWARE.
 */
 
 ===============================================================================
-[55] Header of wasm/WatLexer.g4
+[56] Header of wasm/WatLexer.g4
     Applies to: wasm grammar
 ===============================================================================
 
@@ -5231,7 +5259,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
 ===============================================================================
-[56] Header of xml/XMLLexer.g4
+[57] Header of xml/XMLLexer.g4
     Applies to: xml grammar
 ===============================================================================
 
@@ -5264,7 +5292,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
 ===============================================================================
-[57] astra/cxx/LICENSE-CREDUCE
+[58] astra/cxx/LICENSE-CREDUCE
     Applies to: C-Reduce (clang_delta)
 ===============================================================================
 

@@ -25,9 +25,10 @@ All currently supported parser facade classes:
  7: LanguageJackson{name=jackson-yaml, extensions=[jackson, yaml, yml], defaultCodeFormatControl=YAML_FORMAT} (1 parser facade):
     Default: org.perses.grammar.jackson.JacksonParserFacade
 
- 8: LanguageJava{name=java, extensions=[java], defaultCodeFormatControl=COMPACT_ORIG_FORMAT} (2 parser facades):
+ 8: LanguageJava{name=java, extensions=[java], defaultCodeFormatControl=COMPACT_ORIG_FORMAT} (3 parser facades):
     Default: org.perses.grammar.java.Java8ParserFacade
     Others : org.perses.grammar.java.Java20ParserFacade
+             org.perses.grammar.java.Java27ParserFacade
 
  9: LanguageJavaScript{name=javascript, extensions=[javascript, js], defaultCodeFormatControl=COMPACT_ORIG_FORMAT} (1 parser facade):
     Default: org.perses.grammar.javascript.JavaScriptParserFacade

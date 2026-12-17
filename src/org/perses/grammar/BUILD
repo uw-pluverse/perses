@@ -95,6 +95,7 @@ kt_jvm_library(
         "//src/org/perses/grammar/go:parser_facade",
         "//src/org/perses/grammar/jackson:parser_facade",
         "//src/org/perses/grammar/java:parser_facade_java20",
+        "//src/org/perses/grammar/java:parser_facade_java27",
         "//src/org/perses/grammar/java:parser_facade_java8",
         "//src/org/perses/grammar/javascript:parser_facade",
         "//src/org/perses/grammar/line:parser_facade",

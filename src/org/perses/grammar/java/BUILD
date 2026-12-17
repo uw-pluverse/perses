@@ -58,7 +58,23 @@ pnf_parser_facade_library(
     output_jar_file_name = "parser_facade_java20.jar",
     parser_facade_class_simple_name = "Java20ParserFacade",
     parser_file_name = "Java20Parser.g4",
-    start_rule_name = "compilationUnit",
+    start_rule_name = "start_",
+    token_names_of_identifiers = ["Identifier"],
+    deps = [
+        ":language_kind",
+    ],
+)
+
+pnf_parser_facade_library(
+    name = "parser_facade_java27",
+    include_auto_detected_identifier_token_types = False,
+    java_package_name = "org.perses.grammar.java",
+    language_kind_full_name = "org.perses.grammar.java.LanguageJava",
+    lexer_file_name = "Java27Lexer.g4",
+    output_jar_file_name = "parser_facade_java27.jar",
+    parser_facade_class_simple_name = "Java27ParserFacade",
+    parser_file_name = "Java27Parser.g4",
+    start_rule_name = "start_",
     token_names_of_identifiers = ["Identifier"],
     deps = [
         ":language_kind",

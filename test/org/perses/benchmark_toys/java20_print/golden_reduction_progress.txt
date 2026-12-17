@@ -181,98 +181,98 @@ Cache setting: query-caching=true, edit-caching=true, query-cache-type=CONTENT_S
 
 Parser Facade: class org.perses.grammar.java.Java20ParserFacade
 The spar-tree is the following.
-(|:compilationUnit){id=1,slot_type=compilationUnit}
-|___(*){id=3,slot_type=[ordinaryCompilationUnit,kleene_star__ordinaryCompilationUnit_3]}
-    |___normalClassDeclaration{id=6,slot_type=[topLevelClassOrInterfaceDeclaration,classDeclaration,normalClassDeclaration]}
-        |___(*){id=7,slot_type=kleene_star__normalClassDeclaration_1}
-        |   |___Token:public{id=226,slot_type=[classModifier,PUBLIC]}
-        |   |___Token:sealed{id=225,slot_type=[classModifier,SEALED]}
-        |___Token:class{id=8,slot_type=CLASS}
-        |___Token:HelloJava20{id=222,slot_type=[typeIdentifier,Identifier]}
-        |___classBody{id=10,slot_type=classBody}
-            |___Token:{{id=11,slot_type=LBRACE}
-            |___(*){id=12,slot_type=kleene_star__classBody_1}
-            |   |___methodDeclaration{id=15,slot_type=[classBodyDeclaration,methodDeclaration]}
-            |       |___(*){id=16,slot_type=kleene_star__methodDeclaration_1}
-            |       |   |___Token:public{id=221,slot_type=[methodModifier,PUBLIC]}
-            |       |   |___Token:static{id=220,slot_type=[methodModifier,STATIC]}
-            |       |___methodHeader{id=17,slot_type=methodHeader}
-            |       |   |___Token:void{id=217,slot_type=[result,VOID]}
-            |       |   |___methodDeclarator{id=194,slot_type=methodDeclarator}
-            |       |       |___Token:main{id=216,slot_type=[identifier,Identifier]}
-            |       |       |___Token:({id=196,slot_type=LPAREN}
-            |       |       |___(?){id=197,slot_type=optional__methodDeclarator_3}
-            |       |       |   |___aux_rule__formalParameter_2{id=201,slot_type=[formalParameterList,formalParameter,aux_rule__formalParameter_2]}
-            |       |       |       |___unannArrayType{id=206,slot_type=[unannType,unannArrayType]}
-            |       |       |       |   |___Token:String{id=215,slot_type=[alt_block__unannArrayType_1,unannClassOrInterfaceType,typeIdentifier,Identifier]}
-            |       |       |       |   |___(+){id=209,slot_type=[dims,kleene_plus__dims_5]}
-            |       |       |       |       |___aux_rule__dims_3{id=210,slot_type=aux_rule__dims_3}
-            |       |       |       |           |___Token:[{id=211,slot_type=LBRACK}
-            |       |       |       |           |___Token:]{id=212,slot_type=RBRACK}
-            |       |       |       |___Token:args{id=205,slot_type=[variableDeclaratorId,identifier,Identifier]}
-            |       |       |___Token:){id=198,slot_type=RPAREN}
-            |       |___block{id=19,slot_type=[methodBody,block]}
-            |           |___Token:{{id=20,slot_type=LBRACE}
-            |           |___(?){id=21,slot_type=optional__block_1}
-            |           |   |___(+){id=24,slot_type=[blockStatements,kleene_plus__blockStatements_2]}
-            |           |       |___localVariableDeclarationStatement{id=156,slot_type=[blockStatement,localVariableDeclarationStatement]}
-            |           |       |   |___localVariableDeclaration{id=157,slot_type=localVariableDeclaration}
-            |           |       |   |   |___Token:var{id=192,slot_type=[localVariableType,VAR]}
-            |           |       |   |   |___variableDeclarator{id=161,slot_type=[variableDeclaratorList,variableDeclarator]}
-            |           |       |   |       |___Token:message{id=191,slot_type=[variableDeclaratorId,identifier,Identifier]}
-            |           |       |   |       |___(?){id=163,slot_type=optional__variableDeclarator_2}
-            |           |       |   |           |___aux_rule__variableDeclarator_1{id=164,slot_type=aux_rule__variableDeclarator_1}
-            |           |       |   |               |___Token:={id=165,slot_type=ASSIGN}
-            |           |       |   |               |___Token:"hello"{id=189,slot_type=[variableInitializer,expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
-            |           |       |   |___Token:;{id=158,slot_type=SEMI}
-            |           |       |___expressionStatement{id=112,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
-            |           |       |   |___methodInvocation{id=115,slot_type=[statementExpression,methodInvocation]}
-            |           |       |   |   |___aux_rule__methodInvocation_18{id=118,slot_type=[alt_block__methodInvocation_12,aux_rule__methodInvocation_18]}
-            |           |       |   |   |   |___packageName{id=148,slot_type=[typeName,packageName]}
-            |           |       |   |   |   |   |___(*){id=149,slot_type=kleene_star__packageName_3}
-            |           |       |   |   |   |   |   |___aux_rule__packageName_4{id=152,slot_type=aux_rule__packageName_4}
-            |           |       |   |   |   |   |       |___Token:System{id=155,slot_type=[identifier,Identifier]}
-            |           |       |   |   |   |   |       |___Token:.{id=154,slot_type=DOT}
-            |           |       |   |   |   |   |___Token:out{id=151,slot_type=[identifier,Identifier]}
-            |           |       |   |   |   |___Token:.{id=120,slot_type=DOT}
-            |           |       |   |   |   |___alt_block__methodInvocation_13{id=121,slot_type=alt_block__methodInvocation_13}
-            |           |       |   |   |       |___Token:println{id=147,slot_type=[identifier,Identifier]}
-            |           |       |   |   |       |___Token:({id=123,slot_type=LPAREN}
-            |           |       |   |   |       |___(?){id=124,slot_type=optional__explicitConstructorInvocation_2}
-            |           |       |   |   |           |___Token:message{id=146,slot_type=[argumentList,expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,expressionName,identifier,Identifier]}
-            |           |       |   |   |___Token:){id=117,slot_type=RPAREN}
-            |           |       |   |___Token:;{id=114,slot_type=SEMI}
-            |           |       |___expressionStatement{id=77,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
-            |           |       |   |___assignment{id=80,slot_type=[statementExpression,assignment]}
-            |           |       |   |   |___Token:message{id=109,slot_type=[leftHandSide,expressionName,identifier,Identifier]}
-            |           |       |   |   |___Token:={id=106,slot_type=[assignmentOperator,ASSIGN]}
-            |           |       |   |   |___Token:"!!world"{id=105,slot_type=[expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
-            |           |       |   |___Token:;{id=79,slot_type=SEMI}
-            |           |       |___expressionStatement{id=31,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
-            |           |           |___methodInvocation{id=34,slot_type=[statementExpression,methodInvocation]}
-            |           |           |   |___aux_rule__methodInvocation_18{id=37,slot_type=[alt_block__methodInvocation_12,aux_rule__methodInvocation_18]}
-            |           |           |   |   |___packageName{id=67,slot_type=[typeName,packageName]}
-            |           |           |   |   |   |___(*){id=68,slot_type=kleene_star__packageName_3}
-            |           |           |   |   |   |   |___aux_rule__packageName_4{id=71,slot_type=aux_rule__packageName_4}
-            |           |           |   |   |   |       |___Token:System{id=74,slot_type=[identifier,Identifier]}
-            |           |           |   |   |   |       |___Token:.{id=73,slot_type=DOT}
-            |           |           |   |   |   |___Token:out{id=70,slot_type=[identifier,Identifier]}
-            |           |           |   |   |___Token:.{id=39,slot_type=DOT}
-            |           |           |   |   |___alt_block__methodInvocation_13{id=40,slot_type=alt_block__methodInvocation_13}
-            |           |           |   |       |___Token:println{id=66,slot_type=[identifier,Identifier]}
-            |           |           |   |       |___Token:({id=42,slot_type=LPAREN}
-            |           |           |   |       |___(?){id=43,slot_type=optional__explicitConstructorInvocation_2}
-            |           |           |   |           |___Token:message{id=65,slot_type=[argumentList,expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,expressionName,identifier,Identifier]}
-            |           |           |   |___Token:){id=36,slot_type=RPAREN}
-            |           |           |___Token:;{id=33,slot_type=SEMI}
-            |           |___Token:}{id=22,slot_type=RBRACE}
-            |___Token:}{id=13,slot_type=RBRACE}
+start_{id=1,slot_type=start_}
+|___(*){id=4,slot_type=[compilationUnit,ordinaryCompilationUnit,kleene_star__ordinaryCompilationUnit_3]}
+    |___normalClassDeclaration{id=7,slot_type=[topLevelClassOrInterfaceDeclaration,classDeclaration,normalClassDeclaration]}
+        |___(*){id=8,slot_type=kleene_star__normalClassDeclaration_1}
+        |   |___Token:public{id=227,slot_type=[classModifier,PUBLIC]}
+        |   |___Token:sealed{id=226,slot_type=[classModifier,SEALED]}
+        |___Token:class{id=9,slot_type=CLASS}
+        |___Token:HelloJava20{id=223,slot_type=[typeIdentifier,Identifier]}
+        |___classBody{id=11,slot_type=classBody}
+            |___Token:{{id=12,slot_type=LBRACE}
+            |___(*){id=13,slot_type=kleene_star__classBody_1}
+            |   |___methodDeclaration{id=16,slot_type=[classBodyDeclaration,methodDeclaration]}
+            |       |___(*){id=17,slot_type=kleene_star__methodDeclaration_1}
+            |       |   |___Token:public{id=222,slot_type=[methodModifier,PUBLIC]}
+            |       |   |___Token:static{id=221,slot_type=[methodModifier,STATIC]}
+            |       |___methodHeader{id=18,slot_type=methodHeader}
+            |       |   |___Token:void{id=218,slot_type=[result,VOID]}
+            |       |   |___methodDeclarator{id=195,slot_type=methodDeclarator}
+            |       |       |___Token:main{id=217,slot_type=[identifier,Identifier]}
+            |       |       |___Token:({id=197,slot_type=LPAREN}
+            |       |       |___(?){id=198,slot_type=optional__methodDeclarator_3}
+            |       |       |   |___aux_rule__formalParameter_2{id=202,slot_type=[formalParameterList,formalParameter,aux_rule__formalParameter_2]}
+            |       |       |       |___unannArrayType{id=207,slot_type=[unannType,unannArrayType]}
+            |       |       |       |   |___Token:String{id=216,slot_type=[alt_block__unannArrayType_1,unannClassOrInterfaceType,typeIdentifier,Identifier]}
+            |       |       |       |   |___(+){id=210,slot_type=[dims,kleene_plus__dims_5]}
+            |       |       |       |       |___aux_rule__dims_3{id=211,slot_type=aux_rule__dims_3}
+            |       |       |       |           |___Token:[{id=212,slot_type=LBRACK}
+            |       |       |       |           |___Token:]{id=213,slot_type=RBRACK}
+            |       |       |       |___Token:args{id=206,slot_type=[variableDeclaratorId,identifier,Identifier]}
+            |       |       |___Token:){id=199,slot_type=RPAREN}
+            |       |___block{id=20,slot_type=[methodBody,block]}
+            |           |___Token:{{id=21,slot_type=LBRACE}
+            |           |___(?){id=22,slot_type=optional__block_1}
+            |           |   |___(+){id=25,slot_type=[blockStatements,kleene_plus__blockStatements_2]}
+            |           |       |___localVariableDeclarationStatement{id=157,slot_type=[blockStatement,localVariableDeclarationStatement]}
+            |           |       |   |___localVariableDeclaration{id=158,slot_type=localVariableDeclaration}
+            |           |       |   |   |___Token:var{id=193,slot_type=[localVariableType,VAR]}
+            |           |       |   |   |___variableDeclarator{id=162,slot_type=[variableDeclaratorList,variableDeclarator]}
+            |           |       |   |       |___Token:message{id=192,slot_type=[variableDeclaratorId,identifier,Identifier]}
+            |           |       |   |       |___(?){id=164,slot_type=optional__variableDeclarator_2}
+            |           |       |   |           |___aux_rule__variableDeclarator_1{id=165,slot_type=aux_rule__variableDeclarator_1}
+            |           |       |   |               |___Token:={id=166,slot_type=ASSIGN}
+            |           |       |   |               |___Token:"hello"{id=190,slot_type=[variableInitializer,expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
+            |           |       |   |___Token:;{id=159,slot_type=SEMI}
+            |           |       |___expressionStatement{id=113,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
+            |           |       |   |___methodInvocation{id=116,slot_type=[statementExpression,methodInvocation]}
+            |           |       |   |   |___aux_rule__methodInvocation_18{id=119,slot_type=[alt_block__methodInvocation_12,aux_rule__methodInvocation_18]}
+            |           |       |   |   |   |___packageName{id=149,slot_type=[typeName,packageName]}
+            |           |       |   |   |   |   |___(*){id=150,slot_type=kleene_star__packageName_3}
+            |           |       |   |   |   |   |   |___aux_rule__packageName_4{id=153,slot_type=aux_rule__packageName_4}
+            |           |       |   |   |   |   |       |___Token:System{id=156,slot_type=[identifier,Identifier]}
+            |           |       |   |   |   |   |       |___Token:.{id=155,slot_type=DOT}
+            |           |       |   |   |   |   |___Token:out{id=152,slot_type=[identifier,Identifier]}
+            |           |       |   |   |   |___Token:.{id=121,slot_type=DOT}
+            |           |       |   |   |   |___alt_block__methodInvocation_13{id=122,slot_type=alt_block__methodInvocation_13}
+            |           |       |   |   |       |___Token:println{id=148,slot_type=[identifier,Identifier]}
+            |           |       |   |   |       |___Token:({id=124,slot_type=LPAREN}
+            |           |       |   |   |       |___(?){id=125,slot_type=optional__explicitConstructorInvocation_2}
+            |           |       |   |   |           |___Token:message{id=147,slot_type=[argumentList,expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,expressionName,identifier,Identifier]}
+            |           |       |   |   |___Token:){id=118,slot_type=RPAREN}
+            |           |       |   |___Token:;{id=115,slot_type=SEMI}
+            |           |       |___expressionStatement{id=78,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
+            |           |       |   |___assignment{id=81,slot_type=[statementExpression,assignment]}
+            |           |       |   |   |___Token:message{id=110,slot_type=[leftHandSide,expressionName,identifier,Identifier]}
+            |           |       |   |   |___Token:={id=107,slot_type=[assignmentOperator,ASSIGN]}
+            |           |       |   |   |___Token:"!!world"{id=106,slot_type=[expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
+            |           |       |   |___Token:;{id=80,slot_type=SEMI}
+            |           |       |___expressionStatement{id=32,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
+            |           |           |___methodInvocation{id=35,slot_type=[statementExpression,methodInvocation]}
+            |           |           |   |___aux_rule__methodInvocation_18{id=38,slot_type=[alt_block__methodInvocation_12,aux_rule__methodInvocation_18]}
+            |           |           |   |   |___packageName{id=68,slot_type=[typeName,packageName]}
+            |           |           |   |   |   |___(*){id=69,slot_type=kleene_star__packageName_3}
+            |           |           |   |   |   |   |___aux_rule__packageName_4{id=72,slot_type=aux_rule__packageName_4}
+            |           |           |   |   |   |       |___Token:System{id=75,slot_type=[identifier,Identifier]}
+            |           |           |   |   |   |       |___Token:.{id=74,slot_type=DOT}
+            |           |           |   |   |   |___Token:out{id=71,slot_type=[identifier,Identifier]}
+            |           |           |   |   |___Token:.{id=40,slot_type=DOT}
+            |           |           |   |   |___alt_block__methodInvocation_13{id=41,slot_type=alt_block__methodInvocation_13}
+            |           |           |   |       |___Token:println{id=67,slot_type=[identifier,Identifier]}
+            |           |           |   |       |___Token:({id=43,slot_type=LPAREN}
+            |           |           |   |       |___(?){id=44,slot_type=optional__explicitConstructorInvocation_2}
+            |           |           |   |           |___Token:message{id=66,slot_type=[argumentList,expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,expressionName,identifier,Identifier]}
+            |           |           |   |___Token:){id=37,slot_type=RPAREN}
+            |           |           |___Token:;{id=34,slot_type=SEMI}
+            |           |___Token:}{id=23,slot_type=RBRACE}
+            |___Token:}{id=14,slot_type=RBRACE}
 ------------------------------------------------------------
 
 
 FixPt[1][node_priority](45/45)  Starting to retrieve the semantics provider
 FixPt[1][node_priority](45/45)  Retrieved semantics provider null
-==================Reducing node 3, size=45==================
+==================Reducing node 4, size=45==================
 
 The current best program is the following
 
@@ -302,11 +302,11 @@ FixPt[1][node_priority][DFS](45/45)  There is only one element in the input, and
 FixPt[1][node_priority][DFS](45/45)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:45/45=100.00%
 ===================Node reduction is done===================
 
-Failed to reduce node 3
+Failed to reduce node 4
 ------------------------------------------------------------
 
 
-==================Reducing node 6, size=45==================
+==================Reducing node 7, size=45==================
 
 The current best program is the following
 
@@ -324,18 +324,18 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_6]
+    structure: [delete_7]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
 
 ===================Node reduction is done===================
 
-Failed to reduce node 6
+Failed to reduce node 7
 ------------------------------------------------------------
 
 
-=================Reducing node 10, size=45==================
+=================Reducing node 11, size=45==================
 
 The current best program is the following
 
@@ -353,11 +353,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 10
+Failed to reduce node 11
 ------------------------------------------------------------
 
 
-=================Reducing node 12, size=45==================
+=================Reducing node 13, size=45==================
 
 The current best program is the following
 
@@ -389,11 +389,11 @@ FixPt[1][node_priority][DFS](45/45)  There is only one element in the input, and
 FixPt[1][node_priority][DFS](45/45)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:45/45=100.00%
 ===================Node reduction is done===================
 
-Failed to reduce node 12
+Failed to reduce node 13
 ------------------------------------------------------------
 
 
-=================Reducing node 15, size=45==================
+=================Reducing node 16, size=45==================
 
 The current best program is the following
 
@@ -411,7 +411,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_15]
+    structure: [delete_16]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -446,17 +446,17 @@ The current best program is the following
 ================The best program is updated.================
 
 token count change 45 -> 35
-Edit: HoistEdit:[replace_15_with_19]
+Edit: HoistEdit:[replace_16_with_20]
 ------------------------------------------------------------
 
 
 ===================Node reduction is done===================
 
-Succeeded to reduce node 15 from 45 to 35
+Succeeded to reduce node 16 from 45 to 35
 ------------------------------------------------------------
 
 
-=================Reducing node 19, size=35==================
+=================Reducing node 20, size=35==================
 
 The current best program is the following
 
@@ -482,11 +482,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 19
+Failed to reduce node 20
 ------------------------------------------------------------
 
 
-=================Reducing node 21, size=35==================
+=================Reducing node 22, size=35==================
 
 The current best program is the following
 
@@ -520,11 +520,11 @@ FixPt[1][node_priority][DFS](35/45)  There is only one element in the input, and
 FixPt[1][node_priority][DFS](35/45)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:35/45=77.78%
 ===================Node reduction is done===================
 
-Failed to reduce node 21
+Failed to reduce node 22
 ------------------------------------------------------------
 
 
-=================Reducing node 24, size=35==================
+=================Reducing node 25, size=35==================
 
 The current best program is the following
 
@@ -542,7 +542,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24]
+    structure: [delete_25]
     context: [kleene_plus:kleene_plus__blockStatements_2]can be epsilon
 ------------------------------------------------------------
 
@@ -616,7 +616,7 @@ FixPt[1][node_priority][DFS](35/45)  Try deleting [3]#1: Interesting. Local rati
 ================The best program is updated.================
 
 token count change 35 -> 26
-Edit: [delete_31]
+Edit: [delete_32]
 ------------------------------------------------------------
 
 
@@ -661,18 +661,18 @@ FixPt[1][node_priority][DFS](26/45)  Try deleting [0-1]#2: Interesting. Local ra
 ================The best program is updated.================
 
 token count change 26 -> 12
-Edit: [delete: 112,156]
+Edit: [delete: 113,157]
 ------------------------------------------------------------
 
 
 FixPt[1][node_priority][DFS](12/45)  Minimizer UnweightedDfsListMinimizer ends. Result=[2]#1. Local ratio: 1/4=25.00%. Global ratio:12/45=26.67%
 ===================Node reduction is done===================
 
-Succeeded to reduce node 24 from 35 to 12
+Succeeded to reduce node 25 from 35 to 12
 ------------------------------------------------------------
 
 
-=================Reducing node 77, size=12==================
+=================Reducing node 78, size=12==================
 
 The current best program is the following
 
@@ -697,11 +697,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 77
+Failed to reduce node 78
 ------------------------------------------------------------
 
 
-=================Reducing node 80, size=12==================
+=================Reducing node 81, size=12==================
 
 The current best program is the following
 
@@ -716,11 +716,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 80
+Failed to reduce node 81
 ------------------------------------------------------------
 
 
-==================Reducing node 7, size=12==================
+==================Reducing node 8, size=12==================
 
 The current best program is the following
 
@@ -763,18 +763,18 @@ FixPt[1][node_priority][DFS](12/45)  Try deleting [0-1]#2: Interesting. Local ra
 ================The best program is updated.================
 
 token count change 12 -> 10
-Edit: [delete: 225,226]
+Edit: [delete: 226,227]
 ------------------------------------------------------------
 
 
 FixPt[1][node_priority][DFS](10/45)  Minimizer UnweightedDfsListMinimizer ends. Result=[]#0. Local ratio: 0/2=0.00%. Global ratio:10/45=22.22%
 ===================Node reduction is done===================
 
-Succeeded to reduce node 7 from 12 to 10
+Succeeded to reduce node 8 from 12 to 10
 ------------------------------------------------------------
 
 
-=================Reducing node 222, size=10=================
+=================Reducing node 223, size=10=================
 
 The current best program is the following
 
@@ -789,11 +789,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 222
+Failed to reduce node 223
 ------------------------------------------------------------
 
 
-=================Reducing node 109, size=10=================
+=================Reducing node 110, size=10=================
 
 The current best program is the following
 
@@ -808,7 +808,26 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 109
+Failed to reduce node 110
+------------------------------------------------------------
+
+
+=================Reducing node 107, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava20.java.txt--
+                  class HelloJava20 {
+                                             {
+        message = "!!world";
+      }
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 107
 ------------------------------------------------------------
 
 
@@ -831,7 +850,7 @@ Failed to reduce node 106
 ------------------------------------------------------------
 
 
-=================Reducing node 105, size=10=================
+=================Reducing node 80, size=10==================
 
 The current best program is the following
 
@@ -846,11 +865,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 105
+Failed to reduce node 80
 ------------------------------------------------------------
 
 
-=================Reducing node 79, size=10==================
+=================Reducing node 23, size=10==================
 
 The current best program is the following
 
@@ -865,11 +884,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 79
+Failed to reduce node 23
 ------------------------------------------------------------
 
 
-=================Reducing node 22, size=10==================
+=================Reducing node 21, size=10==================
 
 The current best program is the following
 
@@ -884,11 +903,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 22
+Failed to reduce node 21
 ------------------------------------------------------------
 
 
-=================Reducing node 20, size=10==================
+=================Reducing node 14, size=10==================
 
 The current best program is the following
 
@@ -903,11 +922,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 20
+Failed to reduce node 14
 ------------------------------------------------------------
 
 
-=================Reducing node 13, size=10==================
+=================Reducing node 12, size=10==================
 
 The current best program is the following
 
@@ -922,11 +941,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 13
+Failed to reduce node 12
 ------------------------------------------------------------
 
 
-=================Reducing node 11, size=10==================
+==================Reducing node 9, size=10==================
 
 The current best program is the following
 
@@ -941,26 +960,7 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 11
-------------------------------------------------------------
-
-
-==================Reducing node 8, size=10==================
-
-The current best program is the following
-
-    --file: HelloJava20.java.txt--
-                  class HelloJava20 {
-                                             {
-        message = "!!world";
-      }
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 8
+Failed to reduce node 9
 ------------------------------------------------------------
 
 
@@ -969,32 +969,32 @@ Failed to reduce node 8
 
 Parser Facade: class org.perses.grammar.java.Java20ParserFacade
 The spar-tree is the following.
-(|:compilationUnit){id=228,slot_type=compilationUnit}
-|___(*){id=230,slot_type=[ordinaryCompilationUnit,kleene_star__ordinaryCompilationUnit_3]}
-    |___normalClassDeclaration{id=233,slot_type=[topLevelClassOrInterfaceDeclaration,classDeclaration,normalClassDeclaration]}
-        |___Token:class{id=234,slot_type=CLASS}
-        |___Token:HelloJava20{id=284,slot_type=[typeIdentifier,Identifier]}
-        |___classBody{id=236,slot_type=classBody}
-            |___Token:{{id=237,slot_type=LBRACE}
-            |___(*){id=238,slot_type=kleene_star__classBody_1}
-            |   |___block{id=242,slot_type=[classBodyDeclaration,instanceInitializer,block]}
-            |       |___Token:{{id=243,slot_type=LBRACE}
-            |       |___(?){id=244,slot_type=optional__block_1}
-            |       |   |___(+){id=247,slot_type=[blockStatements,kleene_plus__blockStatements_2]}
-            |       |       |___expressionStatement{id=251,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
-            |       |           |___assignment{id=254,slot_type=[statementExpression,assignment]}
-            |       |           |   |___Token:message{id=283,slot_type=[leftHandSide,expressionName,identifier,Identifier]}
-            |       |           |   |___Token:={id=280,slot_type=[assignmentOperator,ASSIGN]}
-            |       |           |   |___Token:"!!world"{id=279,slot_type=[expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
-            |       |           |___Token:;{id=253,slot_type=SEMI}
-            |       |___Token:}{id=245,slot_type=RBRACE}
-            |___Token:}{id=239,slot_type=RBRACE}
+start_{id=229,slot_type=start_}
+|___(*){id=232,slot_type=[compilationUnit,ordinaryCompilationUnit,kleene_star__ordinaryCompilationUnit_3]}
+    |___normalClassDeclaration{id=235,slot_type=[topLevelClassOrInterfaceDeclaration,classDeclaration,normalClassDeclaration]}
+        |___Token:class{id=236,slot_type=CLASS}
+        |___Token:HelloJava20{id=286,slot_type=[typeIdentifier,Identifier]}
+        |___classBody{id=238,slot_type=classBody}
+            |___Token:{{id=239,slot_type=LBRACE}
+            |___(*){id=240,slot_type=kleene_star__classBody_1}
+            |   |___block{id=244,slot_type=[classBodyDeclaration,instanceInitializer,block]}
+            |       |___Token:{{id=245,slot_type=LBRACE}
+            |       |___(?){id=246,slot_type=optional__block_1}
+            |       |   |___(+){id=249,slot_type=[blockStatements,kleene_plus__blockStatements_2]}
+            |       |       |___expressionStatement{id=253,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
+            |       |           |___assignment{id=256,slot_type=[statementExpression,assignment]}
+            |       |           |   |___Token:message{id=285,slot_type=[leftHandSide,expressionName,identifier,Identifier]}
+            |       |           |   |___Token:={id=282,slot_type=[assignmentOperator,ASSIGN]}
+            |       |           |   |___Token:"!!world"{id=281,slot_type=[expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
+            |       |           |___Token:;{id=255,slot_type=SEMI}
+            |       |___Token:}{id=247,slot_type=RBRACE}
+            |___Token:}{id=241,slot_type=RBRACE}
 ------------------------------------------------------------
 
 
 FixPt[2][node_priority](10/45)  Starting to retrieve the semantics provider
 FixPt[2][node_priority](10/45)  Retrieved semantics provider null
-=================Reducing node 230, size=10=================
+=================Reducing node 232, size=10=================
 
 The current best program is the following
 
@@ -1020,11 +1020,11 @@ FixPt[2][node_priority][DFS](10/45)  There is only one element in the input, and
 FixPt[2][node_priority][DFS](10/45)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:10/45=22.22%
 ===================Node reduction is done===================
 
-Failed to reduce node 230
+Failed to reduce node 232
 ------------------------------------------------------------
 
 
-=================Reducing node 233, size=10=================
+=================Reducing node 235, size=10=================
 
 The current best program is the following
 
@@ -1039,18 +1039,18 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_233]
+    structure: [delete_235]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
 
 ===================Node reduction is done===================
 
-Failed to reduce node 233
+Failed to reduce node 235
 ------------------------------------------------------------
 
 
-=================Reducing node 236, size=10=================
+=================Reducing node 238, size=10=================
 
 The current best program is the following
 
@@ -1065,11 +1065,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 236
+Failed to reduce node 238
 ------------------------------------------------------------
 
 
-=================Reducing node 238, size=10=================
+=================Reducing node 240, size=10=================
 
 The current best program is the following
 
@@ -1098,11 +1098,11 @@ FixPt[2][node_priority][DFS](10/45)  There is only one element in the input, and
 FixPt[2][node_priority][DFS](10/45)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:10/45=22.22%
 ===================Node reduction is done===================
 
-Failed to reduce node 238
+Failed to reduce node 240
 ------------------------------------------------------------
 
 
-=================Reducing node 242, size=10=================
+=================Reducing node 244, size=10=================
 
 The current best program is the following
 
@@ -1117,18 +1117,18 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_242]
+    structure: [delete_244]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
 
 ===================Node reduction is done===================
 
-Failed to reduce node 242
+Failed to reduce node 244
 ------------------------------------------------------------
 
 
-=================Reducing node 244, size=10=================
+=================Reducing node 246, size=10=================
 
 The current best program is the following
 
@@ -1159,11 +1159,11 @@ FixPt[2][node_priority][DFS](10/45)  There is only one element in the input, and
 FixPt[2][node_priority][DFS](10/45)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:10/45=22.22%
 ===================Node reduction is done===================
 
-Failed to reduce node 244
+Failed to reduce node 246
 ------------------------------------------------------------
 
 
-=================Reducing node 247, size=10=================
+=================Reducing node 249, size=10=================
 
 The current best program is the following
 
@@ -1178,7 +1178,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_247]
+    structure: [delete_249]
     context: [kleene_plus:kleene_plus__blockStatements_2]can be epsilon
 ------------------------------------------------------------
 
@@ -1200,128 +1200,7 @@ FixPt[2][node_priority][DFS](10/45)  There is only one element in the input, and
 FixPt[2][node_priority][DFS](10/45)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:10/45=22.22%
 ===================Node reduction is done===================
 
-Failed to reduce node 247
-------------------------------------------------------------
-
-
-=================Reducing node 251, size=10=================
-
-The current best program is the following
-
-    --file: HelloJava20.java.txt--
-                  class HelloJava20 {
-                                             {
-        message = "!!world";
-      }
-    }
-------------------------------------------------------------
-
-
-==============Node edit action set cache hit.===============
-
-    structure: [delete_251]
-    context: [regular_node]can be epsilon
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 251
-------------------------------------------------------------
-
-
-=================Reducing node 254, size=10=================
-
-The current best program is the following
-
-    --file: HelloJava20.java.txt--
-                  class HelloJava20 {
-                                             {
-        message = "!!world";
-      }
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 254
-------------------------------------------------------------
-
-
-=================Reducing node 284, size=10=================
-
-The current best program is the following
-
-    --file: HelloJava20.java.txt--
-                  class HelloJava20 {
-                                             {
-        message = "!!world";
-      }
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 284
-------------------------------------------------------------
-
-
-=================Reducing node 283, size=10=================
-
-The current best program is the following
-
-    --file: HelloJava20.java.txt--
-                  class HelloJava20 {
-                                             {
-        message = "!!world";
-      }
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 283
-------------------------------------------------------------
-
-
-=================Reducing node 280, size=10=================
-
-The current best program is the following
-
-    --file: HelloJava20.java.txt--
-                  class HelloJava20 {
-                                             {
-        message = "!!world";
-      }
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 280
-------------------------------------------------------------
-
-
-=================Reducing node 279, size=10=================
-
-The current best program is the following
-
-    --file: HelloJava20.java.txt--
-                  class HelloJava20 {
-                                             {
-        message = "!!world";
-      }
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 279
+Failed to reduce node 249
 ------------------------------------------------------------
 
 
@@ -1338,9 +1217,149 @@ The current best program is the following
 ------------------------------------------------------------
 
 
+==============Node edit action set cache hit.===============
+
+    structure: [delete_253]
+    context: [regular_node]can be epsilon
+------------------------------------------------------------
+
+
 ===================Node reduction is done===================
 
 Failed to reduce node 253
+------------------------------------------------------------
+
+
+=================Reducing node 256, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava20.java.txt--
+                  class HelloJava20 {
+                                             {
+        message = "!!world";
+      }
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 256
+------------------------------------------------------------
+
+
+=================Reducing node 286, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava20.java.txt--
+                  class HelloJava20 {
+                                             {
+        message = "!!world";
+      }
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 286
+------------------------------------------------------------
+
+
+=================Reducing node 285, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava20.java.txt--
+                  class HelloJava20 {
+                                             {
+        message = "!!world";
+      }
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 285
+------------------------------------------------------------
+
+
+=================Reducing node 282, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava20.java.txt--
+                  class HelloJava20 {
+                                             {
+        message = "!!world";
+      }
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 282
+------------------------------------------------------------
+
+
+=================Reducing node 281, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava20.java.txt--
+                  class HelloJava20 {
+                                             {
+        message = "!!world";
+      }
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 281
+------------------------------------------------------------
+
+
+=================Reducing node 255, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava20.java.txt--
+                  class HelloJava20 {
+                                             {
+        message = "!!world";
+      }
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 255
+------------------------------------------------------------
+
+
+=================Reducing node 247, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava20.java.txt--
+                  class HelloJava20 {
+                                             {
+        message = "!!world";
+      }
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 247
 ------------------------------------------------------------
 
 
@@ -1363,7 +1382,7 @@ Failed to reduce node 245
 ------------------------------------------------------------
 
 
-=================Reducing node 243, size=10=================
+=================Reducing node 241, size=10=================
 
 The current best program is the following
 
@@ -1378,7 +1397,7 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 243
+Failed to reduce node 241
 ------------------------------------------------------------
 
 
@@ -1401,7 +1420,7 @@ Failed to reduce node 239
 ------------------------------------------------------------
 
 
-=================Reducing node 237, size=10=================
+=================Reducing node 236, size=10=================
 
 The current best program is the following
 
@@ -1416,26 +1435,7 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 237
-------------------------------------------------------------
-
-
-=================Reducing node 234, size=10=================
-
-The current best program is the following
-
-    --file: HelloJava20.java.txt--
-                  class HelloJava20 {
-                                             {
-        message = "!!world";
-      }
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 234
+Failed to reduce node 236
 ------------------------------------------------------------
 
 
@@ -1444,26 +1444,26 @@ Failed to reduce node 234
 
 Parser Facade: class org.perses.grammar.java.Java20ParserFacade
 The spar-tree is the following.
-(|:compilationUnit){id=228,slot_type=compilationUnit}
-|___(*){id=230,slot_type=[ordinaryCompilationUnit,kleene_star__ordinaryCompilationUnit_3]}
-    |___normalClassDeclaration{id=233,slot_type=[topLevelClassOrInterfaceDeclaration,classDeclaration,normalClassDeclaration]}
-        |___Token:class{id=234,slot_type=CLASS}
-        |___Token:HelloJava20{id=284,slot_type=[typeIdentifier,Identifier]}
-        |___classBody{id=236,slot_type=classBody}
-            |___Token:{{id=237,slot_type=LBRACE}
-            |___(*){id=238,slot_type=kleene_star__classBody_1}
-            |   |___block{id=242,slot_type=[classBodyDeclaration,instanceInitializer,block]}
-            |       |___Token:{{id=243,slot_type=LBRACE}
-            |       |___(?){id=244,slot_type=optional__block_1}
-            |       |   |___(+){id=247,slot_type=[blockStatements,kleene_plus__blockStatements_2]}
-            |       |       |___expressionStatement{id=251,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
-            |       |           |___assignment{id=254,slot_type=[statementExpression,assignment]}
-            |       |           |   |___Token:message{id=283,slot_type=[leftHandSide,expressionName,identifier,Identifier]}
-            |       |           |   |___Token:={id=280,slot_type=[assignmentOperator,ASSIGN]}
-            |       |           |   |___Token:"!!world"{id=279,slot_type=[expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
-            |       |           |___Token:;{id=253,slot_type=SEMI}
-            |       |___Token:}{id=245,slot_type=RBRACE}
-            |___Token:}{id=239,slot_type=RBRACE}
+start_{id=229,slot_type=start_}
+|___(*){id=232,slot_type=[compilationUnit,ordinaryCompilationUnit,kleene_star__ordinaryCompilationUnit_3]}
+    |___normalClassDeclaration{id=235,slot_type=[topLevelClassOrInterfaceDeclaration,classDeclaration,normalClassDeclaration]}
+        |___Token:class{id=236,slot_type=CLASS}
+        |___Token:HelloJava20{id=286,slot_type=[typeIdentifier,Identifier]}
+        |___classBody{id=238,slot_type=classBody}
+            |___Token:{{id=239,slot_type=LBRACE}
+            |___(*){id=240,slot_type=kleene_star__classBody_1}
+            |   |___block{id=244,slot_type=[classBodyDeclaration,instanceInitializer,block]}
+            |       |___Token:{{id=245,slot_type=LBRACE}
+            |       |___(?){id=246,slot_type=optional__block_1}
+            |       |   |___(+){id=249,slot_type=[blockStatements,kleene_plus__blockStatements_2]}
+            |       |       |___expressionStatement{id=253,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
+            |       |           |___assignment{id=256,slot_type=[statementExpression,assignment]}
+            |       |           |   |___Token:message{id=285,slot_type=[leftHandSide,expressionName,identifier,Identifier]}
+            |       |           |   |___Token:={id=282,slot_type=[assignmentOperator,ASSIGN]}
+            |       |           |   |___Token:"!!world"{id=281,slot_type=[expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
+            |       |           |___Token:;{id=255,slot_type=SEMI}
+            |       |___Token:}{id=247,slot_type=RBRACE}
+            |___Token:}{id=241,slot_type=RBRACE}
 ------------------------------------------------------------
 
 
@@ -1494,7 +1494,7 @@ The spar-tree is the following.
 ================The best program is updated.================
 
 token count change 10 -> 10
-Edit: AnyNodeReplace:[replace_284_with_286]
+Edit: AnyNodeReplace:[replace_286_with_288]
 ------------------------------------------------------------
 
 
@@ -1525,7 +1525,7 @@ Edit: AnyNodeReplace:[replace_284_with_286]
 ================The best program is updated.================
 
 token count change 10 -> 10
-Edit: AnyNodeReplace:[replace_283_with_288]
+Edit: AnyNodeReplace:[replace_285_with_290]
 ------------------------------------------------------------
 
 
@@ -1614,7 +1614,7 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 10 -> 10
-Edit: AnyNodeReplace:[replace_279_with_294]
+Edit: AnyNodeReplace:[replace_281_with_296]
 ------------------------------------------------------------
 
 
@@ -1691,7 +1691,7 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 10 -> 10
-Edit: AnyNodeReplace:[replace_294_with_310]
+Edit: AnyNodeReplace:[replace_296_with_312]
 ------------------------------------------------------------
 
 
@@ -1891,32 +1891,32 @@ Edit: AnyNodeReplace:[replace_294_with_310]
 
 Parser Facade: class org.perses.grammar.java.Java20ParserFacade
 The spar-tree is the following.
-(|:compilationUnit){id=354,slot_type=compilationUnit}
-|___(*){id=356,slot_type=[ordinaryCompilationUnit,kleene_star__ordinaryCompilationUnit_3]}
-    |___normalClassDeclaration{id=359,slot_type=[topLevelClassOrInterfaceDeclaration,classDeclaration,normalClassDeclaration]}
-        |___Token:class{id=360,slot_type=CLASS}
-        |___Token:A{id=410,slot_type=[typeIdentifier,Identifier]}
-        |___classBody{id=362,slot_type=classBody}
-            |___Token:{{id=363,slot_type=LBRACE}
-            |___(*){id=364,slot_type=kleene_star__classBody_1}
-            |   |___block{id=368,slot_type=[classBodyDeclaration,instanceInitializer,block]}
-            |       |___Token:{{id=369,slot_type=LBRACE}
-            |       |___(?){id=370,slot_type=optional__block_1}
-            |       |   |___(+){id=373,slot_type=[blockStatements,kleene_plus__blockStatements_2]}
-            |       |       |___expressionStatement{id=377,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
-            |       |           |___assignment{id=380,slot_type=[statementExpression,assignment]}
-            |       |           |   |___Token:a{id=409,slot_type=[leftHandSide,expressionName,identifier,Identifier]}
-            |       |           |   |___Token:={id=406,slot_type=[assignmentOperator,ASSIGN]}
-            |       |           |   |___Token:"world"{id=405,slot_type=[expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
-            |       |           |___Token:;{id=379,slot_type=SEMI}
-            |       |___Token:}{id=371,slot_type=RBRACE}
-            |___Token:}{id=365,slot_type=RBRACE}
+start_{id=356,slot_type=start_}
+|___(*){id=359,slot_type=[compilationUnit,ordinaryCompilationUnit,kleene_star__ordinaryCompilationUnit_3]}
+    |___normalClassDeclaration{id=362,slot_type=[topLevelClassOrInterfaceDeclaration,classDeclaration,normalClassDeclaration]}
+        |___Token:class{id=363,slot_type=CLASS}
+        |___Token:A{id=413,slot_type=[typeIdentifier,Identifier]}
+        |___classBody{id=365,slot_type=classBody}
+            |___Token:{{id=366,slot_type=LBRACE}
+            |___(*){id=367,slot_type=kleene_star__classBody_1}
+            |   |___block{id=371,slot_type=[classBodyDeclaration,instanceInitializer,block]}
+            |       |___Token:{{id=372,slot_type=LBRACE}
+            |       |___(?){id=373,slot_type=optional__block_1}
+            |       |   |___(+){id=376,slot_type=[blockStatements,kleene_plus__blockStatements_2]}
+            |       |       |___expressionStatement{id=380,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
+            |       |           |___assignment{id=383,slot_type=[statementExpression,assignment]}
+            |       |           |   |___Token:a{id=412,slot_type=[leftHandSide,expressionName,identifier,Identifier]}
+            |       |           |   |___Token:={id=409,slot_type=[assignmentOperator,ASSIGN]}
+            |       |           |   |___Token:"world"{id=408,slot_type=[expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
+            |       |           |___Token:;{id=382,slot_type=SEMI}
+            |       |___Token:}{id=374,slot_type=RBRACE}
+            |___Token:}{id=368,slot_type=RBRACE}
 ------------------------------------------------------------
 
 
 FixPt[4][node_priority](10/45)  Starting to retrieve the semantics provider
 FixPt[4][node_priority](10/45)  Retrieved semantics provider null
-=================Reducing node 356, size=10=================
+=================Reducing node 359, size=10=================
 
 The current best program is the following
 
@@ -1942,32 +1942,6 @@ FixPt[4][node_priority][DFS](10/45)  There is only one element in the input, and
 FixPt[4][node_priority][DFS](10/45)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:10/45=22.22%
 ===================Node reduction is done===================
 
-Failed to reduce node 356
-------------------------------------------------------------
-
-
-=================Reducing node 359, size=10=================
-
-The current best program is the following
-
-    --file: HelloJava20.java.txt--
-                  class A           {
-                                             {
-        a       = "world"  ;
-      }
-    }
-------------------------------------------------------------
-
-
-==============Node edit action set cache hit.===============
-
-    structure: [delete_359]
-    context: [regular_node]can be epsilon
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
 Failed to reduce node 359
 ------------------------------------------------------------
 
@@ -1985,13 +1959,39 @@ The current best program is the following
 ------------------------------------------------------------
 
 
+==============Node edit action set cache hit.===============
+
+    structure: [delete_362]
+    context: [regular_node]can be epsilon
+------------------------------------------------------------
+
+
 ===================Node reduction is done===================
 
 Failed to reduce node 362
 ------------------------------------------------------------
 
 
-=================Reducing node 364, size=10=================
+=================Reducing node 365, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava20.java.txt--
+                  class A           {
+                                             {
+        a       = "world"  ;
+      }
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 365
+------------------------------------------------------------
+
+
+=================Reducing node 367, size=10=================
 
 The current best program is the following
 
@@ -2020,11 +2020,11 @@ FixPt[4][node_priority][DFS](10/45)  There is only one element in the input, and
 FixPt[4][node_priority][DFS](10/45)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:10/45=22.22%
 ===================Node reduction is done===================
 
-Failed to reduce node 364
+Failed to reduce node 367
 ------------------------------------------------------------
 
 
-=================Reducing node 368, size=10=================
+=================Reducing node 371, size=10=================
 
 The current best program is the following
 
@@ -2039,18 +2039,18 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_368]
+    structure: [delete_371]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
 
 ===================Node reduction is done===================
 
-Failed to reduce node 368
+Failed to reduce node 371
 ------------------------------------------------------------
 
 
-=================Reducing node 370, size=10=================
+=================Reducing node 373, size=10=================
 
 The current best program is the following
 
@@ -2081,11 +2081,11 @@ FixPt[4][node_priority][DFS](10/45)  There is only one element in the input, and
 FixPt[4][node_priority][DFS](10/45)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:10/45=22.22%
 ===================Node reduction is done===================
 
-Failed to reduce node 370
+Failed to reduce node 373
 ------------------------------------------------------------
 
 
-=================Reducing node 373, size=10=================
+=================Reducing node 376, size=10=================
 
 The current best program is the following
 
@@ -2100,7 +2100,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_373]
+    structure: [delete_376]
     context: [kleene_plus:kleene_plus__blockStatements_2]can be epsilon
 ------------------------------------------------------------
 
@@ -2122,33 +2122,7 @@ FixPt[4][node_priority][DFS](10/45)  There is only one element in the input, and
 FixPt[4][node_priority][DFS](10/45)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:10/45=22.22%
 ===================Node reduction is done===================
 
-Failed to reduce node 373
-------------------------------------------------------------
-
-
-=================Reducing node 377, size=10=================
-
-The current best program is the following
-
-    --file: HelloJava20.java.txt--
-                  class A           {
-                                             {
-        a       = "world"  ;
-      }
-    }
-------------------------------------------------------------
-
-
-==============Node edit action set cache hit.===============
-
-    structure: [delete_377]
-    context: [regular_node]can be epsilon
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 377
+Failed to reduce node 376
 ------------------------------------------------------------
 
 
@@ -2165,13 +2139,20 @@ The current best program is the following
 ------------------------------------------------------------
 
 
+==============Node edit action set cache hit.===============
+
+    structure: [delete_380]
+    context: [regular_node]can be epsilon
+------------------------------------------------------------
+
+
 ===================Node reduction is done===================
 
 Failed to reduce node 380
 ------------------------------------------------------------
 
 
-=================Reducing node 410, size=10=================
+=================Reducing node 383, size=10=================
 
 The current best program is the following
 
@@ -2186,7 +2167,45 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 410
+Failed to reduce node 383
+------------------------------------------------------------
+
+
+=================Reducing node 413, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava20.java.txt--
+                  class A           {
+                                             {
+        a       = "world"  ;
+      }
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 413
+------------------------------------------------------------
+
+
+=================Reducing node 412, size=10=================
+
+The current best program is the following
+
+    --file: HelloJava20.java.txt--
+                  class A           {
+                                             {
+        a       = "world"  ;
+      }
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 412
 ------------------------------------------------------------
 
 
@@ -2209,7 +2228,7 @@ Failed to reduce node 409
 ------------------------------------------------------------
 
 
-=================Reducing node 406, size=10=================
+=================Reducing node 408, size=10=================
 
 The current best program is the following
 
@@ -2224,11 +2243,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 406
+Failed to reduce node 408
 ------------------------------------------------------------
 
 
-=================Reducing node 405, size=10=================
+=================Reducing node 382, size=10=================
 
 The current best program is the following
 
@@ -2243,11 +2262,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 405
+Failed to reduce node 382
 ------------------------------------------------------------
 
 
-=================Reducing node 379, size=10=================
+=================Reducing node 374, size=10=================
 
 The current best program is the following
 
@@ -2262,11 +2281,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 379
+Failed to reduce node 374
 ------------------------------------------------------------
 
 
-=================Reducing node 371, size=10=================
+=================Reducing node 372, size=10=================
 
 The current best program is the following
 
@@ -2281,11 +2300,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 371
+Failed to reduce node 372
 ------------------------------------------------------------
 
 
-=================Reducing node 369, size=10=================
+=================Reducing node 368, size=10=================
 
 The current best program is the following
 
@@ -2300,11 +2319,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 369
+Failed to reduce node 368
 ------------------------------------------------------------
 
 
-=================Reducing node 365, size=10=================
+=================Reducing node 366, size=10=================
 
 The current best program is the following
 
@@ -2319,7 +2338,7 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 365
+Failed to reduce node 366
 ------------------------------------------------------------
 
 
@@ -2342,50 +2361,31 @@ Failed to reduce node 363
 ------------------------------------------------------------
 
 
-=================Reducing node 360, size=10=================
-
-The current best program is the following
-
-    --file: HelloJava20.java.txt--
-                  class A           {
-                                             {
-        a       = "world"  ;
-      }
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 360
-------------------------------------------------------------
-
-
 (10/45)  Rebuilding spar-tree: The spartree is not dirty, and thus the rebuilding is skipped.
 =====Fixpoint iteration 5. Reducer: token_canonicalizer=====
 
 Parser Facade: class org.perses.grammar.java.Java20ParserFacade
 The spar-tree is the following.
-(|:compilationUnit){id=354,slot_type=compilationUnit}
-|___(*){id=356,slot_type=[ordinaryCompilationUnit,kleene_star__ordinaryCompilationUnit_3]}
-    |___normalClassDeclaration{id=359,slot_type=[topLevelClassOrInterfaceDeclaration,classDeclaration,normalClassDeclaration]}
-        |___Token:class{id=360,slot_type=CLASS}
-        |___Token:A{id=410,slot_type=[typeIdentifier,Identifier]}
-        |___classBody{id=362,slot_type=classBody}
-            |___Token:{{id=363,slot_type=LBRACE}
-            |___(*){id=364,slot_type=kleene_star__classBody_1}
-            |   |___block{id=368,slot_type=[classBodyDeclaration,instanceInitializer,block]}
-            |       |___Token:{{id=369,slot_type=LBRACE}
-            |       |___(?){id=370,slot_type=optional__block_1}
-            |       |   |___(+){id=373,slot_type=[blockStatements,kleene_plus__blockStatements_2]}
-            |       |       |___expressionStatement{id=377,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
-            |       |           |___assignment{id=380,slot_type=[statementExpression,assignment]}
-            |       |           |   |___Token:a{id=409,slot_type=[leftHandSide,expressionName,identifier,Identifier]}
-            |       |           |   |___Token:={id=406,slot_type=[assignmentOperator,ASSIGN]}
-            |       |           |   |___Token:"world"{id=405,slot_type=[expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
-            |       |           |___Token:;{id=379,slot_type=SEMI}
-            |       |___Token:}{id=371,slot_type=RBRACE}
-            |___Token:}{id=365,slot_type=RBRACE}
+start_{id=356,slot_type=start_}
+|___(*){id=359,slot_type=[compilationUnit,ordinaryCompilationUnit,kleene_star__ordinaryCompilationUnit_3]}
+    |___normalClassDeclaration{id=362,slot_type=[topLevelClassOrInterfaceDeclaration,classDeclaration,normalClassDeclaration]}
+        |___Token:class{id=363,slot_type=CLASS}
+        |___Token:A{id=413,slot_type=[typeIdentifier,Identifier]}
+        |___classBody{id=365,slot_type=classBody}
+            |___Token:{{id=366,slot_type=LBRACE}
+            |___(*){id=367,slot_type=kleene_star__classBody_1}
+            |   |___block{id=371,slot_type=[classBodyDeclaration,instanceInitializer,block]}
+            |       |___Token:{{id=372,slot_type=LBRACE}
+            |       |___(?){id=373,slot_type=optional__block_1}
+            |       |   |___(+){id=376,slot_type=[blockStatements,kleene_plus__blockStatements_2]}
+            |       |       |___expressionStatement{id=380,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
+            |       |           |___assignment{id=383,slot_type=[statementExpression,assignment]}
+            |       |           |   |___Token:a{id=412,slot_type=[leftHandSide,expressionName,identifier,Identifier]}
+            |       |           |   |___Token:={id=409,slot_type=[assignmentOperator,ASSIGN]}
+            |       |           |   |___Token:"world"{id=408,slot_type=[expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
+            |       |           |___Token:;{id=382,slot_type=SEMI}
+            |       |___Token:}{id=374,slot_type=RBRACE}
+            |___Token:}{id=368,slot_type=RBRACE}
 ------------------------------------------------------------
 
 
@@ -2581,26 +2581,26 @@ The spar-tree is the following.
 
 Parser Facade: class org.perses.grammar.java.Java20ParserFacade
 The spar-tree is the following.
-(|:compilationUnit){id=354,slot_type=compilationUnit}
-|___(*){id=356,slot_type=[ordinaryCompilationUnit,kleene_star__ordinaryCompilationUnit_3]}
-    |___normalClassDeclaration{id=359,slot_type=[topLevelClassOrInterfaceDeclaration,classDeclaration,normalClassDeclaration]}
-        |___Token:class{id=360,slot_type=CLASS}
-        |___Token:A{id=410,slot_type=[typeIdentifier,Identifier]}
-        |___classBody{id=362,slot_type=classBody}
-            |___Token:{{id=363,slot_type=LBRACE}
-            |___(*){id=364,slot_type=kleene_star__classBody_1}
-            |   |___block{id=368,slot_type=[classBodyDeclaration,instanceInitializer,block]}
-            |       |___Token:{{id=369,slot_type=LBRACE}
-            |       |___(?){id=370,slot_type=optional__block_1}
-            |       |   |___(+){id=373,slot_type=[blockStatements,kleene_plus__blockStatements_2]}
-            |       |       |___expressionStatement{id=377,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
-            |       |           |___assignment{id=380,slot_type=[statementExpression,assignment]}
-            |       |           |   |___Token:a{id=409,slot_type=[leftHandSide,expressionName,identifier,Identifier]}
-            |       |           |   |___Token:={id=406,slot_type=[assignmentOperator,ASSIGN]}
-            |       |           |   |___Token:"world"{id=405,slot_type=[expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
-            |       |           |___Token:;{id=379,slot_type=SEMI}
-            |       |___Token:}{id=371,slot_type=RBRACE}
-            |___Token:}{id=365,slot_type=RBRACE}
+start_{id=356,slot_type=start_}
+|___(*){id=359,slot_type=[compilationUnit,ordinaryCompilationUnit,kleene_star__ordinaryCompilationUnit_3]}
+    |___normalClassDeclaration{id=362,slot_type=[topLevelClassOrInterfaceDeclaration,classDeclaration,normalClassDeclaration]}
+        |___Token:class{id=363,slot_type=CLASS}
+        |___Token:A{id=413,slot_type=[typeIdentifier,Identifier]}
+        |___classBody{id=365,slot_type=classBody}
+            |___Token:{{id=366,slot_type=LBRACE}
+            |___(*){id=367,slot_type=kleene_star__classBody_1}
+            |   |___block{id=371,slot_type=[classBodyDeclaration,instanceInitializer,block]}
+            |       |___Token:{{id=372,slot_type=LBRACE}
+            |       |___(?){id=373,slot_type=optional__block_1}
+            |       |   |___(+){id=376,slot_type=[blockStatements,kleene_plus__blockStatements_2]}
+            |       |       |___expressionStatement{id=380,slot_type=[blockStatement,statement,statementWithoutTrailingSubstatement,expressionStatement]}
+            |       |           |___assignment{id=383,slot_type=[statementExpression,assignment]}
+            |       |           |   |___Token:a{id=412,slot_type=[leftHandSide,expressionName,identifier,Identifier]}
+            |       |           |   |___Token:={id=409,slot_type=[assignmentOperator,ASSIGN]}
+            |       |           |   |___Token:"world"{id=408,slot_type=[expression,conditionalExpression,aux_rule__conditionalExpression_3,conditionalOrExpression,conditionalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,unaryExpression,aux_rule__unaryExpression_3,unaryExpressionNotPlusMinus,postfixExpression,alt_block__postfixExpression_3,primary,primaryNoNewArray,aux_rule__primaryNoNewArray_65,alt_block__primaryNoNewArray_53,StringLiteral]}
+            |       |           |___Token:;{id=382,slot_type=SEMI}
+            |       |___Token:}{id=374,slot_type=RBRACE}
+            |___Token:}{id=368,slot_type=RBRACE}
 ------------------------------------------------------------
 
 

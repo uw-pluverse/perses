@@ -37,6 +37,8 @@ import org.perses.grammar.jackson.JacksonParserFacade
 import org.perses.grammar.jackson.PnfJacksonParser
 import org.perses.grammar.java.Java20Lexer
 import org.perses.grammar.java.Java20ParserFacade
+import org.perses.grammar.java.Java27Lexer
+import org.perses.grammar.java.Java27ParserFacade
 import org.perses.grammar.java.Java8Lexer
 import org.perses.grammar.java.Java8ParserFacade
 import org.perses.grammar.javascript.JavaScriptLexer
@@ -106,6 +108,7 @@ class IdentifierTokenAuditTest {
       JacksonParserFacade::class to listOf(PnfJacksonParser.FIELD_NAME),
       Java8ParserFacade::class to listOf(Java8Lexer.Identifier),
       Java20ParserFacade::class to listOf(Java20Lexer.Identifier),
+      Java27ParserFacade::class to listOf(Java27Lexer.Identifier),
       JavaScriptParserFacade::class to listOf(JavaScriptLexer.Identifier),
       LineParserFacade::class to emptyList(),
       // WORD is a catch-all run of non-whitespace characters, not a clean identifier.
