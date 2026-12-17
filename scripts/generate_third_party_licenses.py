@@ -156,17 +156,8 @@ MAVEN_OVERRIDES: Dict[str, Override] = {
         'LGPL-2.1-or-later.'),
 }
 
-_JAVA_20_GRAMMAR = Override(
-    'NOASSERTION',
-    'From https://github.com/antlr/grammars-v4/tree/master/java/java20, added by '
-    'Ken Domino in 2023. Neither the grammar files, their grammars-v4 directory, '
-    'nor the grammars-v4 repository state a license.')
-
 # Keyed by path relative to GRAMMAR_DIR.
-GRAMMAR_OVERRIDES: Dict[str, Override] = {
-    'java/Java20Lexer.g4': _JAVA_20_GRAMMAR,
-    'java/Java20Parser.g4': _JAVA_20_GRAMMAR,
-}
+GRAMMAR_OVERRIDES: Dict[str, Override] = {}
 
 
 @dataclass(frozen=True)
