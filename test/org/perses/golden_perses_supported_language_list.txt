@@ -15,6 +15,7 @@ All currently supported languages:
     onetoken              : LanguageOneToken{name=onetoken, extensions=[onetoken], defaultCodeFormatControl=SINGLE_TOKEN_PER_LINE}
     php                   : LanguagePhp{name=php, extensions=[php], defaultCodeFormatControl=COMPACT_ORIG_FORMAT}
     python3               : LanguagePython3{name=python3, extensions=[py, py3], defaultCodeFormatControl=COMPACT_PYTHON3_FORMAT}
+    rattle                : LanguageRattle{name=rattle, extensions=[rt], defaultCodeFormatControl=COMPACT_ORIG_FORMAT}
     ruby                  : LanguageRuby{name=ruby, extensions=[rb], defaultCodeFormatControl=COMPACT_ORIG_FORMAT}
     rust                  : LanguageRust{name=rust, extensions=[rs], defaultCodeFormatControl=COMPACT_ORIG_FORMAT}
     scala                 : LanguageScala{name=scala, extensions=[scala, sc], defaultCodeFormatControl=COMPACT_ORIG_FORMAT}

@@ -1,0 +1,259 @@
+/*
+ * Copyright (C) 2018-2026 University of Waterloo.
+ *
+ * This file is part of Perses.
+ *
+ * Perses is free software; you can redistribute it and/or modify it under the
+ * terms of the GNU General Public License as published by the Free Software
+ * Foundation; either version 3, or (at your option) any later version.
+ *
+ * Perses is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with
+ * Perses; see the file LICENSE.  If not see <http://www.gnu.org/licenses/>.
+ */
+import java.util.ArrayDeque;
+import org.antlr.v4.runtime.CharStream;
+import org.antlr.v4.runtime.CharStreams;
+import org.antlr.v4.runtime.CommonToken;
+import org.antlr.v4.runtime.Lexer;
+import org.antlr.v4.runtime.Token;
+
+/**
+ * The state that RattleLexer's predicates need: the last few tokens on the default channel that
+ * were read outside AnTT text.
+ *
+ * <p>A `{` starts AnTT text where the reference grammar reads `antt` (Grammar/Words.antt):
+ *
+ * <ul>
+ *   <li>a contract clause: `requires {`, `ensures name {`, `requires* name {`, and the clauses
+ *       named by words that are keywords only there: `always`, `canceled`, `panics_only_if`,
+ *       `spec` and `total_if`;
+ *   <li>a clause that is given for a target: `for "x86-64-v3" {`;
+ *   <li>a ghost item, field or clause: `ghost {`, `ghost name: {`, `ghost Name = {` and the
+ *       `= {` after `ghost Name: { .. }`;
+ *   <li>`prove! {`.
+ * </ul>
+ */
+public abstract class RattleLexerBase extends Lexer {
+    private static final int HISTORY = 4;
+
+    // Stands in the history for the `}` that ends AnTT text, which is an RBRACE.
+    private static final int ANTT_END = -2;
+
+    // The types of the last tokens, the most recent first. 0 where there is none.
+    private final int[] recent = new int[HISTORY];
+
+    // The tokens that a piece of AnTT text was split into, to be returned next.
+    private final ArrayDeque<Token> pending = new ArrayDeque<>();
+
+    protected RattleLexerBase(CharStream input) {
+        super(input);
+    }
+
+    @Override
+    public Token nextToken() {
+        if (!pending.isEmpty()) return pending.poll();
+        int modeBefore = _mode;
+        Token token = super.nextToken();
+        if (isAnttPiece(token.getType())) {
+            split(token);
+            return pending.poll();
+        }
+        if (token.getChannel() == Token.DEFAULT_CHANNEL && _mode == DEFAULT_MODE) {
+            System.arraycopy(recent, 0, recent, 1, HISTORY - 1);
+            recent[0] = modeBefore == DEFAULT_MODE ? token.getType() : ANTT_END;
+        }
+        return token;
+    }
+
+    @Override
+    public void reset() {
+        super.reset();
+        java.util.Arrays.fill(recent, 0);
+        pending.clear();
+    }
+
+    private static boolean isAnttPiece(int type) {
+        return type == RattleLexer.ANTT_STRING
+            || type == RattleLexer.ANTT_ESCAPED_NAME
+            || type == RattleLexer.ANTT_BYTE
+            || type == RattleLexer.ANTT_WORD;
+    }
+
+    /**
+     * Queues the tokens that the text of a piece of AnTT text lexes into in the default mode, each
+     * with the type that its own text has there when lexed alone. A token whose text doesn't lex
+     * alone into one token on the default channel, such as `//` in `x//y`, is split into its
+     * characters, of which a space is left out. A piece never holds a line break, so its tokens
+     * are on its line.
+     */
+    private void split(Token piece) {
+        String text = piece.getText();
+        Lexer lexer = alone(text);
+        for (Token sub = lexer.nextToken(); sub.getType() != Token.EOF; sub = lexer.nextToken()) {
+            int from = sub.getStartIndex(), to = sub.getStopIndex() + 1;
+            Token single = sub.getChannel() == Token.DEFAULT_CHANNEL ? lexAlone(slice(text, from, to)) : null;
+            if (single != null && single.getType() == sub.getType()) {
+                queue(piece, sub.getType(), from, to);
+                continue;
+            }
+            for (int at = from; at < to; at++) {
+                Token one = alone(slice(text, at, at + 1)).nextToken();
+                if (one.getChannel() == Token.DEFAULT_CHANNEL) queue(piece, one.getType(), at, at + 1);
+            }
+        }
+    }
+
+    private void queue(Token piece, int type, int from, int to) {
+        CommonToken token = new CommonToken(_tokenFactorySourcePair, type, Token.DEFAULT_CHANNEL,
+            piece.getStartIndex() + from, piece.getStartIndex() + to - 1);
+        token.setLine(piece.getLine());
+        token.setCharPositionInLine(piece.getCharPositionInLine() + from);
+        pending.add(token);
+    }
+
+    /** The token that the text lexes into alone, if it is one token on the default channel. */
+    private Token lexAlone(String text) {
+        Lexer lexer = alone(text);
+        Token first = lexer.nextToken();
+        if (first.getChannel() != Token.DEFAULT_CHANNEL) return null;
+        return lexer.nextToken().getType() == Token.EOF ? first : null;
+    }
+
+    private Lexer alone(String text) {
+        RattleLexer lexer = new RattleLexer(CharStreams.fromString(text));
+        lexer.removeErrorListeners();
+        return lexer;
+    }
+
+    // `from` and `to` count code points, as the lexer's indexes do.
+    private static String slice(String text, int from, int to) {
+        return text.substring(text.offsetByCodePoints(0, from), text.offsetByCodePoints(0, to));
+    }
+
+    private int before(int index) {
+        return recent[index];
+    }
+
+    /** Whether the token starts the file, or follows its byte order mark. */
+    protected boolean atFileStart() {
+        return _tokenStartCharIndex == 0
+            || _tokenStartCharIndex == 1 && _input.getText(org.antlr.v4.runtime.misc.Interval.of(0, 0)).equals("\uFEFF");
+    }
+
+    /** The point of `1.`, but not that of `1..2` or `1.max(2)`: no `.` or word byte follows. */
+    protected boolean isLastPoint() {
+        int next = _input.LA(1);
+        return next != '.' && !isWordByte(next);
+    }
+
+    /** Whether the raw string being read ends with as many hashes as it starts with. */
+    protected boolean closesRawString() {
+        String text = _input.getText(org.antlr.v4.runtime.misc.Interval.of(_tokenStartCharIndex, _input.index() - 1));
+        int quote = text.indexOf('"');
+        int opening = quote - text.indexOf('r') - 1;
+        int closing = 0;
+        while (text.charAt(text.length() - 1 - closing) == '#') closing++;
+        return closing == opening && text.length() - 1 - closing > quote;
+    }
+
+    private static boolean isWordByte(int c) {
+        return c == '_' || ('a' <= c && c <= 'z') || ('A' <= c && c <= 'Z') || ('0' <= c && c <= '9');
+    }
+
+    /** Whether the `{` that is being read opens AnTT text. */
+    protected boolean isAnttStart() {
+        int p0 = before(0), p1 = before(1), p2 = before(2), p3 = before(3);
+        if (isContract(p0)) return true; // requires {
+        if (p0 == RattleLexer.STAR && isContract(p1)) return true; // requires* {
+        if (isClauseWord(p0) && mayEndSignature(p1, p2)) return true; // spec {
+        if (isName(p0)) {
+            if (isContract(p1)) return true; // ensures result {
+            if (p1 == RattleLexer.STAR && isContract(p2)) return true; // requires* name {
+            if (isClauseWord(p1) && mayEndSignature(p2, p3)) return true; // always io {
+        }
+        if (p0 == RattleLexer.GHOST) return true; // ghost {
+        if (p0 == RattleLexer.COLON && isName(p1) && p2 == RattleLexer.GHOST) return true; // ghost x: {
+        if (p0 == RattleLexer.EQ) {
+            if (isName(p1) && p2 == RattleLexer.GHOST) return true; // ghost X = {
+            if (p1 == ANTT_END) return true; // ghost X: { .. } = {
+        }
+        if (p0 == RattleLexer.NOT && p1 == RattleLexer.KW_PROVE) return true; // prove! {
+        if (isQuoted(p0) && p1 == RattleLexer.FOR) return true; // for "x86-64-v3" {
+        return false;
+    }
+
+    private static boolean isContract(int type) {
+        return type == RattleLexer.REQUIRES || type == RattleLexer.ENSURES;
+    }
+
+    private static boolean isClauseWord(int type) {
+        switch (type) {
+            case RattleLexer.KW_ALWAYS:
+            case RattleLexer.KW_CANCELED:
+            case RattleLexer.KW_PANICS_ONLY_IF:
+            case RattleLexer.KW_SPEC:
+            case RattleLexer.KW_TOTAL_IF:
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    private static boolean isQuoted(int type) {
+        return type == RattleLexer.STRING_LITERAL || type == RattleLexer.RAW_STRING_LITERAL;
+    }
+
+    /** An identifier, including the words that are keywords only in some places. */
+    private static boolean isName(int type) {
+        switch (type) {
+            case RattleLexer.IDENTIFIER:
+            case RattleLexer.KW_ALWAYS:
+            case RattleLexer.KW_ASM:
+            case RattleLexer.KW_CANCELED:
+            case RattleLexer.KW_FINALLY:
+            case RattleLexer.KW_LEVEL:
+            case RattleLexer.KW_LOGIC:
+            case RattleLexer.KW_MACRO_RULES:
+            case RattleLexer.KW_PANICS_ONLY_IF:
+            case RattleLexer.KW_PIN:
+            case RattleLexer.KW_PROVE:
+            case RattleLexer.KW_RAW:
+            case RattleLexer.KW_SAFE:
+            case RattleLexer.KW_SPEC:
+            case RattleLexer.KW_TOTAL_IF:
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    /**
+     * Whether a token may end what comes before a clause: a function's or a closure's parameters,
+     * its return type, its `where` clause, an earlier clause, or `async move`. A word like `spec`
+     * is a clause only after one of these; after `if`, `=` or `&&`, say, it is a variable.
+     */
+    private static boolean mayEndSignature(int type, int before) {
+        if (type == RattleLexer.NOT) return before == RattleLexer.ARROW; // -> ! spec {
+        switch (type) {
+            case RattleLexer.RPAREN:
+            case RattleLexer.RBRACKET:
+            case RattleLexer.GT:
+            case ANTT_END:
+            case RattleLexer.LIFETIME:
+            case RattleLexer.SELF_TYPE:
+            case RattleLexer.UNDERSCORE:
+            case RattleLexer.MOVE:
+            case RattleLexer.ASYNC:
+            case RattleLexer.COMMA: // the last predicate of a `where` may have its comma
+            case RattleLexer.OR: // a closure's parameters: |x| total_if { .. } { .. }
+            case RattleLexer.OROR:
+                return true;
+            default:
+                return isName(type);
+        }
+    }
+}

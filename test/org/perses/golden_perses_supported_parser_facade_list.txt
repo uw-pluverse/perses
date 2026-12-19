@@ -51,27 +51,30 @@ All currently supported parser facade classes:
 15: LanguagePython3{name=python3, extensions=[py, py3], defaultCodeFormatControl=COMPACT_PYTHON3_FORMAT} (1 parser facade):
     Default: org.perses.grammar.python3.Python3ParserFacade
 
-16: LanguageRuby{name=ruby, extensions=[rb], defaultCodeFormatControl=COMPACT_ORIG_FORMAT} (1 parser facade):
+16: LanguageRattle{name=rattle, extensions=[rt], defaultCodeFormatControl=COMPACT_ORIG_FORMAT} (1 parser facade):
+    Default: org.perses.grammar.rattle.PnfRattleParserFacade
+
+17: LanguageRuby{name=ruby, extensions=[rb], defaultCodeFormatControl=COMPACT_ORIG_FORMAT} (1 parser facade):
     Default: org.perses.grammar.ruby.PnfRubyParserFacade
 
-17: LanguageRust{name=rust, extensions=[rs], defaultCodeFormatControl=COMPACT_ORIG_FORMAT} (1 parser facade):
+18: LanguageRust{name=rust, extensions=[rs], defaultCodeFormatControl=COMPACT_ORIG_FORMAT} (1 parser facade):
     Default: org.perses.grammar.rust.PnfRustParserFacade
 
-18: LanguageScala{name=scala, extensions=[scala, sc], defaultCodeFormatControl=COMPACT_ORIG_FORMAT} (1 parser facade):
+19: LanguageScala{name=scala, extensions=[scala, sc], defaultCodeFormatControl=COMPACT_ORIG_FORMAT} (1 parser facade):
     Default: org.perses.grammar.scala.PnfScalaParserFacade
 
-19: LanguageSmtLibV2{name=smtlibv2, extensions=[smt2, sy], defaultCodeFormatControl=COMPACT_ORIG_FORMAT} (1 parser facade):
+20: LanguageSmtLibV2{name=smtlibv2, extensions=[smt2, sy], defaultCodeFormatControl=COMPACT_ORIG_FORMAT} (1 parser facade):
     Default: org.perses.grammar.smtlibv2.SmtLibV2ParserFacade
 
-20: LanguageSolidity{name=solidity, extensions=[sol], defaultCodeFormatControl=COMPACT_ORIG_FORMAT} (1 parser facade):
+21: LanguageSolidity{name=solidity, extensions=[sol], defaultCodeFormatControl=COMPACT_ORIG_FORMAT} (1 parser facade):
     Default: org.perses.grammar.solidity.preprocessed.PnfSolidityParserFacade
 
-21: LanguageSQLite{name=sqlite, extensions=[sqlite], defaultCodeFormatControl=SINGLE_TOKEN_PER_LINE} (1 parser facade):
+22: LanguageSQLite{name=sqlite, extensions=[sqlite], defaultCodeFormatControl=SINGLE_TOKEN_PER_LINE} (1 parser facade):
     Default: org.perses.grammar.sql.sqlite.SQLiteParserFacade
 
-22: LanguageSystemVerilog{name=system_verilog, extensions=[v, sv], defaultCodeFormatControl=COMPACT_ORIG_FORMAT} (1 parser facade):
+23: LanguageSystemVerilog{name=system_verilog, extensions=[v, sv], defaultCodeFormatControl=COMPACT_ORIG_FORMAT} (1 parser facade):
     Default: org.perses.grammar.sysverilog.PnfSysverilogParserFacade
 
-23: LanguageXML{name=xml, extensions=[xml], defaultCodeFormatControl=COMPACT_ORIG_FORMAT} (1 parser facade):
+24: LanguageXML{name=xml, extensions=[xml], defaultCodeFormatControl=COMPACT_ORIG_FORMAT} (1 parser facade):
     Default: org.perses.grammar.xml.PnfXMLParserFacade
 

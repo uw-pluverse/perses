@@ -103,6 +103,7 @@ kt_jvm_library(
         "//src/org/perses/grammar/onetoken:parser_facade",
         "//src/org/perses/grammar/php:parser_facade",
         "//src/org/perses/grammar/python3:parser_facade",
+        "//src/org/perses/grammar/rattle:parser_facade",
         "//src/org/perses/grammar/ruby:parser_facade",
         "//src/org/perses/grammar/rust:parser_facade",
         "//src/org/perses/grammar/scala:parser_facade",

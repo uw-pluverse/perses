@@ -53,6 +53,8 @@ import org.perses.grammar.php.LanguagePhp
 import org.perses.grammar.php.PhpParserFacade
 import org.perses.grammar.python3.LanguagePython3
 import org.perses.grammar.python3.Python3ParserFacade
+import org.perses.grammar.rattle.LanguageRattle
+import org.perses.grammar.rattle.PnfRattleParserFacade
 import org.perses.grammar.ruby.LanguageRuby
 import org.perses.grammar.ruby.PnfRubyParserFacade
 import org.perses.grammar.rust.LanguageRust
@@ -144,6 +146,7 @@ class SingleParserFacadeFactory private constructor(
           .add(LanguageSQLite, SQLiteParserFacade::class)
           .add(LanguageMySQL, MySQLParserFacade::class)
           .add(LanguagePython3, Python3ParserFacade::class)
+          .add(LanguageRattle, PnfRattleParserFacade::class)
           .add(LanguageRuby, PnfRubyParserFacade::class)
           .add(LanguageLine, LineParserFacade::class)
           .add(LanguageMakefile, MakefileParserFacade::class)

@@ -1,0 +1,23 @@
+use std::vec::Vec;
+
+struct Counter {
+    count: u64,
+    ghost seen: { List ℕ },
+}
+
+ghost Limit: { ℕ } = { {- a nested comment -} 10 };
+
+#[total]
+pub fn at(&self, index: usize) -> &T
+    requires { index < length self.now }
+    ensures { specs.IsAt self.now index result.now }
+{
+    unsafe { &*self.buffer.as_ptr().add(index) }
+}
+
+fn greet(name: &str) -> usize {
+    let message = "hello, world";
+    prove! { capacity ≡ N };
+    println!("{}", message);
+    message.len()
+}

@@ -50,6 +50,8 @@ import org.perses.grammar.php.PhpLexer
 import org.perses.grammar.php.PhpParserFacade
 import org.perses.grammar.python3.Python3Lexer
 import org.perses.grammar.python3.Python3ParserFacade
+import org.perses.grammar.rattle.PnfRattleParserFacade
+import org.perses.grammar.rattle.RattleLexer
 import org.perses.grammar.ruby.PnfRubyParserFacade
 import org.perses.grammar.ruby.RubyLexer
 import org.perses.grammar.rust.PnfRustLexer
@@ -119,6 +121,7 @@ class IdentifierTokenAuditTest {
       // identifiers; both declared explicitly.
       PhpParserFacade::class to listOf(PhpLexer.VarName, PhpLexer.Label),
       Python3ParserFacade::class to listOf(Python3Lexer.NAME),
+      PnfRattleParserFacade::class to listOf(RattleLexer.IDENTIFIER),
       // Authoritative: the detector would also flag HereDocEnd1 (a heredoc terminator),
       // but authoritative mode excludes that false positive.
       PnfRubyParserFacade::class to listOf(RubyLexer.Identifier),

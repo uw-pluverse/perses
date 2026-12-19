@@ -1,0 +1,6 @@
+    fn a (                   )
+    requires {         length          }
+           {                                   }
+fn a    (          )          {
+    let a       = "world"       ;
+}

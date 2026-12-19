@@ -27,6 +27,7 @@ Currently, Perses supports reduction for the following programming languages:
 + onetoken: `*.onetoken`
 + php: `*.php`
 + python3: `*.py`, `*.py3`
++ rattle: `*.rt`
 + ruby: `*.rb`
 + rust: `*.rs`
 + scala: `*.scala`, `*.sc`
