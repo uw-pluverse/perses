@@ -1,0 +1,12 @@
+language: "rattle"
+seedFolders:
+  - path: "kitten/test_data/rattle/rattle"
+    fileExtentions: ["rt"]
+
+programsUnderTest:
+  - command: "kitten/scripts/rattle/rattle_compile.sh"
+    flagsToTest:
+      - flags: [""]
+    versionFlags:
+      flags: ["--version"]
+    crashDetectorClassName: "org.perses.fuzzer.compilers.rattle.RattleCrashDetector"
