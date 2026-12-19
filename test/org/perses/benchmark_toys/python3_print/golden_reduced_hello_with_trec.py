@@ -1,10 +1,10 @@
 
 
-def b   ():
+def a   ():
 
 
     print("hello"      )
 
 
 
-b   ()
+a   ()

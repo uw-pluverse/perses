@@ -73,17 +73,21 @@ class TokenCanonicalizer(
   ): LexerRuleSparTreeNode {
     val lexeme = leaf.token.lexemeText
     val pool = canonicalIdPoolManager.getPoolFor(lexeme)
+    val candidates = pool.untriedCandidatesFor(lexeme)
+    // Edits are tested in a stable order of program size, so on a tie the replace-all edit wins.
+    // A same-length rename (e.g. `=` to `a`) then costs one query rather than one per occurrence.
     val edits =
-      pool.candidates().flatMap { uniqueId ->
-        if (uniqueId == lexeme) {
-          return@flatMap listOf()
-        }
+      candidates.flatMap { uniqueId ->
         listOf(
-          TokenEditUtility.createEditToReplaceSingleLexerNode(tree, uniqueId, leaf),
           TokenEditUtility.createEditToReplaceAllLexerNodesHavingSameLexeme(tree, lexeme, uniqueId),
+          TokenEditUtility.createEditToReplaceSingleLexerNode(tree, uniqueId, leaf),
         )
       }
-    val testResult = testAllTreeEditsAndReturnTheBest(edits) ?: return leaf
+    val testResult = testAllTreeEditsAndReturnTheBest(edits)
+    if (testResult == null) {
+      pool.recordUnchanged(lexeme, rejectedIds = candidates)
+      return leaf
+    }
     val newLeaf = getUpdatedLeafAfterEdit(leaf, testResult.edit)
     applyEditToTree(testResult)
     pool.commit(newLeaf.token.lexemeText)
@@ -234,14 +238,50 @@ class TokenCanonicalizer(
    * assigned to identifiers are remembered so that later identifiers can be
    * merged onto them; [candidates] additionally offers one fresh, never-used
    * name, and [commit] records that name as assigned only when it actually wins.
+   *
+   * The pool also remembers, per lexeme, the names every edit of which failed. Without this,
+   * each occurrence of an identifier that can never be renamed (e.g. the SMT builtin `bvmul`,
+   * which the lexer emits as an identifier) retries every name in the pool, so a pass costs
+   * occurrences x pool size queries (issue #1052). Skipping those names for the remaining
+   * occurrences may miss a rename that only one occurrence admits, or one enabled by a later
+   * edit; the next fixpoint pass starts with a fresh pool and retries them.
    */
   internal class CanonicalIdPool(
     private val baseChar: Char,
   ) {
     private val assignedIds = mutableListOf<String>()
+    private val rejectedIdsByLexeme = mutableMapOf<String, MutableSet<String>>()
 
     /** The already-assigned names plus one fresh, never-used candidate. */
     fun candidates(): List<String> = assignedIds + freshId()
+
+    /**
+     * The [candidates] still worth trying for an occurrence of [lexeme]. A lexeme that is already
+     * an assigned name gets none: it was produced by a rename in this pass, and merging it with
+     * another assigned name is attempted when that other name's identifier is visited.
+     */
+    fun untriedCandidatesFor(lexeme: String): List<String> {
+      if (lexeme in assignedIds) {
+        return listOf()
+      }
+      val rejectedIds = rejectedIdsByLexeme[lexeme].orEmpty()
+      return candidates().filter { it != lexeme && it !in rejectedIds }
+    }
+
+    /**
+     * Records that no rename of [lexeme] to any of [rejectedIds] succeeded. If [lexeme] is itself
+     * the fresh name it is now assigned; otherwise later identifiers would be offered it as
+     * "fresh" and get merged onto it.
+     */
+    fun recordUnchanged(
+      lexeme: String,
+      rejectedIds: List<String>,
+    ) {
+      rejectedIdsByLexeme.getOrPut(lexeme) { mutableSetOf() }.addAll(rejectedIds)
+      if (lexeme == freshId()) {
+        assignedIds.add(lexeme)
+      }
+    }
 
     /** Records [chosenId] as assigned when it is the fresh name from [candidates]. */
     fun commit(chosenId: String) {

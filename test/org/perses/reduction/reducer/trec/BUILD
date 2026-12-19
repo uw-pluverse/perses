@@ -46,3 +46,16 @@ kt_jvm_test(
         "//:truth",
     ],
 )
+
+kt_jvm_test(
+    name = "TokenCanonicalizerQueryCountTest",
+    srcs = ["TokenCanonicalizerQueryCountTest.kt"],
+    deps = [
+        "//:jcommander",
+        "//:truth",
+        "//src/org/perses/reduction:abstract_reducer",
+        "//src/org/perses/reduction/reducer/trec",
+        "//src/org/perses/util",
+        "//test/org/perses/reduction:reducer_functional_test_base",
+    ],
+)

@@ -76,6 +76,47 @@ class CanonicalIdPoolTest {
     }
   }
 
+  @Test
+  fun testRejectedIdsAreNotOfferedAgainForTheSameLexeme() {
+    val pool = TokenCanonicalizer.CanonicalIdPool(baseChar = 'a')
+    pool.commit("a")
+    pool.recordUnchanged("bvmul", rejectedIds = pool.untriedCandidatesFor("bvmul"))
+    assertThat(pool.untriedCandidatesFor("bvmul")).isEmpty()
+    assertThat(pool.untriedCandidatesFor("x")).containsExactly("a", "b").inOrder()
+  }
+
+  @Test
+  fun testIdsAssignedAfterARejectionAreOffered() {
+    val pool = TokenCanonicalizer.CanonicalIdPool(baseChar = 'a')
+    pool.recordUnchanged("bvmul", rejectedIds = pool.untriedCandidatesFor("bvmul"))
+    pool.commit("a")
+    assertThat(pool.untriedCandidatesFor("bvmul")).containsExactly("b")
+  }
+
+  @Test
+  fun testAssignedLexemeHasNoCandidates() {
+    val pool = TokenCanonicalizer.CanonicalIdPool(baseChar = 'a')
+    pool.commit("a")
+    pool.commit("b")
+    assertThat(pool.untriedCandidatesFor("b")).isEmpty()
+  }
+
+  @Test
+  fun testUnchangedLexemeEqualToFreshIdIsAssigned() {
+    val pool = TokenCanonicalizer.CanonicalIdPool(baseChar = 'a')
+    assertThat(pool.untriedCandidatesFor("a")).isEmpty()
+    pool.recordUnchanged("a", rejectedIds = listOf())
+    assertThat(pool.candidates()).containsExactly("a", "b").inOrder()
+    assertThat(pool.untriedCandidatesFor("x")).containsExactly("a", "b").inOrder()
+  }
+
+  @Test
+  fun testUnchangedLexemeOtherThanFreshIdIsNotAssigned() {
+    val pool = TokenCanonicalizer.CanonicalIdPool(baseChar = 'a')
+    pool.recordUnchanged("x", rejectedIds = listOf("a"))
+    assertThat(pool.candidates()).containsExactly("a")
+  }
+
   // -------------------- CanonicalIdPoolManager --------------------
 
   @Test

@@ -2894,30 +2894,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-=====Cache hit for the following uninteresting program:=====
-
-    --file: small.go--
-    package a   ;
-    import "fmt";
-    func a   () {
-        fmt.Println("go" + "lang");
-    };
-------------------------------------------------------------
-
-
 ==========Testing the following program (26): fail==========
-
-// edit action set type: replace 1 lexer nodes with new lexeme 'a'
-    --file: small.go--
-    package main;
-    import "fmt";
-    func a   () {
-        fmt.Println("go" + "lang");
-    };
-------------------------------------------------------------
-
-
-==========Testing the following program (27): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme 'a'
     --file: small.go--
@@ -2929,7 +2906,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (28): fail==========
+==========Testing the following program (27): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme 'A'
     --file: small.go--
@@ -2941,7 +2918,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (29): fail==========
+==========Testing the following program (28): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '""'
     --file: small.go--
@@ -2964,7 +2941,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (30): fail==========
+==========Testing the following program (29): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"o"'
     --file: small.go--
@@ -2976,7 +2953,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (31): fail==========
+==========Testing the following program (30): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"g"'
     --file: small.go--
@@ -2988,7 +2965,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (32): fail==========
+==========Testing the following program (31): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '" o"'
     --file: small.go--
@@ -3000,7 +2977,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (33): fail==========
+==========Testing the following program (32): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"!o"'
     --file: small.go--
@@ -3012,7 +2989,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (34): fail==========
+==========Testing the following program (33): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"g "'
     --file: small.go--
@@ -3024,7 +3001,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (35): fail==========
+==========Testing the following program (34): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"g!"'
     --file: small.go--
@@ -3036,7 +3013,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (36): fail==========
+==========Testing the following program (35): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '""'
     --file: small.go--
@@ -3059,7 +3036,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (37): fail==========
+==========Testing the following program (36): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"ang"'
     --file: small.go--
@@ -3071,7 +3048,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (38): fail==========
+==========Testing the following program (37): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"lng"'
     --file: small.go--
@@ -3083,7 +3060,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (39): pass==========
+==========Testing the following program (38): pass==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"lag"'
     --file: small.go--
@@ -3104,7 +3081,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-17 entries are removed: 38 --> 21.
+17 entries are removed: 37 --> 20.
 ------------------------------------------------------------
 
 
@@ -3117,7 +3094,7 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 22 -> 22
-Edit: AnyNodeReplace:[replace_348_with_432]
+Edit: AnyNodeReplace:[replace_348_with_429]
 ------------------------------------------------------------
 
 
@@ -3132,7 +3109,7 @@ Edit: AnyNodeReplace:[replace_348_with_432]
 ------------------------------------------------------------
 
 
-==========Testing the following program (40): fail==========
+==========Testing the following program (39): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"ag"'
     --file: small.go--
@@ -3144,7 +3121,7 @@ Edit: AnyNodeReplace:[replace_348_with_432]
 ------------------------------------------------------------
 
 
-==========Testing the following program (41): fail==========
+==========Testing the following program (40): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"lg"'
     --file: small.go--
@@ -3156,7 +3133,7 @@ Edit: AnyNodeReplace:[replace_348_with_432]
 ------------------------------------------------------------
 
 
-==========Testing the following program (42): pass==========
+==========Testing the following program (41): pass==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"la"'
     --file: small.go--
@@ -3170,7 +3147,7 @@ Edit: AnyNodeReplace:[replace_348_with_432]
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-4 entries are removed: 23 --> 19.
+4 entries are removed: 22 --> 18.
 ------------------------------------------------------------
 
 
@@ -3183,7 +3160,7 @@ Edit: AnyNodeReplace:[replace_348_with_432]
 ================The best program is updated.================
 
 token count change 22 -> 22
-Edit: AnyNodeReplace:[replace_432_with_442]
+Edit: AnyNodeReplace:[replace_429_with_439]
 ------------------------------------------------------------
 
 
@@ -3198,7 +3175,7 @@ Edit: AnyNodeReplace:[replace_432_with_442]
 ------------------------------------------------------------
 
 
-==========Testing the following program (43): fail==========
+==========Testing the following program (42): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"a"'
     --file: small.go--
@@ -3210,7 +3187,7 @@ Edit: AnyNodeReplace:[replace_432_with_442]
 ------------------------------------------------------------
 
 
-==========Testing the following program (44): fail==========
+==========Testing the following program (43): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"l"'
     --file: small.go--
@@ -3222,7 +3199,7 @@ Edit: AnyNodeReplace:[replace_432_with_442]
 ------------------------------------------------------------
 
 
-==========Testing the following program (45): fail==========
+==========Testing the following program (44): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '" a"'
     --file: small.go--
@@ -3234,7 +3211,7 @@ Edit: AnyNodeReplace:[replace_432_with_442]
 ------------------------------------------------------------
 
 
-==========Testing the following program (46): fail==========
+==========Testing the following program (45): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"!a"'
     --file: small.go--
@@ -3246,7 +3223,7 @@ Edit: AnyNodeReplace:[replace_432_with_442]
 ------------------------------------------------------------
 
 
-==========Testing the following program (47): fail==========
+==========Testing the following program (46): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"l "'
     --file: small.go--
@@ -3258,7 +3235,7 @@ Edit: AnyNodeReplace:[replace_432_with_442]
 ------------------------------------------------------------
 
 
-==========Testing the following program (48): fail==========
+==========Testing the following program (47): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"l!"'
     --file: small.go--
@@ -3275,57 +3252,57 @@ Edit: AnyNodeReplace:[replace_432_with_442]
 
 Parser Facade: class org.perses.grammar.go.PnfGoParserFacade
 The spar-tree is the following.
-(|:sourceFile){id=458,slot_type=sourceFile}
-|___aux_rule__sourceFile_6{id=459,slot_type=aux_rule__sourceFile_6}
-    |___packageClause{id=460,slot_type=packageClause}
-    |   |___Token:package{id=534,slot_type=PACKAGE}
-    |   |___Token:main{id=535,slot_type=IDENTIFIER}
-    |___Token:;{id=533,slot_type=[eos,SEMI]}
-    |___(*){id=462,slot_type=kleene_star__sourceFile_2}
-    |   |___aux_rule__sourceFile_1{id=523,slot_type=aux_rule__sourceFile_1}
-    |       |___importDecl{id=524,slot_type=importDecl}
-    |       |   |___Token:import{id=527,slot_type=IMPORT}
-    |       |   |___Token:"fmt"{id=532,slot_type=[alt_block__importDecl_3,importSpec,importPath,string_,INTERPRETED_STRING_LIT]}
-    |       |___Token:;{id=526,slot_type=[eos,SEMI]}
-    |___(*){id=463,slot_type=kleene_star__sourceFile_4}
-        |___aux_rule__sourceFile_3{id=464,slot_type=aux_rule__sourceFile_3}
-            |___functionDecl{id=468,slot_type=[alt_block__sourceFile_5,functionDecl]}
-            |   |___Token:func{id=469,slot_type=FUNC}
-            |   |___Token:main{id=470,slot_type=IDENTIFIER}
-            |   |___parameters{id=520,slot_type=[signature,parameters]}
-            |   |   |___Token:({id=521,slot_type=L_PAREN}
-            |   |   |___Token:){id=522,slot_type=R_PAREN}
-            |   |___(?){id=472,slot_type=optional__functionDecl_1}
-            |       |___block{id=473,slot_type=block}
-            |           |___Token:{{id=474,slot_type=L_CURLY}
-            |           |___(?){id=475,slot_type=optional__block_1}
-            |           |   |___(+){id=477,slot_type=statementList}
-            |           |       |___aux_rule__statementList_2{id=479,slot_type=[aux_rule__statementList_1,aux_rule__statementList_2]}
-            |           |           |___primaryExpr{id=487,slot_type=[realStatement,realSimpleStmt,expressionStmt,expression,unaryExpr,primaryExpr]}
-            |           |           |   |___Token:fmt{id=519,slot_type=[aux_rule__primaryExpr_3,typeName,IDENTIFIER]}
-            |           |           |   |___(*){id=489,slot_type=kleene_star__primaryExpr_1}
-            |           |           |       |___aux_rule__primaryExpr_4{id=515,slot_type=[aux_rule__primaryExpr_2,aux_rule__primaryExpr_4]}
-            |           |           |       |   |___Token:.{id=516,slot_type=DOT}
-            |           |           |       |   |___Token:Println{id=517,slot_type=IDENTIFIER}
-            |           |           |       |___arguments{id=492,slot_type=[aux_rule__primaryExpr_2,arguments]}
-            |           |           |           |___Token:({id=493,slot_type=L_PAREN}
-            |           |           |           |___(?){id=494,slot_type=optional__arguments_6}
-            |           |           |           |   |___expression{id=499,slot_type=[aux_rule__arguments_5,alt_block__arguments_7,expressionList,expression]}
-            |           |           |           |       |___Token:"go"{id=514,slot_type=[unaryExpr,primaryExpr,aux_rule__primaryExpr_3,string_,INTERPRETED_STRING_LIT]}
-            |           |           |           |       |___(*){id=501,slot_type=kleene_star__expression_1}
-            |           |           |           |           |___aux_rule__expression_2{id=502,slot_type=aux_rule__expression_2}
-            |           |           |           |               |___Token:+{id=510,slot_type=[alt_block__expression_3,PLUS]}
-            |           |           |           |               |___Token:"la"{id=509,slot_type=[expression,unaryExpr,primaryExpr,aux_rule__primaryExpr_3,string_,INTERPRETED_STRING_LIT]}
-            |           |           |           |___Token:){id=495,slot_type=R_PAREN}
-            |           |           |___Token:;{id=482,slot_type=[eos,SEMI]}
-            |           |___Token:}{id=476,slot_type=R_CURLY}
-            |___Token:;{id=467,slot_type=[eos,SEMI]}
+(|:sourceFile){id=455,slot_type=sourceFile}
+|___aux_rule__sourceFile_6{id=456,slot_type=aux_rule__sourceFile_6}
+    |___packageClause{id=457,slot_type=packageClause}
+    |   |___Token:package{id=531,slot_type=PACKAGE}
+    |   |___Token:main{id=532,slot_type=IDENTIFIER}
+    |___Token:;{id=530,slot_type=[eos,SEMI]}
+    |___(*){id=459,slot_type=kleene_star__sourceFile_2}
+    |   |___aux_rule__sourceFile_1{id=520,slot_type=aux_rule__sourceFile_1}
+    |       |___importDecl{id=521,slot_type=importDecl}
+    |       |   |___Token:import{id=524,slot_type=IMPORT}
+    |       |   |___Token:"fmt"{id=529,slot_type=[alt_block__importDecl_3,importSpec,importPath,string_,INTERPRETED_STRING_LIT]}
+    |       |___Token:;{id=523,slot_type=[eos,SEMI]}
+    |___(*){id=460,slot_type=kleene_star__sourceFile_4}
+        |___aux_rule__sourceFile_3{id=461,slot_type=aux_rule__sourceFile_3}
+            |___functionDecl{id=465,slot_type=[alt_block__sourceFile_5,functionDecl]}
+            |   |___Token:func{id=466,slot_type=FUNC}
+            |   |___Token:main{id=467,slot_type=IDENTIFIER}
+            |   |___parameters{id=517,slot_type=[signature,parameters]}
+            |   |   |___Token:({id=518,slot_type=L_PAREN}
+            |   |   |___Token:){id=519,slot_type=R_PAREN}
+            |   |___(?){id=469,slot_type=optional__functionDecl_1}
+            |       |___block{id=470,slot_type=block}
+            |           |___Token:{{id=471,slot_type=L_CURLY}
+            |           |___(?){id=472,slot_type=optional__block_1}
+            |           |   |___(+){id=474,slot_type=statementList}
+            |           |       |___aux_rule__statementList_2{id=476,slot_type=[aux_rule__statementList_1,aux_rule__statementList_2]}
+            |           |           |___primaryExpr{id=484,slot_type=[realStatement,realSimpleStmt,expressionStmt,expression,unaryExpr,primaryExpr]}
+            |           |           |   |___Token:fmt{id=516,slot_type=[aux_rule__primaryExpr_3,typeName,IDENTIFIER]}
+            |           |           |   |___(*){id=486,slot_type=kleene_star__primaryExpr_1}
+            |           |           |       |___aux_rule__primaryExpr_4{id=512,slot_type=[aux_rule__primaryExpr_2,aux_rule__primaryExpr_4]}
+            |           |           |       |   |___Token:.{id=513,slot_type=DOT}
+            |           |           |       |   |___Token:Println{id=514,slot_type=IDENTIFIER}
+            |           |           |       |___arguments{id=489,slot_type=[aux_rule__primaryExpr_2,arguments]}
+            |           |           |           |___Token:({id=490,slot_type=L_PAREN}
+            |           |           |           |___(?){id=491,slot_type=optional__arguments_6}
+            |           |           |           |   |___expression{id=496,slot_type=[aux_rule__arguments_5,alt_block__arguments_7,expressionList,expression]}
+            |           |           |           |       |___Token:"go"{id=511,slot_type=[unaryExpr,primaryExpr,aux_rule__primaryExpr_3,string_,INTERPRETED_STRING_LIT]}
+            |           |           |           |       |___(*){id=498,slot_type=kleene_star__expression_1}
+            |           |           |           |           |___aux_rule__expression_2{id=499,slot_type=aux_rule__expression_2}
+            |           |           |           |               |___Token:+{id=507,slot_type=[alt_block__expression_3,PLUS]}
+            |           |           |           |               |___Token:"la"{id=506,slot_type=[expression,unaryExpr,primaryExpr,aux_rule__primaryExpr_3,string_,INTERPRETED_STRING_LIT]}
+            |           |           |           |___Token:){id=492,slot_type=R_PAREN}
+            |           |           |___Token:;{id=479,slot_type=[eos,SEMI]}
+            |           |___Token:}{id=473,slot_type=R_CURLY}
+            |___Token:;{id=464,slot_type=[eos,SEMI]}
 ------------------------------------------------------------
 
 
 FixPt[4][node_priority](22/70)  Starting to retrieve the semantics provider
 FixPt[4][node_priority](22/70)  Retrieved semantics provider null
-=================Reducing node 459, size=22=================
+=================Reducing node 456, size=22=================
 
 The current best program is the following
 
@@ -3340,11 +3317,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 459
+Failed to reduce node 456
 ------------------------------------------------------------
 
 
-=================Reducing node 463, size=22=================
+=================Reducing node 460, size=22=================
 
 The current best program is the following
 
@@ -3372,11 +3349,11 @@ FixPt[4][node_priority][DFS](22/70)  There is only one element in the input, and
 FixPt[4][node_priority][DFS](22/70)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:22/70=31.43%
 ===================Node reduction is done===================
 
-Failed to reduce node 463
+Failed to reduce node 460
 ------------------------------------------------------------
 
 
-=================Reducing node 464, size=22=================
+=================Reducing node 461, size=22=================
 
 The current best program is the following
 
@@ -3391,18 +3368,18 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_464]
+    structure: [delete_461]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
 
 ===================Node reduction is done===================
 
-Failed to reduce node 464
+Failed to reduce node 461
 ------------------------------------------------------------
 
 
-=================Reducing node 468, size=22=================
+=================Reducing node 465, size=22=================
 
 The current best program is the following
 
@@ -3417,11 +3394,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 468
+Failed to reduce node 465
 ------------------------------------------------------------
 
 
-=================Reducing node 472, size=22=================
+=================Reducing node 469, size=22=================
 
 The current best program is the following
 
@@ -3451,11 +3428,11 @@ FixPt[4][node_priority][DFS](22/70)  There is only one element in the input, and
 FixPt[4][node_priority][DFS](22/70)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:22/70=31.43%
 ===================Node reduction is done===================
 
-Failed to reduce node 472
+Failed to reduce node 469
 ------------------------------------------------------------
 
 
-=================Reducing node 473, size=22=================
+=================Reducing node 470, size=22=================
 
 The current best program is the following
 
@@ -3470,18 +3447,18 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_473]
+    structure: [delete_470]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
 
 ===================Node reduction is done===================
 
-Failed to reduce node 473
+Failed to reduce node 470
 ------------------------------------------------------------
 
 
-=================Reducing node 475, size=22=================
+=================Reducing node 472, size=22=================
 
 The current best program is the following
 
@@ -3511,11 +3488,11 @@ FixPt[4][node_priority][DFS](22/70)  There is only one element in the input, and
 FixPt[4][node_priority][DFS](22/70)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:22/70=31.43%
 ===================Node reduction is done===================
 
-Failed to reduce node 475
+Failed to reduce node 472
 ------------------------------------------------------------
 
 
-=================Reducing node 477, size=22=================
+=================Reducing node 474, size=22=================
 
 The current best program is the following
 
@@ -3530,7 +3507,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_477]
+    structure: [delete_474]
     context: [kleene_plus:statementList]can be epsilon
 ------------------------------------------------------------
 
@@ -3552,11 +3529,11 @@ FixPt[4][node_priority][DFS](22/70)  There is only one element in the input, and
 FixPt[4][node_priority][DFS](22/70)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:22/70=31.43%
 ===================Node reduction is done===================
 
-Failed to reduce node 477
+Failed to reduce node 474
 ------------------------------------------------------------
 
 
-=================Reducing node 479, size=22=================
+=================Reducing node 476, size=22=================
 
 The current best program is the following
 
@@ -3571,18 +3548,18 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_479]
+    structure: [delete_476]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
 
 ===================Node reduction is done===================
 
-Failed to reduce node 479
+Failed to reduce node 476
 ------------------------------------------------------------
 
 
-=================Reducing node 487, size=22=================
+=================Reducing node 484, size=22=================
 
 The current best program is the following
 
@@ -3628,7 +3605,7 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-==========Testing the following program (49): fail==========
+==========Testing the following program (48): fail==========
 
 // edit action set type: [regular node]compatible replacement
     --file: small.go--
@@ -3642,11 +3619,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 487
+Failed to reduce node 484
 ------------------------------------------------------------
 
 
-=================Reducing node 489, size=22=================
+=================Reducing node 486, size=22=================
 
 The current best program is the following
 
@@ -3685,7 +3662,7 @@ FixPt[4][node_priority][DFS](22/70)  Try deleting [0-1]#2: Uninteresting. Local 
 
 
 FixPt[4][node_priority][DFS](22/70)  Try deleting [1]#1: Uninteresting. Local ratio: 2/2=100.00%. Global ratio:22/70=31.43%
-==========Testing the following program (50): fail==========
+==========Testing the following program (49): fail==========
 
 // edit action set type: DFS in node_priority(PersesNodeReducer)[kleene_star:kleene_star__primaryExpr_1]dd@#nodes=1,#parts=1#total-parts=2
     --file: small.go--
@@ -3701,11 +3678,11 @@ FixPt[4][node_priority][DFS](22/70)  Try deleting [0]#1: Uninteresting. Local ra
 FixPt[4][node_priority][DFS](22/70)  Minimizer UnweightedDfsListMinimizer ends. Result=[0-1]#2. Local ratio: 2/2=100.00%. Global ratio:22/70=31.43%
 ===================Node reduction is done===================
 
-Failed to reduce node 489
+Failed to reduce node 486
 ------------------------------------------------------------
 
 
-=================Reducing node 492, size=22=================
+=================Reducing node 489, size=22=================
 
 The current best program is the following
 
@@ -3720,18 +3697,18 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_492]
+    structure: [delete_489]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
 
 ===================Node reduction is done===================
 
-Failed to reduce node 492
+Failed to reduce node 489
 ------------------------------------------------------------
 
 
-=================Reducing node 494, size=22=================
+=================Reducing node 491, size=22=================
 
 The current best program is the following
 
@@ -3762,7 +3739,216 @@ FixPt[4][node_priority][DFS](22/70)  There is only one element in the input, and
 FixPt[4][node_priority][DFS](22/70)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:22/70=31.43%
 ===================Node reduction is done===================
 
-Failed to reduce node 494
+Failed to reduce node 491
+------------------------------------------------------------
+
+
+=================Reducing node 496, size=22=================
+
+The current best program is the following
+
+    --file: small.go--
+    package main;
+    import "fmt";
+    func main() {
+        fmt.Println("go" + "la"  );
+    };
+------------------------------------------------------------
+
+
+==============Node edit action set cache hit.===============
+
+    structure: [delete_496]
+    context: [regular_node]can be epsilon
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: small.go--
+    package main;
+    import "fmt";
+    func main() {
+        fmt.Println("go"         );
+    };
+------------------------------------------------------------
+
+
+==========Testing the following program (50): fail==========
+
+// edit action set type: [regular node]compatible replacement
+    --file: small.go--
+    package main;
+    import "fmt";
+    func main() {
+        fmt.Println(       "la"  );
+    };
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 496
+------------------------------------------------------------
+
+
+=================Reducing node 459, size=22=================
+
+The current best program is the following
+
+    --file: small.go--
+    package main;
+    import "fmt";
+    func main() {
+        fmt.Println("go" + "la"  );
+    };
+------------------------------------------------------------
+
+
+FixPt[4][node_priority][DFS](22/70)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:22/70=31.43%
+FixPt[4][node_priority][DFS](22/70)  Testing the empty input. Global ratio:22/70=31.43%
+==========Testing the following program (51): fail==========
+
+// edit action set type: DFS in node_priority(PersesNodeReducer)[kleene_star:kleene_star__sourceFile_2]dd@#nodes=1,#parts=1#total-parts=1
+    --file: small.go--
+    package main;
+    func main() {
+        fmt.Println("go" + "la"  );
+    };
+------------------------------------------------------------
+
+
+FixPt[4][node_priority][DFS](22/70)  Try deleting [0]#1: Uninteresting. Local ratio: 1/1=100.00%. Global ratio:22/70=31.43%
+FixPt[4][node_priority][DFS](22/70)  There is only one element in the input, and the empty input has been tested. Global ratio:22/70=31.43%
+FixPt[4][node_priority][DFS](22/70)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:22/70=31.43%
+===================Node reduction is done===================
+
+Failed to reduce node 459
+------------------------------------------------------------
+
+
+=================Reducing node 520, size=22=================
+
+The current best program is the following
+
+    --file: small.go--
+    package main;
+    import "fmt";
+    func main() {
+        fmt.Println("go" + "la"  );
+    };
+------------------------------------------------------------
+
+
+==============Node edit action set cache hit.===============
+
+    structure: [delete_520]
+    context: [regular_node]can be epsilon
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 520
+------------------------------------------------------------
+
+
+=================Reducing node 521, size=22=================
+
+The current best program is the following
+
+    --file: small.go--
+    package main;
+    import "fmt";
+    func main() {
+        fmt.Println("go" + "la"  );
+    };
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 521
+------------------------------------------------------------
+
+
+=================Reducing node 517, size=22=================
+
+The current best program is the following
+
+    --file: small.go--
+    package main;
+    import "fmt";
+    func main() {
+        fmt.Println("go" + "la"  );
+    };
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 517
+------------------------------------------------------------
+
+
+=================Reducing node 512, size=22=================
+
+The current best program is the following
+
+    --file: small.go--
+    package main;
+    import "fmt";
+    func main() {
+        fmt.Println("go" + "la"  );
+    };
+------------------------------------------------------------
+
+
+==============Node edit action set cache hit.===============
+
+    structure: [delete_512]
+    context: [regular_node]can be epsilon
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 512
+------------------------------------------------------------
+
+
+=================Reducing node 498, size=22=================
+
+The current best program is the following
+
+    --file: small.go--
+    package main;
+    import "fmt";
+    func main() {
+        fmt.Println("go" + "la"  );
+    };
+------------------------------------------------------------
+
+
+FixPt[4][node_priority][DFS](22/70)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:22/70=31.43%
+FixPt[4][node_priority][DFS](22/70)  Testing the empty input. Global ratio:22/70=31.43%
+=====Cache hit for the following uninteresting program:=====
+
+    --file: small.go--
+    package main;
+    import "fmt";
+    func main() {
+        fmt.Println("go"         );
+    };
+------------------------------------------------------------
+
+
+FixPt[4][node_priority][DFS](22/70)  Try deleting [0]#1: Uninteresting. Local ratio: 1/1=100.00%. Global ratio:22/70=31.43%
+FixPt[4][node_priority][DFS](22/70)  There is only one element in the input, and the empty input has been tested. Global ratio:22/70=31.43%
+FixPt[4][node_priority][DFS](22/70)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:22/70=31.43%
+===================Node reduction is done===================
+
+Failed to reduce node 498
 ------------------------------------------------------------
 
 
@@ -3786,97 +3972,13 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-=====Cache hit for the following uninteresting program:=====
-
-    --file: small.go--
-    package main;
-    import "fmt";
-    func main() {
-        fmt.Println("go"         );
-    };
-------------------------------------------------------------
-
-
-==========Testing the following program (51): fail==========
-
-// edit action set type: [regular node]compatible replacement
-    --file: small.go--
-    package main;
-    import "fmt";
-    func main() {
-        fmt.Println(       "la"  );
-    };
-------------------------------------------------------------
-
-
 ===================Node reduction is done===================
 
 Failed to reduce node 499
 ------------------------------------------------------------
 
 
-=================Reducing node 462, size=22=================
-
-The current best program is the following
-
-    --file: small.go--
-    package main;
-    import "fmt";
-    func main() {
-        fmt.Println("go" + "la"  );
-    };
-------------------------------------------------------------
-
-
-FixPt[4][node_priority][DFS](22/70)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:22/70=31.43%
-FixPt[4][node_priority][DFS](22/70)  Testing the empty input. Global ratio:22/70=31.43%
-==========Testing the following program (52): fail==========
-
-// edit action set type: DFS in node_priority(PersesNodeReducer)[kleene_star:kleene_star__sourceFile_2]dd@#nodes=1,#parts=1#total-parts=1
-    --file: small.go--
-    package main;
-    func main() {
-        fmt.Println("go" + "la"  );
-    };
-------------------------------------------------------------
-
-
-FixPt[4][node_priority][DFS](22/70)  Try deleting [0]#1: Uninteresting. Local ratio: 1/1=100.00%. Global ratio:22/70=31.43%
-FixPt[4][node_priority][DFS](22/70)  There is only one element in the input, and the empty input has been tested. Global ratio:22/70=31.43%
-FixPt[4][node_priority][DFS](22/70)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:22/70=31.43%
-===================Node reduction is done===================
-
-Failed to reduce node 462
-------------------------------------------------------------
-
-
-=================Reducing node 523, size=22=================
-
-The current best program is the following
-
-    --file: small.go--
-    package main;
-    import "fmt";
-    func main() {
-        fmt.Println("go" + "la"  );
-    };
-------------------------------------------------------------
-
-
-==============Node edit action set cache hit.===============
-
-    structure: [delete_523]
-    context: [regular_node]can be epsilon
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 523
-------------------------------------------------------------
-
-
-=================Reducing node 524, size=22=================
+=================Reducing node 457, size=22=================
 
 The current best program is the following
 
@@ -3891,189 +3993,7 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 524
-------------------------------------------------------------
-
-
-=================Reducing node 520, size=22=================
-
-The current best program is the following
-
-    --file: small.go--
-    package main;
-    import "fmt";
-    func main() {
-        fmt.Println("go" + "la"  );
-    };
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 520
-------------------------------------------------------------
-
-
-=================Reducing node 515, size=22=================
-
-The current best program is the following
-
-    --file: small.go--
-    package main;
-    import "fmt";
-    func main() {
-        fmt.Println("go" + "la"  );
-    };
-------------------------------------------------------------
-
-
-==============Node edit action set cache hit.===============
-
-    structure: [delete_515]
-    context: [regular_node]can be epsilon
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 515
-------------------------------------------------------------
-
-
-=================Reducing node 501, size=22=================
-
-The current best program is the following
-
-    --file: small.go--
-    package main;
-    import "fmt";
-    func main() {
-        fmt.Println("go" + "la"  );
-    };
-------------------------------------------------------------
-
-
-FixPt[4][node_priority][DFS](22/70)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:22/70=31.43%
-FixPt[4][node_priority][DFS](22/70)  Testing the empty input. Global ratio:22/70=31.43%
-=====Cache hit for the following uninteresting program:=====
-
-    --file: small.go--
-    package main;
-    import "fmt";
-    func main() {
-        fmt.Println("go"         );
-    };
-------------------------------------------------------------
-
-
-FixPt[4][node_priority][DFS](22/70)  Try deleting [0]#1: Uninteresting. Local ratio: 1/1=100.00%. Global ratio:22/70=31.43%
-FixPt[4][node_priority][DFS](22/70)  There is only one element in the input, and the empty input has been tested. Global ratio:22/70=31.43%
-FixPt[4][node_priority][DFS](22/70)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:22/70=31.43%
-===================Node reduction is done===================
-
-Failed to reduce node 501
-------------------------------------------------------------
-
-
-=================Reducing node 502, size=22=================
-
-The current best program is the following
-
-    --file: small.go--
-    package main;
-    import "fmt";
-    func main() {
-        fmt.Println("go" + "la"  );
-    };
-------------------------------------------------------------
-
-
-==============Node edit action set cache hit.===============
-
-    structure: [delete_502]
-    context: [regular_node]can be epsilon
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 502
-------------------------------------------------------------
-
-
-=================Reducing node 460, size=22=================
-
-The current best program is the following
-
-    --file: small.go--
-    package main;
-    import "fmt";
-    func main() {
-        fmt.Println("go" + "la"  );
-    };
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 460
-------------------------------------------------------------
-
-
-=================Reducing node 535, size=22=================
-
-The current best program is the following
-
-    --file: small.go--
-    package main;
-    import "fmt";
-    func main() {
-        fmt.Println("go" + "la"  );
-    };
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 535
-------------------------------------------------------------
-
-
-=================Reducing node 534, size=22=================
-
-The current best program is the following
-
-    --file: small.go--
-    package main;
-    import "fmt";
-    func main() {
-        fmt.Println("go" + "la"  );
-    };
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 534
-------------------------------------------------------------
-
-
-=================Reducing node 533, size=22=================
-
-The current best program is the following
-
-    --file: small.go--
-    package main;
-    import "fmt";
-    func main() {
-        fmt.Println("go" + "la"  );
-    };
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 533
+Failed to reduce node 457
 ------------------------------------------------------------
 
 
@@ -4096,7 +4016,7 @@ Failed to reduce node 532
 ------------------------------------------------------------
 
 
-=================Reducing node 527, size=22=================
+=================Reducing node 531, size=22=================
 
 The current best program is the following
 
@@ -4111,11 +4031,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 527
+Failed to reduce node 531
 ------------------------------------------------------------
 
 
-=================Reducing node 526, size=22=================
+=================Reducing node 530, size=22=================
 
 The current best program is the following
 
@@ -4130,11 +4050,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 526
+Failed to reduce node 530
 ------------------------------------------------------------
 
 
-=================Reducing node 522, size=22=================
+=================Reducing node 529, size=22=================
 
 The current best program is the following
 
@@ -4149,11 +4069,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 522
+Failed to reduce node 529
 ------------------------------------------------------------
 
 
-=================Reducing node 521, size=22=================
+=================Reducing node 524, size=22=================
 
 The current best program is the following
 
@@ -4168,7 +4088,26 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 521
+Failed to reduce node 524
+------------------------------------------------------------
+
+
+=================Reducing node 523, size=22=================
+
+The current best program is the following
+
+    --file: small.go--
+    package main;
+    import "fmt";
+    func main() {
+        fmt.Println("go" + "la"  );
+    };
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 523
 ------------------------------------------------------------
 
 
@@ -4191,7 +4130,7 @@ Failed to reduce node 519
 ------------------------------------------------------------
 
 
-=================Reducing node 517, size=22=================
+=================Reducing node 518, size=22=================
 
 The current best program is the following
 
@@ -4206,7 +4145,7 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 517
+Failed to reduce node 518
 ------------------------------------------------------------
 
 
@@ -4248,7 +4187,7 @@ Failed to reduce node 514
 ------------------------------------------------------------
 
 
-=================Reducing node 510, size=22=================
+=================Reducing node 513, size=22=================
 
 The current best program is the following
 
@@ -4263,11 +4202,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 510
+Failed to reduce node 513
 ------------------------------------------------------------
 
 
-=================Reducing node 509, size=22=================
+=================Reducing node 511, size=22=================
 
 The current best program is the following
 
@@ -4282,11 +4221,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 509
+Failed to reduce node 511
 ------------------------------------------------------------
 
 
-=================Reducing node 495, size=22=================
+=================Reducing node 507, size=22=================
 
 The current best program is the following
 
@@ -4301,11 +4240,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 495
+Failed to reduce node 507
 ------------------------------------------------------------
 
 
-=================Reducing node 493, size=22=================
+=================Reducing node 506, size=22=================
 
 The current best program is the following
 
@@ -4320,11 +4259,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 493
+Failed to reduce node 506
 ------------------------------------------------------------
 
 
-=================Reducing node 482, size=22=================
+=================Reducing node 492, size=22=================
 
 The current best program is the following
 
@@ -4339,11 +4278,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 482
+Failed to reduce node 492
 ------------------------------------------------------------
 
 
-=================Reducing node 476, size=22=================
+=================Reducing node 490, size=22=================
 
 The current best program is the following
 
@@ -4358,11 +4297,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 476
+Failed to reduce node 490
 ------------------------------------------------------------
 
 
-=================Reducing node 474, size=22=================
+=================Reducing node 479, size=22=================
 
 The current best program is the following
 
@@ -4377,11 +4316,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 474
+Failed to reduce node 479
 ------------------------------------------------------------
 
 
-=================Reducing node 470, size=22=================
+=================Reducing node 473, size=22=================
 
 The current best program is the following
 
@@ -4396,11 +4335,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 470
+Failed to reduce node 473
 ------------------------------------------------------------
 
 
-=================Reducing node 469, size=22=================
+=================Reducing node 471, size=22=================
 
 The current best program is the following
 
@@ -4415,7 +4354,7 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 469
+Failed to reduce node 471
 ------------------------------------------------------------
 
 
@@ -4438,60 +4377,98 @@ Failed to reduce node 467
 ------------------------------------------------------------
 
 
+=================Reducing node 466, size=22=================
+
+The current best program is the following
+
+    --file: small.go--
+    package main;
+    import "fmt";
+    func main() {
+        fmt.Println("go" + "la"  );
+    };
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 466
+------------------------------------------------------------
+
+
+=================Reducing node 464, size=22=================
+
+The current best program is the following
+
+    --file: small.go--
+    package main;
+    import "fmt";
+    func main() {
+        fmt.Println("go" + "la"  );
+    };
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 464
+------------------------------------------------------------
+
+
 (22/70)  Rebuilding spar-tree: The spartree is not dirty, and thus the rebuilding is skipped.
 =====Fixpoint iteration 5. Reducer: token_canonicalizer=====
 
 Parser Facade: class org.perses.grammar.go.PnfGoParserFacade
 The spar-tree is the following.
-(|:sourceFile){id=458,slot_type=sourceFile}
-|___aux_rule__sourceFile_6{id=459,slot_type=aux_rule__sourceFile_6}
-    |___packageClause{id=460,slot_type=packageClause}
-    |   |___Token:package{id=534,slot_type=PACKAGE}
-    |   |___Token:main{id=535,slot_type=IDENTIFIER}
-    |___Token:;{id=533,slot_type=[eos,SEMI]}
-    |___(*){id=462,slot_type=kleene_star__sourceFile_2}
-    |   |___aux_rule__sourceFile_1{id=523,slot_type=aux_rule__sourceFile_1}
-    |       |___importDecl{id=524,slot_type=importDecl}
-    |       |   |___Token:import{id=527,slot_type=IMPORT}
-    |       |   |___Token:"fmt"{id=532,slot_type=[alt_block__importDecl_3,importSpec,importPath,string_,INTERPRETED_STRING_LIT]}
-    |       |___Token:;{id=526,slot_type=[eos,SEMI]}
-    |___(*){id=463,slot_type=kleene_star__sourceFile_4}
-        |___aux_rule__sourceFile_3{id=464,slot_type=aux_rule__sourceFile_3}
-            |___functionDecl{id=468,slot_type=[alt_block__sourceFile_5,functionDecl]}
-            |   |___Token:func{id=469,slot_type=FUNC}
-            |   |___Token:main{id=470,slot_type=IDENTIFIER}
-            |   |___parameters{id=520,slot_type=[signature,parameters]}
-            |   |   |___Token:({id=521,slot_type=L_PAREN}
-            |   |   |___Token:){id=522,slot_type=R_PAREN}
-            |   |___(?){id=472,slot_type=optional__functionDecl_1}
-            |       |___block{id=473,slot_type=block}
-            |           |___Token:{{id=474,slot_type=L_CURLY}
-            |           |___(?){id=475,slot_type=optional__block_1}
-            |           |   |___(+){id=477,slot_type=statementList}
-            |           |       |___aux_rule__statementList_2{id=479,slot_type=[aux_rule__statementList_1,aux_rule__statementList_2]}
-            |           |           |___primaryExpr{id=487,slot_type=[realStatement,realSimpleStmt,expressionStmt,expression,unaryExpr,primaryExpr]}
-            |           |           |   |___Token:fmt{id=519,slot_type=[aux_rule__primaryExpr_3,typeName,IDENTIFIER]}
-            |           |           |   |___(*){id=489,slot_type=kleene_star__primaryExpr_1}
-            |           |           |       |___aux_rule__primaryExpr_4{id=515,slot_type=[aux_rule__primaryExpr_2,aux_rule__primaryExpr_4]}
-            |           |           |       |   |___Token:.{id=516,slot_type=DOT}
-            |           |           |       |   |___Token:Println{id=517,slot_type=IDENTIFIER}
-            |           |           |       |___arguments{id=492,slot_type=[aux_rule__primaryExpr_2,arguments]}
-            |           |           |           |___Token:({id=493,slot_type=L_PAREN}
-            |           |           |           |___(?){id=494,slot_type=optional__arguments_6}
-            |           |           |           |   |___expression{id=499,slot_type=[aux_rule__arguments_5,alt_block__arguments_7,expressionList,expression]}
-            |           |           |           |       |___Token:"go"{id=514,slot_type=[unaryExpr,primaryExpr,aux_rule__primaryExpr_3,string_,INTERPRETED_STRING_LIT]}
-            |           |           |           |       |___(*){id=501,slot_type=kleene_star__expression_1}
-            |           |           |           |           |___aux_rule__expression_2{id=502,slot_type=aux_rule__expression_2}
-            |           |           |           |               |___Token:+{id=510,slot_type=[alt_block__expression_3,PLUS]}
-            |           |           |           |               |___Token:"la"{id=509,slot_type=[expression,unaryExpr,primaryExpr,aux_rule__primaryExpr_3,string_,INTERPRETED_STRING_LIT]}
-            |           |           |           |___Token:){id=495,slot_type=R_PAREN}
-            |           |           |___Token:;{id=482,slot_type=[eos,SEMI]}
-            |           |___Token:}{id=476,slot_type=R_CURLY}
-            |___Token:;{id=467,slot_type=[eos,SEMI]}
+(|:sourceFile){id=455,slot_type=sourceFile}
+|___aux_rule__sourceFile_6{id=456,slot_type=aux_rule__sourceFile_6}
+    |___packageClause{id=457,slot_type=packageClause}
+    |   |___Token:package{id=531,slot_type=PACKAGE}
+    |   |___Token:main{id=532,slot_type=IDENTIFIER}
+    |___Token:;{id=530,slot_type=[eos,SEMI]}
+    |___(*){id=459,slot_type=kleene_star__sourceFile_2}
+    |   |___aux_rule__sourceFile_1{id=520,slot_type=aux_rule__sourceFile_1}
+    |       |___importDecl{id=521,slot_type=importDecl}
+    |       |   |___Token:import{id=524,slot_type=IMPORT}
+    |       |   |___Token:"fmt"{id=529,slot_type=[alt_block__importDecl_3,importSpec,importPath,string_,INTERPRETED_STRING_LIT]}
+    |       |___Token:;{id=523,slot_type=[eos,SEMI]}
+    |___(*){id=460,slot_type=kleene_star__sourceFile_4}
+        |___aux_rule__sourceFile_3{id=461,slot_type=aux_rule__sourceFile_3}
+            |___functionDecl{id=465,slot_type=[alt_block__sourceFile_5,functionDecl]}
+            |   |___Token:func{id=466,slot_type=FUNC}
+            |   |___Token:main{id=467,slot_type=IDENTIFIER}
+            |   |___parameters{id=517,slot_type=[signature,parameters]}
+            |   |   |___Token:({id=518,slot_type=L_PAREN}
+            |   |   |___Token:){id=519,slot_type=R_PAREN}
+            |   |___(?){id=469,slot_type=optional__functionDecl_1}
+            |       |___block{id=470,slot_type=block}
+            |           |___Token:{{id=471,slot_type=L_CURLY}
+            |           |___(?){id=472,slot_type=optional__block_1}
+            |           |   |___(+){id=474,slot_type=statementList}
+            |           |       |___aux_rule__statementList_2{id=476,slot_type=[aux_rule__statementList_1,aux_rule__statementList_2]}
+            |           |           |___primaryExpr{id=484,slot_type=[realStatement,realSimpleStmt,expressionStmt,expression,unaryExpr,primaryExpr]}
+            |           |           |   |___Token:fmt{id=516,slot_type=[aux_rule__primaryExpr_3,typeName,IDENTIFIER]}
+            |           |           |   |___(*){id=486,slot_type=kleene_star__primaryExpr_1}
+            |           |           |       |___aux_rule__primaryExpr_4{id=512,slot_type=[aux_rule__primaryExpr_2,aux_rule__primaryExpr_4]}
+            |           |           |       |   |___Token:.{id=513,slot_type=DOT}
+            |           |           |       |   |___Token:Println{id=514,slot_type=IDENTIFIER}
+            |           |           |       |___arguments{id=489,slot_type=[aux_rule__primaryExpr_2,arguments]}
+            |           |           |           |___Token:({id=490,slot_type=L_PAREN}
+            |           |           |           |___(?){id=491,slot_type=optional__arguments_6}
+            |           |           |           |   |___expression{id=496,slot_type=[aux_rule__arguments_5,alt_block__arguments_7,expressionList,expression]}
+            |           |           |           |       |___Token:"go"{id=511,slot_type=[unaryExpr,primaryExpr,aux_rule__primaryExpr_3,string_,INTERPRETED_STRING_LIT]}
+            |           |           |           |       |___(*){id=498,slot_type=kleene_star__expression_1}
+            |           |           |           |           |___aux_rule__expression_2{id=499,slot_type=aux_rule__expression_2}
+            |           |           |           |               |___Token:+{id=507,slot_type=[alt_block__expression_3,PLUS]}
+            |           |           |           |               |___Token:"la"{id=506,slot_type=[expression,unaryExpr,primaryExpr,aux_rule__primaryExpr_3,string_,INTERPRETED_STRING_LIT]}
+            |           |           |           |___Token:){id=492,slot_type=R_PAREN}
+            |           |           |___Token:;{id=479,slot_type=[eos,SEMI]}
+            |           |___Token:}{id=473,slot_type=R_CURLY}
+            |___Token:;{id=464,slot_type=[eos,SEMI]}
 ------------------------------------------------------------
 
 
-==========Testing the following program (53): fail==========
+==========Testing the following program (52): fail==========
 
 // edit action set type: replace 2 lexer nodes with new lexeme 'a'
     --file: small.go--
@@ -4503,7 +4480,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (54): fail==========
+==========Testing the following program (53): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme 'a'
     --file: small.go--
@@ -4515,7 +4492,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (55): fail==========
+==========Testing the following program (54): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '""'
     --file: small.go--
@@ -4538,7 +4515,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (56): fail==========
+==========Testing the following program (55): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"mt"'
     --file: small.go--
@@ -4550,7 +4527,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (57): fail==========
+==========Testing the following program (56): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"ft"'
     --file: small.go--
@@ -4562,7 +4539,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (58): fail==========
+==========Testing the following program (57): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"fm"'
     --file: small.go--
@@ -4574,7 +4551,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (59): fail==========
+==========Testing the following program (58): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '" mt"'
     --file: small.go--
@@ -4586,7 +4563,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (60): fail==========
+==========Testing the following program (59): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"!mt"'
     --file: small.go--
@@ -4598,7 +4575,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (61): fail==========
+==========Testing the following program (60): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"f t"'
     --file: small.go--
@@ -4610,7 +4587,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (62): fail==========
+==========Testing the following program (61): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"f!t"'
     --file: small.go--
@@ -4622,7 +4599,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (63): fail==========
+==========Testing the following program (62): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"fm "'
     --file: small.go--
@@ -4634,7 +4611,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (64): fail==========
+==========Testing the following program (63): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"fm!"'
     --file: small.go--
@@ -4646,30 +4623,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-=====Cache hit for the following uninteresting program:=====
-
-    --file: small.go--
-    package a   ;
-    import "fmt";
-    func a   () {
-        fmt.Println("go" + "la"  );
-    };
-------------------------------------------------------------
-
-
-==========Testing the following program (65): fail==========
-
-// edit action set type: replace 1 lexer nodes with new lexeme 'a'
-    --file: small.go--
-    package main;
-    import "fmt";
-    func a   () {
-        fmt.Println("go" + "la"  );
-    };
-------------------------------------------------------------
-
-
-==========Testing the following program (66): fail==========
+==========Testing the following program (64): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme 'a'
     --file: small.go--
@@ -4681,7 +4635,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (67): fail==========
+==========Testing the following program (65): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme 'A'
     --file: small.go--
@@ -4693,7 +4647,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (68): fail==========
+==========Testing the following program (66): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '""'
     --file: small.go--
@@ -4716,7 +4670,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (69): fail==========
+==========Testing the following program (67): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"o"'
     --file: small.go--
@@ -4728,7 +4682,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (70): fail==========
+==========Testing the following program (68): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"g"'
     --file: small.go--
@@ -4740,7 +4694,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (71): fail==========
+==========Testing the following program (69): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '" o"'
     --file: small.go--
@@ -4752,7 +4706,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (72): fail==========
+==========Testing the following program (70): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"!o"'
     --file: small.go--
@@ -4764,7 +4718,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (73): fail==========
+==========Testing the following program (71): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"g "'
     --file: small.go--
@@ -4776,7 +4730,7 @@ The spar-tree is the following.
 ------------------------------------------------------------
 
 
-==========Testing the following program (74): fail==========
+==========Testing the following program (72): fail==========
 
 // edit action set type: replace 1 lexer nodes with new lexeme '"g!"'
     --file: small.go--
@@ -4881,51 +4835,51 @@ The spar-tree is the following.
 
 Parser Facade: class org.perses.grammar.go.PnfGoParserFacade
 The spar-tree is the following.
-(|:sourceFile){id=458,slot_type=sourceFile}
-|___aux_rule__sourceFile_6{id=459,slot_type=aux_rule__sourceFile_6}
-    |___packageClause{id=460,slot_type=packageClause}
-    |   |___Token:package{id=534,slot_type=PACKAGE}
-    |   |___Token:main{id=535,slot_type=IDENTIFIER}
-    |___Token:;{id=533,slot_type=[eos,SEMI]}
-    |___(*){id=462,slot_type=kleene_star__sourceFile_2}
-    |   |___aux_rule__sourceFile_1{id=523,slot_type=aux_rule__sourceFile_1}
-    |       |___importDecl{id=524,slot_type=importDecl}
-    |       |   |___Token:import{id=527,slot_type=IMPORT}
-    |       |   |___Token:"fmt"{id=532,slot_type=[alt_block__importDecl_3,importSpec,importPath,string_,INTERPRETED_STRING_LIT]}
-    |       |___Token:;{id=526,slot_type=[eos,SEMI]}
-    |___(*){id=463,slot_type=kleene_star__sourceFile_4}
-        |___aux_rule__sourceFile_3{id=464,slot_type=aux_rule__sourceFile_3}
-            |___functionDecl{id=468,slot_type=[alt_block__sourceFile_5,functionDecl]}
-            |   |___Token:func{id=469,slot_type=FUNC}
-            |   |___Token:main{id=470,slot_type=IDENTIFIER}
-            |   |___parameters{id=520,slot_type=[signature,parameters]}
-            |   |   |___Token:({id=521,slot_type=L_PAREN}
-            |   |   |___Token:){id=522,slot_type=R_PAREN}
-            |   |___(?){id=472,slot_type=optional__functionDecl_1}
-            |       |___block{id=473,slot_type=block}
-            |           |___Token:{{id=474,slot_type=L_CURLY}
-            |           |___(?){id=475,slot_type=optional__block_1}
-            |           |   |___(+){id=477,slot_type=statementList}
-            |           |       |___aux_rule__statementList_2{id=479,slot_type=[aux_rule__statementList_1,aux_rule__statementList_2]}
-            |           |           |___primaryExpr{id=487,slot_type=[realStatement,realSimpleStmt,expressionStmt,expression,unaryExpr,primaryExpr]}
-            |           |           |   |___Token:fmt{id=519,slot_type=[aux_rule__primaryExpr_3,typeName,IDENTIFIER]}
-            |           |           |   |___(*){id=489,slot_type=kleene_star__primaryExpr_1}
-            |           |           |       |___aux_rule__primaryExpr_4{id=515,slot_type=[aux_rule__primaryExpr_2,aux_rule__primaryExpr_4]}
-            |           |           |       |   |___Token:.{id=516,slot_type=DOT}
-            |           |           |       |   |___Token:Println{id=517,slot_type=IDENTIFIER}
-            |           |           |       |___arguments{id=492,slot_type=[aux_rule__primaryExpr_2,arguments]}
-            |           |           |           |___Token:({id=493,slot_type=L_PAREN}
-            |           |           |           |___(?){id=494,slot_type=optional__arguments_6}
-            |           |           |           |   |___expression{id=499,slot_type=[aux_rule__arguments_5,alt_block__arguments_7,expressionList,expression]}
-            |           |           |           |       |___Token:"go"{id=514,slot_type=[unaryExpr,primaryExpr,aux_rule__primaryExpr_3,string_,INTERPRETED_STRING_LIT]}
-            |           |           |           |       |___(*){id=501,slot_type=kleene_star__expression_1}
-            |           |           |           |           |___aux_rule__expression_2{id=502,slot_type=aux_rule__expression_2}
-            |           |           |           |               |___Token:+{id=510,slot_type=[alt_block__expression_3,PLUS]}
-            |           |           |           |               |___Token:"la"{id=509,slot_type=[expression,unaryExpr,primaryExpr,aux_rule__primaryExpr_3,string_,INTERPRETED_STRING_LIT]}
-            |           |           |           |___Token:){id=495,slot_type=R_PAREN}
-            |           |           |___Token:;{id=482,slot_type=[eos,SEMI]}
-            |           |___Token:}{id=476,slot_type=R_CURLY}
-            |___Token:;{id=467,slot_type=[eos,SEMI]}
+(|:sourceFile){id=455,slot_type=sourceFile}
+|___aux_rule__sourceFile_6{id=456,slot_type=aux_rule__sourceFile_6}
+    |___packageClause{id=457,slot_type=packageClause}
+    |   |___Token:package{id=531,slot_type=PACKAGE}
+    |   |___Token:main{id=532,slot_type=IDENTIFIER}
+    |___Token:;{id=530,slot_type=[eos,SEMI]}
+    |___(*){id=459,slot_type=kleene_star__sourceFile_2}
+    |   |___aux_rule__sourceFile_1{id=520,slot_type=aux_rule__sourceFile_1}
+    |       |___importDecl{id=521,slot_type=importDecl}
+    |       |   |___Token:import{id=524,slot_type=IMPORT}
+    |       |   |___Token:"fmt"{id=529,slot_type=[alt_block__importDecl_3,importSpec,importPath,string_,INTERPRETED_STRING_LIT]}
+    |       |___Token:;{id=523,slot_type=[eos,SEMI]}
+    |___(*){id=460,slot_type=kleene_star__sourceFile_4}
+        |___aux_rule__sourceFile_3{id=461,slot_type=aux_rule__sourceFile_3}
+            |___functionDecl{id=465,slot_type=[alt_block__sourceFile_5,functionDecl]}
+            |   |___Token:func{id=466,slot_type=FUNC}
+            |   |___Token:main{id=467,slot_type=IDENTIFIER}
+            |   |___parameters{id=517,slot_type=[signature,parameters]}
+            |   |   |___Token:({id=518,slot_type=L_PAREN}
+            |   |   |___Token:){id=519,slot_type=R_PAREN}
+            |   |___(?){id=469,slot_type=optional__functionDecl_1}
+            |       |___block{id=470,slot_type=block}
+            |           |___Token:{{id=471,slot_type=L_CURLY}
+            |           |___(?){id=472,slot_type=optional__block_1}
+            |           |   |___(+){id=474,slot_type=statementList}
+            |           |       |___aux_rule__statementList_2{id=476,slot_type=[aux_rule__statementList_1,aux_rule__statementList_2]}
+            |           |           |___primaryExpr{id=484,slot_type=[realStatement,realSimpleStmt,expressionStmt,expression,unaryExpr,primaryExpr]}
+            |           |           |   |___Token:fmt{id=516,slot_type=[aux_rule__primaryExpr_3,typeName,IDENTIFIER]}
+            |           |           |   |___(*){id=486,slot_type=kleene_star__primaryExpr_1}
+            |           |           |       |___aux_rule__primaryExpr_4{id=512,slot_type=[aux_rule__primaryExpr_2,aux_rule__primaryExpr_4]}
+            |           |           |       |   |___Token:.{id=513,slot_type=DOT}
+            |           |           |       |   |___Token:Println{id=514,slot_type=IDENTIFIER}
+            |           |           |       |___arguments{id=489,slot_type=[aux_rule__primaryExpr_2,arguments]}
+            |           |           |           |___Token:({id=490,slot_type=L_PAREN}
+            |           |           |           |___(?){id=491,slot_type=optional__arguments_6}
+            |           |           |           |   |___expression{id=496,slot_type=[aux_rule__arguments_5,alt_block__arguments_7,expressionList,expression]}
+            |           |           |           |       |___Token:"go"{id=511,slot_type=[unaryExpr,primaryExpr,aux_rule__primaryExpr_3,string_,INTERPRETED_STRING_LIT]}
+            |           |           |           |       |___(*){id=498,slot_type=kleene_star__expression_1}
+            |           |           |           |           |___aux_rule__expression_2{id=499,slot_type=aux_rule__expression_2}
+            |           |           |           |               |___Token:+{id=507,slot_type=[alt_block__expression_3,PLUS]}
+            |           |           |           |               |___Token:"la"{id=506,slot_type=[expression,unaryExpr,primaryExpr,aux_rule__primaryExpr_3,string_,INTERPRETED_STRING_LIT]}
+            |           |           |           |___Token:){id=492,slot_type=R_PAREN}
+            |           |           |___Token:;{id=479,slot_type=[eos,SEMI]}
+            |           |___Token:}{id=473,slot_type=R_CURLY}
+            |___Token:;{id=464,slot_type=[eos,SEMI]}
 ------------------------------------------------------------
 
 
@@ -4935,16 +4889,16 @@ FixPt[6][FineGritLatraReducer](22/70)  Latra does not support LanguageGo{name=go
 ID              Reducer Worked #NonDeletions #Tokens #NonBlankChars Queries Duration(sec)
  0        node_priority      1             0     -48           -125      14   time-hidden
  1        node_priority      0             0       0              0       0   time-hidden
- 2  token_canonicalizer      2             2       0             -2      35   time-hidden
+ 2  token_canonicalizer      2             2       0             -2      34   time-hidden
  3        node_priority      0             0       0              0       4   time-hidden
- 4  token_canonicalizer      0             0       0              0      22   time-hidden
+ 4  token_canonicalizer      0             0       0              0      21   time-hidden
  5 FineGritLatraReducer      0             0       0              0       0   time-hidden
 
 ----------------------------------- Summary ------------------------------------
              Reducer Times Worked #NonDeletions #Tokens #NonBlankChars Queries Duration(sec)
        node_priority     3      1             0     -48           -125      18   time-hidden
 FineGritLatraReducer     1      0             0       0              0       0   time-hidden
- token_canonicalizer     2      2             2       0             -2      57   time-hidden
+ token_canonicalizer     2      2             2       0             -2      55   time-hidden
 
 ------------------------------- Transformations --------------------------------
                  Transformation Worked #NonDeletions #Tokens #NonBlankChars
@@ -4952,8 +4906,8 @@ FineGritLatraReducer     1      0             0       0              0       0  
 token_canonicalizer.Replacement      2             2       0             -2
 ------------------------------------- End --------------------------------------
 #test success = 3
-#test failure = 72
-#test result cache hits = 48
+#test failure = 70
+#test result cache hits = 46
 #test execution cancelled = 1
 #node edit action set cache hits = 27
 #external test execution cache hits = 0
