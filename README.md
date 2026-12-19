@@ -358,16 +358,16 @@ This repository contains the implementations of the techniques proposed in the f
 }
 ```
 
-#### 12. Semantic-aware and Self-improving Program Reduction via Agentic Large Language Models (arXiv preprint, [pdf](./doc/publication/2026_agentic_arxiv.pdf))
+#### 12. Agentic Program Reduction (ICSE 2027, [pdf](./doc/publication/2026_agentic_arxiv.pdf))
 
 ```
-@misc{perses-agentic,
-  title={Semantic-aware and Self-improving Program Reduction via Agentic Large Language Models},
-  author={Zhou, Xintong and Xu, Hongxu and Liao, Chunhao and Liu, Puzhuo and Tian, Yongqiang and Sun, Chengnian},
-  year={2026},
-  eprint={2607.03766},
-  archivePrefix={arXiv},
-  primaryClass={cs.SE},
+@inproceedings{perses-agentic,
+  author = {Zhou, Xintong and Xu, Hongxu and Liao, Chunhao and Liu, Puzhuo and Tian, Yongqiang and Sun, Chengnian},
+  title = {Agentic Program Reduction},
+  year = {2027},
+  publisher = {IEEE},
+  booktitle = {Proceedings of the 49th International Conference on Software Engineering},
+  series = {ICSE 2027},
 }
 ```
 
