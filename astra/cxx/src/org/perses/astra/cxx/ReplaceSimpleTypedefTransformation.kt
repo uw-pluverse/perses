@@ -91,6 +91,9 @@ class ReplaceSimpleTypedefTransformation(
       for (use in translationUnit.getReferences(typedef)) {
         replaceNode(use, replacementText)?.let { replacements.add(it) }
       }
+      replacements.addAll(
+        translationUnit.replaceNameInAttributeArguments(typedef.name, replacementText),
+      )
       for (site in declarationSites) {
         removeDeclaratorAt(site.declaration, site.declaratorIndex)?.let { replacements.add(it) }
       }

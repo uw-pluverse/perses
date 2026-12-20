@@ -1,0 +1,48 @@
+// number of variants: 2
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+typedef long T;
+typedef T V __attribute__((__vector_size__(sizeof(T))));
+typedef int U;
+int u __attribute__((aligned(sizeof(U))));
+typedef int aligned;
+int w __attribute__((aligned(16), section("T aligned U")));
+V v;
+
+
+// ============================================================
+// ==================  variant 1 / 2 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 2
+@@ -1,8 +1,8 @@
+ typedef long T;
+-typedef T V __attribute__((__vector_size__(sizeof(T))));
++
+ typedef int U;
+ int u __attribute__((aligned(sizeof(U))));
+ typedef int aligned;
+ int w __attribute__((aligned(16), section("T aligned U")));
+-V v;
++long int v;
+ 
+
+
+// ============================================================
+// ==================  variant 2 / 2 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 2
+@@ -1,7 +1,7 @@
+ typedef long T;
+ typedef T V __attribute__((__vector_size__(sizeof(T))));
+-typedef int U;
+-int u __attribute__((aligned(sizeof(U))));
++
++int u __attribute__((aligned(sizeof(int))));
+ typedef int aligned;
+ int w __attribute__((aligned(16), section("T aligned U")));
+ V v;

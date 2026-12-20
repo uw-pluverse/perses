@@ -74,12 +74,14 @@ class ReplaceOneLevelTypedefTypeTransformation(
 
     val transformations = ImmutableList.builder<Transformation>()
     for ((typedef, declarationSites) in sites) {
-      val uses = translationUnit.getReferences(typedef)
+      val replacementText = underlyingTypeString(typedef)
+      val uses =
+        translationUnit.getReferences(typedef).mapNotNull { replaceNode(it, replacementText) } +
+          translationUnit.replaceNameInAttributeArguments(typedef.name, replacementText)
       if (uses.size != 1) {
         continue
       }
-      val replacements = ArrayList<SingleTextReplacement>()
-      replaceNode(uses[0], underlyingTypeString(typedef))?.let { replacements.add(it) }
+      val replacements = ArrayList<SingleTextReplacement>(uses)
       for (site in declarationSites) {
         removeDeclaratorAt(site.declaration, site.declaratorIndex)?.let { replacements.add(it) }
       }

@@ -51,6 +51,9 @@ class TypedefToTypeTransformation(
       for (name in references) {
         replaceNode(name, realTypeString)?.let { replacements.add(it) }
       }
+      replacements.addAll(
+        translationUnit.replaceNameInAttributeArguments(typedef.name, realTypeString),
+      )
 
       // Delete the typedef declaration if it's safe (a sole declarator that doesn't define a type
       // body).

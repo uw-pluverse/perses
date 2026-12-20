@@ -655,3 +655,24 @@ astra_transformation_golden_test(
     input_files = ["simplify_struct_none.c"],
     transformation = "org.perses.astra.cxx.SimplifyStructTransformation",
 )
+
+astra_transformation_golden_test(
+    name = "typedef_to_type_in_attribute",
+    golden_file = "typedef_to_type_in_attribute.golden",
+    input_files = ["typedef_in_attribute.c"],
+    transformation = "org.perses.astra.cxx.TypedefToTypeTransformation",
+)
+
+astra_transformation_golden_test(
+    name = "replace_simple_typedef_in_attribute",
+    golden_file = "replace_simple_typedef_in_attribute.golden",
+    input_files = ["typedef_in_attribute.c"],
+    transformation = "org.perses.astra.cxx.ReplaceSimpleTypedefTransformation",
+)
+
+astra_transformation_golden_test(
+    name = "replace_one_level_typedef_type_in_attribute",
+    golden_file = "replace_one_level_typedef_type_in_attribute.golden",
+    input_files = ["typedef_in_attribute.c"],
+    transformation = "org.perses.astra.cxx.ReplaceOneLevelTypedefTypeTransformation",
+)
