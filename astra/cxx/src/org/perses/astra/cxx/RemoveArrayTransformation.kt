@@ -38,7 +38,9 @@ import org.perses.astra.Transformation
  * Produced variants need not be valid (the dropped index may have side effects), since they are
  * filtered downstream by property testing.
  */
-class RemoveArrayTransformation : AbstractCdtTransformation() {
+class RemoveArrayTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   private class ArrayVar {
     val declarators = ArrayList<IASTArrayDeclarator>()
   }

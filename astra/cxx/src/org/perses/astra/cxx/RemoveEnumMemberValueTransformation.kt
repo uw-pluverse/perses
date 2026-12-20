@@ -33,7 +33,9 @@ import org.perses.astra.Transformation
  * successors, so it is potentially unsound. As with the other ports, validity is not required --
  * produced variants are filtered downstream by property testing.
  */
-class RemoveEnumMemberValueTransformation : AbstractCdtTransformation() {
+class RemoveEnumMemberValueTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

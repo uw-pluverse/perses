@@ -44,7 +44,9 @@ import org.perses.astra.Transformation
  * where `p1` is itself a pointer variable. One variant is produced per pair: it drops one `*` from
  * every declarator of `p2` and of `p1`. Parameters are out of scope, matching CReduce.
  */
-class ReducePointerPairsTransformation : AbstractCdtTransformation() {
+class ReducePointerPairsTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

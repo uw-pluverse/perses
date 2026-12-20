@@ -20,6 +20,7 @@ import com.google.common.collect.ImmutableList
 import org.perses.astra.FileBasedProgramTransformation
 import org.perses.astra.cxx.AggregateToScalarTransformation
 import org.perses.astra.cxx.CallExprToValueTransformation
+import org.perses.astra.cxx.CdtDialect
 import org.perses.astra.cxx.CombineGlobalVarDeclTransformation
 import org.perses.astra.cxx.CombineLocalVarDeclTransformation
 import org.perses.astra.cxx.CopyPropagationTransformation
@@ -63,6 +64,7 @@ import org.perses.astra.cxx.SimplifyStructUnionDeclTransformation
 import org.perses.astra.cxx.TypedefToTypeTransformation
 import org.perses.astra.cxx.UnifyFunctionDeclTransformation
 import org.perses.astra.cxx.UnionToStructTransformation
+import org.perses.grammar.cpp.LanguageCpp
 import org.perses.reduction.ReducerContext
 
 /**
@@ -73,6 +75,13 @@ import org.perses.reduction.ReducerContext
 class AstraCxxReducer(
   reducerContext: ReducerContext,
 ) : AbstractAstraReducer(AstraCxxReducerAnnotation, reducerContext) {
+  private val dialect =
+    if (reducerContext.configuration.canonicalParserFacade.language == LanguageCpp) {
+      CdtDialect.CPP
+    } else {
+      CdtDialect.C
+    }
+
   // Ordered roughly by CReduce priority (see creduce/creduce/creduce.in):
   //   replace-function-def-with-decl is an initial-phase pass (first_pass_pri 3), run early as a
   //   big lever; the rest follow their pass_clang MAIN-phase order -- aggregate-to-scalar pri 201,
@@ -104,52 +113,52 @@ class AstraCxxReducer(
   // by default (its descriptor is commented out in creduce.in).
   override val transformations: ImmutableList<out FileBasedProgramTransformation> =
     ImmutableList.of(
-      ReplaceFunctionDefWithDeclTransformation(),
-      AggregateToScalarTransformation(),
-      ParamToGlobalTransformation(),
-      ParamToLocalTransformation(),
-      RemoveNestedFunctionTransformation(),
-      UnionToStructTransformation(),
-      ReturnVoidTransformation(),
-      SimpleInlinerTransformation(),
-      ReducePointerLevelTransformation(),
-      LiftAssignmentExprTransformation(),
-      CopyPropagationTransformation(),
-      CallExprToValueTransformation(),
-      ReplaceCallExprTransformation(),
-      SimplifyCallExprTransformation(),
-      RemoveUnusedVarTransformation(),
-      RemoveUnusedFunctionTransformation(),
-      RemoveUnusedEnumMemberTransformation(),
-      RemoveEnumMemberValueTransformation(),
-      SimplifyIfTransformation(),
-      ReduceArrayDimTransformation(),
-      ReduceArraySizeTransformation(),
-      MoveFunctionBodyTransformation(),
-      SimplifyCommaExprTransformation(),
-      TypedefToTypeTransformation(),
-      ReplaceSimpleTypedefTransformation(),
-      ReplaceOneLevelTypedefTypeTransformation(),
-      RemoveUnusedStructFieldTransformation(),
-      EmptyStructToIntTransformation(),
-      RemovePointerTransformation(),
-      ReducePointerPairsTransformation(),
-      RemoveArrayTransformation(),
-      RemoveAddrTakenTransformation(),
-      SimplifyStructTransformation(),
-      ReplaceUndefinedFunctionTransformation(),
-      ReplaceArrayIndexVarTransformation(),
-      ReplaceArrayAccessWithIndexTransformation(),
+      ReplaceFunctionDefWithDeclTransformation(dialect),
+      AggregateToScalarTransformation(dialect),
+      ParamToGlobalTransformation(dialect),
+      ParamToLocalTransformation(dialect),
+      RemoveNestedFunctionTransformation(dialect),
+      UnionToStructTransformation(dialect),
+      ReturnVoidTransformation(dialect),
+      SimpleInlinerTransformation(dialect),
+      ReducePointerLevelTransformation(dialect),
+      LiftAssignmentExprTransformation(dialect),
+      CopyPropagationTransformation(dialect),
+      CallExprToValueTransformation(dialect),
+      ReplaceCallExprTransformation(dialect),
+      SimplifyCallExprTransformation(dialect),
+      RemoveUnusedVarTransformation(dialect),
+      RemoveUnusedFunctionTransformation(dialect),
+      RemoveUnusedEnumMemberTransformation(dialect),
+      RemoveEnumMemberValueTransformation(dialect),
+      SimplifyIfTransformation(dialect),
+      ReduceArrayDimTransformation(dialect),
+      ReduceArraySizeTransformation(dialect),
+      MoveFunctionBodyTransformation(dialect),
+      SimplifyCommaExprTransformation(dialect),
+      TypedefToTypeTransformation(dialect),
+      ReplaceSimpleTypedefTransformation(dialect),
+      ReplaceOneLevelTypedefTypeTransformation(dialect),
+      RemoveUnusedStructFieldTransformation(dialect),
+      EmptyStructToIntTransformation(dialect),
+      RemovePointerTransformation(dialect),
+      ReducePointerPairsTransformation(dialect),
+      RemoveArrayTransformation(dialect),
+      RemoveAddrTakenTransformation(dialect),
+      SimplifyStructTransformation(dialect),
+      ReplaceUndefinedFunctionTransformation(dialect),
+      ReplaceArrayIndexVarTransformation(dialect),
+      ReplaceArrayAccessWithIndexTransformation(dialect),
       // local-to-global is deliberately late in CReduce (pri 9500, expensive).
-      LocalToGlobalTransformation(),
+      LocalToGlobalTransformation(dialect),
       // Cleanup-only passes, run last.
-      RenameFunTransformation(),
-      RenameParamTransformation(),
-      RenameVarTransformation(),
-      CombineGlobalVarDeclTransformation(),
-      CombineLocalVarDeclTransformation(),
-      SimplifyStructUnionDeclTransformation(),
-      MoveGlobalVarTransformation(),
-      UnifyFunctionDeclTransformation(),
+      RenameFunTransformation(dialect),
+      RenameParamTransformation(dialect),
+      RenameVarTransformation(dialect),
+      CombineGlobalVarDeclTransformation(dialect),
+      CombineLocalVarDeclTransformation(dialect),
+      SimplifyStructUnionDeclTransformation(dialect),
+      MoveGlobalVarTransformation(dialect),
+      UnifyFunctionDeclTransformation(dialect),
     )
 }

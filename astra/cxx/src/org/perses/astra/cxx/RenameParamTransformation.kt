@@ -31,7 +31,9 @@ import org.perses.astra.Transformation
  * function) to canonicalize the program. This is a single whole-program rename, so it produces a
  * single variant.
  */
-class RenameParamTransformation : AbstractCdtTransformation() {
+class RenameParamTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

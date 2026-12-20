@@ -41,7 +41,9 @@ import org.perses.astra.Transformation
  * mis-removed, and since produced variants are filtered by property testing, validity is not
  * required.
  */
-class RemoveUnusedVarTransformation : AbstractCdtTransformation() {
+class RemoveUnusedVarTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

@@ -66,7 +66,9 @@ import org.perses.astra.Transformation
  * clang_delta whenever the over-approximation fires, and member/subscript replacement text comes from
  * CDT's syntactic initializer list.
  */
-class CopyPropagationTransformation : AbstractCdtTransformation() {
+class CopyPropagationTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   private class VariableCopy(
     val variable: IVariable,
     val value: IASTExpression,

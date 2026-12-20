@@ -42,7 +42,9 @@ import org.perses.astra.Transformation
  * call to a single value). Produced variants need not be valid; they are filtered downstream by
  * property testing.
  */
-class SimplifyCallExprTransformation : AbstractCdtTransformation() {
+class SimplifyCallExprTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

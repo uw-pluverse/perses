@@ -52,7 +52,9 @@ import org.perses.astra.Transformation
  *   to `int` so a variant is still emitted (never dropped on analysis failure).
  * - C++ member-initializer and operator-call subtleties are not modeled (C-focused port).
  */
-class RemoveNestedFunctionTransformation : AbstractCdtTransformation() {
+class RemoveNestedFunctionTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

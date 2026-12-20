@@ -28,7 +28,9 @@ import org.perses.astra.Transformation
 /**
  * A transformation that replaces uses of typedefs with their actual underlying types.
  */
-class TypedefToTypeTransformation : AbstractCdtTransformation() {
+class TypedefToTypeTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

@@ -57,7 +57,9 @@ import org.perses.astra.Transformation
  * never misses one. Out of scope: pairs spanning macro/`#include` boundaries (the input is one
  * in-memory file).
  */
-class MoveFunctionBodyTransformation : AbstractCdtTransformation() {
+class MoveFunctionBodyTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   private data class FunctionEvent(
     val name: String,
     val isDefinition: Boolean,

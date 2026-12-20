@@ -59,7 +59,9 @@ import org.perses.astra.Transformation
  * the inner size as the stride, a correct row-major flattening. The variant count is unchanged, so
  * the superset property still holds.
  */
-class ReduceArrayDimTransformation : AbstractCdtTransformation() {
+class ReduceArrayDimTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   private class ArrayVar {
     val declarators = ArrayList<IASTArrayDeclarator>()
   }

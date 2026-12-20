@@ -34,7 +34,9 @@ import org.perses.astra.Transformation
  * Like CReduce, this is unsound (it only matches the first declarator's type); validity is not
  * required, since variants are filtered downstream by property testing.
  */
-class CombineLocalVarDeclTransformation : AbstractCdtTransformation() {
+class CombineLocalVarDeclTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

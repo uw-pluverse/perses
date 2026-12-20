@@ -66,7 +66,9 @@ import org.perses.astra.Transformation
  * Out of scope (mirroring the C focus): builtin/indirect callees with no resolvable function binding,
  * and C++-only return-expression forms.
  */
-class ReplaceCallExprTransformation : AbstractCdtTransformation() {
+class ReplaceCallExprTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

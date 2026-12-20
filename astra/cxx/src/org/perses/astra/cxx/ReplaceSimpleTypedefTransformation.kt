@@ -60,7 +60,9 @@ import org.perses.astra.Transformation
  * Per the prime directive, any analysis failure (unresolved underlying type) defaults to *collecting*
  * the typedef, so an opportunity is never dropped because a type could not be resolved.
  */
-class ReplaceSimpleTypedefTransformation : AbstractCdtTransformation() {
+class ReplaceSimpleTypedefTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   private data class TypedefSite(
     val declaration: IASTSimpleDeclaration,
     val declaratorIndex: Int,

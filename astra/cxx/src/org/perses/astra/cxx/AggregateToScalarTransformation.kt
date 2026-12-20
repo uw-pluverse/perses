@@ -56,7 +56,9 @@ import org.perses.astra.Transformation
  * field index, or declaration) degrades to a best-effort variant rather than dropping the
  * opportunity.
  */
-class AggregateToScalarTransformation : AbstractCdtTransformation() {
+class AggregateToScalarTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   /**
    * One component of an access path, e.g. the `0` in `a[0]` or the field of `s.f`. Each component
    * carries a stable [key] used for grouping and a [display] used to build the new variable name.

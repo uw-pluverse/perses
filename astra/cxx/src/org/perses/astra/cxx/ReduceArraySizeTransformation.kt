@@ -19,8 +19,10 @@ package org.perses.astra.cxx
 import com.google.common.collect.ImmutableList
 import org.eclipse.cdt.core.dom.ast.IASTArrayDeclarator
 import org.eclipse.cdt.core.dom.ast.IASTArraySubscriptExpression
+import org.eclipse.cdt.core.dom.ast.IASTEqualsInitializer
 import org.eclipse.cdt.core.dom.ast.IASTExpression
 import org.eclipse.cdt.core.dom.ast.IASTIdExpression
+import org.eclipse.cdt.core.dom.ast.IASTInitializerList
 import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
 import org.eclipse.cdt.core.dom.ast.IArrayType
 import org.eclipse.cdt.core.dom.ast.IBasicType
@@ -44,7 +46,9 @@ import org.perses.astra.Transformation
  * Produced variants need not be valid (a missed access shrinks the array past it), since they are
  * filtered downstream by property testing.
  */
-class ReduceArraySizeTransformation : AbstractCdtTransformation() {
+class ReduceArraySizeTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   private class Dimension(
     val originalSize: Long,
   ) {
@@ -72,6 +76,9 @@ class ReduceArraySizeTransformation : AbstractCdtTransformation() {
             info.declarators.add(declarator)
             if (info.dimensions.isEmpty()) {
               info.dimensions.addAll(dimensionSizes(binding.type, declarator.arrayModifiers.size))
+              if (info.dimensions.firstOrNull() == null) {
+                inferredOutermostSize(declarator)?.let { info.dimensions[0] = Dimension(it) }
+              }
             }
           }
         }
@@ -155,6 +162,26 @@ class ReduceArraySizeTransformation : AbstractCdtTransformation() {
       dimensions.add(null)
     }
     return dimensions
+  }
+
+  /**
+   * The size of an outermost `[]` dimension that its initializer determines. CDT's C front end leaves
+   * such an array type without a size (its C++ front end infers it), so it is read off the
+   * initializer here: the element count of `{...}`, or the array type of a string literal.
+   */
+  private fun inferredOutermostSize(declarator: IASTArrayDeclarator): Long? {
+    if (declarator.arrayModifiers.firstOrNull()?.constantExpression != null) {
+      return null
+    }
+    val initializer = declarator.initializer as? IASTEqualsInitializer
+    return when (val clause = initializer?.initializerClause) {
+      is IASTInitializerList -> clause.clauses.size.toLong()
+      is IASTExpression -> {
+        val type = unwrapType(clause.expressionType) as? IArrayType
+        if (type != null && type.hasSize()) type.size?.numberValue()?.toLong() else null
+      }
+      else -> null
+    }
   }
 
   private fun buildResize(

@@ -31,7 +31,9 @@ import org.perses.astra.Transformation
  * the program. Like CReduce, it does nothing when there are more than 26 variables. This is a single
  * whole-program rename, so it produces a single variant.
  */
-class RenameVarTransformation : AbstractCdtTransformation() {
+class RenameVarTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

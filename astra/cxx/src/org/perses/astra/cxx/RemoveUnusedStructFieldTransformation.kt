@@ -34,7 +34,9 @@ import org.perses.astra.Transformation
  * the resulting variant may be ill-typed, which is fine, since variants are filtered downstream by
  * property testing.
  */
-class RemoveUnusedStructFieldTransformation : AbstractCdtTransformation() {
+class RemoveUnusedStructFieldTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

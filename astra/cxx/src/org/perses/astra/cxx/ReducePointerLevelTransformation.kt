@@ -60,7 +60,9 @@ import org.perses.astra.Transformation
  * The declaration's `*` is removed via [removeLastPointerOperator]; a candidate whose pointer comes
  * solely through a typedef (no `*` token to remove) and that has no uses yields no edit and is skipped.
  */
-class ReducePointerLevelTransformation : AbstractCdtTransformation() {
+class ReducePointerLevelTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

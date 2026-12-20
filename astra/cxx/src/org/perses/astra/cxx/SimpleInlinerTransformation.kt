@@ -69,7 +69,9 @@ import org.perses.astra.Transformation
  * - The temporary's name (`__inl_tmp_<n>`) and type rendering come from CDT and differ from
  *   clang_delta's.
  */
-class SimpleInlinerTransformation : AbstractCdtTransformation() {
+class SimpleInlinerTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

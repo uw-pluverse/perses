@@ -34,7 +34,9 @@ import org.perses.astra.Transformation
  * the implicit value shift of any following enumerators (so it is potentially unsound). As with the
  * other ports, validity is not required -- produced variants are filtered by property testing.
  */
-class RemoveUnusedEnumMemberTransformation : AbstractCdtTransformation() {
+class RemoveUnusedEnumMemberTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

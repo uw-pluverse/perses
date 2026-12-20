@@ -42,7 +42,9 @@ import org.perses.astra.Transformation
  * struct; the resulting variant may drop a qualifier, which is fine since variants are filtered
  * downstream by property testing.
  */
-class SimplifyStructTransformation : AbstractCdtTransformation() {
+class SimplifyStructTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

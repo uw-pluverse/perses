@@ -43,7 +43,9 @@ import org.perses.astra.Transformation
  * `static` is dropped too). Validity is not required -- produced variants are filtered downstream by
  * property testing.
  */
-class ReturnVoidTransformation : AbstractCdtTransformation() {
+class ReturnVoidTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   /** All declarations of one function, grouped so a single variant rewrites them together. */
   private class FunctionGroup {
     val declarators = ArrayList<IASTFunctionDeclarator>()

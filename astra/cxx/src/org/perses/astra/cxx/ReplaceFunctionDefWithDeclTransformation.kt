@@ -28,7 +28,9 @@ import org.perses.astra.Transformation
  * per function definition (e.g. `int f(int x) { return x; }` -> `int f(int x) ;`). This is a large
  * reduction lever: it lets entire function bodies disappear while leaving the prototype in place.
  */
-class ReplaceFunctionDefWithDeclTransformation : AbstractCdtTransformation() {
+class ReplaceFunctionDefWithDeclTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

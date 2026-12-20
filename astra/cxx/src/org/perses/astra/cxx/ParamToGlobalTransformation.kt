@@ -31,7 +31,9 @@ import org.perses.astra.Transformation
  * conflicts); a collision merely yields an invalid variant, which is fine since variants are filtered
  * downstream by property testing.
  */
-class ParamToGlobalTransformation : AbstractCdtTransformation() {
+class ParamToGlobalTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> =

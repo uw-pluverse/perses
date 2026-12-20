@@ -33,7 +33,9 @@ import org.perses.astra.Transformation
  * definition static and removes the redundant declaration(s): `static int f(); int f() { ... }`
  * becomes `static int f() { ... }`. One variant is produced per such function.
  */
-class UnifyFunctionDeclTransformation : AbstractCdtTransformation() {
+class UnifyFunctionDeclTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   private class FunctionInfo {
     var definition: IASTFunctionDefinition? = null
     val declarations = ArrayList<IASTSimpleDeclaration>()

@@ -44,7 +44,9 @@ import org.perses.astra.Transformation
  * filters are soft: an unresolved operand type is treated as matching, so an opportunity is never
  * dropped on analysis failure. Produced variants need not be valid.
  */
-class RemoveAddrTakenTransformation : AbstractCdtTransformation() {
+class RemoveAddrTakenTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

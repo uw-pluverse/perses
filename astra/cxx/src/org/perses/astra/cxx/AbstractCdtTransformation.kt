@@ -18,6 +18,7 @@ package org.perses.astra.cxx
 
 import com.google.common.collect.ImmutableList
 import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
+import org.eclipse.cdt.core.dom.ast.gnu.c.GCCLanguage
 import org.eclipse.cdt.core.dom.ast.gnu.cpp.GPPLanguage
 import org.eclipse.cdt.core.index.IIndex
 import org.eclipse.cdt.core.parser.DefaultLogService
@@ -34,7 +35,9 @@ import java.util.HashMap
  * [AbstractAstTransformation] template to Eclipse CDT's [IASTTranslationUnit], implementing [parse]
  * with the CDT front end; subclasses implement [collectTransformations] to perform the AST analysis.
  */
-abstract class AbstractCdtTransformation : AbstractAstTransformation<IASTTranslationUnit>() {
+abstract class AbstractCdtTransformation(
+  private val dialect: CdtDialect,
+) : AbstractAstTransformation<IASTTranslationUnit>() {
   // Re-declared only to give subclasses the conventional `translationUnit` parameter name (the
   // generic base names it `tree`); no behavior change.
   @Suppress("PARAMETER_NAME_CHANGED_ON_OVERRIDE")
@@ -56,7 +59,12 @@ abstract class AbstractCdtTransformation : AbstractAstTransformation<IASTTransla
     val options = 0 // OPTION_IS_SOURCE_UNIT is deprecated and has no effect
     val logService: IParserLogService = DefaultLogService()
 
-    return GPPLanguage.getDefault().getASTTranslationUnit(
+    val language =
+      when (dialect) {
+        CdtDialect.C -> GCCLanguage.getDefault()
+        CdtDialect.CPP -> GPPLanguage.getDefault()
+      }
+    return language.getASTTranslationUnit(
       fileContent,
       scannerInfo,
       includeProvider,

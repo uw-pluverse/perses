@@ -49,7 +49,9 @@ import org.perses.astra.Transformation
  * (`T a, b;`) as a single reference where Clang sees two only makes this port collect an *extra*
  * candidate, never miss one.
  */
-class ReplaceOneLevelTypedefTypeTransformation : AbstractCdtTransformation() {
+class ReplaceOneLevelTypedefTypeTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   private data class TypedefSite(
     val declaration: IASTSimpleDeclaration,
     val declaratorIndex: Int,

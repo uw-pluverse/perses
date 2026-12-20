@@ -31,7 +31,9 @@ import org.perses.astra.Transformation
  * It renames functions to `fn1`, `fn2`, ... to canonicalize the program. `main` is left alone so the
  * program still links. This is a single whole-program rename, so it produces a single variant.
  */
-class RenameFunTransformation : AbstractCdtTransformation() {
+class RenameFunTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

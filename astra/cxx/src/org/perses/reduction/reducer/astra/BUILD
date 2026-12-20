@@ -16,6 +16,7 @@ kt_jvm_library(
         "//astra/cxx/src/org/perses/astra/cxx",
         "//astra/reducer/src/org/perses/reduction/reducer/astra:language_support",
         "//astra/reducer/src/org/perses/reduction/reducer/astra:reducer",
+        "//src/org/perses/grammar/cpp:language_kind",
         "//src/org/perses/reduction:abstract_reducer",
         "//src/org/perses/reduction:reducer_context_interface",
     ],

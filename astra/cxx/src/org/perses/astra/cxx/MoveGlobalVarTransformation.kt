@@ -36,7 +36,9 @@ import org.perses.astra.Transformation
  * only ordinary global declarations are moved. Produced variants need not be valid, since they are
  * filtered downstream by property testing.
  */
-class MoveGlobalVarTransformation : AbstractCdtTransformation() {
+class MoveGlobalVarTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

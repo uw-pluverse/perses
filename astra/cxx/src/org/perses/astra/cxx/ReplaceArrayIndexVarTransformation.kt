@@ -45,7 +45,9 @@ import org.perses.astra.Transformation
  * decrement (`i++`, `--i`) or a compound/plain assignment (`i += 2`, `i = ...`). Produced variants
  * need not be valid, since they are filtered downstream by property testing.
  */
-class ReplaceArrayIndexVarTransformation : AbstractCdtTransformation() {
+class ReplaceArrayIndexVarTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

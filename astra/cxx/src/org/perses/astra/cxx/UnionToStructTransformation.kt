@@ -38,7 +38,9 @@ import org.perses.astra.Transformation
  * ill-typed as a struct); validity is not required, since variants are filtered downstream by
  * property testing.
  */
-class UnionToStructTransformation : AbstractCdtTransformation() {
+class UnionToStructTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

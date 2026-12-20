@@ -9,6 +9,7 @@ kt_jvm_library(
         "AggregateToScalarTransformation.kt",
         "BinOpSimplificationTransformation.kt",
         "CallExprToValueTransformation.kt",
+        "CdtDialect.kt",
         "CdtRewrites.kt",
         "CombineGlobalVarDeclTransformation.kt",
         "CombineLocalVarDeclTransformation.kt",

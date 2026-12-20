@@ -36,7 +36,9 @@ import org.perses.astra.Transformation
  * This composes with [ReplaceFunctionDefWithDeclTransformation]: a definition can first be reduced
  * to a declaration, which -- once the function is uncalled -- this transformation then removes.
  */
-class RemoveUnusedFunctionTransformation : AbstractCdtTransformation() {
+class RemoveUnusedFunctionTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

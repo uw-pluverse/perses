@@ -32,7 +32,9 @@ import org.perses.astra.Transformation
  * global and used in its place. The result need not be valid, since variants are filtered by
  * property testing.
  */
-class CallExprToValueTransformation : AbstractCdtTransformation() {
+class CallExprToValueTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

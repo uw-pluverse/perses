@@ -40,7 +40,9 @@ import org.perses.astra.Transformation
  * The temporary is declared and initialized just before the enclosing statement; produced variants
  * need not be valid, since they are filtered downstream by property testing.
  */
-class BinOpSimplificationTransformation : AbstractCdtTransformation() {
+class BinOpSimplificationTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

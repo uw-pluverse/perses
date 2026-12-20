@@ -36,7 +36,9 @@ import org.perses.astra.Transformation
  * downstream by property testing. Only comma expressions inside a function body (i.e. with an
  * enclosing block statement) are handled, mirroring CReduce.
  */
-class SimplifyCommaExprTransformation : AbstractCdtTransformation() {
+class SimplifyCommaExprTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

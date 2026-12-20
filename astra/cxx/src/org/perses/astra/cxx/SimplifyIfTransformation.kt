@@ -34,7 +34,9 @@ import org.perses.astra.Transformation
  * required, since variants are filtered downstream by property testing. The condition is hoisted
  * before the nearest enclosing block statement, so only ifs inside a function body are handled.
  */
-class SimplifyIfTransformation : AbstractCdtTransformation() {
+class SimplifyIfTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {

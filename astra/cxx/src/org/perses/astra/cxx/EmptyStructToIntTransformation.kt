@@ -42,7 +42,9 @@ import org.perses.astra.Transformation
  * unreferenced field has no uses to rewrite). Produced variants need not be valid, since they are
  * filtered downstream by property testing.
  */
-class EmptyStructToIntTransformation : AbstractCdtTransformation() {
+class EmptyStructToIntTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {
