@@ -23,6 +23,7 @@ import org.perses.astra.cxx.CallExprToValueTransformation
 import org.perses.astra.cxx.CdtDialect
 import org.perses.astra.cxx.CombineGlobalVarDeclTransformation
 import org.perses.astra.cxx.CombineLocalVarDeclTransformation
+import org.perses.astra.cxx.CompoundLiteralPropagationTransformation
 import org.perses.astra.cxx.CopyPropagationTransformation
 import org.perses.astra.cxx.EmptyStructToIntTransformation
 import org.perses.astra.cxx.FoldBuiltinSizeofTransformation
@@ -126,6 +127,8 @@ class AstraCxxReducer(
       ReducePointerLevelTransformation(dialect),
       LiftAssignmentExprTransformation(dialect),
       CopyPropagationTransformation(dialect),
+      // Not a CReduce pass; it covers the initializer-list copies copy-propagation leaves out.
+      CompoundLiteralPropagationTransformation(dialect),
       CallExprToValueTransformation(dialect),
       ReplaceCallExprTransformation(dialect),
       SimplifyCallExprTransformation(dialect),

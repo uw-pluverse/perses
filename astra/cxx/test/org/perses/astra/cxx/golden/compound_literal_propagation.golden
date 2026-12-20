@@ -1,0 +1,72 @@
+// number of variants: 3
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+typedef long V __attribute__((__vector_size__(8)));
+struct S { int x; int y; };
+V d() {
+  V a = {d};
+  return a;
+}
+int f(void) {
+  static const struct S s = {1, 2};
+  struct S t = {3, 4};
+  int u = s.x + t.y;
+  t = s;
+  t.x++;
+  return u + s.y;
+}
+
+
+// ============================================================
+// ==================  variant 1 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 3
+@@ -2,7 +2,7 @@
+ struct S { int x; int y; };
+ V d() {
+   V a = {d};
+-  return a;
++  return (V){d};
+ }
+ int f(void) {
+   static const struct S s = {1, 2};
+
+
+// ============================================================
+// ==================  variant 2 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 3
+@@ -7,9 +7,9 @@
+ int f(void) {
+   static const struct S s = {1, 2};
+   struct S t = {3, 4};
+-  int u = s.x + t.y;
+-  t = s;
++  int u = (const struct S){1, 2}.x + t.y;
++  t = (const struct S){1, 2};
+   t.x++;
+-  return u + s.y;
++  return u + (const struct S){1, 2}.y;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 3 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 3
+@@ -7,7 +7,7 @@
+ int f(void) {
+   static const struct S s = {1, 2};
+   struct S t = {3, 4};
+-  int u = s.x + t.y;
++  int u = s.x + (struct S){3, 4}.y;
+   t = s;
+   t.x++;
+   return u + s.y;

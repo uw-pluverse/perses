@@ -532,3 +532,14 @@ kt_jvm_test(
         "//astra/cxx/src/org/perses/astra/cxx",
     ],
 )
+
+kt_jvm_test(
+    name = "CompoundLiteralPropagationTransformationTest",
+    srcs = ["CompoundLiteralPropagationTransformationTest.kt"],
+    test_class = "org.perses.astra.cxx.CompoundLiteralPropagationTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//astra/cxx/src/org/perses/astra/cxx",
+    ],
+)

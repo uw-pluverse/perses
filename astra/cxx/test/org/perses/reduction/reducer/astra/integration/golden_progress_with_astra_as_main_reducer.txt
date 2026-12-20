@@ -3636,6 +3636,7 @@ FixPt[1][astra_cxx_reducer](340/321)  CopyPropagationTransformation produced 1 c
 ------------------------------------------------------------
 
 
+FixPt[1][astra_cxx_reducer](340/321)  CompoundLiteralPropagationTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](340/321)  CallExprToValueTransformation produced 1 candidate variant(s).
 ==========Testing the following program (44): pass==========
 
@@ -9268,6 +9269,7 @@ FixPt[1][astra_cxx_reducer](191/321)  CopyPropagationTransformation produced 1 c
 ------------------------------------------------------------
 
 
+FixPt[1][astra_cxx_reducer](191/321)  CompoundLiteralPropagationTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](191/321)  CallExprToValueTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](191/321)  ReplaceCallExprTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](191/321)  SimplifyCallExprTransformation produced 0 candidate variant(s).
@@ -9649,6 +9651,7 @@ FixPt[1][astra_cxx_reducer](186/321)  CopyPropagationTransformation produced 1 c
 ------------------------------------------------------------
 
 
+FixPt[1][astra_cxx_reducer](186/321)  CompoundLiteralPropagationTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](186/321)  CallExprToValueTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](186/321)  ReplaceCallExprTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](186/321)  SimplifyCallExprTransformation produced 0 candidate variant(s).
@@ -9857,6 +9860,7 @@ FixPt[2][astra_cxx_reducer](186/321)  ReducePointerLevelTransformation produced 
 FixPt[2][astra_cxx_reducer](186/321)  LiftAssignmentExprTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](186/321)  CopyPropagationTransformation produced 1 candidate variant(s).
 FixPt[2][astra_cxx_reducer](186/321)  An edit (description=Agentic coded transformation: CopyPropagationTransformation) is skipped in AstraCxxReducer because it was visited before.
+FixPt[2][astra_cxx_reducer](186/321)  CompoundLiteralPropagationTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](186/321)  CallExprToValueTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](186/321)  ReplaceCallExprTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](186/321)  SimplifyCallExprTransformation produced 0 candidate variant(s).

@@ -14,6 +14,7 @@ kt_jvm_library(
         "CdtRewrites.kt",
         "CombineGlobalVarDeclTransformation.kt",
         "CombineLocalVarDeclTransformation.kt",
+        "CompoundLiteralPropagationTransformation.kt",
         "CopyPropagationTransformation.kt",
         "EmptyStructToIntTransformation.kt",
         "FoldBuiltinSizeofTransformation.kt",
