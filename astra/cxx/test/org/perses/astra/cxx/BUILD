@@ -521,3 +521,14 @@ kt_jvm_test(
         "//astra/cxx/src/org/perses/astra/cxx",
     ],
 )
+
+kt_jvm_test(
+    name = "FoldBuiltinSizeofTransformationTest",
+    srcs = ["FoldBuiltinSizeofTransformationTest.kt"],
+    test_class = "org.perses.astra.cxx.FoldBuiltinSizeofTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//astra/cxx/src/org/perses/astra/cxx",
+    ],
+)

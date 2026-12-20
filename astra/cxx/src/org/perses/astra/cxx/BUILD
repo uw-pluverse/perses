@@ -16,6 +16,7 @@ kt_jvm_library(
         "CombineLocalVarDeclTransformation.kt",
         "CopyPropagationTransformation.kt",
         "EmptyStructToIntTransformation.kt",
+        "FoldBuiltinSizeofTransformation.kt",
         "LiftAssignmentExprTransformation.kt",
         "LocalToGlobalTransformation.kt",
         "MoveFunctionBodyTransformation.kt",

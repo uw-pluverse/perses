@@ -6231,6 +6231,7 @@ Edit: AnyNodeReplace:[replace_468586_with_471616]
 
 FixPt[1][astra_cxx_reducer](228/321)  ReplaceSimpleTypedefTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](228/321)  ReplaceOneLevelTypedefTypeTransformation produced 0 candidate variant(s).
+FixPt[1][astra_cxx_reducer](228/321)  FoldBuiltinSizeofTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](228/321)  RemoveUnusedStructFieldTransformation produced 4 candidate variant(s).
 ==========Testing the following program (81): pass==========
 
@@ -9360,6 +9361,7 @@ FixPt[1][astra_cxx_reducer](191/321)  SimplifyCommaExprTransformation produced 0
 FixPt[1][astra_cxx_reducer](191/321)  TypedefToTypeTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](191/321)  ReplaceSimpleTypedefTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](191/321)  ReplaceOneLevelTypedefTypeTransformation produced 0 candidate variant(s).
+FixPt[1][astra_cxx_reducer](191/321)  FoldBuiltinSizeofTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](191/321)  RemoveUnusedStructFieldTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](191/321)  EmptyStructToIntTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](191/321)  RemovePointerTransformation produced 0 candidate variant(s).
@@ -9690,6 +9692,7 @@ FixPt[1][astra_cxx_reducer](186/321)  SimplifyCommaExprTransformation produced 0
 FixPt[1][astra_cxx_reducer](186/321)  TypedefToTypeTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](186/321)  ReplaceSimpleTypedefTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](186/321)  ReplaceOneLevelTypedefTypeTransformation produced 0 candidate variant(s).
+FixPt[1][astra_cxx_reducer](186/321)  FoldBuiltinSizeofTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](186/321)  RemoveUnusedStructFieldTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](186/321)  EmptyStructToIntTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](186/321)  RemovePointerTransformation produced 0 candidate variant(s).
@@ -9871,6 +9874,7 @@ FixPt[2][astra_cxx_reducer](186/321)  SimplifyCommaExprTransformation produced 0
 FixPt[2][astra_cxx_reducer](186/321)  TypedefToTypeTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](186/321)  ReplaceSimpleTypedefTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](186/321)  ReplaceOneLevelTypedefTypeTransformation produced 0 candidate variant(s).
+FixPt[2][astra_cxx_reducer](186/321)  FoldBuiltinSizeofTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](186/321)  RemoveUnusedStructFieldTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](186/321)  EmptyStructToIntTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](186/321)  RemovePointerTransformation produced 0 candidate variant(s).

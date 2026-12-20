@@ -36,8 +36,37 @@ import org.perses.astra.SingleTextReplacement
 internal fun IASTTranslationUnit.replaceNameInAttributeArguments(
   name: String,
   replacement: String,
-): List<SingleTextReplacement> {
-  val replacements = ArrayList<SingleTextReplacement>()
+): List<SingleTextReplacement> =
+  gccAttributeSpecifierTokens()
+    .flatten()
+    .filter { it.isIdentifier && it.isArgument && it.text == name }
+    .map { SingleTextReplacement(it.offset, it.text.length, replacement) }
+
+/**
+ * A token in the source of a GCC `__attribute__((...))` specifier. [offset] is a file offset, and
+ * [depth] counts the parentheses enclosing the token (a parenthesis itself counts as outside).
+ */
+internal class AttributeToken(
+  val offset: Int,
+  val text: String,
+  val depth: Int,
+  val isIdentifier: Boolean,
+) {
+  /** The two parentheses after `__attribute__` put the attribute names at depth 2. */
+  val isArgument: Boolean
+    get() = depth > 2
+
+  val endOffset: Int
+    get() = offset + text.length
+}
+
+/**
+ * The tokens of every GCC attribute specifier, one list per specifier, re-lexed from its source.
+ * CDT records attribute arguments as tokens without source positions, so a pass that edits them
+ * needs this.
+ */
+internal fun IASTTranslationUnit.gccAttributeSpecifierTokens(): List<List<AttributeToken>> {
+  val specifiers = ArrayList<List<AttributeToken>>()
   accept(
     object : ASTVisitor() {
       init {
@@ -47,56 +76,53 @@ internal fun IASTTranslationUnit.replaceNameInAttributeArguments(
       override fun visit(specifier: IASTAttributeSpecifier): Int {
         val location = specifier.fileLocation
         if (specifier is IGCCASTAttributeList && location != null) {
-          for (offset in argumentIdentifierOffsets(specifier.rawSignature, name)) {
-            replacements.add(
-              SingleTextReplacement(location.nodeOffset + offset, name.length, replacement),
-            )
-          }
+          specifiers.add(lexAttributeSpecifier(specifier.rawSignature, location.nodeOffset))
         }
         return PROCESS_SKIP
       }
     },
   )
-  return replacements
+  return specifiers
 }
 
-/**
- * The offsets in [text], the source of one `__attribute__((...))` specifier, of the identifiers
- * spelled [name] that are attribute arguments. The two parentheses after `__attribute__` put the
- * attribute names at depth 2, so arguments are the identifiers nested deeper than that.
- */
-private fun argumentIdentifierOffsets(
+private fun lexAttributeSpecifier(
   text: String,
-  name: String,
-): List<Int> {
-  val offsets = ArrayList<Int>()
+  baseOffset: Int,
+): List<AttributeToken> {
+  val tokens = ArrayList<AttributeToken>()
   var depth = 0
   var index = 0
   while (index < text.length) {
     val char = text[index]
-    when {
-      char == '(' -> {
-        depth++
-        index++
-      }
-      char == ')' -> {
-        depth--
-        index++
-      }
-      char == '"' || char == '\'' -> index = endOfQuotedLiteral(text, index)
-      char.isLetter() || char == '_' -> {
-        val end = endOfWord(text, index, isNumber = false)
-        if (depth > 2 && text.substring(index, end) == name) {
-          offsets.add(index)
+    val end =
+      when {
+        char.isWhitespace() -> {
+          index++
+          continue
         }
-        index = end
+        char == '"' || char == '\'' -> endOfQuotedLiteral(text, index)
+        char.isLetter() || char == '_' -> endOfWord(text, index, isNumber = false)
+        // A number such as `1e5` must not yield the identifier `e5`.
+        char.isDigit() -> endOfWord(text, index, isNumber = true)
+        else -> index + 1
       }
-      // A number such as `1e5` must not yield the identifier `e5`.
-      char.isDigit() -> index = endOfWord(text, index, isNumber = true)
-      else -> index++
+    if (char == ')') {
+      depth--
     }
+    tokens.add(
+      AttributeToken(
+        offset = baseOffset + index,
+        text = text.substring(index, end),
+        depth = depth,
+        isIdentifier = char.isLetter() || char == '_',
+      ),
+    )
+    if (char == '(') {
+      depth++
+    }
+    index = end
   }
-  return offsets
+  return tokens
 }
 
 private fun endOfWord(

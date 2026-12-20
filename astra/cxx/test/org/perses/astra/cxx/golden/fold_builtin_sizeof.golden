@@ -1,0 +1,133 @@
+// number of variants: 8
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+typedef long V __attribute__((__vector_size__(sizeof(long))));
+int a = sizeof(int);
+int b = sizeof(unsigned long long int);
+int c = sizeof(char *);
+int d = sizeof(const short);
+int e = sizeof(long double);
+int f = sizeof(unsigned);
+int g __attribute__((aligned(sizeof(double))));
+
+
+// ============================================================
+// ==================  variant 1 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 8
+@@ -1,4 +1,4 @@
+-typedef long V __attribute__((__vector_size__(sizeof(long))));
++typedef long V __attribute__((__vector_size__(8)));
+ int a = sizeof(int);
+ int b = sizeof(unsigned long long int);
+ int c = sizeof(char *);
+
+
+// ============================================================
+// ==================  variant 2 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 8
+@@ -1,5 +1,5 @@
+ typedef long V __attribute__((__vector_size__(sizeof(long))));
+-int a = sizeof(int);
++int a = 4;
+ int b = sizeof(unsigned long long int);
+ int c = sizeof(char *);
+ int d = sizeof(const short);
+
+
+// ============================================================
+// ==================  variant 3 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 8
+@@ -1,6 +1,6 @@
+ typedef long V __attribute__((__vector_size__(sizeof(long))));
+ int a = sizeof(int);
+-int b = sizeof(unsigned long long int);
++int b = 8;
+ int c = sizeof(char *);
+ int d = sizeof(const short);
+ int e = sizeof(long double);
+
+
+// ============================================================
+// ==================  variant 4 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 8
+@@ -1,7 +1,7 @@
+ typedef long V __attribute__((__vector_size__(sizeof(long))));
+ int a = sizeof(int);
+ int b = sizeof(unsigned long long int);
+-int c = sizeof(char *);
++int c = 8;
+ int d = sizeof(const short);
+ int e = sizeof(long double);
+ int f = sizeof(unsigned);
+
+
+// ============================================================
+// ==================  variant 5 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 8
+@@ -2,7 +2,7 @@
+ int a = sizeof(int);
+ int b = sizeof(unsigned long long int);
+ int c = sizeof(char *);
+-int d = sizeof(const short);
++int d = 2;
+ int e = sizeof(long double);
+ int f = sizeof(unsigned);
+ int g __attribute__((aligned(sizeof(double))));
+
+
+// ============================================================
+// ==================  variant 6 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 6 / 8
+@@ -3,7 +3,7 @@
+ int b = sizeof(unsigned long long int);
+ int c = sizeof(char *);
+ int d = sizeof(const short);
+-int e = sizeof(long double);
++int e = 16;
+ int f = sizeof(unsigned);
+ int g __attribute__((aligned(sizeof(double))));
+ 
+
+
+// ============================================================
+// ==================  variant 7 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 7 / 8
+@@ -4,6 +4,6 @@
+ int c = sizeof(char *);
+ int d = sizeof(const short);
+ int e = sizeof(long double);
+-int f = sizeof(unsigned);
++int f = 4;
+ int g __attribute__((aligned(sizeof(double))));
+ 
+
+
+// ============================================================
+// ==================  variant 8 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 8 / 8
+@@ -5,5 +5,5 @@
+ int d = sizeof(const short);
+ int e = sizeof(long double);
+ int f = sizeof(unsigned);
+-int g __attribute__((aligned(sizeof(double))));
++int g __attribute__((aligned(8)));
+ 

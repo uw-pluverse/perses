@@ -25,6 +25,7 @@ import org.perses.astra.cxx.CombineGlobalVarDeclTransformation
 import org.perses.astra.cxx.CombineLocalVarDeclTransformation
 import org.perses.astra.cxx.CopyPropagationTransformation
 import org.perses.astra.cxx.EmptyStructToIntTransformation
+import org.perses.astra.cxx.FoldBuiltinSizeofTransformation
 import org.perses.astra.cxx.LiftAssignmentExprTransformation
 import org.perses.astra.cxx.LocalToGlobalTransformation
 import org.perses.astra.cxx.MoveFunctionBodyTransformation
@@ -143,6 +144,8 @@ class AstraCxxReducer(
       TypedefToTypeTransformation(dialect),
       ReplaceSimpleTypedefTransformation(dialect),
       ReplaceOneLevelTypedefTypeTransformation(dialect),
+      // Not a CReduce pass; inlining a typedef above can expose `sizeof` of a built-in type.
+      FoldBuiltinSizeofTransformation(dialect),
       RemoveUnusedStructFieldTransformation(dialect),
       EmptyStructToIntTransformation(dialect),
       RemovePointerTransformation(dialect),

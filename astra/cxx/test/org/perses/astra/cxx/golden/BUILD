@@ -690,3 +690,17 @@ astra_transformation_golden_test(
     input_files = ["redirect_function_reference_none.c"],
     transformation = "org.perses.astra.cxx.RedirectFunctionReferenceTransformation",
 )
+
+astra_transformation_golden_test(
+    name = "fold_builtin_sizeof",
+    golden_file = "fold_builtin_sizeof.golden",
+    input_files = ["fold_builtin_sizeof.c"],
+    transformation = "org.perses.astra.cxx.FoldBuiltinSizeofTransformation",
+)
+
+astra_transformation_golden_test(
+    name = "fold_builtin_sizeof_none",
+    golden_file = "fold_builtin_sizeof_none.golden",
+    input_files = ["fold_builtin_sizeof_none.c"],
+    transformation = "org.perses.astra.cxx.FoldBuiltinSizeofTransformation",
+)
