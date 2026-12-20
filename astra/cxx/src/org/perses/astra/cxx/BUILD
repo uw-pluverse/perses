@@ -22,6 +22,7 @@ kt_jvm_library(
         "MoveGlobalVarTransformation.kt",
         "ParamToGlobalTransformation.kt",
         "ParamToLocalTransformation.kt",
+        "RedirectFunctionReferenceTransformation.kt",
         "ReduceArrayDimTransformation.kt",
         "ReduceArraySizeTransformation.kt",
         "ReducePointerLevelTransformation.kt",

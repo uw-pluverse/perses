@@ -676,3 +676,17 @@ astra_transformation_golden_test(
     input_files = ["typedef_in_attribute.c"],
     transformation = "org.perses.astra.cxx.ReplaceOneLevelTypedefTypeTransformation",
 )
+
+astra_transformation_golden_test(
+    name = "redirect_function_reference",
+    golden_file = "redirect_function_reference.golden",
+    input_files = ["redirect_function_reference.c"],
+    transformation = "org.perses.astra.cxx.RedirectFunctionReferenceTransformation",
+)
+
+astra_transformation_golden_test(
+    name = "redirect_function_reference_none",
+    golden_file = "redirect_function_reference_none.golden",
+    input_files = ["redirect_function_reference_none.c"],
+    transformation = "org.perses.astra.cxx.RedirectFunctionReferenceTransformation",
+)

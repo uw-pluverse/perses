@@ -5254,6 +5254,7 @@ FixPt[1][astra_cxx_reducer](277/321)  RemoveUnusedVarTransformation produced 1 c
 ------------------------------------------------------------
 
 
+FixPt[1][astra_cxx_reducer](277/321)  RedirectFunctionReferenceTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](277/321)  RemoveUnusedFunctionTransformation produced 3 candidate variant(s).
 ==========Testing the following program (66): pass==========
 
@@ -9298,6 +9299,7 @@ FixPt[1][astra_cxx_reducer](191/321)  RemoveUnusedVarTransformation produced 1 c
 ------------------------------------------------------------
 
 
+FixPt[1][astra_cxx_reducer](191/321)  RedirectFunctionReferenceTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](191/321)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](191/321)  RemoveUnusedEnumMemberTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](191/321)  RemoveEnumMemberValueTransformation produced 0 candidate variant(s).
@@ -9676,6 +9678,7 @@ FixPt[1][astra_cxx_reducer](186/321)  RemoveUnusedVarTransformation produced 1 c
 ------------------------------------------------------------
 
 
+FixPt[1][astra_cxx_reducer](186/321)  RedirectFunctionReferenceTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](186/321)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](186/321)  RemoveUnusedEnumMemberTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](186/321)  RemoveEnumMemberValueTransformation produced 0 candidate variant(s).
@@ -9856,6 +9859,7 @@ FixPt[2][astra_cxx_reducer](186/321)  ReplaceCallExprTransformation produced 0 c
 FixPt[2][astra_cxx_reducer](186/321)  SimplifyCallExprTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](186/321)  RemoveUnusedVarTransformation produced 1 candidate variant(s).
 FixPt[2][astra_cxx_reducer](186/321)  An edit (description=Agentic coded transformation: RemoveUnusedVarTransformation) is skipped in AstraCxxReducer because it was visited before.
+FixPt[2][astra_cxx_reducer](186/321)  RedirectFunctionReferenceTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](186/321)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](186/321)  RemoveUnusedEnumMemberTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](186/321)  RemoveEnumMemberValueTransformation produced 0 candidate variant(s).

@@ -1,0 +1,100 @@
+// number of variants: 5
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+b() {}
+int helper(int x) { return x; }
+int (*fp(void))(int) { return helper; }
+typedef long V __attribute__((__vector_size__(8)));
+V d() {
+  V a = {b};
+  return a;
+}
+int caller(int y) {
+  int (*p)(int) = helper;
+  return helper(y) + helper(y + 1) + p(0) + caller(0);
+}
+int main() {
+  return helper(1) + (fp() != 0);
+}
+
+
+// ============================================================
+// ==================  variant 1 / 5 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 5
+@@ -1,6 +1,6 @@
+ b() {}
+ int helper(int x) { return x; }
+-int (*fp(void))(int) { return helper; }
++int (*fp(void))(int) { return fp; }
+ typedef long V __attribute__((__vector_size__(8)));
+ V d() {
+   V a = {b};
+
+
+// ============================================================
+// ==================  variant 2 / 5 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 5
+@@ -3,7 +3,7 @@
+ int (*fp(void))(int) { return helper; }
+ typedef long V __attribute__((__vector_size__(8)));
+ V d() {
+-  V a = {b};
++  V a = {d};
+   return a;
+ }
+ int caller(int y) {
+
+
+// ============================================================
+// ==================  variant 3 / 5 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 5
+@@ -7,8 +7,8 @@
+   return a;
+ }
+ int caller(int y) {
+-  int (*p)(int) = helper;
+-  return helper(y) + helper(y + 1) + p(0) + caller(0);
++  int (*p)(int) = caller;
++  return caller(y) + caller(y + 1) + p(0) + caller(0);
+ }
+ int main() {
+   return helper(1) + (fp() != 0);
+
+
+// ============================================================
+// ==================  variant 4 / 5 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 5
+@@ -11,6 +11,6 @@
+   return helper(y) + helper(y + 1) + p(0) + caller(0);
+ }
+ int main() {
+-  return helper(1) + (fp() != 0);
++  return main(1) + (fp() != 0);
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 5 / 5 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 5
+@@ -11,6 +11,6 @@
+   return helper(y) + helper(y + 1) + p(0) + caller(0);
+ }
+ int main() {
+-  return helper(1) + (fp() != 0);
++  return helper(1) + (main() != 0);
+ }
+ 

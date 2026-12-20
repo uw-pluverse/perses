@@ -6268,6 +6268,18 @@ Edit: AnyNodeReplace:[replace_2292_with_2660]
 
 
 FixPt[3][astra_cxx_reducer](23/68)  RemoveUnusedVarTransformation produced 0 candidate variant(s).
+FixPt[3][astra_cxx_reducer](23/68)  RedirectFunctionReferenceTransformation produced 1 candidate variant(s).
+=========Testing the following program (116): fail==========
+
+// edit action set type: Agentic coded transformation: RedirectFunctionReferenceTransformation
+    --file: default_main_prog.c--
+    int printf(const char *, ...);
+    int main(    ) {
+      main("%d\n", 42);
+    }
+------------------------------------------------------------
+
+
 FixPt[3][astra_cxx_reducer](23/68)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  RemoveUnusedEnumMemberTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  RemoveEnumMemberValueTransformation produced 0 candidate variant(s).
@@ -6291,7 +6303,7 @@ FixPt[3][astra_cxx_reducer](23/68)  ReplaceArrayIndexVarTransformation produced 
 FixPt[3][astra_cxx_reducer](23/68)  ReplaceArrayAccessWithIndexTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  LocalToGlobalTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  RenameFunTransformation produced 1 candidate variant(s).
-=========Testing the following program (116): fail==========
+=========Testing the following program (117): fail==========
 
 // edit action set type: Agentic coded transformation: RenameFunTransformation
     --file: default_main_prog.c--
@@ -6317,7 +6329,7 @@ FixPt[3][astra_cxx_reducer](23/68)  ParamToLocalTransformation produced 0 candid
 FixPt[3][astra_cxx_reducer](23/68)  RemoveNestedFunctionTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  UnionToStructTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  ReturnVoidTransformation produced 2 candidate variant(s).
-=========Testing the following program (117): fail==========
+=========Testing the following program (118): fail==========
 
 // edit action set type: Agentic coded transformation: ReturnVoidTransformation
     --file: default_main_prog.c--
@@ -6328,7 +6340,7 @@ FixPt[3][astra_cxx_reducer](23/68)  ReturnVoidTransformation produced 2 candidat
 ------------------------------------------------------------
 
 
-=========Testing the following program (118): fail==========
+=========Testing the following program (119): fail==========
 
 // edit action set type: Agentic coded transformation: ReturnVoidTransformation
     --file: default_main_prog.c--
@@ -6344,7 +6356,7 @@ FixPt[3][astra_cxx_reducer](23/68)  ReducePointerLevelTransformation produced 0 
 FixPt[3][astra_cxx_reducer](23/68)  LiftAssignmentExprTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  CopyPropagationTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  CallExprToValueTransformation produced 1 candidate variant(s).
-=========Testing the following program (119): fail==========
+=========Testing the following program (120): fail==========
 
 // edit action set type: Agentic coded transformation: CallExprToValueTransformation
     --file: default_main_prog.c--
@@ -6357,7 +6369,7 @@ FixPt[3][astra_cxx_reducer](23/68)  CallExprToValueTransformation produced 1 can
 
 FixPt[3][astra_cxx_reducer](23/68)  ReplaceCallExprTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  SimplifyCallExprTransformation produced 1 candidate variant(s).
-=========Testing the following program (120): fail==========
+=========Testing the following program (121): fail==========
 
 // edit action set type: Agentic coded transformation: SimplifyCallExprTransformation
     --file: default_main_prog.c--
@@ -6369,6 +6381,8 @@ FixPt[3][astra_cxx_reducer](23/68)  SimplifyCallExprTransformation produced 1 ca
 
 
 FixPt[3][astra_cxx_reducer](23/68)  RemoveUnusedVarTransformation produced 0 candidate variant(s).
+FixPt[3][astra_cxx_reducer](23/68)  RedirectFunctionReferenceTransformation produced 1 candidate variant(s).
+FixPt[3][astra_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: RedirectFunctionReferenceTransformation) is skipped in AstraCxxReducer because it was visited before.
 FixPt[3][astra_cxx_reducer](23/68)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  RemoveUnusedEnumMemberTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  RemoveEnumMemberValueTransformation produced 0 candidate variant(s).
@@ -6545,7 +6559,7 @@ FixPt[4][node_priority][DFS](23/68)  Try deleting [0-1]#2: Uninteresting. Local 
 
 
 FixPt[4][node_priority][DFS](23/68)  Try deleting [1]#1: Skipped. Local ratio: 2/2=100.00%. Global ratio:23/68=33.82%
-=========Testing the following program (121): fail==========
+=========Testing the following program (122): fail==========
 
 // edit action set type: DFS in node_priority(PersesNodeReducer)[kleene_plus:kleene_plus__translationUnit_3]dd@#nodes=1,#parts=1#total-parts=2
     --file: default_main_prog.c--
@@ -6582,7 +6596,7 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-=========Testing the following program (122): fail==========
+=========Testing the following program (123): fail==========
 
 // edit action set type: [regular node]compatible replacement
     --file: default_main_prog.c--
@@ -6616,7 +6630,7 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-=========Testing the following program (123): fail==========
+=========Testing the following program (124): fail==========
 
 // edit action set type: [regular node]compatible replacement
     --file: default_main_prog.c--
@@ -6665,7 +6679,7 @@ The current best program is the following
 
 FixPt[4][node_priority][DFS](23/68)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:23/68=33.82%
 FixPt[4][node_priority][DFS](23/68)  Testing the empty input. Global ratio:23/68=33.82%
-=========Testing the following program (124): fail==========
+=========Testing the following program (125): fail==========
 
 // edit action set type: DFS in node_priority(PersesNodeReducer)[optional:optional__declaration_2]dd@#nodes=1,#parts=1#total-parts=1
     --file: default_main_prog.c--
@@ -6704,7 +6718,7 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-=========Testing the following program (125): fail==========
+=========Testing the following program (126): fail==========
 
 // edit action set type: [regular node]compatible replacement
     --file: default_main_prog.c--
@@ -6869,7 +6883,7 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-=========Testing the following program (126): fail==========
+=========Testing the following program (127): fail==========
 
 // edit action set type: [regular node]compatible replacement
     --file: default_main_prog.c--
@@ -6938,7 +6952,7 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-=========Testing the following program (127): fail==========
+=========Testing the following program (128): fail==========
 
 // edit action set type: [regular node]compatible replacement
     --file: default_main_prog.c--
@@ -6949,7 +6963,7 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-=========Testing the following program (128): fail==========
+=========Testing the following program (129): fail==========
 
 // edit action set type: [regular node]compatible replacement
     --file: default_main_prog.c--
@@ -6960,7 +6974,7 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-=========Testing the following program (129): fail==========
+=========Testing the following program (130): fail==========
 
 // edit action set type: [regular node]compatible replacement
     --file: default_main_prog.c--
@@ -6989,7 +7003,7 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-=========Testing the following program (130): fail==========
+=========Testing the following program (131): fail==========
 
 // edit action set type: [regular_node]can be epsilon
     --file: default_main_prog.c--
@@ -7000,7 +7014,7 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-=========Testing the following program (131): fail==========
+=========Testing the following program (132): fail==========
 
 // edit action set type: [regular node]compatible replacement
     --file: default_main_prog.c--
@@ -7011,7 +7025,7 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-=========Testing the following program (132): fail==========
+=========Testing the following program (133): fail==========
 
 // edit action set type: [regular node]compatible replacement
     --file: default_main_prog.c--
@@ -7022,7 +7036,7 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-=========Testing the following program (133): fail==========
+=========Testing the following program (134): fail==========
 
 // edit action set type: [regular node]compatible replacement
     --file: default_main_prog.c--
@@ -7033,7 +7047,7 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-=========Testing the following program (134): fail==========
+=========Testing the following program (135): fail==========
 
 // edit action set type: [regular node]compatible replacement
     --file: default_main_prog.c--
@@ -7120,7 +7134,7 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-=========Testing the following program (135): fail==========
+=========Testing the following program (136): fail==========
 
 // edit action set type: [regular node]compatible replacement
     --file: default_main_prog.c--
@@ -7131,7 +7145,7 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-=========Testing the following program (136): fail==========
+=========Testing the following program (137): fail==========
 
 // edit action set type: [regular node]compatible replacement
     --file: default_main_prog.c--
@@ -7142,7 +7156,7 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-=========Testing the following program (137): fail==========
+=========Testing the following program (138): fail==========
 
 // edit action set type: [regular node]compatible replacement
     --file: default_main_prog.c--
@@ -7171,7 +7185,7 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-=========Testing the following program (138): fail==========
+=========Testing the following program (139): fail==========
 
 // edit action set type: [regular node]compatible replacement
     --file: default_main_prog.c--
@@ -7202,7 +7216,7 @@ The current best program is the following
 
 FixPt[4][node_priority][DFS](23/68)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:23/68=33.82%
 FixPt[4][node_priority][DFS](23/68)  Testing the empty input. Global ratio:23/68=33.82%
-=========Testing the following program (139): fail==========
+=========Testing the following program (140): fail==========
 
 // edit action set type: DFS in node_priority(PersesNodeReducer)[optional:optional__postfixExpression_1]dd@#nodes=1,#parts=1#total-parts=1
     --file: default_main_prog.c--
@@ -7241,7 +7255,7 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-=========Testing the following program (140): fail==========
+=========Testing the following program (141): fail==========
 
 // edit action set type: [regular node]compatible replacement
     --file: default_main_prog.c--
@@ -7252,7 +7266,7 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-=========Testing the following program (141): fail==========
+=========Testing the following program (142): fail==========
 
 // edit action set type: [regular node]compatible replacement
     --file: default_main_prog.c--
@@ -7281,7 +7295,7 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-=========Testing the following program (142): fail==========
+=========Testing the following program (143): fail==========
 
 // edit action set type: [kleene_plus:declarationSpecifiers]remove all except first
     --file: default_main_prog.c--
@@ -7294,7 +7308,7 @@ The current best program is the following
 
 FixPt[4][node_priority][DFS](23/68)  Minimizer UnweightedDfsListMinimizer starts. Input=[0-1]#2. Global ratio:23/68=33.82%
 FixPt[4][node_priority][DFS](23/68)  Testing the empty input. Global ratio:23/68=33.82%
-=========Testing the following program (143): fail==========
+=========Testing the following program (144): fail==========
 
 // edit action set type: DFS in node_priority(PersesNodeReducer)[kleene_plus:declarationSpecifiers]dd@#nodes=2,#parts=2#total-parts=2
     --file: default_main_prog.c--
@@ -7314,7 +7328,7 @@ FixPt[4][node_priority][DFS](23/68)  Try deleting [0-1]#2: Uninteresting. Local 
 
 
 FixPt[4][node_priority][DFS](23/68)  Try deleting [1]#1: Skipped. Local ratio: 2/2=100.00%. Global ratio:23/68=33.82%
-=========Testing the following program (144): fail==========
+=========Testing the following program (145): fail==========
 
 // edit action set type: DFS in node_priority(PersesNodeReducer)[kleene_plus:declarationSpecifiers]dd@#nodes=1,#parts=1#total-parts=2
     --file: default_main_prog.c--
@@ -7756,7 +7770,7 @@ The current best program is the following
 
 FixPt[4][node_priority][DFS](23/68)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:23/68=33.82%
 FixPt[4][node_priority][DFS](23/68)  Testing the empty input. Global ratio:23/68=33.82%
-=========Testing the following program (145): fail==========
+=========Testing the following program (146): fail==========
 
 // edit action set type: DFS in node_priority(PersesNodeReducer)[kleene_plus:declarationSpecifiers]dd@#nodes=1,#parts=1#total-parts=1
     --file: default_main_prog.c--
@@ -7880,7 +7894,7 @@ The current best program is the following
 
 FixPt[4][node_priority][DFS](23/68)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:23/68=33.82%
 FixPt[4][node_priority][DFS](23/68)  Testing the empty input. Global ratio:23/68=33.82%
-=========Testing the following program (146): fail==========
+=========Testing the following program (147): fail==========
 
 // edit action set type: DFS in node_priority(PersesNodeReducer)[kleene_plus:kleene_plus__primaryExpression_1]dd@#nodes=1,#parts=1#total-parts=1
     --file: default_main_prog.c--
@@ -8058,7 +8072,7 @@ The current best program is the following
 
 FixPt[4][node_priority][DFS](23/68)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:23/68=33.82%
 FixPt[4][node_priority][DFS](23/68)  Testing the empty input. Global ratio:23/68=33.82%
-=========Testing the following program (147): fail==========
+=========Testing the following program (148): fail==========
 
 // edit action set type: DFS in node_priority(PersesNodeReducer)[optional:optional__functionDefinition_2]dd@#nodes=1,#parts=1#total-parts=1
     --file: default_main_prog.c--
@@ -8177,6 +8191,8 @@ FixPt[5][astra_cxx_reducer](23/68)  ReplaceCallExprTransformation produced 0 can
 FixPt[5][astra_cxx_reducer](23/68)  SimplifyCallExprTransformation produced 1 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: SimplifyCallExprTransformation) is skipped in AstraCxxReducer because it was visited before.
 FixPt[5][astra_cxx_reducer](23/68)  RemoveUnusedVarTransformation produced 0 candidate variant(s).
+FixPt[5][astra_cxx_reducer](23/68)  RedirectFunctionReferenceTransformation produced 1 candidate variant(s).
+FixPt[5][astra_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: RedirectFunctionReferenceTransformation) is skipped in AstraCxxReducer because it was visited before.
 FixPt[5][astra_cxx_reducer](23/68)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  RemoveUnusedEnumMemberTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  RemoveEnumMemberValueTransformation produced 0 candidate variant(s).
@@ -8283,7 +8299,7 @@ FixPt[6][FineGritLatraReducer](23/68)  For c, there are 46 transformations.
 FixPt[6][FineGritLatraReducer](23/68)  Reparsing the best spartree to faithfully reflect the syntactic structure.
 ===========TestScriptExecutionCacheEntryEviction============
 
-2 entries are removed: 42 --> 40.
+2 entries are removed: 43 --> 41.
 ------------------------------------------------------------
 
 
@@ -8310,7 +8326,7 @@ FixPt[6][FineGritLatraReducer][LocalToGlobalTransformation](23/68)  Found matche
 FixPt[6][FineGritLatraReducer][UnionToStruct](23/68)  Found matches: 0 in transformation UnionToStruct
 FixPt[6][FineGritLatraReducer][VoidReturnFunctionDeclLatraTransformation](23/68)  Found matches: 1 in transformation VoidReturnFunctionDeclLatraTransformation
 FixPt[6][FineGritLatraReducer][VoidReturnFunctionDeclLatraTransformation](23/68)  Built a LatraGeneralActionSet subroot(id=151,#10) in VoidReturnFunctionDeclLatraTransformation
-=========Testing the following program (148): fail==========
+=========Testing the following program (149): fail==========
 
 // edit action set type: Latra Transformation VoidReturnFunctionDeclLatraTransformation created by LatraRewriterBuilderForSimpleFromToPattern
     --file: default_main_prog.c--
@@ -8366,7 +8382,7 @@ FixPt[6][FineGritLatraReducer][UnifyFunctionDecl](23/68)  Found matches: 0 in tr
 ID              Reducer Worked #NonDeletions #Tokens #NonBlankChars Queries Duration(sec)
  0        node_priority      5             0     -35            -68      66   time-hidden
  1        node_priority      0             0       0              0      41   time-hidden
- 2    astra_cxx_reducer      4             2     -10            -26      14   time-hidden
+ 2    astra_cxx_reducer      4             2     -10            -26      15   time-hidden
  3        node_priority      0             0       0              0      27   time-hidden
  4    astra_cxx_reducer      0             0       0              0       0   time-hidden
  5 FineGritLatraReducer      1             1       0              0       1   time-hidden
@@ -8374,7 +8390,7 @@ ID              Reducer Worked #NonDeletions #Tokens #NonBlankChars Queries Dura
 ----------------------------------- Summary ------------------------------------
              Reducer Times Worked #NonDeletions #Tokens #NonBlankChars Queries Duration(sec)
        node_priority     3      5             0     -35            -68     134   time-hidden
-   astra_cxx_reducer     2      4             2     -10            -26      14   time-hidden
+   astra_cxx_reducer     2      4             2     -10            -26      15   time-hidden
 FineGritLatraReducer     1      1             1       0              0       1   time-hidden
 
 ------------------------------- Transformations --------------------------------
@@ -8385,7 +8401,7 @@ astra_cxx_reducer.RemoveUnusedVar      2             0     -10            -22
 astra_cxx_reducer.CopyPropagation      2             2       0             -4
 ------------------------------------- End --------------------------------------
 #test success = 9
-#test failure = 140
+#test failure = 141
 #test result cache hits = 48
 #test execution cancelled = 3
 #node edit action set cache hits = 58

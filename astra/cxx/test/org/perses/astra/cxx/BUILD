@@ -510,3 +510,14 @@ kt_jvm_test(
         "//astra/cxx/src/org/perses/astra/cxx",
     ],
 )
+
+kt_jvm_test(
+    name = "RedirectFunctionReferenceTransformationTest",
+    srcs = ["RedirectFunctionReferenceTransformationTest.kt"],
+    test_class = "org.perses.astra.cxx.RedirectFunctionReferenceTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//astra/cxx/src/org/perses/astra/cxx",
+    ],
+)
