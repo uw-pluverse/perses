@@ -33,6 +33,7 @@ import org.perses.astra.cxx.MoveFunctionBodyTransformation
 import org.perses.astra.cxx.MoveGlobalVarTransformation
 import org.perses.astra.cxx.ParamToGlobalTransformation
 import org.perses.astra.cxx.ParamToLocalTransformation
+import org.perses.astra.cxx.PromoteFunctionToMainTransformation
 import org.perses.astra.cxx.RedirectFunctionReferenceTransformation
 import org.perses.astra.cxx.ReduceArrayDimTransformation
 import org.perses.astra.cxx.ReduceArraySizeTransformation
@@ -137,6 +138,8 @@ class AstraCxxReducer(
       // whose last reference it redirected.
       RedirectFunctionReferenceTransformation(dialect),
       RemoveUnusedFunctionTransformation(dialect),
+      // Not a CReduce pass; after remove-unused-function so only functions still in use compete.
+      PromoteFunctionToMainTransformation(dialect),
       RemoveUnusedEnumMemberTransformation(dialect),
       RemoveEnumMemberValueTransformation(dialect),
       SimplifyIfTransformation(dialect),

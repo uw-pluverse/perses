@@ -1,0 +1,107 @@
+// number of variants: 4
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+typedef long V __attribute__((__vector_size__(8)));
+int main(void);
+static int helper(int x) { return x; }
+int helper(int x);
+V b() { return (V){b}; }
+int (*fp(void))(int) { return helper; }
+int caller(int y) { return helper(y) + (main != 0); }
+int main(void) {
+  return helper(1) + caller(2) + (fp() != 0);
+}
+
+
+// ============================================================
+// ==================  variant 1 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 4
+@@ -1,11 +1,9 @@
+ typedef long V __attribute__((__vector_size__(8)));
+-int main(void);
+-static int helper(int x) { return x; }
+-int helper(int x);
++
++static int main(int x) { return x; }
++int main(int x);
+ V b() { return (V){b}; }
+-int (*fp(void))(int) { return helper; }
+-int caller(int y) { return helper(y) + (main != 0); }
+-int main(void) {
+-  return helper(1) + caller(2) + (fp() != 0);
+-}
++int (*fp(void))(int) { return main; }
++int caller(int y) { return main(y) + (main != 0); }
+ 
++
+
+
+// ============================================================
+// ==================  variant 2 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 4
+@@ -1,11 +1,9 @@
+ typedef long V __attribute__((__vector_size__(8)));
+-int main(void);
++
+ static int helper(int x) { return x; }
+ int helper(int x);
+-V b() { return (V){b}; }
++V main() { return (V){main}; }
+ int (*fp(void))(int) { return helper; }
+ int caller(int y) { return helper(y) + (main != 0); }
+-int main(void) {
+-  return helper(1) + caller(2) + (fp() != 0);
+-}
+ 
++
+
+
+// ============================================================
+// ==================  variant 3 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 4
+@@ -1,11 +1,9 @@
+ typedef long V __attribute__((__vector_size__(8)));
+-int main(void);
++
+ static int helper(int x) { return x; }
+ int helper(int x);
+ V b() { return (V){b}; }
+-int (*fp(void))(int) { return helper; }
++int (*main(void))(int) { return helper; }
+ int caller(int y) { return helper(y) + (main != 0); }
+-int main(void) {
+-  return helper(1) + caller(2) + (fp() != 0);
+-}
+ 
++
+
+
+// ============================================================
+// ==================  variant 4 / 4 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 4
+@@ -1,11 +1,9 @@
+ typedef long V __attribute__((__vector_size__(8)));
+-int main(void);
++
+ static int helper(int x) { return x; }
+ int helper(int x);
+ V b() { return (V){b}; }
+ int (*fp(void))(int) { return helper; }
+-int caller(int y) { return helper(y) + (main != 0); }
+-int main(void) {
+-  return helper(1) + caller(2) + (fp() != 0);
+-}
++int main(int y) { return helper(y) + (main != 0); }
+ 
++

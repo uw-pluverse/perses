@@ -6282,6 +6282,7 @@ FixPt[3][astra_cxx_reducer](23/68)  RedirectFunctionReferenceTransformation prod
 
 
 FixPt[3][astra_cxx_reducer](23/68)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
+FixPt[3][astra_cxx_reducer](23/68)  PromoteFunctionToMainTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  RemoveUnusedEnumMemberTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  RemoveEnumMemberValueTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  SimplifyIfTransformation produced 0 candidate variant(s).
@@ -6387,6 +6388,7 @@ FixPt[3][astra_cxx_reducer](23/68)  RemoveUnusedVarTransformation produced 0 can
 FixPt[3][astra_cxx_reducer](23/68)  RedirectFunctionReferenceTransformation produced 1 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: RedirectFunctionReferenceTransformation) is skipped in AstraCxxReducer because it was visited before.
 FixPt[3][astra_cxx_reducer](23/68)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
+FixPt[3][astra_cxx_reducer](23/68)  PromoteFunctionToMainTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  RemoveUnusedEnumMemberTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  RemoveEnumMemberValueTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  SimplifyIfTransformation produced 0 candidate variant(s).
@@ -8199,6 +8201,7 @@ FixPt[5][astra_cxx_reducer](23/68)  RemoveUnusedVarTransformation produced 0 can
 FixPt[5][astra_cxx_reducer](23/68)  RedirectFunctionReferenceTransformation produced 1 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: RedirectFunctionReferenceTransformation) is skipped in AstraCxxReducer because it was visited before.
 FixPt[5][astra_cxx_reducer](23/68)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
+FixPt[5][astra_cxx_reducer](23/68)  PromoteFunctionToMainTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  RemoveUnusedEnumMemberTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  RemoveEnumMemberValueTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  SimplifyIfTransformation produced 0 candidate variant(s).

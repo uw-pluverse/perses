@@ -718,3 +718,17 @@ astra_transformation_golden_test(
     input_files = ["compound_literal_propagation_none.c"],
     transformation = "org.perses.astra.cxx.CompoundLiteralPropagationTransformation",
 )
+
+astra_transformation_golden_test(
+    name = "promote_function_to_main",
+    golden_file = "promote_function_to_main.golden",
+    input_files = ["promote_function_to_main.c"],
+    transformation = "org.perses.astra.cxx.PromoteFunctionToMainTransformation",
+)
+
+astra_transformation_golden_test(
+    name = "promote_function_to_main_none",
+    golden_file = "promote_function_to_main_none.golden",
+    input_files = ["promote_function_to_main_none.c"],
+    transformation = "org.perses.astra.cxx.PromoteFunctionToMainTransformation",
+)
