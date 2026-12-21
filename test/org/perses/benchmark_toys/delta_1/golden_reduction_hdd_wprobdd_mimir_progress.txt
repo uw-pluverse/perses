@@ -49,6 +49,7 @@ algorithmControlFlags:
   rebuildParseTreeEachIteration: true
   enableTokenSlicer: false
   enableTreeSlicer: false
+  enableDelimiterPairReducer: false
   lineSlicer: "AUTO"
   defaultListMinimizerTypeForHDD: "WPROBDD"
   minSlicingWindowSize: 1

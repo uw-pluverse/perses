@@ -367,207 +367,211 @@ All available reduction algorithms:
     desc : 
     class: org.perses.reduction.reducer.token.DeltaDebuggingReducer$META
 
-93: dyck_node_reducer
+93: delimiter_pair
+    desc : delete matching (), {} and [] pairs, keeping their contents
+    class: org.perses.reduction.reducer.token.DelimiterPairReducer$META
+
+94: dyck_node_reducer
     desc : 
     class: org.perses.reduction.reducer.PersesNodeReducerAnnotations$Dyck
 
-94: hdd
+95: hdd
     desc : A variant of HDD.
     class: org.perses.reduction.reducer.hdd.HDDReducerAnnotations$Hdd
 
-95: hdd-mimir
+96: hdd-mimir
     desc : A variant of HDD with Mimir enabled.
     class: org.perses.reduction.reducer.hdd.HDDReducerAnnotations$HddWithMimir
 
-96: line_based_concurrent_token_slicer
+97: line_based_concurrent_token_slicer
     desc : 
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$CompositeReducerAnnotation
 
-97: line_based_concurrent_token_slicer@1
+98: line_based_concurrent_token_slicer@1
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-98: line_based_concurrent_token_slicer@10
+99: line_based_concurrent_token_slicer@10
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-99: line_based_concurrent_token_slicer@11
+100: line_based_concurrent_token_slicer@11
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-100: line_based_concurrent_token_slicer@12
+101: line_based_concurrent_token_slicer@12
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-101: line_based_concurrent_token_slicer@13
+102: line_based_concurrent_token_slicer@13
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-102: line_based_concurrent_token_slicer@14
+103: line_based_concurrent_token_slicer@14
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-103: line_based_concurrent_token_slicer@15
+104: line_based_concurrent_token_slicer@15
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-104: line_based_concurrent_token_slicer@16
+105: line_based_concurrent_token_slicer@16
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-105: line_based_concurrent_token_slicer@2
+106: line_based_concurrent_token_slicer@2
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-106: line_based_concurrent_token_slicer@3
+107: line_based_concurrent_token_slicer@3
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-107: line_based_concurrent_token_slicer@4
+108: line_based_concurrent_token_slicer@4
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-108: line_based_concurrent_token_slicer@5
+109: line_based_concurrent_token_slicer@5
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-109: line_based_concurrent_token_slicer@6
+110: line_based_concurrent_token_slicer@6
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-110: line_based_concurrent_token_slicer@7
+111: line_based_concurrent_token_slicer@7
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-111: line_based_concurrent_token_slicer@8
+112: line_based_concurrent_token_slicer@8
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-112: line_based_concurrent_token_slicer@9
+113: line_based_concurrent_token_slicer@9
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-113: llm_based_data_type_elimination_reducer
+114: llm_based_data_type_elimination_reducer
     desc : Invoke LLMs for data type elimination.
     class: org.perses.reduction.reducer.lpr.LlmBasedDataTypeEliminationReducer$META
 
-114: llm_based_data_type_simplification_reducer
+115: llm_based_data_type_simplification_reducer
     desc : Invoke LLMs for data type simplification.
     class: org.perses.reduction.reducer.lpr.LlmBasedDataTypeSimplificationReducer$META
 
-115: llm_based_function_inlining_reducer
+116: llm_based_function_inlining_reducer
     desc : Invoke LLMs for function inlining.
     class: org.perses.reduction.reducer.lpr.LlmBasedFunctionInliningReducer$META
 
-116: llm_based_loop_unrolling_reducer
+117: llm_based_loop_unrolling_reducer
     desc : Invoke LLMs for loop unrolling.
     class: org.perses.reduction.reducer.lpr.LlmBasedLoopUnrollingReducer$META
 
-117: llm_based_variable_elimination_reducer
+118: llm_based_variable_elimination_reducer
     desc : Invoke LLMs for variable elimination.
     class: org.perses.reduction.reducer.lpr.LlmBasedVariableEliminationReducer$META
 
-118: mimir
+119: mimir
     desc : 
     class: org.perses.reduction.reducer.PersesNodeReducerAnnotations$Mimir
 
-119: node-bfs
+120: node-bfs
     desc : 
     class: org.perses.reduction.reducer.PersesNodeReducerAnnotations$Bfs
 
-120: node-dfs
+121: node-dfs
     desc : 
     class: org.perses.reduction.reducer.PersesNodeReducerAnnotations$Dfs
 
-121: node_priority
+122: node_priority
     desc : 
     class: org.perses.reduction.reducer.PersesNodeReducerAnnotations$PrioritizedDfs
 
-122: node_priority-bfs
+123: node_priority-bfs
     desc : 
     class: org.perses.reduction.reducer.PersesNodeReducerAnnotations$PrioritizedBfs
 
-123: pristine_dyck_node_reducer
+124: pristine_dyck_node_reducer
     desc : 
     class: org.perses.reduction.reducer.PersesNodeReducerAnnotations$PristineDyck
 
-124: pristine_hdd
+125: pristine_hdd
     desc : 
     class: org.perses.reduction.reducer.hdd.PristineHDDReducer$META
 
-125: sequential_line_slicer
+126: sequential_line_slicer
     desc : 
     class: org.perses.reduction.reducer.token.LineBasedTokenSlicer$META
 
-126: sfc_identifier_use_elimination
+127: sfc_identifier_use_elimination
     desc : Get rid of one use of an identifier by replacing an ancestor of it with a smaller subtree of another alternative, built without the subtrees that contain the use.
     class: org.perses.reduction.reducer.sfc.IdentifierUseEliminationReducer$META
 
-127: sfc_smaller_structure_replacement
+128: sfc_smaller_structure_replacement
     desc : Replace a subtree with a smaller subtree of another alternative of the same rule, spelling again the content of the subtrees under the original one.
     class: org.perses.reduction.reducer.sfc.SmallerStructureReplacementReducer$META
 
-128: sfc_structure_canonicalization
+129: sfc_structure_canonicalization
     desc : Replace a subtree with a subtree of the same size that comes from an alternative the grammar spells earlier, so that programs converge on the same structures.
     class: org.perses.reduction.reducer.sfc.StructureCanonicalizationReducer$META
 
-129: subtree_replacer
+130: subtree_replacer
     desc : Randomly pick up a subtree, and replace it with another subtree of the same type.
     class: org.perses.reduction.reducer.vulcan.SubTreeReplacementReducer$META
 
-130: token_canonicalizer
+131: token_canonicalizer
     desc : 
     class: org.perses.reduction.reducer.trec.TokenCanonicalizer$META
 
-131: token_pattern_reducer
+132: token_pattern_reducer
     desc : traverse all the sets that contain a fixed number (pattern size) of consecutive nodes in each level of the parse tree, and try all possible patterns of deletions.
     class: org.perses.reduction.reducer.vulcan.pattern.LocalExhaustivePatternReducer$META
 
-132: token_replacer
+133: token_replacer
     desc : Randomly pick up an identifier or a set of identifiers, and replace it with another identifier.
     class: org.perses.reduction.reducer.vulcan.IdentifierReplacementReducer$META
 
-133: token_slicer
+134: token_slicer
     desc : 
     class: org.perses.reduction.reducer.token.TokenSlicer$META
 
-134: topformflat
+135: topformflat
     desc : topformflat chunking, swept over C-Reduce's brace-nesting levels
     class: org.perses.reduction.reducer.line.TopFormFlatReducer$CompositeReducerAnnotation
 
-135: topformflat@0
+136: topformflat@0
     desc : topformflat chunking at brace-nesting level 0
     class: org.perses.reduction.reducer.line.TopFormFlatReducer$TopFormFlatLevelAnnotation
 
-136: topformflat@1
+137: topformflat@1
     desc : topformflat chunking at brace-nesting level 1
     class: org.perses.reduction.reducer.line.TopFormFlatReducer$TopFormFlatLevelAnnotation
 
-137: topformflat@10
+138: topformflat@10
     desc : topformflat chunking at brace-nesting level 10
     class: org.perses.reduction.reducer.line.TopFormFlatReducer$TopFormFlatLevelAnnotation
 
-138: topformflat@2
+139: topformflat@2
     desc : topformflat chunking at brace-nesting level 2
     class: org.perses.reduction.reducer.line.TopFormFlatReducer$TopFormFlatLevelAnnotation
 
-139: topformflat@3
+140: topformflat@3
     desc : topformflat chunking at brace-nesting level 3
     class: org.perses.reduction.reducer.line.TopFormFlatReducer$TopFormFlatLevelAnnotation
 
-140: topformflat@4
+141: topformflat@4
     desc : topformflat chunking at brace-nesting level 4
     class: org.perses.reduction.reducer.line.TopFormFlatReducer$TopFormFlatLevelAnnotation
 
-141: topformflat@6
+142: topformflat@6
     desc : topformflat chunking at brace-nesting level 6
     class: org.perses.reduction.reducer.line.TopFormFlatReducer$TopFormFlatLevelAnnotation
 
-142: topformflat@8
+143: topformflat@8
     desc : topformflat chunking at brace-nesting level 8
     class: org.perses.reduction.reducer.line.TopFormFlatReducer$TopFormFlatLevelAnnotation
 
-143: tree_slicer
+144: tree_slicer
     desc : 
     class: org.perses.reduction.reducer.NonSyntacticSingleTreeNodeReducer$META
 

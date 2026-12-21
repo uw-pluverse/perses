@@ -70,6 +70,7 @@ import org.perses.reduction.reducer.sfc.IdentifierUseEliminationReducer
 import org.perses.reduction.reducer.sfc.SmallerStructureReplacementReducer
 import org.perses.reduction.reducer.sfc.StructureCanonicalizationReducer
 import org.perses.reduction.reducer.token.ConcurrentTokenSlicer
+import org.perses.reduction.reducer.token.DelimiterPairReducer
 import org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer
 import org.perses.reduction.reducer.trec.TokenCanonicalizer
 import org.perses.reduction.reducer.vulcan.IdentifierReplacementReducer
@@ -429,6 +430,9 @@ abstract class AbstractProgramReductionDriver(
           LineBasedConcurrentTokenSlicer.CompositeReducerAnnotation.takeIf { lineSlicerEnabled },
           NonSyntacticSingleTreeNodeReducer.META.takeIf {
             cmd.algorithmControlFlags.enableTreeSlicer
+          },
+          DelimiterPairReducer.META.takeIf {
+            cmd.algorithmControlFlags.enableDelimiterPairReducer
           },
           ConcurrentTokenSlicer.CompositeReducerAnnotation.takeIf {
             cmd.algorithmControlFlags.enableTokenSlicer

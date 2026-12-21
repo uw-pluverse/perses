@@ -115,6 +115,7 @@ PERSES_COMPLETION_FLAGS="
 --deps=path
 --dyck-node-reducer={AUTO,ON,OFF}
 --enable-astra={true,false}
+--enable-delimiter-pair-reducer={true,false}
 --enable-error-tolerant-grammar={true,false}
 --enable-latra={true,false}
 --enable-lpr={true,false}

@@ -49,6 +49,7 @@ Usage: org.perses.Main [options]
 | `--reparse-each-iteration` | Reparse the program before the start of each fixpoint iteration. | `true` |
 | `--enable-token-slicer` | Enable token slicer after syntax-guided reduction is done. Maybe slow. | `false` |
 | `--enable-tree-slicer` | Enable tree slicer after syntax-guided reduction, and before token slicer | `false` |
+| `--enable-delimiter-pair-reducer` | Enable the delimiter pair reducer after syntax-guided reduction, before the token slicer: delete matching (), {} and \[\] pairs while keeping their contents. | `false` |
 | `--line-slicer` | whether to run the line slicer (after syntax-guided reduction, before the token slicer): auto (only for files that do not parse under their real grammar), on (every file), or off<br>Possible values: `AUTO`, `ON`, `OFF` | `AUTO` |
 | `--min-slicing-window-size` | The minimum window size of the windowed slicer. | `1` |
 | `--max-slicing-window-size` | The maximum window size of the windowed slicer. | `14` |

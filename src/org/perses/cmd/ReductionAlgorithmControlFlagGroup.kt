@@ -85,6 +85,16 @@ class ReductionAlgorithmControlFlagGroup :
   var enableTreeSlicer = false
 
   @Parameter(
+    names = ["--enable-delimiter-pair-reducer"],
+    description =
+      "Enable the delimiter pair reducer after syntax-guided reduction, before the token slicer: " +
+        "delete matching (), {} and [] pairs while keeping their contents.",
+    arity = 1,
+    order = 45,
+  )
+  var enableDelimiterPairReducer = false
+
+  @Parameter(
     names = ["--line-slicer"],
     description =
       "whether to run the line slicer (after syntax-guided reduction, before the token slicer): " +

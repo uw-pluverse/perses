@@ -43,6 +43,7 @@ import org.perses.reduction.reducer.token.ConcurrentStateBasedDeltaReducer
 import org.perses.reduction.reducer.token.ConcurrentStateBasedLineSlicer
 import org.perses.reduction.reducer.token.ConcurrentStateBasedTokenSlicer
 import org.perses.reduction.reducer.token.ConcurrentTokenSlicer
+import org.perses.reduction.reducer.token.DelimiterPairReducer
 import org.perses.reduction.reducer.token.DeltaDebuggingReducer
 import org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer
 import org.perses.reduction.reducer.token.LineBasedTokenSlicer
@@ -158,6 +159,7 @@ class ReducerFactory private constructor(
         .addAll(ConcurrentStateBasedTokenSlicer.REDUCER_ANNOTATIONS)
         .add(ConcurrentStateBasedTokenSlicer.CompositeReducerAnnotation)
         .add(NonSyntacticSingleTreeNodeReducer.META)
+        .add(DelimiterPairReducer.META)
         .add(PersesNodeReducerAnnotations.Dyck)
         .add(PersesNodeReducerAnnotations.PristineDyck)
         .add(PersesNodeReducerAnnotations.Bfs)

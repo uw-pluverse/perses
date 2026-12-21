@@ -76,6 +76,11 @@ Usage: org.perses.Main [options]
       Enable tree slicer after syntax-guided reduction, and before token 
       slicer 
       Default: false
+    --enable-delimiter-pair-reducer
+      Enable the delimiter pair reducer after syntax-guided reduction, before 
+      the token slicer: delete matching (), {} and [] pairs while keeping 
+      their contents.
+      Default: false
     --line-slicer
       whether to run the line slicer (after syntax-guided reduction, before 
       the token slicer): auto (only for files that do not parse under their 

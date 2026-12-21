@@ -16,6 +16,7 @@ kt_jvm_library(
         "ConcurrentStateBasedLineSlicer.kt",
         "ConcurrentStateBasedTokenSlicer.kt",
         "ConcurrentTokenSlicer.kt",
+        "DelimiterPairReducer.kt",
         "DeltaDebuggingReducer.kt",
         "LineBasedConcurrentTokenSlicer.kt",
         "LineBasedTokenSlicer.kt",

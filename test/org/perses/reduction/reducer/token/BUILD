@@ -142,3 +142,14 @@ sh_test(
         SCRIPT,
     ],
 )
+
+kt_jvm_test(
+    name = "DelimiterPairReducerTest",
+    srcs = ["DelimiterPairReducerTest.kt"],
+    test_class = "org.perses.reduction.reducer.token.DelimiterPairReducerTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//src/org/perses/reduction/reducer/token:token_slicer",
+    ],
+)
