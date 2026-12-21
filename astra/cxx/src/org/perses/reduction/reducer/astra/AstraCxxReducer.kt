@@ -30,6 +30,7 @@ import org.perses.astra.cxx.CountDownLoopTransformation
 import org.perses.astra.cxx.EmptyStructToIntTransformation
 import org.perses.astra.cxx.FoldAssignmentIntoDeclarationTransformation
 import org.perses.astra.cxx.FoldBuiltinSizeofTransformation
+import org.perses.astra.cxx.ForToWhileTransformation
 import org.perses.astra.cxx.LiftAssignmentExprTransformation
 import org.perses.astra.cxx.LocalToGlobalTransformation
 import org.perses.astra.cxx.MoveFunctionBodyTransformation
@@ -157,6 +158,8 @@ class AstraCxxReducer(
       CompoundAssignmentToIncrementTransformation(dialect),
       // Not a CReduce pass; after compound-assignment-to-increment, whose `i++` its step must be.
       CountDownLoopTransformation(dialect),
+      // Not a CReduce pass; a loop-header peephole beside count-down-loop.
+      ForToWhileTransformation(dialect),
       TypedefToTypeTransformation(dialect),
       ReplaceSimpleTypedefTransformation(dialect),
       ReplaceOneLevelTypedefTypeTransformation(dialect),

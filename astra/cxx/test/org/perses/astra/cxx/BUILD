@@ -587,3 +587,14 @@ kt_jvm_test(
         "//astra/cxx/src/org/perses/astra/cxx",
     ],
 )
+
+kt_jvm_test(
+    name = "ForToWhileTransformationTest",
+    srcs = ["ForToWhileTransformationTest.kt"],
+    test_class = "org.perses.astra.cxx.ForToWhileTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//astra/cxx/src/org/perses/astra/cxx",
+    ],
+)

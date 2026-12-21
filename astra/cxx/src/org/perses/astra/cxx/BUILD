@@ -21,6 +21,7 @@ kt_jvm_library(
         "EmptyStructToIntTransformation.kt",
         "FoldAssignmentIntoDeclarationTransformation.kt",
         "FoldBuiltinSizeofTransformation.kt",
+        "ForToWhileTransformation.kt",
         "LiftAssignmentExprTransformation.kt",
         "LocalToGlobalTransformation.kt",
         "MoveFunctionBodyTransformation.kt",

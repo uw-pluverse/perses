@@ -774,3 +774,17 @@ astra_transformation_golden_test(
     input_files = ["count_down_loop_none.c"],
     transformation = "org.perses.astra.cxx.CountDownLoopTransformation",
 )
+
+astra_transformation_golden_test(
+    name = "for_to_while",
+    golden_file = "for_to_while.golden",
+    input_files = ["for_to_while.c"],
+    transformation = "org.perses.astra.cxx.ForToWhileTransformation",
+)
+
+astra_transformation_golden_test(
+    name = "for_to_while_none",
+    golden_file = "for_to_while_none.golden",
+    input_files = ["for_to_while_none.c"],
+    transformation = "org.perses.astra.cxx.ForToWhileTransformation",
+)
