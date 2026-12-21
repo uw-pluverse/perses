@@ -9,8 +9,7 @@ void main() {
   int l = &a, m = &l;
   f = 1;
   e = 1;
-   for (i; i < 2; i++)
-    a = a + 2;
+   i; i = 2; while (i--) a = a + 2;
   a = a + 3;
   USED == USED; a = 2;
    {  } h = 7; 1; a = 2;

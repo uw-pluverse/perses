@@ -26,6 +26,7 @@ import org.perses.astra.cxx.CombineLocalVarDeclTransformation
 import org.perses.astra.cxx.CompoundAssignmentToIncrementTransformation
 import org.perses.astra.cxx.CompoundLiteralPropagationTransformation
 import org.perses.astra.cxx.CopyPropagationTransformation
+import org.perses.astra.cxx.CountDownLoopTransformation
 import org.perses.astra.cxx.EmptyStructToIntTransformation
 import org.perses.astra.cxx.FoldAssignmentIntoDeclarationTransformation
 import org.perses.astra.cxx.FoldBuiltinSizeofTransformation
@@ -154,6 +155,8 @@ class AstraCxxReducer(
       SimplifyCommaExprTransformation(dialect),
       // Not a CReduce pass; a one-token peephole beside the other expression simplifications.
       CompoundAssignmentToIncrementTransformation(dialect),
+      // Not a CReduce pass; after compound-assignment-to-increment, whose `i++` its step must be.
+      CountDownLoopTransformation(dialect),
       TypedefToTypeTransformation(dialect),
       ReplaceSimpleTypedefTransformation(dialect),
       ReplaceOneLevelTypedefTypeTransformation(dialect),

@@ -760,3 +760,17 @@ astra_transformation_golden_test(
     input_files = ["fold_assignment_into_declaration_none.c"],
     transformation = "org.perses.astra.cxx.FoldAssignmentIntoDeclarationTransformation",
 )
+
+astra_transformation_golden_test(
+    name = "count_down_loop",
+    golden_file = "count_down_loop.golden",
+    input_files = ["count_down_loop.c"],
+    transformation = "org.perses.astra.cxx.CountDownLoopTransformation",
+)
+
+astra_transformation_golden_test(
+    name = "count_down_loop_none",
+    golden_file = "count_down_loop_none.golden",
+    input_files = ["count_down_loop_none.c"],
+    transformation = "org.perses.astra.cxx.CountDownLoopTransformation",
+)

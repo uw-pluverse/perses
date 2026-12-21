@@ -17,6 +17,7 @@ kt_jvm_library(
         "CompoundAssignmentToIncrementTransformation.kt",
         "CompoundLiteralPropagationTransformation.kt",
         "CopyPropagationTransformation.kt",
+        "CountDownLoopTransformation.kt",
         "EmptyStructToIntTransformation.kt",
         "FoldAssignmentIntoDeclarationTransformation.kt",
         "FoldBuiltinSizeofTransformation.kt",

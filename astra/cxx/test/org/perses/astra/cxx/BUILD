@@ -576,3 +576,14 @@ kt_jvm_test(
         "//astra/cxx/src/org/perses/astra/cxx",
     ],
 )
+
+kt_jvm_test(
+    name = "CountDownLoopTransformationTest",
+    srcs = ["CountDownLoopTransformationTest.kt"],
+    test_class = "org.perses.astra.cxx.CountDownLoopTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//astra/cxx/src/org/perses/astra/cxx",
+    ],
+)
