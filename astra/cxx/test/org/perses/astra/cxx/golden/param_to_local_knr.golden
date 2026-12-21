@@ -1,0 +1,136 @@
+// number of variants: 5
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+long g();
+long g(a, b, c, e)
+long b;
+char *c, *e;
+{
+  return a + b;
+}
+void h(c) {}
+int main() {
+  h(3);
+  return g(1, 2, "x", "y");
+}
+
+
+// ============================================================
+// ==================  variant 1 / 5 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 5
+@@ -1,13 +1,13 @@
+ long g();
+-long g(a, b, c, e)
++long g(b, c, e)
+ long b;
+ char *c, *e;
+-{
++{ int a = 0;
+   return a + b;
+ }
+ void h(c) {}
+ int main() {
+   h(3);
+-  return g(1, 2, "x", "y");
++  return g(2, "x", "y");
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 2 / 5 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 5
+@@ -1,13 +1,13 @@
+ long g();
+-long g(a, b, c, e)
+-long b;
++long g(a, c, e)
++
+ char *c, *e;
+-{
++{ long b = 0;
+   return a + b;
+ }
+ void h(c) {}
+ int main() {
+   h(3);
+-  return g(1, 2, "x", "y");
++  return g(1, "x", "y");
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 3 / 5 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 5
+@@ -1,13 +1,13 @@
+ long g();
+-long g(a, b, c, e)
++long g(a, b, e)
+ long b;
+-char *c, *e;
+-{
++char *e;
++{ char *c = 0;
+   return a + b;
+ }
+ void h(c) {}
+ int main() {
+   h(3);
+-  return g(1, 2, "x", "y");
++  return g(1, 2, "y");
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 4 / 5 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 5
+@@ -1,13 +1,13 @@
+ long g();
+-long g(a, b, c, e)
++long g(a, b, c)
+ long b;
+-char *c, *e;
+-{
++char *c;
++{ char *e = 0;
+   return a + b;
+ }
+ void h(c) {}
+ int main() {
+   h(3);
+-  return g(1, 2, "x", "y");
++  return g(1, 2, "x");
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 5 / 5 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 5
+@@ -5,9 +5,9 @@
+ {
+   return a + b;
+ }
+-void h(c) {}
++void h() { int c = 0;}
+ int main() {
+-  h(3);
++  h();
+   return g(1, 2, "x", "y");
+ }
+ 

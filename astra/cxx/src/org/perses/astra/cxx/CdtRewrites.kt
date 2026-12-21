@@ -53,6 +53,7 @@ import org.eclipse.cdt.core.dom.ast.IQualifierType
 import org.eclipse.cdt.core.dom.ast.IType
 import org.eclipse.cdt.core.dom.ast.ITypedef
 import org.eclipse.cdt.core.dom.ast.IVariable
+import org.eclipse.cdt.core.dom.ast.gnu.c.ICASTKnRFunctionDeclarator
 import org.perses.astra.MultiTextReplacement
 import org.perses.astra.SingleTextReplacement
 import org.perses.astra.Transformation
@@ -391,20 +392,25 @@ internal fun IASTTranslationUnit.hasNoReferences(binding: IBinding): Boolean =
  * Shared driver for CReduce's param-to-local and param-to-global. For every function parameter it
  * emits one variant that removes that parameter from every declaration of the function, removes the
  * matching argument from every call, and inserts a replacement variable via [buildVariableInsertion]
- * (a local at the body's start for param-to-local, a global before the function for param-to-global);
- * [buildVariableInsertion] returns null to add no variable (e.g. an unnamed parameter, or a function
- * with no definition). One variant per (function, parameter).
+ * (a local at the body's start for param-to-local, a global before the function for param-to-global),
+ * given the parameter's declaration text such as `int x`; it returns null to add no variable. No
+ * variable is added for an unnamed parameter or a function with no definition. One variant per
+ * (function, parameter).
+ *
+ * An old-style definition `f(x) long x; { ... }` counts too: clang_delta sees its parameters as
+ * ordinary ones. A parameter without a type is `int`, as in C89.
  */
 internal fun collectParameterToVariableVariants(
   translationUnit: IASTTranslationUnit,
   buildVariableInsertion: (
     definition: IASTFunctionDefinition,
-    parameter: IASTParameterDeclaration,
+    declarationText: String,
   ) -> SingleTextReplacement?,
 ): List<Transformation> {
   class FunctionInfo {
     val declarators = ArrayList<IASTStandardFunctionDeclarator>()
     var definition: IASTFunctionDefinition? = null
+    var knrDefinition: IASTFunctionDefinition? = null
   }
 
   val functions = LinkedHashMap<IBinding, FunctionInfo>()
@@ -412,13 +418,15 @@ internal fun collectParameterToVariableVariants(
     when (declaration) {
       is IASTFunctionDefinition -> {
         val declarator = declaration.declarator
-        if (declarator is IASTStandardFunctionDeclarator) {
-          declarator.name.resolveBinding()?.let {
-            functions.getOrPut(it) { FunctionInfo() }.also { info ->
-              info.declarators.add(declarator)
-              info.definition = declaration
-            }
+        val info =
+          declarator.name.resolveBinding()?.let { functions.getOrPut(it) { FunctionInfo() } }
+            ?: return@forEachDeclaration
+        when (declarator) {
+          is IASTStandardFunctionDeclarator -> {
+            info.declarators.add(declarator)
+            info.definition = declaration
           }
+          is ICASTKnRFunctionDeclarator -> info.knrDefinition = declaration
         }
       }
       is IASTSimpleDeclaration ->
@@ -434,6 +442,19 @@ internal fun collectParameterToVariableVariants(
 
   val result = ArrayList<Transformation>()
   for ((binding, info) in functions) {
+    val knrDefinition = info.knrDefinition
+    if (knrDefinition != null) {
+      result.addAll(
+        collectKnRParameterVariants(
+          translationUnit,
+          binding,
+          knrDefinition,
+          info.declarators,
+          buildVariableInsertion,
+        ),
+      )
+      continue
+    }
     val referenceDeclarator =
       info.definition?.declarator as? IASTStandardFunctionDeclarator
         ?: info.declarators.first()
@@ -456,11 +477,63 @@ internal fun collectParameterToVariableVariants(
       for (removal in translationUnit.callArgumentRemovals(binding, index)) {
         replacements.add(removal)
       }
+      val parameter = parameters[index]
       info.definition?.let { definition ->
-        buildVariableInsertion(definition, parameters[index])?.let { replacements.add(it) }
+        if (parameter.declarator.name
+            .toString()
+            .isNotEmpty()
+        ) {
+          buildVariableInsertion(definition, parameterDeclarationText(parameter))
+            ?.let { replacements.add(it) }
+        }
       }
       multiReplacementOrNull(toDisjointReplacements(replacements))?.let { result.add(it) }
     }
+  }
+  return result
+}
+
+// CDT reads `f(x) {}`, with no declaration list, as a prototype whose parameter `x` has no type.
+private fun parameterDeclarationText(parameter: IASTParameterDeclaration): String =
+  if (parameter.declSpecifier.rawSignature.isBlank()) {
+    "int ${parameter.rawSignature}"
+  } else {
+    parameter.rawSignature
+  }
+
+private fun collectKnRParameterVariants(
+  translationUnit: IASTTranslationUnit,
+  binding: IBinding,
+  definition: IASTFunctionDefinition,
+  prototypes: List<IASTStandardFunctionDeclarator>,
+  buildVariableInsertion: (IASTFunctionDefinition, String) -> SingleTextReplacement?,
+): List<Transformation> {
+  val declarator = definition.declarator as ICASTKnRFunctionDeclarator
+  val names = declarator.parameterNames
+  val result = ArrayList<Transformation>()
+  for (index in names.indices) {
+    val replacements = ArrayList<SingleTextReplacement>()
+    deleteListElementWithComma(names, index)?.let { replacements.add(it) }
+    val parameterDeclarator = declarator.getDeclaratorForParameterName(names[index])
+    val parameterDeclaration = parameterDeclarator?.parent as? IASTSimpleDeclaration
+    val declarationText =
+      if (parameterDeclarator == null || parameterDeclaration == null) {
+        "int ${names[index]}"
+      } else {
+        removeDeclaratorAt(
+          parameterDeclaration,
+          parameterDeclaration.declarators.indexOf(parameterDeclarator),
+        )?.let { replacements.add(it) }
+        "${parameterDeclaration.declSpecifier.rawSignature} ${parameterDeclarator.rawSignature}"
+      }
+    for (prototype in prototypes) {
+      if (index < prototype.parameters.size) {
+        deleteListElementWithComma(prototype.parameters, index)?.let { replacements.add(it) }
+      }
+    }
+    replacements.addAll(translationUnit.callArgumentRemovals(binding, index))
+    buildVariableInsertion(definition, declarationText)?.let { replacements.add(it) }
+    multiReplacementOrNull(toDisjointReplacements(replacements))?.let { result.add(it) }
   }
   return result
 }

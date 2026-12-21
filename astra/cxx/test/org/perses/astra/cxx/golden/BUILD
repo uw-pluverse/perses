@@ -788,3 +788,17 @@ astra_transformation_golden_test(
     input_files = ["for_to_while_none.c"],
     transformation = "org.perses.astra.cxx.ForToWhileTransformation",
 )
+
+astra_transformation_golden_test(
+    name = "param_to_local_knr",
+    golden_file = "param_to_local_knr.golden",
+    input_files = ["param_knr.c"],
+    transformation = "org.perses.astra.cxx.ParamToLocalTransformation",
+)
+
+astra_transformation_golden_test(
+    name = "param_to_global_knr",
+    golden_file = "param_to_global_knr.golden",
+    input_files = ["param_knr.c"],
+    transformation = "org.perses.astra.cxx.ParamToGlobalTransformation",
+)

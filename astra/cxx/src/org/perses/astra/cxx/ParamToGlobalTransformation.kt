@@ -38,13 +38,9 @@ class ParamToGlobalTransformation(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> =
     ImmutableList.copyOf(
-      collectParameterToVariableVariants(translationUnit) { definition, parameter ->
-        val name = parameter.declarator.name.toString()
-        if (name.isEmpty()) {
-          return@collectParameterToVariableVariants null
-        }
+      collectParameterToVariableVariants(translationUnit) { definition, declarationText ->
         // Declare the lifted parameter as a global just before the function definition.
-        insertBeforeNode(definition, "${parameter.rawSignature};\n")
+        insertBeforeNode(definition, "$declarationText;\n")
       },
     )
 }

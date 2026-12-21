@@ -38,17 +38,13 @@ class ParamToLocalTransformation(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> =
     ImmutableList.copyOf(
-      collectParameterToVariableVariants(translationUnit) { definition, parameter ->
-        val name = parameter.declarator.name.toString()
-        if (name.isEmpty()) {
-          return@collectParameterToVariableVariants null
-        }
+      collectParameterToVariableVariants(translationUnit) { definition, declarationText ->
         // Insert `<param> = 0;` just after the body's opening brace.
         val body =
           definition.body as? IASTCompoundStatement
             ?: return@collectParameterToVariableVariants null
         val location = body.fileLocation ?: return@collectParameterToVariableVariants null
-        SingleTextReplacement(location.nodeOffset + 1, 0, " ${parameter.rawSignature} = 0;")
+        SingleTextReplacement(location.nodeOffset + 1, 0, " $declarationText = 0;")
       },
     )
 }
