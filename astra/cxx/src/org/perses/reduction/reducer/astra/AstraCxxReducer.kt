@@ -23,6 +23,7 @@ import org.perses.astra.cxx.CallExprToValueTransformation
 import org.perses.astra.cxx.CdtDialect
 import org.perses.astra.cxx.CombineGlobalVarDeclTransformation
 import org.perses.astra.cxx.CombineLocalVarDeclTransformation
+import org.perses.astra.cxx.CompoundAssignmentToIncrementTransformation
 import org.perses.astra.cxx.CompoundLiteralPropagationTransformation
 import org.perses.astra.cxx.CopyPropagationTransformation
 import org.perses.astra.cxx.EmptyStructToIntTransformation
@@ -147,6 +148,8 @@ class AstraCxxReducer(
       ReduceArraySizeTransformation(dialect),
       MoveFunctionBodyTransformation(dialect),
       SimplifyCommaExprTransformation(dialect),
+      // Not a CReduce pass; a one-token peephole beside the other expression simplifications.
+      CompoundAssignmentToIncrementTransformation(dialect),
       TypedefToTypeTransformation(dialect),
       ReplaceSimpleTypedefTransformation(dialect),
       ReplaceOneLevelTypedefTypeTransformation(dialect),

@@ -6291,6 +6291,7 @@ FixPt[3][astra_cxx_reducer](23/68)  ReduceArrayDimTransformation produced 0 cand
 FixPt[3][astra_cxx_reducer](23/68)  ReduceArraySizeTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  MoveFunctionBodyTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  SimplifyCommaExprTransformation produced 0 candidate variant(s).
+FixPt[3][astra_cxx_reducer](23/68)  CompoundAssignmentToIncrementTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  TypedefToTypeTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  ReplaceSimpleTypedefTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  ReplaceOneLevelTypedefTypeTransformation produced 0 candidate variant(s).
@@ -6397,6 +6398,7 @@ FixPt[3][astra_cxx_reducer](23/68)  ReduceArrayDimTransformation produced 0 cand
 FixPt[3][astra_cxx_reducer](23/68)  ReduceArraySizeTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  MoveFunctionBodyTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  SimplifyCommaExprTransformation produced 0 candidate variant(s).
+FixPt[3][astra_cxx_reducer](23/68)  CompoundAssignmentToIncrementTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  TypedefToTypeTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  ReplaceSimpleTypedefTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  ReplaceOneLevelTypedefTypeTransformation produced 0 candidate variant(s).
@@ -8210,6 +8212,7 @@ FixPt[5][astra_cxx_reducer](23/68)  ReduceArrayDimTransformation produced 0 cand
 FixPt[5][astra_cxx_reducer](23/68)  ReduceArraySizeTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  MoveFunctionBodyTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  SimplifyCommaExprTransformation produced 0 candidate variant(s).
+FixPt[5][astra_cxx_reducer](23/68)  CompoundAssignmentToIncrementTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  TypedefToTypeTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  ReplaceSimpleTypedefTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  ReplaceOneLevelTypedefTypeTransformation produced 0 candidate variant(s).
