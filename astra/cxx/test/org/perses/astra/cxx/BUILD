@@ -565,3 +565,14 @@ kt_jvm_test(
         "//astra/cxx/src/org/perses/astra/cxx",
     ],
 )
+
+kt_jvm_test(
+    name = "FoldAssignmentIntoDeclarationTransformationTest",
+    srcs = ["FoldAssignmentIntoDeclarationTransformationTest.kt"],
+    test_class = "org.perses.astra.cxx.FoldAssignmentIntoDeclarationTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//astra/cxx/src/org/perses/astra/cxx",
+    ],
+)

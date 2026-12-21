@@ -18,6 +18,7 @@ kt_jvm_library(
         "CompoundLiteralPropagationTransformation.kt",
         "CopyPropagationTransformation.kt",
         "EmptyStructToIntTransformation.kt",
+        "FoldAssignmentIntoDeclarationTransformation.kt",
         "FoldBuiltinSizeofTransformation.kt",
         "LiftAssignmentExprTransformation.kt",
         "LocalToGlobalTransformation.kt",

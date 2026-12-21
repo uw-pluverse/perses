@@ -27,6 +27,7 @@ import org.perses.astra.cxx.CompoundAssignmentToIncrementTransformation
 import org.perses.astra.cxx.CompoundLiteralPropagationTransformation
 import org.perses.astra.cxx.CopyPropagationTransformation
 import org.perses.astra.cxx.EmptyStructToIntTransformation
+import org.perses.astra.cxx.FoldAssignmentIntoDeclarationTransformation
 import org.perses.astra.cxx.FoldBuiltinSizeofTransformation
 import org.perses.astra.cxx.LiftAssignmentExprTransformation
 import org.perses.astra.cxx.LocalToGlobalTransformation
@@ -128,6 +129,9 @@ class AstraCxxReducer(
       SimpleInlinerTransformation(dialect),
       ReducePointerLevelTransformation(dialect),
       LiftAssignmentExprTransformation(dialect),
+      // Not a CReduce pass; after lift-assignment-expr, whose hoisted `x = e;` it can fold, and before
+      // copy-propagation, which can then propagate the new initializer.
+      FoldAssignmentIntoDeclarationTransformation(dialect),
       CopyPropagationTransformation(dialect),
       // Not a CReduce pass; it covers the initializer-list copies copy-propagation leaves out.
       CompoundLiteralPropagationTransformation(dialect),
