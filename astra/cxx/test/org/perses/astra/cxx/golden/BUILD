@@ -566,6 +566,13 @@ astra_transformation_golden_test(
 )
 
 astra_transformation_golden_test(
+    name = "simple_inliner_knr",
+    golden_file = "simple_inliner_knr.golden",
+    input_files = ["simple_inliner_knr.c"],
+    transformation = "org.perses.astra.cxx.SimpleInlinerTransformation",
+)
+
+astra_transformation_golden_test(
     name = "simple_inliner_none",
     golden_file = "simple_inliner_none.golden",
     input_files = ["simple_inliner_none.c"],

@@ -36,6 +36,7 @@ import org.eclipse.cdt.core.dom.ast.IASTFunctionDefinition
 import org.eclipse.cdt.core.dom.ast.IASTIdExpression
 import org.eclipse.cdt.core.dom.ast.IASTIfStatement
 import org.eclipse.cdt.core.dom.ast.IASTLiteralExpression
+import org.eclipse.cdt.core.dom.ast.IASTName
 import org.eclipse.cdt.core.dom.ast.IASTNode
 import org.eclipse.cdt.core.dom.ast.IASTParameterDeclaration
 import org.eclipse.cdt.core.dom.ast.IASTSimpleDeclSpecifier
@@ -494,12 +495,32 @@ internal fun collectParameterToVariableVariants(
 }
 
 // CDT reads `f(x) {}`, with no declaration list, as a prototype whose parameter `x` has no type.
-private fun parameterDeclarationText(parameter: IASTParameterDeclaration): String =
+internal fun parameterDeclarationText(parameter: IASTParameterDeclaration): String =
   if (parameter.declSpecifier.rawSignature.isBlank()) {
     "int ${parameter.rawSignature}"
   } else {
     parameter.rawSignature
   }
+
+/** The declaration of the old-style parameter [name] and its declarator's index there, if it has one. */
+private fun findKnRParameterDeclaration(
+  function: ICASTKnRFunctionDeclarator,
+  name: IASTName,
+): Pair<IASTSimpleDeclaration, Int>? {
+  val declarator = function.getDeclaratorForParameterName(name) ?: return null
+  val declaration = declarator.parent as? IASTSimpleDeclaration ?: return null
+  return declaration to declaration.declarators.indexOf(declarator)
+}
+
+/** As [parameterDeclarationText], for the parameter [name] of an old-style definition. */
+internal fun knrParameterDeclarationText(
+  function: ICASTKnRFunctionDeclarator,
+  name: IASTName,
+): String {
+  val (declaration, position) = findKnRParameterDeclaration(function, name) ?: return "int $name"
+  return "${declaration.declSpecifier.rawSignature} " +
+    declaration.declarators[position].rawSignature
+}
 
 private fun collectKnRParameterVariants(
   translationUnit: IASTTranslationUnit,
@@ -514,18 +535,10 @@ private fun collectKnRParameterVariants(
   for (index in names.indices) {
     val replacements = ArrayList<SingleTextReplacement>()
     deleteListElementWithComma(names, index)?.let { replacements.add(it) }
-    val parameterDeclarator = declarator.getDeclaratorForParameterName(names[index])
-    val parameterDeclaration = parameterDeclarator?.parent as? IASTSimpleDeclaration
-    val declarationText =
-      if (parameterDeclarator == null || parameterDeclaration == null) {
-        "int ${names[index]}"
-      } else {
-        removeDeclaratorAt(
-          parameterDeclaration,
-          parameterDeclaration.declarators.indexOf(parameterDeclarator),
-        )?.let { replacements.add(it) }
-        "${parameterDeclaration.declSpecifier.rawSignature} ${parameterDeclarator.rawSignature}"
-      }
+    findKnRParameterDeclaration(declarator, names[index])?.let { (declaration, position) ->
+      removeDeclaratorAt(declaration, position)?.let { replacements.add(it) }
+    }
+    val declarationText = knrParameterDeclarationText(declarator, names[index])
     for (prototype in prototypes) {
       if (index < prototype.parameters.size) {
         deleteListElementWithComma(prototype.parameters, index)?.let { replacements.add(it) }

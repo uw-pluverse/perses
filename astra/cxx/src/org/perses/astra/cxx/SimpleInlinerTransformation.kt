@@ -28,7 +28,6 @@ import org.eclipse.cdt.core.dom.ast.IASTFunctionDefinition
 import org.eclipse.cdt.core.dom.ast.IASTIdExpression
 import org.eclipse.cdt.core.dom.ast.IASTLiteralExpression
 import org.eclipse.cdt.core.dom.ast.IASTNode
-import org.eclipse.cdt.core.dom.ast.IASTParameterDeclaration
 import org.eclipse.cdt.core.dom.ast.IASTReturnStatement
 import org.eclipse.cdt.core.dom.ast.IASTStandardFunctionDeclarator
 import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
@@ -39,6 +38,7 @@ import org.eclipse.cdt.core.dom.ast.IFunction
 import org.eclipse.cdt.core.dom.ast.IFunctionType
 import org.eclipse.cdt.core.dom.ast.IProblemType
 import org.eclipse.cdt.core.dom.ast.IType
+import org.eclipse.cdt.core.dom.ast.gnu.c.ICASTKnRFunctionDeclarator
 import org.perses.astra.SingleTextReplacement
 import org.perses.astra.Transformation
 
@@ -53,7 +53,8 @@ import org.perses.astra.Transformation
  * `int tmp; { int a = (x); tmp = a * a; } sink = tmp;`.
  *
  * One variant per call to a qualifying callee. A callee qualifies when it has a (non-variadic)
- * definition, the call is not recursive (callee != caller), and every argument is a "simple" argument
+ * definition (old-style ones such as `f(x) long x; { ... }` included, where a parameter without a type
+ * is `int`), the call is not recursive (callee != caller), and every argument is a "simple" argument
  * expression (a literal, identifier, member access, parenthesized/cast/array-subscript thereof) —
  * mirroring CReduce's `isValidArgExpr`.
  *
@@ -81,7 +82,9 @@ class SimpleInlinerTransformation(
     translationUnit.forEachDeclaration { declaration ->
       if (declaration is IASTFunctionDefinition) {
         val declarator = declaration.declarator
-        if (declarator is IASTStandardFunctionDeclarator && !declarator.takesVarArgs()) {
+        if (declarator is ICASTKnRFunctionDeclarator ||
+          (declarator is IASTStandardFunctionDeclarator && !declarator.takesVarArgs())
+        ) {
           (declarator.name.resolveBinding() as? IFunction)?.let {
             definitions.putIfAbsent(it, declaration)
           }
@@ -123,8 +126,7 @@ class SimpleInlinerTransformation(
     val bodyLocation = body.fileLocation ?: return null
     val (statement, needsBraces) = enclosingStatementForInsertion(call) ?: return null
 
-    val declarator = definition.declarator as? IASTStandardFunctionDeclarator ?: return null
-    val parameters = declarator.parameters
+    val parameters = parameterDeclarationTexts(definition)
     val arguments = call.arguments
     val tmpName = "__inl_tmp_$sequence"
     val returnType = (callee.type as? IFunctionType)?.returnType
@@ -175,26 +177,27 @@ class SimpleInlinerTransformation(
     return multiReplacementOrNull(replacements)
   }
 
+  private fun parameterDeclarationTexts(definition: IASTFunctionDefinition): List<String> =
+    when (val declarator = definition.declarator) {
+      is IASTStandardFunctionDeclarator ->
+        declarator.parameters
+          .filterNot { isVoidParameterPlaceholder(it) }
+          .map { parameterDeclarationText(it) }
+      is ICASTKnRFunctionDeclarator ->
+        declarator.parameterNames.map { knrParameterDeclarationText(declarator, it) }
+      else -> emptyList()
+    }
+
   /** Declares each parameter as a local initialized to its argument, e.g. `int p = (arg);`. */
   private fun buildParameterDeclarations(
-    parameters: Array<out IASTParameterDeclaration>,
+    parameters: List<String>,
     arguments: Array<out IASTNode>,
   ): String =
-    buildString {
-      parameters.forEachIndexed { index, parameter ->
-        if (isVoidParameterPlaceholder(parameter)) {
-          return@forEachIndexed
-        }
-        if (isNotEmpty()) {
-          append(' ')
-        }
-        append(parameter.rawSignature)
-        if (index < arguments.size) {
-          append(" = (").append(arguments[index].rawSignature).append(')')
-        }
-        append(';')
-      }
-    }
+    parameters
+      .mapIndexed { index, parameter ->
+        val argument = arguments.getOrNull(index)
+        if (argument == null) "$parameter;" else "$parameter = (${argument.rawSignature});"
+      }.joinToString(" ")
 
   /** True when [call]'s callee is the same function as the one that lexically contains the call. */
   private fun isRecursiveCall(

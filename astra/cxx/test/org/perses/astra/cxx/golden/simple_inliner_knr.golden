@@ -1,0 +1,54 @@
+// number of variants: 2
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+unsigned a;
+int x;
+
+void no_type(p) { a = p; }
+long declared(p, q)
+long p;
+char *q;
+{
+  return p + *q;
+}
+
+int main() {
+  no_type(x);
+  return declared(x, "s");
+}
+
+
+// ============================================================
+// ==================  variant 1 / 2 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 2
+@@ -10,7 +10,7 @@
+ }
+ 
+ int main() {
+-  no_type(x);
++  { int p = (x); a = p; } ;
+   return declared(x, "s");
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 2 / 2 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 2
+@@ -11,6 +11,8 @@
+ 
+ int main() {
+   no_type(x);
+-  return declared(x, "s");
++  long int __inl_tmp_2; { long p = (x); char *q = ("s");
++  __inl_tmp_2 = p + *q;
++} return __inl_tmp_2;
+ }
+ 
