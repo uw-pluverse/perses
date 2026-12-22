@@ -19,6 +19,7 @@ package org.perses.reduction.reducer.astra
 import com.google.common.collect.ImmutableList
 import org.perses.astra.FileBasedProgramTransformation
 import org.perses.astra.cxx.AggregateToScalarTransformation
+import org.perses.astra.cxx.AssignmentToCompoundAssignmentTransformation
 import org.perses.astra.cxx.CallExprToValueTransformation
 import org.perses.astra.cxx.CdtDialect
 import org.perses.astra.cxx.CombineGlobalVarDeclTransformation
@@ -28,6 +29,7 @@ import org.perses.astra.cxx.CompoundLiteralPropagationTransformation
 import org.perses.astra.cxx.CopyPropagationTransformation
 import org.perses.astra.cxx.CountDownLoopTransformation
 import org.perses.astra.cxx.EmptyStructToIntTransformation
+import org.perses.astra.cxx.ExpressionPropagationTransformation
 import org.perses.astra.cxx.FoldAssignmentIntoDeclarationTransformation
 import org.perses.astra.cxx.FoldBuiltinSizeofTransformation
 import org.perses.astra.cxx.ForToWhileTransformation
@@ -135,6 +137,8 @@ class AstraCxxReducer(
       // copy-propagation, which can then propagate the new initializer.
       FoldAssignmentIntoDeclarationTransformation(dialect),
       CopyPropagationTransformation(dialect),
+      // Not a CReduce pass; the compound-expression copies copy-propagation leaves out.
+      ExpressionPropagationTransformation(dialect),
       // Not a CReduce pass; it covers the initializer-list copies copy-propagation leaves out.
       CompoundLiteralPropagationTransformation(dialect),
       CallExprToValueTransformation(dialect),
@@ -154,6 +158,8 @@ class AstraCxxReducer(
       ReduceArraySizeTransformation(dialect),
       MoveFunctionBodyTransformation(dialect),
       SimplifyCommaExprTransformation(dialect),
+      // Not a CReduce pass; feeds compound-assignment-to-increment: `x = x + 1`, `x += 1`, `x++`.
+      AssignmentToCompoundAssignmentTransformation(dialect),
       // Not a CReduce pass; a one-token peephole beside the other expression simplifications.
       CompoundAssignmentToIncrementTransformation(dialect),
       // Not a CReduce pass; after compound-assignment-to-increment, whose `i++` its step must be.

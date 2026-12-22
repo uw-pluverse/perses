@@ -7,6 +7,7 @@ kt_jvm_library(
     srcs = [
         "AbstractCdtTransformation.kt",
         "AggregateToScalarTransformation.kt",
+        "AssignmentToCompoundAssignmentTransformation.kt",
         "BinOpSimplificationTransformation.kt",
         "CallExprToValueTransformation.kt",
         "CdtAttributes.kt",
@@ -19,6 +20,7 @@ kt_jvm_library(
         "CopyPropagationTransformation.kt",
         "CountDownLoopTransformation.kt",
         "EmptyStructToIntTransformation.kt",
+        "ExpressionPropagationTransformation.kt",
         "FoldAssignmentIntoDeclarationTransformation.kt",
         "FoldBuiltinSizeofTransformation.kt",
         "ForToWhileTransformation.kt",

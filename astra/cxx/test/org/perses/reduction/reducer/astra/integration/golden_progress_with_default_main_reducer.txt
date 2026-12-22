@@ -6170,6 +6170,7 @@ Edit: AnyNodeReplace:[replace_1212_with_1656]
 
 
 FixPt[3][astra_cxx_reducer](33/68)  CopyPropagationTransformation produced 0 candidate variant(s).
+FixPt[3][astra_cxx_reducer](33/68)  ExpressionPropagationTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](33/68)  CompoundLiteralPropagationTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](33/68)  CallExprToValueTransformation produced 1 candidate variant(s).
 =========Testing the following program (112): fail==========
@@ -6292,6 +6293,7 @@ FixPt[3][astra_cxx_reducer](23/68)  ReduceArrayDimTransformation produced 0 cand
 FixPt[3][astra_cxx_reducer](23/68)  ReduceArraySizeTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  MoveFunctionBodyTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  SimplifyCommaExprTransformation produced 0 candidate variant(s).
+FixPt[3][astra_cxx_reducer](23/68)  AssignmentToCompoundAssignmentTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  CompoundAssignmentToIncrementTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  CountDownLoopTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  ForToWhileTransformation produced 0 candidate variant(s).
@@ -6364,6 +6366,7 @@ FixPt[3][astra_cxx_reducer](23/68)  ReducePointerLevelTransformation produced 0 
 FixPt[3][astra_cxx_reducer](23/68)  LiftAssignmentExprTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  FoldAssignmentIntoDeclarationTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  CopyPropagationTransformation produced 0 candidate variant(s).
+FixPt[3][astra_cxx_reducer](23/68)  ExpressionPropagationTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  CompoundLiteralPropagationTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  CallExprToValueTransformation produced 1 candidate variant(s).
 =========Testing the following program (120): fail==========
@@ -6402,6 +6405,7 @@ FixPt[3][astra_cxx_reducer](23/68)  ReduceArrayDimTransformation produced 0 cand
 FixPt[3][astra_cxx_reducer](23/68)  ReduceArraySizeTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  MoveFunctionBodyTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  SimplifyCommaExprTransformation produced 0 candidate variant(s).
+FixPt[3][astra_cxx_reducer](23/68)  AssignmentToCompoundAssignmentTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  CompoundAssignmentToIncrementTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  CountDownLoopTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  ForToWhileTransformation produced 0 candidate variant(s).
@@ -8201,6 +8205,7 @@ FixPt[5][astra_cxx_reducer](23/68)  ReducePointerLevelTransformation produced 0 
 FixPt[5][astra_cxx_reducer](23/68)  LiftAssignmentExprTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  FoldAssignmentIntoDeclarationTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  CopyPropagationTransformation produced 0 candidate variant(s).
+FixPt[5][astra_cxx_reducer](23/68)  ExpressionPropagationTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  CompoundLiteralPropagationTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  CallExprToValueTransformation produced 1 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: CallExprToValueTransformation) is skipped in AstraCxxReducer because it was visited before.
@@ -8219,6 +8224,7 @@ FixPt[5][astra_cxx_reducer](23/68)  ReduceArrayDimTransformation produced 0 cand
 FixPt[5][astra_cxx_reducer](23/68)  ReduceArraySizeTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  MoveFunctionBodyTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  SimplifyCommaExprTransformation produced 0 candidate variant(s).
+FixPt[5][astra_cxx_reducer](23/68)  AssignmentToCompoundAssignmentTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  CompoundAssignmentToIncrementTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  CountDownLoopTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  ForToWhileTransformation produced 0 candidate variant(s).

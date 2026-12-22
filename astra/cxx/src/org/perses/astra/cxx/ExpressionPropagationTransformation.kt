@@ -1,0 +1,218 @@
+/*
+ * Copyright (C) 2018-2026 University of Waterloo.
+ *
+ * This file is part of Perses.
+ *
+ * Perses is free software; you can redistribute it and/or modify it under the
+ * terms of the GNU General Public License as published by the Free Software
+ * Foundation; either version 3, or (at your option) any later version.
+ *
+ * Perses is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with
+ * Perses; see the file LICENSE.  If not see <http://www.gnu.org/licenses/>.
+ */
+package org.perses.astra.cxx
+
+import com.google.common.collect.ImmutableList
+import org.eclipse.cdt.core.dom.ast.IASTArraySubscriptExpression
+import org.eclipse.cdt.core.dom.ast.IASTBinaryExpression
+import org.eclipse.cdt.core.dom.ast.IASTEqualsInitializer
+import org.eclipse.cdt.core.dom.ast.IASTExpression
+import org.eclipse.cdt.core.dom.ast.IASTExpressionStatement
+import org.eclipse.cdt.core.dom.ast.IASTFieldReference
+import org.eclipse.cdt.core.dom.ast.IASTFunctionCallExpression
+import org.eclipse.cdt.core.dom.ast.IASTIdExpression
+import org.eclipse.cdt.core.dom.ast.IASTInitializerList
+import org.eclipse.cdt.core.dom.ast.IASTLiteralExpression
+import org.eclipse.cdt.core.dom.ast.IASTReturnStatement
+import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
+import org.eclipse.cdt.core.dom.ast.IASTUnaryExpression
+import org.eclipse.cdt.core.dom.ast.IVariable
+import org.perses.astra.SingleTextReplacement
+import org.perses.astra.Transformation
+
+/**
+ * Propagates a variable's value when it is a compound expression: after `int d = e;` or `d = e;`,
+ * every later read of `d` becomes `e`, parenthesized unless the read sits where any expression fits
+ * unparenthesized. One variant per initializer or assignment. A later pass can then drop `d`.
+ *
+ * CReduce's copy-propagation (ported as [CopyPropagationTransformation]) only propagates variables,
+ * member accesses, subscripts and literals, so it misses even `-5`. This pass covers the rest, limited
+ * to values without side effects: calls, assignments, `++` and `--` are skipped, since copying them
+ * repeats the effect. Like the CReduce port it ignores intervening writes; property testing decides.
+ */
+class ExpressionPropagationTransformation(
+  dialect: CdtDialect = CdtDialect.C,
+) : AbstractCdtTransformation(dialect) {
+  private class Copy(
+    val variable: IVariable,
+    val value: IASTExpression,
+    val offset: Int,
+  )
+
+  override fun collectTransformations(
+    translationUnit: IASTTranslationUnit,
+  ): ImmutableList<Transformation> {
+    val copies = ArrayList<Copy>()
+    translationUnit.forEachSimpleDeclaration { declaration ->
+      for (declarator in declaration.declarators) {
+        val variable = declarator.name.resolveBinding() as? IVariable ?: continue
+        val initializer = declarator.initializer as? IASTEqualsInitializer ?: continue
+        if (initializer.initializerClause is IASTInitializerList) {
+          continue
+        }
+        val value = initializer.initializerClause as? IASTExpression ?: continue
+        addCopy(variable, value, copies)
+      }
+    }
+    val reads = ArrayList<IASTIdExpression>()
+    translationUnit.forEachExpression { expression ->
+      if (expression is IASTBinaryExpression &&
+        expression.operator == IASTBinaryExpression.op_assign
+      ) {
+        val target = unwrapExpression(expression.operand1) as? IASTIdExpression
+        val variable = target?.name?.resolveBinding() as? IVariable
+        if (variable != null) {
+          addCopy(variable, expression.operand2, copies)
+        }
+      } else if (expression is IASTIdExpression && !isWrittenOrAddressed(expression)) {
+        reads.add(expression)
+      }
+    }
+
+    val transformations = ImmutableList.builder<Transformation>()
+    for (copy in copies.sortedBy { it.offset }) {
+      val replacements = ArrayList<SingleTextReplacement>()
+      for (read in reads) {
+        val offset = read.fileLocation?.nodeOffset ?: continue
+        if (offset <= copy.offset || read.name.resolveBinding() != copy.variable) {
+          continue
+        }
+        replaceNode(read, replacementText(read, copy.value))?.let { replacements.add(it) }
+      }
+      multiReplacementOrNull(toDisjointReplacements(replacements))?.let { transformations.add(it) }
+    }
+    return transformations.build()
+  }
+
+  private fun addCopy(
+    variable: IVariable,
+    rawValue: IASTExpression,
+    copies: MutableList<Copy>,
+  ) {
+    val value = unwrapExpression(rawValue)
+    // A value reading its own target (`s = s + 2`) would re-create the read it replaces, so the
+    // reduction loop would keep growing the program.
+    if (isCopyPropagationValue(value) || hasSideEffect(value) || readsVariable(value, variable)) {
+      return
+    }
+    val offset = value.fileLocation?.nodeOffset ?: return
+    copies.add(Copy(variable, value, offset))
+  }
+
+  /** The values [CopyPropagationTransformation] already propagates. */
+  private fun isCopyPropagationValue(value: IASTExpression): Boolean =
+    value is IASTIdExpression ||
+      value is IASTFieldReference ||
+      value is IASTArraySubscriptExpression ||
+      value is IASTLiteralExpression
+
+  private fun hasSideEffect(value: IASTExpression): Boolean {
+    var found = false
+    value.forEachExpression { expression ->
+      found =
+        found ||
+        expression is IASTFunctionCallExpression ||
+        (expression is IASTBinaryExpression && isAssignment(expression.operator)) ||
+        (expression is IASTUnaryExpression && isIncrementOrDecrement(expression.operator))
+    }
+    return found
+  }
+
+  private fun readsVariable(
+    value: IASTExpression,
+    variable: IVariable,
+  ): Boolean {
+    var found = false
+    value.forEachExpression { expression ->
+      found =
+        found ||
+        (expression is IASTIdExpression && expression.name.resolveBinding() == variable)
+    }
+    return found
+  }
+
+  private fun isWrittenOrAddressed(read: IASTIdExpression): Boolean =
+    when (val parent = read.parent) {
+      is IASTBinaryExpression -> isAssignment(parent.operator) && parent.operand1 === read
+      is IASTUnaryExpression ->
+        parent.operator == IASTUnaryExpression.op_amper || isIncrementOrDecrement(parent.operator)
+      else -> false
+    }
+
+  private fun replacementText(
+    read: IASTIdExpression,
+    value: IASTExpression,
+  ): String {
+    val text = value.rawSignature
+    if (needsParentheses(read, value)) {
+      return "($text)"
+    }
+    // Keeps `-c` with `c = -5` from gluing into the `--` token.
+    return if (text.first() in "+-&*") " $text" else text
+  }
+
+  // A prefix-unary value binds tighter than every binary operator; only a postfix position (call
+  // name, subscript or member base) needs parentheses around it. Any other compound value is safe
+  // unparenthesized only where a whole expression fits.
+  private fun needsParentheses(
+    read: IASTIdExpression,
+    value: IASTExpression,
+  ): Boolean {
+    val parent = read.parent
+    if (parent is IASTEqualsInitializer ||
+      parent is IASTExpressionStatement ||
+      parent is IASTReturnStatement ||
+      (
+        parent is IASTUnaryExpression &&
+          parent.operator == IASTUnaryExpression.op_bracketedPrimary
+      ) ||
+      (parent is IASTFunctionCallExpression && parent.functionNameExpression !== read) ||
+      (parent is IASTBinaryExpression && parent.operator == IASTBinaryExpression.op_assign)
+    ) {
+      return false
+    }
+    if (value is IASTUnaryExpression && !isPostfix(value.operator)) {
+      return parent !is IASTUnaryExpression && parent !is IASTBinaryExpression
+    }
+    return true
+  }
+
+  private fun isPostfix(operator: Int): Boolean =
+    operator == IASTUnaryExpression.op_postFixIncr || operator == IASTUnaryExpression.op_postFixDecr
+
+  private fun isIncrementOrDecrement(operator: Int): Boolean =
+    operator == IASTUnaryExpression.op_prefixIncr ||
+      operator == IASTUnaryExpression.op_prefixDecr ||
+      isPostfix(operator)
+
+  private fun isAssignment(operator: Int): Boolean =
+    when (operator) {
+      IASTBinaryExpression.op_assign,
+      IASTBinaryExpression.op_multiplyAssign,
+      IASTBinaryExpression.op_divideAssign,
+      IASTBinaryExpression.op_moduloAssign,
+      IASTBinaryExpression.op_plusAssign,
+      IASTBinaryExpression.op_minusAssign,
+      IASTBinaryExpression.op_shiftLeftAssign,
+      IASTBinaryExpression.op_shiftRightAssign,
+      IASTBinaryExpression.op_binaryAndAssign,
+      IASTBinaryExpression.op_binaryXorAssign,
+      IASTBinaryExpression.op_binaryOrAssign,
+      -> true
+      else -> false
+    }
+}

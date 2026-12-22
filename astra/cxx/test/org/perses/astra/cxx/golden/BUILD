@@ -802,3 +802,31 @@ astra_transformation_golden_test(
     input_files = ["param_knr.c"],
     transformation = "org.perses.astra.cxx.ParamToGlobalTransformation",
 )
+
+astra_transformation_golden_test(
+    name = "assignment_to_compound_assignment",
+    golden_file = "assignment_to_compound_assignment.golden",
+    input_files = ["assignment_to_compound_assignment.c"],
+    transformation = "org.perses.astra.cxx.AssignmentToCompoundAssignmentTransformation",
+)
+
+astra_transformation_golden_test(
+    name = "assignment_to_compound_assignment_none",
+    golden_file = "assignment_to_compound_assignment_none.golden",
+    input_files = ["assignment_to_compound_assignment_none.c"],
+    transformation = "org.perses.astra.cxx.AssignmentToCompoundAssignmentTransformation",
+)
+
+astra_transformation_golden_test(
+    name = "expression_propagation",
+    golden_file = "expression_propagation.golden",
+    input_files = ["expression_propagation.c"],
+    transformation = "org.perses.astra.cxx.ExpressionPropagationTransformation",
+)
+
+astra_transformation_golden_test(
+    name = "expression_propagation_none",
+    golden_file = "expression_propagation_none.golden",
+    input_files = ["expression_propagation_none.c"],
+    transformation = "org.perses.astra.cxx.ExpressionPropagationTransformation",
+)

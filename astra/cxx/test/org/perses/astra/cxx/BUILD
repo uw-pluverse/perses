@@ -598,3 +598,25 @@ kt_jvm_test(
         "//astra/cxx/src/org/perses/astra/cxx",
     ],
 )
+
+kt_jvm_test(
+    name = "AssignmentToCompoundAssignmentTransformationTest",
+    srcs = ["AssignmentToCompoundAssignmentTransformationTest.kt"],
+    test_class = "org.perses.astra.cxx.AssignmentToCompoundAssignmentTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//astra/cxx/src/org/perses/astra/cxx",
+    ],
+)
+
+kt_jvm_test(
+    name = "ExpressionPropagationTransformationTest",
+    srcs = ["ExpressionPropagationTransformationTest.kt"],
+    test_class = "org.perses.astra.cxx.ExpressionPropagationTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//astra/cxx/src/org/perses/astra/cxx",
+    ],
+)
