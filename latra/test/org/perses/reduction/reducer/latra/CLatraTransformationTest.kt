@@ -479,6 +479,32 @@ class CLatraTransformationTest :
   }
 
   @Test
+  fun testLocalToGlobalMovesLocalsOutOfNestedStatements() {
+    testTransformation(
+      transformation = transformationList.localToGlobal,
+      source = "int a; char b; int main() { while (a) { int c; } }",
+      expectOutput1 = "int c; int a; char b; int main() { while (a) { } }",
+    )
+    testTransformation(
+      transformation = transformationList.localToGlobal,
+      source = "int a; char b; int main() { if (a) { int c; } else { int d; } }",
+      expectOutput1 = "int c; int a; char b; int main() { if (a) { } else { int d; } }",
+      expectOutput2 = "int d; int a; char b; int main() { if (a) { int c; } else { } }",
+    )
+    // The loop body is a `for` statement without braces of its own.
+    testTransformation(
+      transformation = transformationList.localToGlobal,
+      source = "int a; char b; int main() { while (a) for (;;) { int c; } }",
+      expectOutput1 = "int c; int a; char b; int main() { while (a) for (;;) { } }",
+    )
+    testTransformation(
+      transformation = transformationList.localToGlobal,
+      source = "int a; char b; int main() { switch (a) { case 1: { int c; } } }",
+      expectOutput1 = "int c; int a; char b; int main() { switch (a) { case 1: { } } }",
+    )
+  }
+
+  @Test
   fun testVoidFunctionDefReturnNoMatch() {
     testTransformation(
       transformation = transformationList.voidReturnFuncDef,
