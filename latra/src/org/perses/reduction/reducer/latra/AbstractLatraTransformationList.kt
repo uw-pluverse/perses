@@ -40,6 +40,7 @@ abstract class AbstractLatraTransformationList {
     name: String,
     from: String = "",
     such_as: String = "",
+    inside_such_as: String = "",
     where: String = "",
     to: String = "",
     insert: RawInsertClausesBuilder.() -> Unit = {},
@@ -50,6 +51,7 @@ abstract class AbstractLatraTransformationList {
         name = name,
         from = from,
         such_as = such_as,
+        inside_such_as = inside_such_as,
         where = where,
         to = to,
         insert =

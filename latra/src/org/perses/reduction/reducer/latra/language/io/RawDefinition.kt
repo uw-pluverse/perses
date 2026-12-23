@@ -20,10 +20,15 @@ import com.fasterxml.jackson.core.type.TypeReference
 import com.google.common.collect.ImmutableList
 import org.perses.util.Serialization
 
+/**
+ * @property inside_such_as If given, [from] matches only inside code of this kind. It is an example
+ * program with the kind of code marked, e.g. `int main() {:{ int a; }:}` for a function body.
+ */
 data class RawDefinition(
   val name: String,
   val from: String,
   val such_as: String = "",
+  val inside_such_as: String = "",
   val where: String = "",
   val to: String,
   val insert: ImmutableList<RawInsertClause> = ImmutableList.of(),

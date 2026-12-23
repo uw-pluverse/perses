@@ -6852,77 +6852,77 @@ FixPt[3][FineGritLatraReducer][UnifyFunctionDecl](30/57)  Found matches: 0 in tr
 
 Parser Facade: class org.perses.grammar.c.PnfCParserFacade
 The spar-tree is the following.
-compilationUnit{id=24548,slot_type=compilationUnit}
-|___(?){id=24549,slot_type=optional__compilationUnit_1}
-    |___(+){id=24551,slot_type=[translationUnit,kleene_plus__translationUnit_3]}
-        |___aux_rule__declaration_3{id=24715,slot_type=[aux_rule__translationUnit_2,declaration,aux_rule__declaration_3]}
-        |   |___(+){id=24716,slot_type=declarationSpecifiers}
-        |   |   |___Token:int{id=24726,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,Int]}
-        |   |   |___Token:result{id=24723,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,typedefName,Identifier]}
-        |   |___Token:;{id=24717,slot_type=Semi}
-        |___aux_rule__declaration_3{id=24686,slot_type=[aux_rule__translationUnit_2,declaration,aux_rule__declaration_3]}
-        |   |___(+){id=24687,slot_type=declarationSpecifiers}
-        |   |   |___enumSpecifier{id=24692,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,enumSpecifier]}
-        |   |       |___Token:enum{id=24693,slot_type=Enum}
-        |   |       |___aux_rule__enumSpecifier_6{id=24695,slot_type=[alt_block__enumSpecifier_3,aux_rule__enumSpecifier_6]}
-        |   |           |___alt_block__enumSpecifier_4{id=24696,slot_type=alt_block__enumSpecifier_4}
-        |   |           |   |___Token:{{id=24698,slot_type=LeftBrace}
-        |   |           |   |___enumeratorList{id=24699,slot_type=enumeratorList}
-        |   |           |       |___Token:ZERO{id=24713,slot_type=[enumerator,typedefName,Identifier]}
-        |   |           |       |___(*){id=24701,slot_type=kleene_star__enumeratorList_1}
-        |   |           |           |___aux_rule__enumeratorList_2{id=24702,slot_type=aux_rule__enumeratorList_2}
-        |   |           |           |   |___Token:,{id=24708,slot_type=Comma}
-        |   |           |           |   |___Token:LOW{id=24711,slot_type=[enumerator,typedefName,Identifier]}
-        |   |           |           |___aux_rule__enumeratorList_2{id=24703,slot_type=aux_rule__enumeratorList_2}
-        |   |           |               |___Token:,{id=24704,slot_type=Comma}
-        |   |           |               |___Token:HIGH{id=24707,slot_type=[enumerator,typedefName,Identifier]}
-        |   |           |___Token:}{id=24697,slot_type=RightBrace}
-        |   |___Token:;{id=24688,slot_type=Semi}
-        |___functionDefinition{id=24555,slot_type=[aux_rule__translationUnit_2,functionDefinition]}
-            |___directDeclarator{id=24676,slot_type=[declarator,directDeclarator]}
-            |   |___Token:main{id=24684,slot_type=[aux_rule__directDeclarator_9,Identifier]}
-            |   |___(*){id=24678,slot_type=kleene_star__directDeclarator_7}
-            |       |___aux_rule__directDeclarator_15{id=24680,slot_type=[aux_rule__directDeclarator_8,aux_rule__directDeclarator_15]}
-            |           |___Token:({id=24681,slot_type=LeftParen}
-            |           |___Token:){id=24683,slot_type=RightParen}
-            |___compoundStatement{id=24557,slot_type=compoundStatement}
-                |___Token:{{id=24558,slot_type=LeftBrace}
-                |___(?){id=24559,slot_type=optional__compoundStatement_1}
-                |   |___(+){id=24562,slot_type=[blockItemList,kleene_plus__blockItemList_3]}
-                |       |___expressionStatement{id=24628,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,expressionStatement]}
-                |       |   |___(?){id=24629,slot_type=optional__postfixExpression_1}
-                |       |   |   |___postfixExpression{id=24647,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression]}
-                |       |   |       |___Token:printf{id=24675,slot_type=[aux_rule__postfixExpression_4,Identifier]}
-                |       |   |       |___(*){id=24649,slot_type=kleene_star__postfixExpression_2}
-                |       |   |           |___aux_rule__postfixExpression_11{id=24651,slot_type=[aux_rule__postfixExpression_3,aux_rule__postfixExpression_11]}
-                |       |   |               |___Token:({id=24652,slot_type=LeftParen}
-                |       |   |               |___(?){id=24653,slot_type=optional__postfixExpression_1}
-                |       |   |               |   |___(+){id=24673,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,kleene_plus__primaryExpression_1]}
-                |       |   |               |       |___Token:"hello\n"{id=24674,slot_type=StringLiteral}
-                |       |   |               |___Token:){id=24654,slot_type=RightParen}
-                |       |   |___Token:;{id=24630,slot_type=Semi}
-                |       |___expressionStatement{id=24595,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,expressionStatement]}
-                |       |   |___(?){id=24596,slot_type=optional__postfixExpression_1}
-                |       |   |   |___assignmentExpression{id=24599,slot_type=[expression,assignmentExpression]}
-                |       |   |       |___(*){id=24600,slot_type=kleene_star__assignmentExpression_1}
-                |       |   |       |   |___aux_rule__assignmentExpression_2{id=24618,slot_type=aux_rule__assignmentExpression_2}
-                |       |   |       |       |___Token:result{id=24625,slot_type=[unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
-                |       |   |       |       |___Token:={id=24621,slot_type=[assignmentOperator,Assign]}
-                |       |   |       |___Token:LOW{id=24617,slot_type=[conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
-                |       |   |___Token:;{id=24597,slot_type=Semi}
-                |       |___jumpStatement{id=24568,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,jumpStatement]}
-                |           |___aux_rule__jumpStatement_4{id=24571,slot_type=[alt_block__jumpStatement_2,aux_rule__jumpStatement_4]}
-                |           |   |___Token:return{id=24572,slot_type=Return}
-                |           |   |___(?){id=24573,slot_type=optional__postfixExpression_1}
-                |           |       |___Token:result{id=24592,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
-                |           |___Token:;{id=24570,slot_type=Semi}
-                |___Token:}{id=24560,slot_type=RightBrace}
+compilationUnit{id=24587,slot_type=compilationUnit}
+|___(?){id=24588,slot_type=optional__compilationUnit_1}
+    |___(+){id=24590,slot_type=[translationUnit,kleene_plus__translationUnit_3]}
+        |___aux_rule__declaration_3{id=24754,slot_type=[aux_rule__translationUnit_2,declaration,aux_rule__declaration_3]}
+        |   |___(+){id=24755,slot_type=declarationSpecifiers}
+        |   |   |___Token:int{id=24765,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,Int]}
+        |   |   |___Token:result{id=24762,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,typedefName,Identifier]}
+        |   |___Token:;{id=24756,slot_type=Semi}
+        |___aux_rule__declaration_3{id=24725,slot_type=[aux_rule__translationUnit_2,declaration,aux_rule__declaration_3]}
+        |   |___(+){id=24726,slot_type=declarationSpecifiers}
+        |   |   |___enumSpecifier{id=24731,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,enumSpecifier]}
+        |   |       |___Token:enum{id=24732,slot_type=Enum}
+        |   |       |___aux_rule__enumSpecifier_6{id=24734,slot_type=[alt_block__enumSpecifier_3,aux_rule__enumSpecifier_6]}
+        |   |           |___alt_block__enumSpecifier_4{id=24735,slot_type=alt_block__enumSpecifier_4}
+        |   |           |   |___Token:{{id=24737,slot_type=LeftBrace}
+        |   |           |   |___enumeratorList{id=24738,slot_type=enumeratorList}
+        |   |           |       |___Token:ZERO{id=24752,slot_type=[enumerator,typedefName,Identifier]}
+        |   |           |       |___(*){id=24740,slot_type=kleene_star__enumeratorList_1}
+        |   |           |           |___aux_rule__enumeratorList_2{id=24741,slot_type=aux_rule__enumeratorList_2}
+        |   |           |           |   |___Token:,{id=24747,slot_type=Comma}
+        |   |           |           |   |___Token:LOW{id=24750,slot_type=[enumerator,typedefName,Identifier]}
+        |   |           |           |___aux_rule__enumeratorList_2{id=24742,slot_type=aux_rule__enumeratorList_2}
+        |   |           |               |___Token:,{id=24743,slot_type=Comma}
+        |   |           |               |___Token:HIGH{id=24746,slot_type=[enumerator,typedefName,Identifier]}
+        |   |           |___Token:}{id=24736,slot_type=RightBrace}
+        |   |___Token:;{id=24727,slot_type=Semi}
+        |___functionDefinition{id=24594,slot_type=[aux_rule__translationUnit_2,functionDefinition]}
+            |___directDeclarator{id=24715,slot_type=[declarator,directDeclarator]}
+            |   |___Token:main{id=24723,slot_type=[aux_rule__directDeclarator_9,Identifier]}
+            |   |___(*){id=24717,slot_type=kleene_star__directDeclarator_7}
+            |       |___aux_rule__directDeclarator_15{id=24719,slot_type=[aux_rule__directDeclarator_8,aux_rule__directDeclarator_15]}
+            |           |___Token:({id=24720,slot_type=LeftParen}
+            |           |___Token:){id=24722,slot_type=RightParen}
+            |___compoundStatement{id=24596,slot_type=compoundStatement}
+                |___Token:{{id=24597,slot_type=LeftBrace}
+                |___(?){id=24598,slot_type=optional__compoundStatement_1}
+                |   |___(+){id=24601,slot_type=[blockItemList,kleene_plus__blockItemList_3]}
+                |       |___expressionStatement{id=24667,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,expressionStatement]}
+                |       |   |___(?){id=24668,slot_type=optional__postfixExpression_1}
+                |       |   |   |___postfixExpression{id=24686,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression]}
+                |       |   |       |___Token:printf{id=24714,slot_type=[aux_rule__postfixExpression_4,Identifier]}
+                |       |   |       |___(*){id=24688,slot_type=kleene_star__postfixExpression_2}
+                |       |   |           |___aux_rule__postfixExpression_11{id=24690,slot_type=[aux_rule__postfixExpression_3,aux_rule__postfixExpression_11]}
+                |       |   |               |___Token:({id=24691,slot_type=LeftParen}
+                |       |   |               |___(?){id=24692,slot_type=optional__postfixExpression_1}
+                |       |   |               |   |___(+){id=24712,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,kleene_plus__primaryExpression_1]}
+                |       |   |               |       |___Token:"hello\n"{id=24713,slot_type=StringLiteral}
+                |       |   |               |___Token:){id=24693,slot_type=RightParen}
+                |       |   |___Token:;{id=24669,slot_type=Semi}
+                |       |___expressionStatement{id=24634,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,expressionStatement]}
+                |       |   |___(?){id=24635,slot_type=optional__postfixExpression_1}
+                |       |   |   |___assignmentExpression{id=24638,slot_type=[expression,assignmentExpression]}
+                |       |   |       |___(*){id=24639,slot_type=kleene_star__assignmentExpression_1}
+                |       |   |       |   |___aux_rule__assignmentExpression_2{id=24657,slot_type=aux_rule__assignmentExpression_2}
+                |       |   |       |       |___Token:result{id=24664,slot_type=[unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
+                |       |   |       |       |___Token:={id=24660,slot_type=[assignmentOperator,Assign]}
+                |       |   |       |___Token:LOW{id=24656,slot_type=[conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
+                |       |   |___Token:;{id=24636,slot_type=Semi}
+                |       |___jumpStatement{id=24607,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,jumpStatement]}
+                |           |___aux_rule__jumpStatement_4{id=24610,slot_type=[alt_block__jumpStatement_2,aux_rule__jumpStatement_4]}
+                |           |   |___Token:return{id=24611,slot_type=Return}
+                |           |   |___(?){id=24612,slot_type=optional__postfixExpression_1}
+                |           |       |___Token:result{id=24631,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
+                |           |___Token:;{id=24609,slot_type=Semi}
+                |___Token:}{id=24599,slot_type=RightBrace}
 ------------------------------------------------------------
 
 
 FixPt[4][mimir](29/57)  Starting to retrieve the semantics provider
 FixPt[4][mimir](29/57)  Retrieved semantics provider MimirSemanticsProvider{semanticTokenTypeMap=4, defs=2, deUseGraphVertices=4, defUseGraphEdges=2}
-================Reducing node 24549, size=29================
+================Reducing node 24588, size=29================
 
 The current best program is the following
 
@@ -6955,11 +6955,11 @@ FixPt[4][mimir][ONE_BY_ONE](29/57)  There is only one element in the input, and 
 FixPt[4][mimir][ONE_BY_ONE](29/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:29/57=50.88%
 ===================Node reduction is done===================
 
-Failed to reduce node 24549
+Failed to reduce node 24588
 ------------------------------------------------------------
 
 
-================Reducing node 24551, size=29================
+================Reducing node 24590, size=29================
 
 The current best program is the following
 
@@ -6981,7 +6981,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24551]
+    structure: [delete_24590]
     context: [kleene_plus:kleene_plus__translationUnit_3]can be epsilon
 ------------------------------------------------------------
 
@@ -7071,11 +7071,11 @@ FixPt[4][mimir][ONE_BY_ONE](29/57)  Try deleting [0]#1: Uninteresting. Local rat
 FixPt[4][mimir][ONE_BY_ONE](29/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:29/57=50.88%
 ===================Node reduction is done===================
 
-Failed to reduce node 24551
+Failed to reduce node 24590
 ------------------------------------------------------------
 
 
-================Reducing node 24555, size=29================
+================Reducing node 24594, size=29================
 
 The current best program is the following
 
@@ -7097,7 +7097,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24555]
+    structure: [delete_24594]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -7149,11 +7149,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24555
+Failed to reduce node 24594
 ------------------------------------------------------------
 
 
-================Reducing node 24557, size=29================
+================Reducing node 24596, size=29================
 
 The current best program is the following
 
@@ -7175,11 +7175,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24557
+Failed to reduce node 24596
 ------------------------------------------------------------
 
 
-================Reducing node 24559, size=29================
+================Reducing node 24598, size=29================
 
 The current best program is the following
 
@@ -7222,11 +7222,11 @@ FixPt[4][mimir][ONE_BY_ONE](29/57)  There is only one element in the input, and 
 FixPt[4][mimir][ONE_BY_ONE](29/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:29/57=50.88%
 ===================Node reduction is done===================
 
-Failed to reduce node 24559
+Failed to reduce node 24598
 ------------------------------------------------------------
 
 
-================Reducing node 24562, size=29================
+================Reducing node 24601, size=29================
 
 The current best program is the following
 
@@ -7248,7 +7248,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24562]
+    structure: [delete_24601]
     context: [kleene_plus:kleene_plus__blockItemList_3]can be epsilon
 ------------------------------------------------------------
 
@@ -7332,11 +7332,11 @@ FixPt[4][mimir][ONE_BY_ONE](29/57)  Try deleting [0]#1: Uninteresting. Local rat
 FixPt[4][mimir][ONE_BY_ONE](29/57)  Minimizer OneByOneMinimizer ends. Result=[0-2]#3. Local ratio: 3/3=100.00%. Global ratio:29/57=50.88%
 ===================Node reduction is done===================
 
-Failed to reduce node 24562
+Failed to reduce node 24601
 ------------------------------------------------------------
 
 
-================Reducing node 24686, size=29================
+================Reducing node 24725, size=29================
 
 The current best program is the following
 
@@ -7358,7 +7358,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24686]
+    structure: [delete_24725]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -7380,11 +7380,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24686
+Failed to reduce node 24725
 ------------------------------------------------------------
 
 
-================Reducing node 24687, size=29================
+================Reducing node 24726, size=29================
 
 The current best program is the following
 
@@ -7424,11 +7424,11 @@ FixPt[4][mimir][ONE_BY_ONE](29/57)  Try deleting [0]#1: Uninteresting. Local rat
 FixPt[4][mimir][ONE_BY_ONE](29/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:29/57=50.88%
 ===================Node reduction is done===================
 
-Failed to reduce node 24687
+Failed to reduce node 24726
 ------------------------------------------------------------
 
 
-================Reducing node 24692, size=29================
+================Reducing node 24731, size=29================
 
 The current best program is the following
 
@@ -7466,11 +7466,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24692
+Failed to reduce node 24731
 ------------------------------------------------------------
 
 
-================Reducing node 24695, size=29================
+================Reducing node 24734, size=29================
 
 The current best program is the following
 
@@ -7540,11 +7540,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24695
+Failed to reduce node 24734
 ------------------------------------------------------------
 
 
-================Reducing node 24696, size=29================
+================Reducing node 24735, size=29================
 
 The current best program is the following
 
@@ -7566,11 +7566,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24696
+Failed to reduce node 24735
 ------------------------------------------------------------
 
 
-================Reducing node 24699, size=29================
+================Reducing node 24738, size=29================
 
 The current best program is the following
 
@@ -7640,11 +7640,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24699
+Failed to reduce node 24738
 ------------------------------------------------------------
 
 
-================Reducing node 24628, size=29================
+================Reducing node 24667, size=29================
 
 The current best program is the following
 
@@ -7666,7 +7666,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24628]
+    structure: [delete_24667]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -7692,11 +7692,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24628
+Failed to reduce node 24667
 ------------------------------------------------------------
 
 
-================Reducing node 24701, size=29================
+================Reducing node 24740, size=29================
 
 The current best program is the following
 
@@ -7774,11 +7774,11 @@ FixPt[4][mimir][ONE_BY_ONE](29/57)  Try deleting [0]#1: Uninteresting. Local rat
 FixPt[4][mimir][ONE_BY_ONE](29/57)  Minimizer OneByOneMinimizer ends. Result=[0-1]#2. Local ratio: 2/2=100.00%. Global ratio:29/57=50.88%
 ===================Node reduction is done===================
 
-Failed to reduce node 24701
+Failed to reduce node 24740
 ------------------------------------------------------------
 
 
-================Reducing node 24629, size=29================
+================Reducing node 24668, size=29================
 
 The current best program is the following
 
@@ -7823,11 +7823,11 @@ FixPt[4][mimir][ONE_BY_ONE](29/57)  There is only one element in the input, and 
 FixPt[4][mimir][ONE_BY_ONE](29/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:29/57=50.88%
 ===================Node reduction is done===================
 
-Failed to reduce node 24629
+Failed to reduce node 24668
 ------------------------------------------------------------
 
 
-================Reducing node 24647, size=29================
+================Reducing node 24686, size=29================
 
 The current best program is the following
 
@@ -7849,7 +7849,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24647]
+    structure: [delete_24686]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -7894,11 +7894,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24647
+Failed to reduce node 24686
 ------------------------------------------------------------
 
 
-================Reducing node 24595, size=29================
+================Reducing node 24634, size=29================
 
 The current best program is the following
 
@@ -7920,7 +7920,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24595]
+    structure: [delete_24634]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -7946,11 +7946,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24595
+Failed to reduce node 24634
 ------------------------------------------------------------
 
 
-================Reducing node 24715, size=29================
+================Reducing node 24754, size=29================
 
 The current best program is the following
 
@@ -7972,11 +7972,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24715
+Failed to reduce node 24754
 ------------------------------------------------------------
 
 
-================Reducing node 24676, size=29================
+================Reducing node 24715, size=29================
 
 The current best program is the following
 
@@ -8017,11 +8017,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24676
+Failed to reduce node 24715
 ------------------------------------------------------------
 
 
-================Reducing node 24649, size=29================
+================Reducing node 24688, size=29================
 
 The current best program is the following
 
@@ -8066,11 +8066,11 @@ FixPt[4][mimir][ONE_BY_ONE](29/57)  There is only one element in the input, and 
 FixPt[4][mimir][ONE_BY_ONE](29/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:29/57=50.88%
 ===================Node reduction is done===================
 
-Failed to reduce node 24649
+Failed to reduce node 24688
 ------------------------------------------------------------
 
 
-================Reducing node 24651, size=29================
+================Reducing node 24690, size=29================
 
 The current best program is the following
 
@@ -8092,18 +8092,18 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24651]
+    structure: [delete_24690]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24651
+Failed to reduce node 24690
 ------------------------------------------------------------
 
 
-================Reducing node 24596, size=29================
+================Reducing node 24635, size=29================
 
 The current best program is the following
 
@@ -8148,11 +8148,11 @@ FixPt[4][mimir][ONE_BY_ONE](29/57)  There is only one element in the input, and 
 FixPt[4][mimir][ONE_BY_ONE](29/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:29/57=50.88%
 ===================Node reduction is done===================
 
-Failed to reduce node 24596
+Failed to reduce node 24635
 ------------------------------------------------------------
 
 
-================Reducing node 24599, size=29================
+================Reducing node 24638, size=29================
 
 The current best program is the following
 
@@ -8174,7 +8174,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24599]
+    structure: [delete_24638]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -8218,11 +8218,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24599
+Failed to reduce node 24638
 ------------------------------------------------------------
 
 
-================Reducing node 24568, size=29================
+================Reducing node 24607, size=29================
 
 The current best program is the following
 
@@ -8244,7 +8244,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24568]
+    structure: [delete_24607]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -8270,11 +8270,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24568
+Failed to reduce node 24607
 ------------------------------------------------------------
 
 
-================Reducing node 24716, size=29================
+================Reducing node 24755, size=29================
 
 The current best program is the following
 
@@ -8328,7 +8328,7 @@ The current best program is the following
 ================The best program is updated.================
 
 token count change 29 -> 28
-Edit: [delete_24726]
+Edit: [delete_24765]
 ------------------------------------------------------------
 
 
@@ -8352,11 +8352,11 @@ Edit: [delete_24726]
 
 ===================Node reduction is done===================
 
-Succeeded to reduce node 24716 from 29 to 28
+Succeeded to reduce node 24755 from 29 to 28
 ------------------------------------------------------------
 
 
-================Reducing node 24703, size=28================
+================Reducing node 24742, size=28================
 
 The current best program is the following
 
@@ -8395,11 +8395,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24703
+Failed to reduce node 24742
 ------------------------------------------------------------
 
 
-================Reducing node 24702, size=28================
+================Reducing node 24741, size=28================
 
 The current best program is the following
 
@@ -8439,11 +8439,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24702
+Failed to reduce node 24741
 ------------------------------------------------------------
 
 
-================Reducing node 24678, size=28================
+================Reducing node 24717, size=28================
 
 The current best program is the following
 
@@ -8489,11 +8489,11 @@ FixPt[4][mimir][ONE_BY_ONE](28/57)  There is only one element in the input, and 
 FixPt[4][mimir][ONE_BY_ONE](28/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:28/57=49.12%
 ===================Node reduction is done===================
 
-Failed to reduce node 24678
+Failed to reduce node 24717
 ------------------------------------------------------------
 
 
-================Reducing node 24680, size=28================
+================Reducing node 24719, size=28================
 
 The current best program is the following
 
@@ -8515,18 +8515,18 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24680]
+    structure: [delete_24719]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24680
+Failed to reduce node 24719
 ------------------------------------------------------------
 
 
-================Reducing node 24600, size=28================
+================Reducing node 24639, size=28================
 
 The current best program is the following
 
@@ -8572,11 +8572,11 @@ FixPt[4][mimir][ONE_BY_ONE](28/57)  There is only one element in the input, and 
 FixPt[4][mimir][ONE_BY_ONE](28/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:28/57=49.12%
 ===================Node reduction is done===================
 
-Failed to reduce node 24600
+Failed to reduce node 24639
 ------------------------------------------------------------
 
 
-================Reducing node 24618, size=28================
+================Reducing node 24657, size=28================
 
 The current best program is the following
 
@@ -8598,18 +8598,18 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24618]
+    structure: [delete_24657]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24618
+Failed to reduce node 24657
 ------------------------------------------------------------
 
 
-================Reducing node 24571, size=28================
+================Reducing node 24610, size=28================
 
 The current best program is the following
 
@@ -8650,7 +8650,293 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24571
+Failed to reduce node 24610
+------------------------------------------------------------
+
+
+================Reducing node 24762, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24762
+------------------------------------------------------------
+
+
+================Reducing node 24756, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24756
+------------------------------------------------------------
+
+
+================Reducing node 24752, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24752
+------------------------------------------------------------
+
+
+================Reducing node 24750, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24750
+------------------------------------------------------------
+
+
+================Reducing node 24747, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24747
+------------------------------------------------------------
+
+
+================Reducing node 24746, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24746
+------------------------------------------------------------
+
+
+================Reducing node 24743, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24743
+------------------------------------------------------------
+
+
+================Reducing node 24737, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24737
+------------------------------------------------------------
+
+
+================Reducing node 24736, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24736
+------------------------------------------------------------
+
+
+================Reducing node 24732, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24732
+------------------------------------------------------------
+
+
+================Reducing node 24727, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24727
 ------------------------------------------------------------
 
 
@@ -8680,7 +8966,7 @@ Failed to reduce node 24723
 ------------------------------------------------------------
 
 
-================Reducing node 24717, size=28================
+================Reducing node 24722, size=28================
 
 The current best program is the following
 
@@ -8702,11 +8988,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24717
+Failed to reduce node 24722
 ------------------------------------------------------------
 
 
-================Reducing node 24713, size=28================
+================Reducing node 24720, size=28================
 
 The current best program is the following
 
@@ -8728,11 +9014,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24713
+Failed to reduce node 24720
 ------------------------------------------------------------
 
 
-================Reducing node 24711, size=28================
+================Reducing node 24714, size=28================
 
 The current best program is the following
 
@@ -8754,137 +9040,7 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24711
-------------------------------------------------------------
-
-
-================Reducing node 24708, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24708
-------------------------------------------------------------
-
-
-================Reducing node 24707, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24707
-------------------------------------------------------------
-
-
-================Reducing node 24704, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24704
-------------------------------------------------------------
-
-
-================Reducing node 24698, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24698
-------------------------------------------------------------
-
-
-================Reducing node 24697, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24697
+Failed to reduce node 24714
 ------------------------------------------------------------
 
 
@@ -8914,163 +9070,7 @@ Failed to reduce node 24693
 ------------------------------------------------------------
 
 
-================Reducing node 24688, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24688
-------------------------------------------------------------
-
-
-================Reducing node 24684, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24684
-------------------------------------------------------------
-
-
-================Reducing node 24683, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24683
-------------------------------------------------------------
-
-
-================Reducing node 24681, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24681
-------------------------------------------------------------
-
-
-================Reducing node 24675, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24675
-------------------------------------------------------------
-
-
-================Reducing node 24654, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24654
-------------------------------------------------------------
-
-
-================Reducing node 24653, size=28================
+================Reducing node 24692, size=28================
 
 The current best program is the following
 
@@ -9116,11 +9116,11 @@ FixPt[4][mimir][ONE_BY_ONE](28/57)  There is only one element in the input, and 
 FixPt[4][mimir][ONE_BY_ONE](28/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:28/57=49.12%
 ===================Node reduction is done===================
 
-Failed to reduce node 24653
+Failed to reduce node 24692
 ------------------------------------------------------------
 
 
-================Reducing node 24673, size=28================
+================Reducing node 24712, size=28================
 
 The current best program is the following
 
@@ -9142,7 +9142,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24673]
+    structure: [delete_24712]
     context: [kleene_plus:kleene_plus__primaryExpression_1]can be epsilon
 ------------------------------------------------------------
 
@@ -9171,11 +9171,11 @@ FixPt[4][mimir][ONE_BY_ONE](28/57)  Try deleting [0]#1: Uninteresting. Local rat
 FixPt[4][mimir][ONE_BY_ONE](28/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:28/57=49.12%
 ===================Node reduction is done===================
 
-Failed to reduce node 24673
+Failed to reduce node 24712
 ------------------------------------------------------------
 
 
-================Reducing node 24674, size=28================
+================Reducing node 24713, size=28================
 
 The current best program is the following
 
@@ -9197,11 +9197,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24674
+Failed to reduce node 24713
 ------------------------------------------------------------
 
 
-================Reducing node 24652, size=28================
+================Reducing node 24691, size=28================
 
 The current best program is the following
 
@@ -9223,11 +9223,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24652
+Failed to reduce node 24691
 ------------------------------------------------------------
 
 
-================Reducing node 24630, size=28================
+================Reducing node 24669, size=28================
 
 The current best program is the following
 
@@ -9249,11 +9249,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24630
+Failed to reduce node 24669
 ------------------------------------------------------------
 
 
-================Reducing node 24625, size=28================
+================Reducing node 24664, size=28================
 
 The current best program is the following
 
@@ -9275,11 +9275,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24625
+Failed to reduce node 24664
 ------------------------------------------------------------
 
 
-================Reducing node 24621, size=28================
+================Reducing node 24660, size=28================
 
 The current best program is the following
 
@@ -9301,11 +9301,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24621
+Failed to reduce node 24660
 ------------------------------------------------------------
 
 
-================Reducing node 24617, size=28================
+================Reducing node 24656, size=28================
 
 The current best program is the following
 
@@ -9327,11 +9327,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24617
+Failed to reduce node 24656
 ------------------------------------------------------------
 
 
-================Reducing node 24597, size=28================
+================Reducing node 24636, size=28================
 
 The current best program is the following
 
@@ -9353,11 +9353,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24597
+Failed to reduce node 24636
 ------------------------------------------------------------
 
 
-================Reducing node 24573, size=28================
+================Reducing node 24612, size=28================
 
 The current best program is the following
 
@@ -9402,11 +9402,11 @@ FixPt[4][mimir][ONE_BY_ONE](28/57)  There is only one element in the input, and 
 FixPt[4][mimir][ONE_BY_ONE](28/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:28/57=49.12%
 ===================Node reduction is done===================
 
-Failed to reduce node 24573
+Failed to reduce node 24612
 ------------------------------------------------------------
 
 
-================Reducing node 24592, size=28================
+================Reducing node 24631, size=28================
 
 The current best program is the following
 
@@ -9428,11 +9428,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24592
+Failed to reduce node 24631
 ------------------------------------------------------------
 
 
-================Reducing node 24572, size=28================
+================Reducing node 24611, size=28================
 
 The current best program is the following
 
@@ -9454,11 +9454,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24572
+Failed to reduce node 24611
 ------------------------------------------------------------
 
 
-================Reducing node 24570, size=28================
+================Reducing node 24609, size=28================
 
 The current best program is the following
 
@@ -9480,11 +9480,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24570
+Failed to reduce node 24609
 ------------------------------------------------------------
 
 
-================Reducing node 24560, size=28================
+================Reducing node 24599, size=28================
 
 The current best program is the following
 
@@ -9506,11 +9506,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24560
+Failed to reduce node 24599
 ------------------------------------------------------------
 
 
-================Reducing node 24558, size=28================
+================Reducing node 24597, size=28================
 
 The current best program is the following
 
@@ -9532,7 +9532,7 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24558
+Failed to reduce node 24597
 ------------------------------------------------------------
 
 
@@ -9542,76 +9542,76 @@ FixPt[4][mimir](28/57)  After the main reduction process: 0 nodes have 0 out-deg
 
 Parser Facade: class org.perses.grammar.c.PnfCParserFacade
 The spar-tree is the following.
-compilationUnit{id=24728,slot_type=compilationUnit}
-|___(?){id=24729,slot_type=optional__compilationUnit_1}
-    |___(+){id=24731,slot_type=[translationUnit,kleene_plus__translationUnit_3]}
-        |___aux_rule__declaration_3{id=24895,slot_type=[aux_rule__translationUnit_2,declaration,aux_rule__declaration_3]}
-        |   |___(+){id=24896,slot_type=declarationSpecifiers}
-        |   |   |___Token:result{id=24902,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,typedefName,Identifier]}
-        |   |___Token:;{id=24897,slot_type=Semi}
-        |___aux_rule__declaration_3{id=24866,slot_type=[aux_rule__translationUnit_2,declaration,aux_rule__declaration_3]}
-        |   |___(+){id=24867,slot_type=declarationSpecifiers}
-        |   |   |___enumSpecifier{id=24872,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,enumSpecifier]}
-        |   |       |___Token:enum{id=24873,slot_type=Enum}
-        |   |       |___aux_rule__enumSpecifier_6{id=24875,slot_type=[alt_block__enumSpecifier_3,aux_rule__enumSpecifier_6]}
-        |   |           |___alt_block__enumSpecifier_4{id=24876,slot_type=alt_block__enumSpecifier_4}
-        |   |           |   |___Token:{{id=24878,slot_type=LeftBrace}
-        |   |           |   |___enumeratorList{id=24879,slot_type=enumeratorList}
-        |   |           |       |___Token:ZERO{id=24893,slot_type=[enumerator,typedefName,Identifier]}
-        |   |           |       |___(*){id=24881,slot_type=kleene_star__enumeratorList_1}
-        |   |           |           |___aux_rule__enumeratorList_2{id=24882,slot_type=aux_rule__enumeratorList_2}
-        |   |           |           |   |___Token:,{id=24888,slot_type=Comma}
-        |   |           |           |   |___Token:LOW{id=24891,slot_type=[enumerator,typedefName,Identifier]}
-        |   |           |           |___aux_rule__enumeratorList_2{id=24883,slot_type=aux_rule__enumeratorList_2}
-        |   |           |               |___Token:,{id=24884,slot_type=Comma}
-        |   |           |               |___Token:HIGH{id=24887,slot_type=[enumerator,typedefName,Identifier]}
-        |   |           |___Token:}{id=24877,slot_type=RightBrace}
-        |   |___Token:;{id=24868,slot_type=Semi}
-        |___functionDefinition{id=24735,slot_type=[aux_rule__translationUnit_2,functionDefinition]}
-            |___directDeclarator{id=24856,slot_type=[declarator,directDeclarator]}
-            |   |___Token:main{id=24864,slot_type=[aux_rule__directDeclarator_9,Identifier]}
-            |   |___(*){id=24858,slot_type=kleene_star__directDeclarator_7}
-            |       |___aux_rule__directDeclarator_15{id=24860,slot_type=[aux_rule__directDeclarator_8,aux_rule__directDeclarator_15]}
-            |           |___Token:({id=24861,slot_type=LeftParen}
-            |           |___Token:){id=24863,slot_type=RightParen}
-            |___compoundStatement{id=24737,slot_type=compoundStatement}
-                |___Token:{{id=24738,slot_type=LeftBrace}
-                |___(?){id=24739,slot_type=optional__compoundStatement_1}
-                |   |___(+){id=24742,slot_type=[blockItemList,kleene_plus__blockItemList_3]}
-                |       |___expressionStatement{id=24808,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,expressionStatement]}
-                |       |   |___(?){id=24809,slot_type=optional__postfixExpression_1}
-                |       |   |   |___postfixExpression{id=24827,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression]}
-                |       |   |       |___Token:printf{id=24855,slot_type=[aux_rule__postfixExpression_4,Identifier]}
-                |       |   |       |___(*){id=24829,slot_type=kleene_star__postfixExpression_2}
-                |       |   |           |___aux_rule__postfixExpression_11{id=24831,slot_type=[aux_rule__postfixExpression_3,aux_rule__postfixExpression_11]}
-                |       |   |               |___Token:({id=24832,slot_type=LeftParen}
-                |       |   |               |___(?){id=24833,slot_type=optional__postfixExpression_1}
-                |       |   |               |   |___(+){id=24853,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,kleene_plus__primaryExpression_1]}
-                |       |   |               |       |___Token:"hello\n"{id=24854,slot_type=StringLiteral}
-                |       |   |               |___Token:){id=24834,slot_type=RightParen}
-                |       |   |___Token:;{id=24810,slot_type=Semi}
-                |       |___expressionStatement{id=24775,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,expressionStatement]}
-                |       |   |___(?){id=24776,slot_type=optional__postfixExpression_1}
-                |       |   |   |___assignmentExpression{id=24779,slot_type=[expression,assignmentExpression]}
-                |       |   |       |___(*){id=24780,slot_type=kleene_star__assignmentExpression_1}
-                |       |   |       |   |___aux_rule__assignmentExpression_2{id=24798,slot_type=aux_rule__assignmentExpression_2}
-                |       |   |       |       |___Token:result{id=24805,slot_type=[unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
-                |       |   |       |       |___Token:={id=24801,slot_type=[assignmentOperator,Assign]}
-                |       |   |       |___Token:LOW{id=24797,slot_type=[conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
-                |       |   |___Token:;{id=24777,slot_type=Semi}
-                |       |___jumpStatement{id=24748,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,jumpStatement]}
-                |           |___aux_rule__jumpStatement_4{id=24751,slot_type=[alt_block__jumpStatement_2,aux_rule__jumpStatement_4]}
-                |           |   |___Token:return{id=24752,slot_type=Return}
-                |           |   |___(?){id=24753,slot_type=optional__postfixExpression_1}
-                |           |       |___Token:result{id=24772,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
-                |           |___Token:;{id=24750,slot_type=Semi}
-                |___Token:}{id=24740,slot_type=RightBrace}
+compilationUnit{id=24767,slot_type=compilationUnit}
+|___(?){id=24768,slot_type=optional__compilationUnit_1}
+    |___(+){id=24770,slot_type=[translationUnit,kleene_plus__translationUnit_3]}
+        |___aux_rule__declaration_3{id=24934,slot_type=[aux_rule__translationUnit_2,declaration,aux_rule__declaration_3]}
+        |   |___(+){id=24935,slot_type=declarationSpecifiers}
+        |   |   |___Token:result{id=24941,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,typedefName,Identifier]}
+        |   |___Token:;{id=24936,slot_type=Semi}
+        |___aux_rule__declaration_3{id=24905,slot_type=[aux_rule__translationUnit_2,declaration,aux_rule__declaration_3]}
+        |   |___(+){id=24906,slot_type=declarationSpecifiers}
+        |   |   |___enumSpecifier{id=24911,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,enumSpecifier]}
+        |   |       |___Token:enum{id=24912,slot_type=Enum}
+        |   |       |___aux_rule__enumSpecifier_6{id=24914,slot_type=[alt_block__enumSpecifier_3,aux_rule__enumSpecifier_6]}
+        |   |           |___alt_block__enumSpecifier_4{id=24915,slot_type=alt_block__enumSpecifier_4}
+        |   |           |   |___Token:{{id=24917,slot_type=LeftBrace}
+        |   |           |   |___enumeratorList{id=24918,slot_type=enumeratorList}
+        |   |           |       |___Token:ZERO{id=24932,slot_type=[enumerator,typedefName,Identifier]}
+        |   |           |       |___(*){id=24920,slot_type=kleene_star__enumeratorList_1}
+        |   |           |           |___aux_rule__enumeratorList_2{id=24921,slot_type=aux_rule__enumeratorList_2}
+        |   |           |           |   |___Token:,{id=24927,slot_type=Comma}
+        |   |           |           |   |___Token:LOW{id=24930,slot_type=[enumerator,typedefName,Identifier]}
+        |   |           |           |___aux_rule__enumeratorList_2{id=24922,slot_type=aux_rule__enumeratorList_2}
+        |   |           |               |___Token:,{id=24923,slot_type=Comma}
+        |   |           |               |___Token:HIGH{id=24926,slot_type=[enumerator,typedefName,Identifier]}
+        |   |           |___Token:}{id=24916,slot_type=RightBrace}
+        |   |___Token:;{id=24907,slot_type=Semi}
+        |___functionDefinition{id=24774,slot_type=[aux_rule__translationUnit_2,functionDefinition]}
+            |___directDeclarator{id=24895,slot_type=[declarator,directDeclarator]}
+            |   |___Token:main{id=24903,slot_type=[aux_rule__directDeclarator_9,Identifier]}
+            |   |___(*){id=24897,slot_type=kleene_star__directDeclarator_7}
+            |       |___aux_rule__directDeclarator_15{id=24899,slot_type=[aux_rule__directDeclarator_8,aux_rule__directDeclarator_15]}
+            |           |___Token:({id=24900,slot_type=LeftParen}
+            |           |___Token:){id=24902,slot_type=RightParen}
+            |___compoundStatement{id=24776,slot_type=compoundStatement}
+                |___Token:{{id=24777,slot_type=LeftBrace}
+                |___(?){id=24778,slot_type=optional__compoundStatement_1}
+                |   |___(+){id=24781,slot_type=[blockItemList,kleene_plus__blockItemList_3]}
+                |       |___expressionStatement{id=24847,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,expressionStatement]}
+                |       |   |___(?){id=24848,slot_type=optional__postfixExpression_1}
+                |       |   |   |___postfixExpression{id=24866,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression]}
+                |       |   |       |___Token:printf{id=24894,slot_type=[aux_rule__postfixExpression_4,Identifier]}
+                |       |   |       |___(*){id=24868,slot_type=kleene_star__postfixExpression_2}
+                |       |   |           |___aux_rule__postfixExpression_11{id=24870,slot_type=[aux_rule__postfixExpression_3,aux_rule__postfixExpression_11]}
+                |       |   |               |___Token:({id=24871,slot_type=LeftParen}
+                |       |   |               |___(?){id=24872,slot_type=optional__postfixExpression_1}
+                |       |   |               |   |___(+){id=24892,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,kleene_plus__primaryExpression_1]}
+                |       |   |               |       |___Token:"hello\n"{id=24893,slot_type=StringLiteral}
+                |       |   |               |___Token:){id=24873,slot_type=RightParen}
+                |       |   |___Token:;{id=24849,slot_type=Semi}
+                |       |___expressionStatement{id=24814,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,expressionStatement]}
+                |       |   |___(?){id=24815,slot_type=optional__postfixExpression_1}
+                |       |   |   |___assignmentExpression{id=24818,slot_type=[expression,assignmentExpression]}
+                |       |   |       |___(*){id=24819,slot_type=kleene_star__assignmentExpression_1}
+                |       |   |       |   |___aux_rule__assignmentExpression_2{id=24837,slot_type=aux_rule__assignmentExpression_2}
+                |       |   |       |       |___Token:result{id=24844,slot_type=[unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
+                |       |   |       |       |___Token:={id=24840,slot_type=[assignmentOperator,Assign]}
+                |       |   |       |___Token:LOW{id=24836,slot_type=[conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
+                |       |   |___Token:;{id=24816,slot_type=Semi}
+                |       |___jumpStatement{id=24787,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,jumpStatement]}
+                |           |___aux_rule__jumpStatement_4{id=24790,slot_type=[alt_block__jumpStatement_2,aux_rule__jumpStatement_4]}
+                |           |   |___Token:return{id=24791,slot_type=Return}
+                |           |   |___(?){id=24792,slot_type=optional__postfixExpression_1}
+                |           |       |___Token:result{id=24811,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
+                |           |___Token:;{id=24789,slot_type=Semi}
+                |___Token:}{id=24779,slot_type=RightBrace}
 ------------------------------------------------------------
 
 
 FixPt[5][mimir](28/57)  Starting to retrieve the semantics provider
 FixPt[5][mimir](28/57)  Retrieved semantics provider MimirSemanticsProvider{semanticTokenTypeMap=4, defs=2, deUseGraphVertices=4, defUseGraphEdges=2}
-================Reducing node 24729, size=28================
+================Reducing node 24768, size=28================
 
 The current best program is the following
 
@@ -9644,11 +9644,11 @@ FixPt[5][mimir][ONE_BY_ONE](28/57)  There is only one element in the input, and 
 FixPt[5][mimir][ONE_BY_ONE](28/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:28/57=49.12%
 ===================Node reduction is done===================
 
-Failed to reduce node 24729
+Failed to reduce node 24768
 ------------------------------------------------------------
 
 
-================Reducing node 24731, size=28================
+================Reducing node 24770, size=28================
 
 The current best program is the following
 
@@ -9670,7 +9670,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24731]
+    structure: [delete_24770]
     context: [kleene_plus:kleene_plus__translationUnit_3]can be epsilon
 ------------------------------------------------------------
 
@@ -9758,11 +9758,11 @@ FixPt[5][mimir][ONE_BY_ONE](28/57)  Try deleting [0]#1: Uninteresting. Local rat
 FixPt[5][mimir][ONE_BY_ONE](28/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:28/57=49.12%
 ===================Node reduction is done===================
 
-Failed to reduce node 24731
+Failed to reduce node 24770
 ------------------------------------------------------------
 
 
-================Reducing node 24735, size=28================
+================Reducing node 24774, size=28================
 
 The current best program is the following
 
@@ -9784,7 +9784,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24735]
+    structure: [delete_24774]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -9836,11 +9836,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24735
+Failed to reduce node 24774
 ------------------------------------------------------------
 
 
-================Reducing node 24737, size=28================
+================Reducing node 24776, size=28================
 
 The current best program is the following
 
@@ -9862,11 +9862,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24737
+Failed to reduce node 24776
 ------------------------------------------------------------
 
 
-================Reducing node 24739, size=28================
+================Reducing node 24778, size=28================
 
 The current best program is the following
 
@@ -9909,11 +9909,11 @@ FixPt[5][mimir][ONE_BY_ONE](28/57)  There is only one element in the input, and 
 FixPt[5][mimir][ONE_BY_ONE](28/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:28/57=49.12%
 ===================Node reduction is done===================
 
-Failed to reduce node 24739
+Failed to reduce node 24778
 ------------------------------------------------------------
 
 
-================Reducing node 24742, size=28================
+================Reducing node 24781, size=28================
 
 The current best program is the following
 
@@ -9935,7 +9935,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24742]
+    structure: [delete_24781]
     context: [kleene_plus:kleene_plus__blockItemList_3]can be epsilon
 ------------------------------------------------------------
 
@@ -10019,11 +10019,11 @@ FixPt[5][mimir][ONE_BY_ONE](28/57)  Try deleting [0]#1: Uninteresting. Local rat
 FixPt[5][mimir][ONE_BY_ONE](28/57)  Minimizer OneByOneMinimizer ends. Result=[0-2]#3. Local ratio: 3/3=100.00%. Global ratio:28/57=49.12%
 ===================Node reduction is done===================
 
-Failed to reduce node 24742
+Failed to reduce node 24781
 ------------------------------------------------------------
 
 
-================Reducing node 24866, size=28================
+================Reducing node 24905, size=28================
 
 The current best program is the following
 
@@ -10045,7 +10045,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24866]
+    structure: [delete_24905]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -10067,11 +10067,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24866
+Failed to reduce node 24905
 ------------------------------------------------------------
 
 
-================Reducing node 24867, size=28================
+================Reducing node 24906, size=28================
 
 The current best program is the following
 
@@ -10111,11 +10111,11 @@ FixPt[5][mimir][ONE_BY_ONE](28/57)  Try deleting [0]#1: Uninteresting. Local rat
 FixPt[5][mimir][ONE_BY_ONE](28/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:28/57=49.12%
 ===================Node reduction is done===================
 
-Failed to reduce node 24867
+Failed to reduce node 24906
 ------------------------------------------------------------
 
 
-================Reducing node 24872, size=28================
+================Reducing node 24911, size=28================
 
 The current best program is the following
 
@@ -10153,11 +10153,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24872
+Failed to reduce node 24911
 ------------------------------------------------------------
 
 
-================Reducing node 24875, size=28================
+================Reducing node 24914, size=28================
 
 The current best program is the following
 
@@ -10227,11 +10227,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24875
+Failed to reduce node 24914
 ------------------------------------------------------------
 
 
-================Reducing node 24876, size=28================
+================Reducing node 24915, size=28================
 
 The current best program is the following
 
@@ -10253,11 +10253,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24876
+Failed to reduce node 24915
 ------------------------------------------------------------
 
 
-================Reducing node 24879, size=28================
+================Reducing node 24918, size=28================
 
 The current best program is the following
 
@@ -10327,11 +10327,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24879
+Failed to reduce node 24918
 ------------------------------------------------------------
 
 
-================Reducing node 24808, size=28================
+================Reducing node 24847, size=28================
 
 The current best program is the following
 
@@ -10353,7 +10353,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24808]
+    structure: [delete_24847]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -10379,11 +10379,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24808
+Failed to reduce node 24847
 ------------------------------------------------------------
 
 
-================Reducing node 24881, size=28================
+================Reducing node 24920, size=28================
 
 The current best program is the following
 
@@ -10459,11 +10459,11 @@ FixPt[5][mimir][ONE_BY_ONE](28/57)  Try deleting [0]#1: Uninteresting. Local rat
 FixPt[5][mimir][ONE_BY_ONE](28/57)  Minimizer OneByOneMinimizer ends. Result=[0-1]#2. Local ratio: 2/2=100.00%. Global ratio:28/57=49.12%
 ===================Node reduction is done===================
 
-Failed to reduce node 24881
+Failed to reduce node 24920
 ------------------------------------------------------------
 
 
-================Reducing node 24809, size=28================
+================Reducing node 24848, size=28================
 
 The current best program is the following
 
@@ -10508,11 +10508,11 @@ FixPt[5][mimir][ONE_BY_ONE](28/57)  There is only one element in the input, and 
 FixPt[5][mimir][ONE_BY_ONE](28/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:28/57=49.12%
 ===================Node reduction is done===================
 
-Failed to reduce node 24809
+Failed to reduce node 24848
 ------------------------------------------------------------
 
 
-================Reducing node 24827, size=28================
+================Reducing node 24866, size=28================
 
 The current best program is the following
 
@@ -10534,7 +10534,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24827]
+    structure: [delete_24866]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -10579,11 +10579,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24827
+Failed to reduce node 24866
 ------------------------------------------------------------
 
 
-================Reducing node 24775, size=28================
+================Reducing node 24814, size=28================
 
 The current best program is the following
 
@@ -10605,7 +10605,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24775]
+    structure: [delete_24814]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -10631,11 +10631,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24775
+Failed to reduce node 24814
 ------------------------------------------------------------
 
 
-================Reducing node 24856, size=28================
+================Reducing node 24895, size=28================
 
 The current best program is the following
 
@@ -10675,11 +10675,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24856
+Failed to reduce node 24895
 ------------------------------------------------------------
 
 
-================Reducing node 24829, size=28================
+================Reducing node 24868, size=28================
 
 The current best program is the following
 
@@ -10724,11 +10724,11 @@ FixPt[5][mimir][ONE_BY_ONE](28/57)  There is only one element in the input, and 
 FixPt[5][mimir][ONE_BY_ONE](28/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:28/57=49.12%
 ===================Node reduction is done===================
 
-Failed to reduce node 24829
+Failed to reduce node 24868
 ------------------------------------------------------------
 
 
-================Reducing node 24831, size=28================
+================Reducing node 24870, size=28================
 
 The current best program is the following
 
@@ -10750,18 +10750,18 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24831]
+    structure: [delete_24870]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24831
+Failed to reduce node 24870
 ------------------------------------------------------------
 
 
-================Reducing node 24776, size=28================
+================Reducing node 24815, size=28================
 
 The current best program is the following
 
@@ -10806,11 +10806,11 @@ FixPt[5][mimir][ONE_BY_ONE](28/57)  There is only one element in the input, and 
 FixPt[5][mimir][ONE_BY_ONE](28/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:28/57=49.12%
 ===================Node reduction is done===================
 
-Failed to reduce node 24776
+Failed to reduce node 24815
 ------------------------------------------------------------
 
 
-================Reducing node 24779, size=28================
+================Reducing node 24818, size=28================
 
 The current best program is the following
 
@@ -10832,7 +10832,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24779]
+    structure: [delete_24818]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -10876,11 +10876,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24779
+Failed to reduce node 24818
 ------------------------------------------------------------
 
 
-================Reducing node 24748, size=28================
+================Reducing node 24787, size=28================
 
 The current best program is the following
 
@@ -10902,7 +10902,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24748]
+    structure: [delete_24787]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -10928,11 +10928,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24748
+Failed to reduce node 24787
 ------------------------------------------------------------
 
 
-================Reducing node 24895, size=28================
+================Reducing node 24934, size=28================
 
 The current best program is the following
 
@@ -10954,44 +10954,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24895
+Failed to reduce node 24934
 ------------------------------------------------------------
 
 
-================Reducing node 24883, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-==============Node edit action set cache hit.===============
-
-    structure: [delete_24883]
-    context: [regular_node]can be epsilon
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24883
-------------------------------------------------------------
-
-
-================Reducing node 24882, size=28================
+================Reducing node 24922, size=28================
 
 The current best program is the following
 
@@ -11013,18 +10980,51 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24882]
+    structure: [delete_24922]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24882
+Failed to reduce node 24922
 ------------------------------------------------------------
 
 
-================Reducing node 24858, size=28================
+================Reducing node 24921, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+==============Node edit action set cache hit.===============
+
+    structure: [delete_24921]
+    context: [regular_node]can be epsilon
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24921
+------------------------------------------------------------
+
+
+================Reducing node 24897, size=28================
 
 The current best program is the following
 
@@ -11069,11 +11069,11 @@ FixPt[5][mimir][ONE_BY_ONE](28/57)  There is only one element in the input, and 
 FixPt[5][mimir][ONE_BY_ONE](28/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:28/57=49.12%
 ===================Node reduction is done===================
 
-Failed to reduce node 24858
+Failed to reduce node 24897
 ------------------------------------------------------------
 
 
-================Reducing node 24860, size=28================
+================Reducing node 24899, size=28================
 
 The current best program is the following
 
@@ -11095,18 +11095,18 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24860]
+    structure: [delete_24899]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24860
+Failed to reduce node 24899
 ------------------------------------------------------------
 
 
-================Reducing node 24780, size=28================
+================Reducing node 24819, size=28================
 
 The current best program is the following
 
@@ -11151,11 +11151,11 @@ FixPt[5][mimir][ONE_BY_ONE](28/57)  There is only one element in the input, and 
 FixPt[5][mimir][ONE_BY_ONE](28/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:28/57=49.12%
 ===================Node reduction is done===================
 
-Failed to reduce node 24780
+Failed to reduce node 24819
 ------------------------------------------------------------
 
 
-================Reducing node 24798, size=28================
+================Reducing node 24837, size=28================
 
 The current best program is the following
 
@@ -11177,18 +11177,18 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24798]
+    structure: [delete_24837]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24798
+Failed to reduce node 24837
 ------------------------------------------------------------
 
 
-================Reducing node 24751, size=28================
+================Reducing node 24790, size=28================
 
 The current best program is the following
 
@@ -11228,11 +11228,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24751
+Failed to reduce node 24790
 ------------------------------------------------------------
 
 
-================Reducing node 24897, size=28================
+================Reducing node 24936, size=28================
 
 The current best program is the following
 
@@ -11254,11 +11254,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24897
+Failed to reduce node 24936
 ------------------------------------------------------------
 
 
-================Reducing node 24896, size=28================
+================Reducing node 24935, size=28================
 
 The current best program is the following
 
@@ -11297,7 +11297,293 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24896
+Failed to reduce node 24935
+------------------------------------------------------------
+
+
+================Reducing node 24941, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24941
+------------------------------------------------------------
+
+
+================Reducing node 24932, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24932
+------------------------------------------------------------
+
+
+================Reducing node 24930, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24930
+------------------------------------------------------------
+
+
+================Reducing node 24927, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24927
+------------------------------------------------------------
+
+
+================Reducing node 24926, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24926
+------------------------------------------------------------
+
+
+================Reducing node 24923, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24923
+------------------------------------------------------------
+
+
+================Reducing node 24917, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24917
+------------------------------------------------------------
+
+
+================Reducing node 24916, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24916
+------------------------------------------------------------
+
+
+================Reducing node 24912, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24912
+------------------------------------------------------------
+
+
+================Reducing node 24907, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24907
+------------------------------------------------------------
+
+
+================Reducing node 24903, size=28================
+
+The current best program is the following
+
+    --file: t.c--
+           result
+                    ;enum       {
+      ZERO    ,
+      LOW
+                 ,
+      HIGH
+    };
+        main () {
+        printf("hello\n");
+        result = LOW;
+      return result;
+    }
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 24903
 ------------------------------------------------------------
 
 
@@ -11327,7 +11613,7 @@ Failed to reduce node 24902
 ------------------------------------------------------------
 
 
-================Reducing node 24893, size=28================
+================Reducing node 24900, size=28================
 
 The current best program is the following
 
@@ -11349,11 +11635,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24893
+Failed to reduce node 24900
 ------------------------------------------------------------
 
 
-================Reducing node 24891, size=28================
+================Reducing node 24894, size=28================
 
 The current best program is the following
 
@@ -11375,137 +11661,7 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24891
-------------------------------------------------------------
-
-
-================Reducing node 24888, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24888
-------------------------------------------------------------
-
-
-================Reducing node 24887, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24887
-------------------------------------------------------------
-
-
-================Reducing node 24884, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24884
-------------------------------------------------------------
-
-
-================Reducing node 24878, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24878
-------------------------------------------------------------
-
-
-================Reducing node 24877, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24877
+Failed to reduce node 24894
 ------------------------------------------------------------
 
 
@@ -11535,163 +11691,7 @@ Failed to reduce node 24873
 ------------------------------------------------------------
 
 
-================Reducing node 24868, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24868
-------------------------------------------------------------
-
-
-================Reducing node 24864, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24864
-------------------------------------------------------------
-
-
-================Reducing node 24863, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24863
-------------------------------------------------------------
-
-
-================Reducing node 24861, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24861
-------------------------------------------------------------
-
-
-================Reducing node 24855, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24855
-------------------------------------------------------------
-
-
-================Reducing node 24834, size=28================
-
-The current best program is the following
-
-    --file: t.c--
-           result
-                    ;enum       {
-      ZERO    ,
-      LOW
-                 ,
-      HIGH
-    };
-        main () {
-        printf("hello\n");
-        result = LOW;
-      return result;
-    }
-------------------------------------------------------------
-
-
-===================Node reduction is done===================
-
-Failed to reduce node 24834
-------------------------------------------------------------
-
-
-================Reducing node 24833, size=28================
+================Reducing node 24872, size=28================
 
 The current best program is the following
 
@@ -11736,11 +11736,11 @@ FixPt[5][mimir][ONE_BY_ONE](28/57)  There is only one element in the input, and 
 FixPt[5][mimir][ONE_BY_ONE](28/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:28/57=49.12%
 ===================Node reduction is done===================
 
-Failed to reduce node 24833
+Failed to reduce node 24872
 ------------------------------------------------------------
 
 
-================Reducing node 24853, size=28================
+================Reducing node 24892, size=28================
 
 The current best program is the following
 
@@ -11762,7 +11762,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_24853]
+    structure: [delete_24892]
     context: [kleene_plus:kleene_plus__primaryExpression_1]can be epsilon
 ------------------------------------------------------------
 
@@ -11791,11 +11791,11 @@ FixPt[5][mimir][ONE_BY_ONE](28/57)  Try deleting [0]#1: Uninteresting. Local rat
 FixPt[5][mimir][ONE_BY_ONE](28/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:28/57=49.12%
 ===================Node reduction is done===================
 
-Failed to reduce node 24853
+Failed to reduce node 24892
 ------------------------------------------------------------
 
 
-================Reducing node 24854, size=28================
+================Reducing node 24893, size=28================
 
 The current best program is the following
 
@@ -11817,11 +11817,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24854
+Failed to reduce node 24893
 ------------------------------------------------------------
 
 
-================Reducing node 24832, size=28================
+================Reducing node 24871, size=28================
 
 The current best program is the following
 
@@ -11843,11 +11843,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24832
+Failed to reduce node 24871
 ------------------------------------------------------------
 
 
-================Reducing node 24810, size=28================
+================Reducing node 24849, size=28================
 
 The current best program is the following
 
@@ -11869,11 +11869,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24810
+Failed to reduce node 24849
 ------------------------------------------------------------
 
 
-================Reducing node 24805, size=28================
+================Reducing node 24844, size=28================
 
 The current best program is the following
 
@@ -11895,11 +11895,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24805
+Failed to reduce node 24844
 ------------------------------------------------------------
 
 
-================Reducing node 24801, size=28================
+================Reducing node 24840, size=28================
 
 The current best program is the following
 
@@ -11921,11 +11921,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24801
+Failed to reduce node 24840
 ------------------------------------------------------------
 
 
-================Reducing node 24797, size=28================
+================Reducing node 24836, size=28================
 
 The current best program is the following
 
@@ -11947,11 +11947,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24797
+Failed to reduce node 24836
 ------------------------------------------------------------
 
 
-================Reducing node 24777, size=28================
+================Reducing node 24816, size=28================
 
 The current best program is the following
 
@@ -11973,11 +11973,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24777
+Failed to reduce node 24816
 ------------------------------------------------------------
 
 
-================Reducing node 24753, size=28================
+================Reducing node 24792, size=28================
 
 The current best program is the following
 
@@ -12022,11 +12022,11 @@ FixPt[5][mimir][ONE_BY_ONE](28/57)  There is only one element in the input, and 
 FixPt[5][mimir][ONE_BY_ONE](28/57)  Minimizer OneByOneMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:28/57=49.12%
 ===================Node reduction is done===================
 
-Failed to reduce node 24753
+Failed to reduce node 24792
 ------------------------------------------------------------
 
 
-================Reducing node 24772, size=28================
+================Reducing node 24811, size=28================
 
 The current best program is the following
 
@@ -12048,11 +12048,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24772
+Failed to reduce node 24811
 ------------------------------------------------------------
 
 
-================Reducing node 24752, size=28================
+================Reducing node 24791, size=28================
 
 The current best program is the following
 
@@ -12074,11 +12074,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24752
+Failed to reduce node 24791
 ------------------------------------------------------------
 
 
-================Reducing node 24750, size=28================
+================Reducing node 24789, size=28================
 
 The current best program is the following
 
@@ -12100,11 +12100,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24750
+Failed to reduce node 24789
 ------------------------------------------------------------
 
 
-================Reducing node 24740, size=28================
+================Reducing node 24779, size=28================
 
 The current best program is the following
 
@@ -12126,11 +12126,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24740
+Failed to reduce node 24779
 ------------------------------------------------------------
 
 
-================Reducing node 24738, size=28================
+================Reducing node 24777, size=28================
 
 The current best program is the following
 
@@ -12152,7 +12152,7 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 24738
+Failed to reduce node 24777
 ------------------------------------------------------------
 
 
@@ -12162,70 +12162,70 @@ FixPt[5][mimir](28/57)  After the main reduction process: 0 nodes have 0 out-deg
 
 Parser Facade: class org.perses.grammar.c.PnfCParserFacade
 The spar-tree is the following.
-compilationUnit{id=24728,slot_type=compilationUnit}
-|___(?){id=24729,slot_type=optional__compilationUnit_1}
-    |___(+){id=24731,slot_type=[translationUnit,kleene_plus__translationUnit_3]}
-        |___aux_rule__declaration_3{id=24895,slot_type=[aux_rule__translationUnit_2,declaration,aux_rule__declaration_3]}
-        |   |___(+){id=24896,slot_type=declarationSpecifiers}
-        |   |   |___Token:result{id=24902,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,typedefName,Identifier]}
-        |   |___Token:;{id=24897,slot_type=Semi}
-        |___aux_rule__declaration_3{id=24866,slot_type=[aux_rule__translationUnit_2,declaration,aux_rule__declaration_3]}
-        |   |___(+){id=24867,slot_type=declarationSpecifiers}
-        |   |   |___enumSpecifier{id=24872,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,enumSpecifier]}
-        |   |       |___Token:enum{id=24873,slot_type=Enum}
-        |   |       |___aux_rule__enumSpecifier_6{id=24875,slot_type=[alt_block__enumSpecifier_3,aux_rule__enumSpecifier_6]}
-        |   |           |___alt_block__enumSpecifier_4{id=24876,slot_type=alt_block__enumSpecifier_4}
-        |   |           |   |___Token:{{id=24878,slot_type=LeftBrace}
-        |   |           |   |___enumeratorList{id=24879,slot_type=enumeratorList}
-        |   |           |       |___Token:ZERO{id=24893,slot_type=[enumerator,typedefName,Identifier]}
-        |   |           |       |___(*){id=24881,slot_type=kleene_star__enumeratorList_1}
-        |   |           |           |___aux_rule__enumeratorList_2{id=24882,slot_type=aux_rule__enumeratorList_2}
-        |   |           |           |   |___Token:,{id=24888,slot_type=Comma}
-        |   |           |           |   |___Token:LOW{id=24891,slot_type=[enumerator,typedefName,Identifier]}
-        |   |           |           |___aux_rule__enumeratorList_2{id=24883,slot_type=aux_rule__enumeratorList_2}
-        |   |           |               |___Token:,{id=24884,slot_type=Comma}
-        |   |           |               |___Token:HIGH{id=24887,slot_type=[enumerator,typedefName,Identifier]}
-        |   |           |___Token:}{id=24877,slot_type=RightBrace}
-        |   |___Token:;{id=24868,slot_type=Semi}
-        |___functionDefinition{id=24735,slot_type=[aux_rule__translationUnit_2,functionDefinition]}
-            |___directDeclarator{id=24856,slot_type=[declarator,directDeclarator]}
-            |   |___Token:main{id=24864,slot_type=[aux_rule__directDeclarator_9,Identifier]}
-            |   |___(*){id=24858,slot_type=kleene_star__directDeclarator_7}
-            |       |___aux_rule__directDeclarator_15{id=24860,slot_type=[aux_rule__directDeclarator_8,aux_rule__directDeclarator_15]}
-            |           |___Token:({id=24861,slot_type=LeftParen}
-            |           |___Token:){id=24863,slot_type=RightParen}
-            |___compoundStatement{id=24737,slot_type=compoundStatement}
-                |___Token:{{id=24738,slot_type=LeftBrace}
-                |___(?){id=24739,slot_type=optional__compoundStatement_1}
-                |   |___(+){id=24742,slot_type=[blockItemList,kleene_plus__blockItemList_3]}
-                |       |___expressionStatement{id=24808,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,expressionStatement]}
-                |       |   |___(?){id=24809,slot_type=optional__postfixExpression_1}
-                |       |   |   |___postfixExpression{id=24827,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression]}
-                |       |   |       |___Token:printf{id=24855,slot_type=[aux_rule__postfixExpression_4,Identifier]}
-                |       |   |       |___(*){id=24829,slot_type=kleene_star__postfixExpression_2}
-                |       |   |           |___aux_rule__postfixExpression_11{id=24831,slot_type=[aux_rule__postfixExpression_3,aux_rule__postfixExpression_11]}
-                |       |   |               |___Token:({id=24832,slot_type=LeftParen}
-                |       |   |               |___(?){id=24833,slot_type=optional__postfixExpression_1}
-                |       |   |               |   |___(+){id=24853,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,kleene_plus__primaryExpression_1]}
-                |       |   |               |       |___Token:"hello\n"{id=24854,slot_type=StringLiteral}
-                |       |   |               |___Token:){id=24834,slot_type=RightParen}
-                |       |   |___Token:;{id=24810,slot_type=Semi}
-                |       |___expressionStatement{id=24775,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,expressionStatement]}
-                |       |   |___(?){id=24776,slot_type=optional__postfixExpression_1}
-                |       |   |   |___assignmentExpression{id=24779,slot_type=[expression,assignmentExpression]}
-                |       |   |       |___(*){id=24780,slot_type=kleene_star__assignmentExpression_1}
-                |       |   |       |   |___aux_rule__assignmentExpression_2{id=24798,slot_type=aux_rule__assignmentExpression_2}
-                |       |   |       |       |___Token:result{id=24805,slot_type=[unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
-                |       |   |       |       |___Token:={id=24801,slot_type=[assignmentOperator,Assign]}
-                |       |   |       |___Token:LOW{id=24797,slot_type=[conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
-                |       |   |___Token:;{id=24777,slot_type=Semi}
-                |       |___jumpStatement{id=24748,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,jumpStatement]}
-                |           |___aux_rule__jumpStatement_4{id=24751,slot_type=[alt_block__jumpStatement_2,aux_rule__jumpStatement_4]}
-                |           |   |___Token:return{id=24752,slot_type=Return}
-                |           |   |___(?){id=24753,slot_type=optional__postfixExpression_1}
-                |           |       |___Token:result{id=24772,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
-                |           |___Token:;{id=24750,slot_type=Semi}
-                |___Token:}{id=24740,slot_type=RightBrace}
+compilationUnit{id=24767,slot_type=compilationUnit}
+|___(?){id=24768,slot_type=optional__compilationUnit_1}
+    |___(+){id=24770,slot_type=[translationUnit,kleene_plus__translationUnit_3]}
+        |___aux_rule__declaration_3{id=24934,slot_type=[aux_rule__translationUnit_2,declaration,aux_rule__declaration_3]}
+        |   |___(+){id=24935,slot_type=declarationSpecifiers}
+        |   |   |___Token:result{id=24941,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,typedefName,Identifier]}
+        |   |___Token:;{id=24936,slot_type=Semi}
+        |___aux_rule__declaration_3{id=24905,slot_type=[aux_rule__translationUnit_2,declaration,aux_rule__declaration_3]}
+        |   |___(+){id=24906,slot_type=declarationSpecifiers}
+        |   |   |___enumSpecifier{id=24911,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,enumSpecifier]}
+        |   |       |___Token:enum{id=24912,slot_type=Enum}
+        |   |       |___aux_rule__enumSpecifier_6{id=24914,slot_type=[alt_block__enumSpecifier_3,aux_rule__enumSpecifier_6]}
+        |   |           |___alt_block__enumSpecifier_4{id=24915,slot_type=alt_block__enumSpecifier_4}
+        |   |           |   |___Token:{{id=24917,slot_type=LeftBrace}
+        |   |           |   |___enumeratorList{id=24918,slot_type=enumeratorList}
+        |   |           |       |___Token:ZERO{id=24932,slot_type=[enumerator,typedefName,Identifier]}
+        |   |           |       |___(*){id=24920,slot_type=kleene_star__enumeratorList_1}
+        |   |           |           |___aux_rule__enumeratorList_2{id=24921,slot_type=aux_rule__enumeratorList_2}
+        |   |           |           |   |___Token:,{id=24927,slot_type=Comma}
+        |   |           |           |   |___Token:LOW{id=24930,slot_type=[enumerator,typedefName,Identifier]}
+        |   |           |           |___aux_rule__enumeratorList_2{id=24922,slot_type=aux_rule__enumeratorList_2}
+        |   |           |               |___Token:,{id=24923,slot_type=Comma}
+        |   |           |               |___Token:HIGH{id=24926,slot_type=[enumerator,typedefName,Identifier]}
+        |   |           |___Token:}{id=24916,slot_type=RightBrace}
+        |   |___Token:;{id=24907,slot_type=Semi}
+        |___functionDefinition{id=24774,slot_type=[aux_rule__translationUnit_2,functionDefinition]}
+            |___directDeclarator{id=24895,slot_type=[declarator,directDeclarator]}
+            |   |___Token:main{id=24903,slot_type=[aux_rule__directDeclarator_9,Identifier]}
+            |   |___(*){id=24897,slot_type=kleene_star__directDeclarator_7}
+            |       |___aux_rule__directDeclarator_15{id=24899,slot_type=[aux_rule__directDeclarator_8,aux_rule__directDeclarator_15]}
+            |           |___Token:({id=24900,slot_type=LeftParen}
+            |           |___Token:){id=24902,slot_type=RightParen}
+            |___compoundStatement{id=24776,slot_type=compoundStatement}
+                |___Token:{{id=24777,slot_type=LeftBrace}
+                |___(?){id=24778,slot_type=optional__compoundStatement_1}
+                |   |___(+){id=24781,slot_type=[blockItemList,kleene_plus__blockItemList_3]}
+                |       |___expressionStatement{id=24847,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,expressionStatement]}
+                |       |   |___(?){id=24848,slot_type=optional__postfixExpression_1}
+                |       |   |   |___postfixExpression{id=24866,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression]}
+                |       |   |       |___Token:printf{id=24894,slot_type=[aux_rule__postfixExpression_4,Identifier]}
+                |       |   |       |___(*){id=24868,slot_type=kleene_star__postfixExpression_2}
+                |       |   |           |___aux_rule__postfixExpression_11{id=24870,slot_type=[aux_rule__postfixExpression_3,aux_rule__postfixExpression_11]}
+                |       |   |               |___Token:({id=24871,slot_type=LeftParen}
+                |       |   |               |___(?){id=24872,slot_type=optional__postfixExpression_1}
+                |       |   |               |   |___(+){id=24892,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,kleene_plus__primaryExpression_1]}
+                |       |   |               |       |___Token:"hello\n"{id=24893,slot_type=StringLiteral}
+                |       |   |               |___Token:){id=24873,slot_type=RightParen}
+                |       |   |___Token:;{id=24849,slot_type=Semi}
+                |       |___expressionStatement{id=24814,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,expressionStatement]}
+                |       |   |___(?){id=24815,slot_type=optional__postfixExpression_1}
+                |       |   |   |___assignmentExpression{id=24818,slot_type=[expression,assignmentExpression]}
+                |       |   |       |___(*){id=24819,slot_type=kleene_star__assignmentExpression_1}
+                |       |   |       |   |___aux_rule__assignmentExpression_2{id=24837,slot_type=aux_rule__assignmentExpression_2}
+                |       |   |       |       |___Token:result{id=24844,slot_type=[unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
+                |       |   |       |       |___Token:={id=24840,slot_type=[assignmentOperator,Assign]}
+                |       |   |       |___Token:LOW{id=24836,slot_type=[conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
+                |       |   |___Token:;{id=24816,slot_type=Semi}
+                |       |___jumpStatement{id=24787,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,jumpStatement]}
+                |           |___aux_rule__jumpStatement_4{id=24790,slot_type=[alt_block__jumpStatement_2,aux_rule__jumpStatement_4]}
+                |           |   |___Token:return{id=24791,slot_type=Return}
+                |           |   |___(?){id=24792,slot_type=optional__postfixExpression_1}
+                |           |       |___Token:result{id=24811,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
+                |           |___Token:;{id=24789,slot_type=Semi}
+                |___Token:}{id=24779,slot_type=RightBrace}
 ------------------------------------------------------------
 
 
@@ -12246,7 +12246,7 @@ FixPt[6][FineGritLatraReducer](28/57)  Reparsing the best spartree to faithfully
 ================The best program is updated.================
 
 token count change 28 -> 28
-Edit: AnyNodeReplace:[replace_24728_with_24904]
+Edit: AnyNodeReplace:[replace_24767_with_24943]
 ------------------------------------------------------------
 
 
@@ -12257,7 +12257,7 @@ FixPt[6][FineGritLatraReducer][MultiplyOperationSimplification](28/57)  Found ma
 FixPt[6][FineGritLatraReducer][MinusOperationSimplification](28/57)  Found matches: 0 in transformation MinusOperationSimplification
 FixPt[6][FineGritLatraReducer][PlusOperationSimplification](28/57)  Found matches: 0 in transformation PlusOperationSimplification
 FixPt[6][FineGritLatraReducer][LocalToGlobalTransformation](28/57)  Found matches: 1 in transformation LocalToGlobalTransformation
-FixPt[6][FineGritLatraReducer][LocalToGlobalTransformation](28/57)  Built a LatraGeneralActionSet subroot(id=24921,#3) in LocalToGlobalTransformation
+FixPt[6][FineGritLatraReducer][LocalToGlobalTransformation](28/57)  Built a LatraGeneralActionSet subroot(id=24960,#3) in LocalToGlobalTransformation
 =========Testing the following program (168): fail==========
 
 // edit action set type: Latra Transformation LocalToGlobalTransformation created by FullFunctionalLatraRewriterBuilder
@@ -12310,7 +12310,7 @@ FixPt[6][FineGritLatraReducer][SimplifyComma](28/57)  Found matches: 0 in transf
 FixPt[6][FineGritLatraReducer][TypeDefTransform](28/57)  Found matches: 0 in transformation TypeDefTransform
 FixPt[6][FineGritLatraReducer][EmptyStructToInt](28/57)  Found matches: 0 in transformation EmptyStructToInt
 FixPt[6][FineGritLatraReducer][RemoveAssignment](28/57)  Found matches: 1 in transformation RemoveAssignment
-FixPt[6][FineGritLatraReducer][RemoveAssignment](28/57)  Built a LatraGeneralActionSet subroot(id=24954,#3) in RemoveAssignment
+FixPt[6][FineGritLatraReducer][RemoveAssignment](28/57)  Built a LatraGeneralActionSet subroot(id=24993,#3) in RemoveAssignment
 =====Cache hit for the following uninteresting program:=====
 
     --file: t.c--

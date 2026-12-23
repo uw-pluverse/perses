@@ -5822,61 +5822,61 @@ FixPt[3][FineGritLatraReducer][UnifyFunctionDecl](22/103)  Found matches: 0 in t
 
 Parser Facade: class org.perses.grammar.c.PnfCParserFacade
 The spar-tree is the following.
-compilationUnit{id=25214,slot_type=compilationUnit}
-|___(?){id=25215,slot_type=optional__compilationUnit_1}
-    |___(+){id=25217,slot_type=[translationUnit,kleene_plus__translationUnit_3]}
-        |___aux_rule__declaration_3{id=25344,slot_type=[aux_rule__translationUnit_2,declaration,aux_rule__declaration_3]}
-        |   |___(+){id=25345,slot_type=declarationSpecifiers}
-        |   |   |___Token:int{id=25355,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,Int]}
-        |   |   |___Token:b{id=25352,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,typedefName,Identifier]}
-        |   |___Token:;{id=25346,slot_type=Semi}
-        |___functionDefinition{id=25220,slot_type=[aux_rule__translationUnit_2,functionDefinition]}
-            |___(?){id=25221,slot_type=optional__functionDefinition_2}
-            |   |___(+){id=25338,slot_type=declarationSpecifiers}
-            |       |___Token:int{id=25342,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,Int]}
-            |___directDeclarator{id=25329,slot_type=[declarator,directDeclarator]}
-            |   |___Token:main{id=25337,slot_type=[aux_rule__directDeclarator_9,Identifier]}
-            |   |___(*){id=25331,slot_type=kleene_star__directDeclarator_7}
-            |       |___aux_rule__directDeclarator_15{id=25333,slot_type=[aux_rule__directDeclarator_8,aux_rule__directDeclarator_15]}
-            |           |___Token:({id=25334,slot_type=LeftParen}
-            |           |___Token:){id=25336,slot_type=RightParen}
-            |___compoundStatement{id=25223,slot_type=compoundStatement}
-                |___Token:{{id=25224,slot_type=LeftBrace}
-                |___(?){id=25225,slot_type=optional__compoundStatement_1}
-                |   |___(+){id=25228,slot_type=[blockItemList,kleene_plus__blockItemList_3]}
-                |       |___aux_rule__declaration_3{id=25293,slot_type=[aux_rule__blockItemList_2,declaration,aux_rule__declaration_3]}
-                |       |   |___(+){id=25294,slot_type=declarationSpecifiers}
-                |       |   |   |___Token:int{id=25328,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,Int]}
-                |       |   |___(?){id=25295,slot_type=optional__declaration_2}
-                |       |   |   |___initDeclarator{id=25298,slot_type=[initDeclaratorList,initDeclarator]}
-                |       |   |       |___Token:a{id=25324,slot_type=[declarator,directDeclarator,aux_rule__directDeclarator_9,Identifier]}
-                |       |   |       |___(?){id=25300,slot_type=optional__initDeclarator_2}
-                |       |   |           |___aux_rule__initDeclarator_1{id=25301,slot_type=aux_rule__initDeclarator_1}
-                |       |   |               |___Token:={id=25302,slot_type=Assign}
-                |       |   |               |___Token:99{id=25321,slot_type=[initializer,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Constant]}
-                |       |   |___Token:;{id=25296,slot_type=Semi}
-                |       |___expressionStatement{id=25261,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,expressionStatement]}
-                |       |   |___(?){id=25262,slot_type=optional__postfixExpression_1}
-                |       |   |   |___assignmentExpression{id=25265,slot_type=[expression,assignmentExpression]}
-                |       |   |       |___(*){id=25266,slot_type=kleene_star__assignmentExpression_1}
-                |       |   |       |   |___aux_rule__assignmentExpression_2{id=25284,slot_type=aux_rule__assignmentExpression_2}
-                |       |   |       |       |___Token:b{id=25291,slot_type=[unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
-                |       |   |       |       |___Token:={id=25287,slot_type=[assignmentOperator,Assign]}
-                |       |   |       |___Token:a{id=25283,slot_type=[conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
-                |       |   |___Token:;{id=25263,slot_type=Semi}
-                |       |___jumpStatement{id=25234,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,jumpStatement]}
-                |           |___aux_rule__jumpStatement_4{id=25237,slot_type=[alt_block__jumpStatement_2,aux_rule__jumpStatement_4]}
-                |           |   |___Token:return{id=25238,slot_type=Return}
-                |           |   |___(?){id=25239,slot_type=optional__postfixExpression_1}
-                |           |       |___Token:b{id=25258,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
-                |           |___Token:;{id=25236,slot_type=Semi}
-                |___Token:}{id=25226,slot_type=RightBrace}
+compilationUnit{id=25253,slot_type=compilationUnit}
+|___(?){id=25254,slot_type=optional__compilationUnit_1}
+    |___(+){id=25256,slot_type=[translationUnit,kleene_plus__translationUnit_3]}
+        |___aux_rule__declaration_3{id=25383,slot_type=[aux_rule__translationUnit_2,declaration,aux_rule__declaration_3]}
+        |   |___(+){id=25384,slot_type=declarationSpecifiers}
+        |   |   |___Token:int{id=25394,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,Int]}
+        |   |   |___Token:b{id=25391,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,typedefName,Identifier]}
+        |   |___Token:;{id=25385,slot_type=Semi}
+        |___functionDefinition{id=25259,slot_type=[aux_rule__translationUnit_2,functionDefinition]}
+            |___(?){id=25260,slot_type=optional__functionDefinition_2}
+            |   |___(+){id=25377,slot_type=declarationSpecifiers}
+            |       |___Token:int{id=25381,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,Int]}
+            |___directDeclarator{id=25368,slot_type=[declarator,directDeclarator]}
+            |   |___Token:main{id=25376,slot_type=[aux_rule__directDeclarator_9,Identifier]}
+            |   |___(*){id=25370,slot_type=kleene_star__directDeclarator_7}
+            |       |___aux_rule__directDeclarator_15{id=25372,slot_type=[aux_rule__directDeclarator_8,aux_rule__directDeclarator_15]}
+            |           |___Token:({id=25373,slot_type=LeftParen}
+            |           |___Token:){id=25375,slot_type=RightParen}
+            |___compoundStatement{id=25262,slot_type=compoundStatement}
+                |___Token:{{id=25263,slot_type=LeftBrace}
+                |___(?){id=25264,slot_type=optional__compoundStatement_1}
+                |   |___(+){id=25267,slot_type=[blockItemList,kleene_plus__blockItemList_3]}
+                |       |___aux_rule__declaration_3{id=25332,slot_type=[aux_rule__blockItemList_2,declaration,aux_rule__declaration_3]}
+                |       |   |___(+){id=25333,slot_type=declarationSpecifiers}
+                |       |   |   |___Token:int{id=25367,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,Int]}
+                |       |   |___(?){id=25334,slot_type=optional__declaration_2}
+                |       |   |   |___initDeclarator{id=25337,slot_type=[initDeclaratorList,initDeclarator]}
+                |       |   |       |___Token:a{id=25363,slot_type=[declarator,directDeclarator,aux_rule__directDeclarator_9,Identifier]}
+                |       |   |       |___(?){id=25339,slot_type=optional__initDeclarator_2}
+                |       |   |           |___aux_rule__initDeclarator_1{id=25340,slot_type=aux_rule__initDeclarator_1}
+                |       |   |               |___Token:={id=25341,slot_type=Assign}
+                |       |   |               |___Token:99{id=25360,slot_type=[initializer,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Constant]}
+                |       |   |___Token:;{id=25335,slot_type=Semi}
+                |       |___expressionStatement{id=25300,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,expressionStatement]}
+                |       |   |___(?){id=25301,slot_type=optional__postfixExpression_1}
+                |       |   |   |___assignmentExpression{id=25304,slot_type=[expression,assignmentExpression]}
+                |       |   |       |___(*){id=25305,slot_type=kleene_star__assignmentExpression_1}
+                |       |   |       |   |___aux_rule__assignmentExpression_2{id=25323,slot_type=aux_rule__assignmentExpression_2}
+                |       |   |       |       |___Token:b{id=25330,slot_type=[unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
+                |       |   |       |       |___Token:={id=25326,slot_type=[assignmentOperator,Assign]}
+                |       |   |       |___Token:a{id=25322,slot_type=[conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
+                |       |   |___Token:;{id=25302,slot_type=Semi}
+                |       |___jumpStatement{id=25273,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,jumpStatement]}
+                |           |___aux_rule__jumpStatement_4{id=25276,slot_type=[alt_block__jumpStatement_2,aux_rule__jumpStatement_4]}
+                |           |   |___Token:return{id=25277,slot_type=Return}
+                |           |   |___(?){id=25278,slot_type=optional__postfixExpression_1}
+                |           |       |___Token:b{id=25297,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
+                |           |___Token:;{id=25275,slot_type=Semi}
+                |___Token:}{id=25265,slot_type=RightBrace}
 ------------------------------------------------------------
 
 
 FixPt[4][node_priority](21/103)  Starting to retrieve the semantics provider
 FixPt[4][node_priority](21/103)  Retrieved semantics provider null
-================Reducing node 25215, size=21================
+================Reducing node 25254, size=21================
 
 The current best program is the following
 
@@ -5911,11 +5911,11 @@ FixPt[4][node_priority][DFS](21/103)  There is only one element in the input, an
 FixPt[4][node_priority][DFS](21/103)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:21/103=20.39%
 ===================Node reduction is done===================
 
-Failed to reduce node 25215
+Failed to reduce node 25254
 ------------------------------------------------------------
 
 
-================Reducing node 25217, size=21================
+================Reducing node 25256, size=21================
 
 The current best program is the following
 
@@ -5931,7 +5931,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_25217]
+    structure: [delete_25256]
     context: [kleene_plus:kleene_plus__translationUnit_3]can be epsilon
 ------------------------------------------------------------
 
@@ -5965,7 +5965,7 @@ FixPt[4][node_priority][DFS](21/103)  Testing the empty input. Global ratio:21/1
 FixPt[4][node_priority][DFS](21/103)  Try deleting [0-1]#2: Uninteresting. Local ratio: 2/2=100.00%. Global ratio:21/103=20.39%
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_25220]
+    structure: [delete_25259]
     context: DFS in node_priority(PersesNodeReducer)[kleene_plus:kleene_plus__translationUnit_3]dd@#nodes=1,#parts=1#total-parts=2
 ------------------------------------------------------------
 
@@ -6009,11 +6009,11 @@ FixPt[4][node_priority][DFS](21/103)  Try deleting [0]#1: Uninteresting. Local r
 FixPt[4][node_priority][DFS](21/103)  Minimizer UnweightedDfsListMinimizer ends. Result=[0-1]#2. Local ratio: 2/2=100.00%. Global ratio:21/103=20.39%
 ===================Node reduction is done===================
 
-Failed to reduce node 25217
+Failed to reduce node 25256
 ------------------------------------------------------------
 
 
-================Reducing node 25220, size=21================
+================Reducing node 25259, size=21================
 
 The current best program is the following
 
@@ -6029,7 +6029,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_25220]
+    structure: [delete_25259]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -6084,11 +6084,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25220
+Failed to reduce node 25259
 ------------------------------------------------------------
 
 
-================Reducing node 25223, size=21================
+================Reducing node 25262, size=21================
 
 The current best program is the following
 
@@ -6104,11 +6104,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25223
+Failed to reduce node 25262
 ------------------------------------------------------------
 
 
-================Reducing node 25225, size=21================
+================Reducing node 25264, size=21================
 
 The current best program is the following
 
@@ -6150,11 +6150,11 @@ FixPt[4][node_priority][DFS](21/103)  There is only one element in the input, an
 FixPt[4][node_priority][DFS](21/103)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:21/103=20.39%
 ===================Node reduction is done===================
 
-Failed to reduce node 25225
+Failed to reduce node 25264
 ------------------------------------------------------------
 
 
-================Reducing node 25228, size=21================
+================Reducing node 25267, size=21================
 
 The current best program is the following
 
@@ -6170,7 +6170,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_25228]
+    structure: [delete_25267]
     context: [kleene_plus:kleene_plus__blockItemList_3]can be epsilon
 ------------------------------------------------------------
 
@@ -6317,11 +6317,11 @@ FixPt[4][node_priority][DFS](21/103)  Try deleting [0]#1: Uninteresting. Local r
 FixPt[4][node_priority][DFS](21/103)  Minimizer UnweightedDfsListMinimizer ends. Result=[0-2]#3. Local ratio: 3/3=100.00%. Global ratio:21/103=20.39%
 ===================Node reduction is done===================
 
-Failed to reduce node 25228
+Failed to reduce node 25267
 ------------------------------------------------------------
 
 
-================Reducing node 25293, size=21================
+================Reducing node 25332, size=21================
 
 The current best program is the following
 
@@ -6337,7 +6337,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_25293]
+    structure: [delete_25332]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -6369,11 +6369,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25293
+Failed to reduce node 25332
 ------------------------------------------------------------
 
 
-================Reducing node 25261, size=21================
+================Reducing node 25300, size=21================
 
 The current best program is the following
 
@@ -6389,7 +6389,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_25261]
+    structure: [delete_25300]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -6421,11 +6421,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25261
+Failed to reduce node 25300
 ------------------------------------------------------------
 
 
-================Reducing node 25344, size=21================
+================Reducing node 25383, size=21================
 
 The current best program is the following
 
@@ -6441,7 +6441,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_25344]
+    structure: [delete_25383]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -6472,11 +6472,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25344
+Failed to reduce node 25383
 ------------------------------------------------------------
 
 
-================Reducing node 25329, size=21================
+================Reducing node 25368, size=21================
 
 The current best program is the following
 
@@ -6505,11 +6505,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25329
+Failed to reduce node 25368
 ------------------------------------------------------------
 
 
-================Reducing node 25295, size=21================
+================Reducing node 25334, size=21================
 
 The current best program is the following
 
@@ -6543,11 +6543,11 @@ FixPt[4][node_priority][DFS](21/103)  There is only one element in the input, an
 FixPt[4][node_priority][DFS](21/103)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:21/103=20.39%
 ===================Node reduction is done===================
 
-Failed to reduce node 25295
+Failed to reduce node 25334
 ------------------------------------------------------------
 
 
-================Reducing node 25298, size=21================
+================Reducing node 25337, size=21================
 
 The current best program is the following
 
@@ -6563,7 +6563,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_25298]
+    structure: [delete_25337]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -6583,11 +6583,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25298
+Failed to reduce node 25337
 ------------------------------------------------------------
 
 
-================Reducing node 25262, size=21================
+================Reducing node 25301, size=21================
 
 The current best program is the following
 
@@ -6620,11 +6620,11 @@ FixPt[4][node_priority][DFS](21/103)  There is only one element in the input, an
 FixPt[4][node_priority][DFS](21/103)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:21/103=20.39%
 ===================Node reduction is done===================
 
-Failed to reduce node 25262
+Failed to reduce node 25301
 ------------------------------------------------------------
 
 
-================Reducing node 25265, size=21================
+================Reducing node 25304, size=21================
 
 The current best program is the following
 
@@ -6640,7 +6640,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_25265]
+    structure: [delete_25304]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -6672,11 +6672,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25265
+Failed to reduce node 25304
 ------------------------------------------------------------
 
 
-================Reducing node 25234, size=21================
+================Reducing node 25273, size=21================
 
 The current best program is the following
 
@@ -6692,7 +6692,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_25234]
+    structure: [delete_25273]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
@@ -6724,11 +6724,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25234
+Failed to reduce node 25273
 ------------------------------------------------------------
 
 
-================Reducing node 25345, size=21================
+================Reducing node 25384, size=21================
 
 The current best program is the following
 
@@ -6784,7 +6784,7 @@ FixPt[4][node_priority][DFS](21/103)  Testing the empty input. Global ratio:21/1
 FixPt[4][node_priority][DFS](21/103)  Try deleting [0-1]#2: Uninteresting. Local ratio: 2/2=100.00%. Global ratio:21/103=20.39%
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_25352]
+    structure: [delete_25391]
     context: DFS in node_priority(PersesNodeReducer)[kleene_plus:declarationSpecifiers]dd@#nodes=1,#parts=1#total-parts=2
 ------------------------------------------------------------
 
@@ -6807,11 +6807,11 @@ FixPt[4][node_priority][DFS](21/103)  Try deleting [0]#1: Skipped LiteralReplace
 FixPt[4][node_priority][DFS](21/103)  Minimizer UnweightedDfsListMinimizer ends. Result=[0-1]#2. Local ratio: 2/2=100.00%. Global ratio:21/103=20.39%
 ===================Node reduction is done===================
 
-Failed to reduce node 25345
+Failed to reduce node 25384
 ------------------------------------------------------------
 
 
-================Reducing node 25331, size=21================
+================Reducing node 25370, size=21================
 
 The current best program is the following
 
@@ -6844,11 +6844,11 @@ FixPt[4][node_priority][DFS](21/103)  There is only one element in the input, an
 FixPt[4][node_priority][DFS](21/103)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:21/103=20.39%
 ===================Node reduction is done===================
 
-Failed to reduce node 25331
+Failed to reduce node 25370
 ------------------------------------------------------------
 
 
-================Reducing node 25333, size=21================
+================Reducing node 25372, size=21================
 
 The current best program is the following
 
@@ -6864,18 +6864,18 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_25333]
+    structure: [delete_25372]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25333
+Failed to reduce node 25372
 ------------------------------------------------------------
 
 
-================Reducing node 25300, size=21================
+================Reducing node 25339, size=21================
 
 The current best program is the following
 
@@ -6908,11 +6908,11 @@ FixPt[4][node_priority][DFS](21/103)  There is only one element in the input, an
 FixPt[4][node_priority][DFS](21/103)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:21/103=20.39%
 ===================Node reduction is done===================
 
-Failed to reduce node 25300
+Failed to reduce node 25339
 ------------------------------------------------------------
 
 
-================Reducing node 25301, size=21================
+================Reducing node 25340, size=21================
 
 The current best program is the following
 
@@ -6928,18 +6928,18 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_25301]
+    structure: [delete_25340]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25301
+Failed to reduce node 25340
 ------------------------------------------------------------
 
 
-================Reducing node 25266, size=21================
+================Reducing node 25305, size=21================
 
 The current best program is the following
 
@@ -6972,11 +6972,11 @@ FixPt[4][node_priority][DFS](21/103)  There is only one element in the input, an
 FixPt[4][node_priority][DFS](21/103)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:21/103=20.39%
 ===================Node reduction is done===================
 
-Failed to reduce node 25266
+Failed to reduce node 25305
 ------------------------------------------------------------
 
 
-================Reducing node 25284, size=21================
+================Reducing node 25323, size=21================
 
 The current best program is the following
 
@@ -6992,18 +6992,18 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_25284]
+    structure: [delete_25323]
     context: [regular_node]can be epsilon
 ------------------------------------------------------------
 
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25284
+Failed to reduce node 25323
 ------------------------------------------------------------
 
 
-================Reducing node 25237, size=21================
+================Reducing node 25276, size=21================
 
 The current best program is the following
 
@@ -7032,11 +7032,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25237
+Failed to reduce node 25276
 ------------------------------------------------------------
 
 
-================Reducing node 25355, size=21================
+================Reducing node 25394, size=21================
 
 The current best program is the following
 
@@ -7052,11 +7052,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25355
+Failed to reduce node 25394
 ------------------------------------------------------------
 
 
-================Reducing node 25352, size=21================
+================Reducing node 25391, size=21================
 
 The current best program is the following
 
@@ -7072,11 +7072,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25352
+Failed to reduce node 25391
 ------------------------------------------------------------
 
 
-================Reducing node 25346, size=21================
+================Reducing node 25385, size=21================
 
 The current best program is the following
 
@@ -7092,11 +7092,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25346
+Failed to reduce node 25385
 ------------------------------------------------------------
 
 
-================Reducing node 25337, size=21================
+================Reducing node 25376, size=21================
 
 The current best program is the following
 
@@ -7112,11 +7112,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25337
+Failed to reduce node 25376
 ------------------------------------------------------------
 
 
-================Reducing node 25336, size=21================
+================Reducing node 25375, size=21================
 
 The current best program is the following
 
@@ -7132,11 +7132,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25336
+Failed to reduce node 25375
 ------------------------------------------------------------
 
 
-================Reducing node 25334, size=21================
+================Reducing node 25373, size=21================
 
 The current best program is the following
 
@@ -7152,11 +7152,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25334
+Failed to reduce node 25373
 ------------------------------------------------------------
 
 
-================Reducing node 25324, size=21================
+================Reducing node 25363, size=21================
 
 The current best program is the following
 
@@ -7172,11 +7172,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25324
+Failed to reduce node 25363
 ------------------------------------------------------------
 
 
-================Reducing node 25321, size=21================
+================Reducing node 25360, size=21================
 
 The current best program is the following
 
@@ -7192,11 +7192,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25321
+Failed to reduce node 25360
 ------------------------------------------------------------
 
 
-================Reducing node 25302, size=21================
+================Reducing node 25341, size=21================
 
 The current best program is the following
 
@@ -7212,11 +7212,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25302
+Failed to reduce node 25341
 ------------------------------------------------------------
 
 
-================Reducing node 25296, size=21================
+================Reducing node 25335, size=21================
 
 The current best program is the following
 
@@ -7232,11 +7232,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25296
+Failed to reduce node 25335
 ------------------------------------------------------------
 
 
-================Reducing node 25294, size=21================
+================Reducing node 25333, size=21================
 
 The current best program is the following
 
@@ -7270,11 +7270,11 @@ FixPt[4][node_priority][DFS](21/103)  There is only one element in the input, an
 FixPt[4][node_priority][DFS](21/103)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:21/103=20.39%
 ===================Node reduction is done===================
 
-Failed to reduce node 25294
+Failed to reduce node 25333
 ------------------------------------------------------------
 
 
-================Reducing node 25328, size=21================
+================Reducing node 25367, size=21================
 
 The current best program is the following
 
@@ -7290,11 +7290,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25328
+Failed to reduce node 25367
 ------------------------------------------------------------
 
 
-================Reducing node 25291, size=21================
+================Reducing node 25330, size=21================
 
 The current best program is the following
 
@@ -7310,11 +7310,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25291
+Failed to reduce node 25330
 ------------------------------------------------------------
 
 
-================Reducing node 25287, size=21================
+================Reducing node 25326, size=21================
 
 The current best program is the following
 
@@ -7330,11 +7330,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25287
+Failed to reduce node 25326
 ------------------------------------------------------------
 
 
-================Reducing node 25283, size=21================
+================Reducing node 25322, size=21================
 
 The current best program is the following
 
@@ -7350,11 +7350,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25283
+Failed to reduce node 25322
 ------------------------------------------------------------
 
 
-================Reducing node 25263, size=21================
+================Reducing node 25302, size=21================
 
 The current best program is the following
 
@@ -7370,11 +7370,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25263
+Failed to reduce node 25302
 ------------------------------------------------------------
 
 
-================Reducing node 25239, size=21================
+================Reducing node 25278, size=21================
 
 The current best program is the following
 
@@ -7407,11 +7407,11 @@ FixPt[4][node_priority][DFS](21/103)  There is only one element in the input, an
 FixPt[4][node_priority][DFS](21/103)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:21/103=20.39%
 ===================Node reduction is done===================
 
-Failed to reduce node 25239
+Failed to reduce node 25278
 ------------------------------------------------------------
 
 
-================Reducing node 25258, size=21================
+================Reducing node 25297, size=21================
 
 The current best program is the following
 
@@ -7427,11 +7427,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25258
+Failed to reduce node 25297
 ------------------------------------------------------------
 
 
-================Reducing node 25238, size=21================
+================Reducing node 25277, size=21================
 
 The current best program is the following
 
@@ -7447,11 +7447,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25238
+Failed to reduce node 25277
 ------------------------------------------------------------
 
 
-================Reducing node 25236, size=21================
+================Reducing node 25275, size=21================
 
 The current best program is the following
 
@@ -7467,11 +7467,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25236
+Failed to reduce node 25275
 ------------------------------------------------------------
 
 
-================Reducing node 25226, size=21================
+================Reducing node 25265, size=21================
 
 The current best program is the following
 
@@ -7487,11 +7487,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25226
+Failed to reduce node 25265
 ------------------------------------------------------------
 
 
-================Reducing node 25224, size=21================
+================Reducing node 25263, size=21================
 
 The current best program is the following
 
@@ -7507,11 +7507,11 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25224
+Failed to reduce node 25263
 ------------------------------------------------------------
 
 
-================Reducing node 25221, size=21================
+================Reducing node 25260, size=21================
 
 The current best program is the following
 
@@ -7545,11 +7545,11 @@ FixPt[4][node_priority][DFS](21/103)  There is only one element in the input, an
 FixPt[4][node_priority][DFS](21/103)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:21/103=20.39%
 ===================Node reduction is done===================
 
-Failed to reduce node 25221
+Failed to reduce node 25260
 ------------------------------------------------------------
 
 
-================Reducing node 25338, size=21================
+================Reducing node 25377, size=21================
 
 The current best program is the following
 
@@ -7565,7 +7565,7 @@ The current best program is the following
 
 ==============Node edit action set cache hit.===============
 
-    structure: [delete_25338]
+    structure: [delete_25377]
     context: [kleene_plus:declarationSpecifiers]can be epsilon
 ------------------------------------------------------------
 
@@ -7589,11 +7589,11 @@ FixPt[4][node_priority][DFS](21/103)  There is only one element in the input, an
 FixPt[4][node_priority][DFS](21/103)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:21/103=20.39%
 ===================Node reduction is done===================
 
-Failed to reduce node 25338
+Failed to reduce node 25377
 ------------------------------------------------------------
 
 
-================Reducing node 25342, size=21================
+================Reducing node 25381, size=21================
 
 The current best program is the following
 
@@ -7609,7 +7609,7 @@ The current best program is the following
 
 ===================Node reduction is done===================
 
-Failed to reduce node 25342
+Failed to reduce node 25381
 ------------------------------------------------------------
 
 
@@ -7618,55 +7618,55 @@ Failed to reduce node 25342
 
 Parser Facade: class org.perses.grammar.c.PnfCParserFacade
 The spar-tree is the following.
-compilationUnit{id=25214,slot_type=compilationUnit}
-|___(?){id=25215,slot_type=optional__compilationUnit_1}
-    |___(+){id=25217,slot_type=[translationUnit,kleene_plus__translationUnit_3]}
-        |___aux_rule__declaration_3{id=25344,slot_type=[aux_rule__translationUnit_2,declaration,aux_rule__declaration_3]}
-        |   |___(+){id=25345,slot_type=declarationSpecifiers}
-        |   |   |___Token:int{id=25355,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,Int]}
-        |   |   |___Token:b{id=25352,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,typedefName,Identifier]}
-        |   |___Token:;{id=25346,slot_type=Semi}
-        |___functionDefinition{id=25220,slot_type=[aux_rule__translationUnit_2,functionDefinition]}
-            |___(?){id=25221,slot_type=optional__functionDefinition_2}
-            |   |___(+){id=25338,slot_type=declarationSpecifiers}
-            |       |___Token:int{id=25342,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,Int]}
-            |___directDeclarator{id=25329,slot_type=[declarator,directDeclarator]}
-            |   |___Token:main{id=25337,slot_type=[aux_rule__directDeclarator_9,Identifier]}
-            |   |___(*){id=25331,slot_type=kleene_star__directDeclarator_7}
-            |       |___aux_rule__directDeclarator_15{id=25333,slot_type=[aux_rule__directDeclarator_8,aux_rule__directDeclarator_15]}
-            |           |___Token:({id=25334,slot_type=LeftParen}
-            |           |___Token:){id=25336,slot_type=RightParen}
-            |___compoundStatement{id=25223,slot_type=compoundStatement}
-                |___Token:{{id=25224,slot_type=LeftBrace}
-                |___(?){id=25225,slot_type=optional__compoundStatement_1}
-                |   |___(+){id=25228,slot_type=[blockItemList,kleene_plus__blockItemList_3]}
-                |       |___aux_rule__declaration_3{id=25293,slot_type=[aux_rule__blockItemList_2,declaration,aux_rule__declaration_3]}
-                |       |   |___(+){id=25294,slot_type=declarationSpecifiers}
-                |       |   |   |___Token:int{id=25328,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,Int]}
-                |       |   |___(?){id=25295,slot_type=optional__declaration_2}
-                |       |   |   |___initDeclarator{id=25298,slot_type=[initDeclaratorList,initDeclarator]}
-                |       |   |       |___Token:a{id=25324,slot_type=[declarator,directDeclarator,aux_rule__directDeclarator_9,Identifier]}
-                |       |   |       |___(?){id=25300,slot_type=optional__initDeclarator_2}
-                |       |   |           |___aux_rule__initDeclarator_1{id=25301,slot_type=aux_rule__initDeclarator_1}
-                |       |   |               |___Token:={id=25302,slot_type=Assign}
-                |       |   |               |___Token:99{id=25321,slot_type=[initializer,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Constant]}
-                |       |   |___Token:;{id=25296,slot_type=Semi}
-                |       |___expressionStatement{id=25261,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,expressionStatement]}
-                |       |   |___(?){id=25262,slot_type=optional__postfixExpression_1}
-                |       |   |   |___assignmentExpression{id=25265,slot_type=[expression,assignmentExpression]}
-                |       |   |       |___(*){id=25266,slot_type=kleene_star__assignmentExpression_1}
-                |       |   |       |   |___aux_rule__assignmentExpression_2{id=25284,slot_type=aux_rule__assignmentExpression_2}
-                |       |   |       |       |___Token:b{id=25291,slot_type=[unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
-                |       |   |       |       |___Token:={id=25287,slot_type=[assignmentOperator,Assign]}
-                |       |   |       |___Token:a{id=25283,slot_type=[conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
-                |       |   |___Token:;{id=25263,slot_type=Semi}
-                |       |___jumpStatement{id=25234,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,jumpStatement]}
-                |           |___aux_rule__jumpStatement_4{id=25237,slot_type=[alt_block__jumpStatement_2,aux_rule__jumpStatement_4]}
-                |           |   |___Token:return{id=25238,slot_type=Return}
-                |           |   |___(?){id=25239,slot_type=optional__postfixExpression_1}
-                |           |       |___Token:b{id=25258,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
-                |           |___Token:;{id=25236,slot_type=Semi}
-                |___Token:}{id=25226,slot_type=RightBrace}
+compilationUnit{id=25253,slot_type=compilationUnit}
+|___(?){id=25254,slot_type=optional__compilationUnit_1}
+    |___(+){id=25256,slot_type=[translationUnit,kleene_plus__translationUnit_3]}
+        |___aux_rule__declaration_3{id=25383,slot_type=[aux_rule__translationUnit_2,declaration,aux_rule__declaration_3]}
+        |   |___(+){id=25384,slot_type=declarationSpecifiers}
+        |   |   |___Token:int{id=25394,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,Int]}
+        |   |   |___Token:b{id=25391,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,typedefName,Identifier]}
+        |   |___Token:;{id=25385,slot_type=Semi}
+        |___functionDefinition{id=25259,slot_type=[aux_rule__translationUnit_2,functionDefinition]}
+            |___(?){id=25260,slot_type=optional__functionDefinition_2}
+            |   |___(+){id=25377,slot_type=declarationSpecifiers}
+            |       |___Token:int{id=25381,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,Int]}
+            |___directDeclarator{id=25368,slot_type=[declarator,directDeclarator]}
+            |   |___Token:main{id=25376,slot_type=[aux_rule__directDeclarator_9,Identifier]}
+            |   |___(*){id=25370,slot_type=kleene_star__directDeclarator_7}
+            |       |___aux_rule__directDeclarator_15{id=25372,slot_type=[aux_rule__directDeclarator_8,aux_rule__directDeclarator_15]}
+            |           |___Token:({id=25373,slot_type=LeftParen}
+            |           |___Token:){id=25375,slot_type=RightParen}
+            |___compoundStatement{id=25262,slot_type=compoundStatement}
+                |___Token:{{id=25263,slot_type=LeftBrace}
+                |___(?){id=25264,slot_type=optional__compoundStatement_1}
+                |   |___(+){id=25267,slot_type=[blockItemList,kleene_plus__blockItemList_3]}
+                |       |___aux_rule__declaration_3{id=25332,slot_type=[aux_rule__blockItemList_2,declaration,aux_rule__declaration_3]}
+                |       |   |___(+){id=25333,slot_type=declarationSpecifiers}
+                |       |   |   |___Token:int{id=25367,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,Int]}
+                |       |   |___(?){id=25334,slot_type=optional__declaration_2}
+                |       |   |   |___initDeclarator{id=25337,slot_type=[initDeclaratorList,initDeclarator]}
+                |       |   |       |___Token:a{id=25363,slot_type=[declarator,directDeclarator,aux_rule__directDeclarator_9,Identifier]}
+                |       |   |       |___(?){id=25339,slot_type=optional__initDeclarator_2}
+                |       |   |           |___aux_rule__initDeclarator_1{id=25340,slot_type=aux_rule__initDeclarator_1}
+                |       |   |               |___Token:={id=25341,slot_type=Assign}
+                |       |   |               |___Token:99{id=25360,slot_type=[initializer,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Constant]}
+                |       |   |___Token:;{id=25335,slot_type=Semi}
+                |       |___expressionStatement{id=25300,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,expressionStatement]}
+                |       |   |___(?){id=25301,slot_type=optional__postfixExpression_1}
+                |       |   |   |___assignmentExpression{id=25304,slot_type=[expression,assignmentExpression]}
+                |       |   |       |___(*){id=25305,slot_type=kleene_star__assignmentExpression_1}
+                |       |   |       |   |___aux_rule__assignmentExpression_2{id=25323,slot_type=aux_rule__assignmentExpression_2}
+                |       |   |       |       |___Token:b{id=25330,slot_type=[unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
+                |       |   |       |       |___Token:={id=25326,slot_type=[assignmentOperator,Assign]}
+                |       |   |       |___Token:a{id=25322,slot_type=[conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
+                |       |   |___Token:;{id=25302,slot_type=Semi}
+                |       |___jumpStatement{id=25273,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,jumpStatement]}
+                |           |___aux_rule__jumpStatement_4{id=25276,slot_type=[alt_block__jumpStatement_2,aux_rule__jumpStatement_4]}
+                |           |   |___Token:return{id=25277,slot_type=Return}
+                |           |   |___(?){id=25278,slot_type=optional__postfixExpression_1}
+                |           |       |___Token:b{id=25297,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
+                |           |___Token:;{id=25275,slot_type=Semi}
+                |___Token:}{id=25265,slot_type=RightBrace}
 ------------------------------------------------------------
 
 
@@ -7687,7 +7687,7 @@ FixPt[5][FineGritLatraReducer](21/103)  Reparsing the best spartree to faithfull
 ================The best program is updated.================
 
 token count change 21 -> 21
-Edit: AnyNodeReplace:[replace_25214_with_25379]
+Edit: AnyNodeReplace:[replace_25253_with_25418]
 ------------------------------------------------------------
 
 
@@ -7697,17 +7697,8 @@ FixPt[5][FineGritLatraReducer][DivideOperationSimplification](21/103)  Found mat
 FixPt[5][FineGritLatraReducer][MultiplyOperationSimplification](21/103)  Found matches: 0 in transformation MultiplyOperationSimplification
 FixPt[5][FineGritLatraReducer][MinusOperationSimplification](21/103)  Found matches: 0 in transformation MinusOperationSimplification
 FixPt[5][FineGritLatraReducer][PlusOperationSimplification](21/103)  Found matches: 0 in transformation PlusOperationSimplification
-FixPt[5][FineGritLatraReducer][LocalToGlobalTransformation](21/103)  Found matches: 2 in transformation LocalToGlobalTransformation
-FixPt[5][FineGritLatraReducer][LocalToGlobalTransformation][WPROBDD](21/103)  Minimizer WeightedProbabilisticDeltaDebugger starts. Input=[0-1]#2.
-FixPt[5][FineGritLatraReducer][LocalToGlobalTransformation][WPROBDD](21/103)  Testing the empty input is disabled.
-FixPt[5][FineGritLatraReducer][LocalToGlobalTransformation](21/103)  Try to apply transformations for matches [subroot(id=25383,#3), subroot(id=25396,#3)]
-FixPt[5][FineGritLatraReducer][LocalToGlobalTransformation](21/103)  Built a LatraGeneralActionSet [subroot(id=25383,#3), subroot(id=25396,#3)] in LocalToGlobalTransformation
-FixPt[5][FineGritLatraReducer](21/103)  An edit (description=Latra Transformation LocalToGlobalTransformation created by FullFunctionalLatraRewriterBuilder) is skipped in DefaultLatraReducer because it was visited before.
-FixPt[5][FineGritLatraReducer][LocalToGlobalTransformation][WPROBDD](21/103)  Try deleting [0-1]#2: Uninteresting. Local ratio: 2/2=100.00%.
-FixPt[5][FineGritLatraReducer][LocalToGlobalTransformation](21/103)  Try to apply transformations for matches subroot(id=25383,#3)
-FixPt[5][FineGritLatraReducer][LocalToGlobalTransformation][WPROBDD](21/103)  Try deleting [0]#1: null edit. Local ratio: 2/2=100.00%.
-FixPt[5][FineGritLatraReducer][LocalToGlobalTransformation](21/103)  Try to apply transformations for matches subroot(id=25396,#3)
-FixPt[5][FineGritLatraReducer][LocalToGlobalTransformation](21/103)  Built a LatraGeneralActionSet subroot(id=25396,#3) in LocalToGlobalTransformation
+FixPt[5][FineGritLatraReducer][LocalToGlobalTransformation](21/103)  Found matches: 1 in transformation LocalToGlobalTransformation
+FixPt[5][FineGritLatraReducer][LocalToGlobalTransformation](21/103)  Built a LatraGeneralActionSet subroot(id=25435,#3) in LocalToGlobalTransformation
 =========Testing the following program (135): fail==========
 
 // edit action set type: Latra Transformation LocalToGlobalTransformation created by FullFunctionalLatraRewriterBuilder
@@ -7721,8 +7712,6 @@ FixPt[5][FineGritLatraReducer][LocalToGlobalTransformation](21/103)  Built a Lat
 ------------------------------------------------------------
 
 
-FixPt[5][FineGritLatraReducer][LocalToGlobalTransformation][WPROBDD](21/103)  Try deleting [1]#1: Uninteresting. Local ratio: 2/2=100.00%.
-FixPt[5][FineGritLatraReducer][LocalToGlobalTransformation][WPROBDD](21/103)  Minimizer WeightedProbabilisticDeltaDebugger ends. Result=[0-1]#2. Local ratio: 2/2=100.00%.
 FixPt[5][FineGritLatraReducer][UnionToStruct](21/103)  Found matches: 0 in transformation UnionToStruct
 FixPt[5][FineGritLatraReducer][VoidReturnFunctionDeclLatraTransformation](21/103)  Found matches: 0 in transformation VoidReturnFunctionDeclLatraTransformation
 FixPt[5][FineGritLatraReducer][VoidReturnFunctionDefLatraTransformation](21/103)  Found matches: 0 in transformation VoidReturnFunctionDefLatraTransformation
@@ -7760,8 +7749,8 @@ FixPt[5][FineGritLatraReducer][EmptyStructToInt](21/103)  Found matches: 0 in tr
 FixPt[5][FineGritLatraReducer][RemoveAssignment](21/103)  Found matches: 2 in transformation RemoveAssignment
 FixPt[5][FineGritLatraReducer][RemoveAssignment][WPROBDD](21/103)  Minimizer WeightedProbabilisticDeltaDebugger starts. Input=[0-1]#2.
 FixPt[5][FineGritLatraReducer][RemoveAssignment][WPROBDD](21/103)  Testing the empty input is disabled.
-FixPt[5][FineGritLatraReducer][RemoveAssignment](21/103)  Try to apply transformations for matches [subroot(id=25462,#3), subroot(id=25429,#3)]
-FixPt[5][FineGritLatraReducer][RemoveAssignment](21/103)  Built a LatraGeneralActionSet [subroot(id=25462,#3), subroot(id=25429,#3)] in RemoveAssignment
+FixPt[5][FineGritLatraReducer][RemoveAssignment](21/103)  Try to apply transformations for matches [subroot(id=25501,#3), subroot(id=25468,#3)]
+FixPt[5][FineGritLatraReducer][RemoveAssignment](21/103)  Built a LatraGeneralActionSet [subroot(id=25501,#3), subroot(id=25468,#3)] in RemoveAssignment
 =====Cache hit for the following uninteresting program:=====
 
     --file: t.c--
@@ -7775,8 +7764,8 @@ FixPt[5][FineGritLatraReducer][RemoveAssignment](21/103)  Built a LatraGeneralAc
 
 
 FixPt[5][FineGritLatraReducer][RemoveAssignment][WPROBDD](21/103)  Try deleting [0-1]#2: Uninteresting. Local ratio: 2/2=100.00%.
-FixPt[5][FineGritLatraReducer][RemoveAssignment](21/103)  Try to apply transformations for matches subroot(id=25462,#3)
-FixPt[5][FineGritLatraReducer][RemoveAssignment](21/103)  Built a LatraGeneralActionSet subroot(id=25462,#3) in RemoveAssignment
+FixPt[5][FineGritLatraReducer][RemoveAssignment](21/103)  Try to apply transformations for matches subroot(id=25501,#3)
+FixPt[5][FineGritLatraReducer][RemoveAssignment](21/103)  Built a LatraGeneralActionSet subroot(id=25501,#3) in RemoveAssignment
 =====Cache hit for the following uninteresting program:=====
 
     --file: t.c--
@@ -7790,8 +7779,8 @@ FixPt[5][FineGritLatraReducer][RemoveAssignment](21/103)  Built a LatraGeneralAc
 
 
 FixPt[5][FineGritLatraReducer][RemoveAssignment][WPROBDD](21/103)  Try deleting [0]#1: Uninteresting. Local ratio: 2/2=100.00%.
-FixPt[5][FineGritLatraReducer][RemoveAssignment](21/103)  Try to apply transformations for matches subroot(id=25429,#3)
-FixPt[5][FineGritLatraReducer][RemoveAssignment](21/103)  Built a LatraGeneralActionSet subroot(id=25429,#3) in RemoveAssignment
+FixPt[5][FineGritLatraReducer][RemoveAssignment](21/103)  Try to apply transformations for matches subroot(id=25468,#3)
+FixPt[5][FineGritLatraReducer][RemoveAssignment](21/103)  Built a LatraGeneralActionSet subroot(id=25468,#3) in RemoveAssignment
 =====Cache hit for the following uninteresting program:=====
 
     --file: t.c--
@@ -7814,13 +7803,13 @@ FixPt[5][FineGritLatraReducer][ReplaceDefByDecl](21/103)  Found matches: 0 in tr
 FixPt[5][FineGritLatraReducer][CombineLocalVarDecl](21/103)  Found matches: 2 in transformation CombineLocalVarDecl
 FixPt[5][FineGritLatraReducer][CombineLocalVarDecl][WPROBDD](21/103)  Minimizer WeightedProbabilisticDeltaDebugger starts. Input=[0-1]#2.
 FixPt[5][FineGritLatraReducer][CombineLocalVarDecl][WPROBDD](21/103)  Testing the empty input is disabled.
-FixPt[5][FineGritLatraReducer][CombineLocalVarDecl](21/103)  Try to apply transformations for matches [subroot(id=25383,#3), subroot(id=25396,#3)]
+FixPt[5][FineGritLatraReducer][CombineLocalVarDecl](21/103)  Try to apply transformations for matches [subroot(id=25422,#3), subroot(id=25435,#3)]
 FixPt[5][FineGritLatraReducer][CombineLocalVarDecl](21/103)  Exception: There must be at least one match for this transformation CombineLocalVarDecl
 FixPt[5][FineGritLatraReducer][CombineLocalVarDecl][WPROBDD](21/103)  Try deleting [0-1]#2: null edit. Local ratio: 2/2=100.00%.
-FixPt[5][FineGritLatraReducer][CombineLocalVarDecl](21/103)  Try to apply transformations for matches subroot(id=25383,#3)
+FixPt[5][FineGritLatraReducer][CombineLocalVarDecl](21/103)  Try to apply transformations for matches subroot(id=25422,#3)
 FixPt[5][FineGritLatraReducer][CombineLocalVarDecl](21/103)  Exception: There must be at least one match for this transformation CombineLocalVarDecl
 FixPt[5][FineGritLatraReducer][CombineLocalVarDecl][WPROBDD](21/103)  Try deleting [0]#1: null edit. Local ratio: 2/2=100.00%.
-FixPt[5][FineGritLatraReducer][CombineLocalVarDecl](21/103)  Try to apply transformations for matches subroot(id=25396,#3)
+FixPt[5][FineGritLatraReducer][CombineLocalVarDecl](21/103)  Try to apply transformations for matches subroot(id=25435,#3)
 FixPt[5][FineGritLatraReducer][CombineLocalVarDecl](21/103)  Exception: There must be at least one match for this transformation CombineLocalVarDecl
 FixPt[5][FineGritLatraReducer][CombineLocalVarDecl][WPROBDD](21/103)  Try deleting [1]#1: null edit. Local ratio: 2/2=100.00%.
 FixPt[5][FineGritLatraReducer][CombineLocalVarDecl][WPROBDD](21/103)  Minimizer WeightedProbabilisticDeltaDebugger ends. Result=[0-1]#2. Local ratio: 2/2=100.00%.

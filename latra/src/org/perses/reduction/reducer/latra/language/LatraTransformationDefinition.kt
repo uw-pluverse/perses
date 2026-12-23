@@ -55,6 +55,7 @@ data class LatraTransformationDefinition(
   data class MatchingTemplate(
     val from: FromClause,
     val suchAs: SuchAsClause = SuchAsClause.EMPTY,
+    val insideSuchAs: SuchAsClause = SuchAsClause.EMPTY,
     val where: WhereClause = WhereClause.EMPTY,
   ) {
     companion object {
@@ -65,6 +66,7 @@ data class LatraTransformationDefinition(
         MatchingTemplate(
           from = FromClause.parse(rawDefinition.from, parserFacade),
           suchAs = SuchAsClause(rawDefinition.such_as),
+          insideSuchAs = SuchAsClause(rawDefinition.inside_such_as),
           where = WhereClause.parse(rawDefinition.where, parserFacade),
         )
 

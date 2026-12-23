@@ -51,6 +51,21 @@ open class LatraTransformation(
   val name: String
     get() = definition.name
 
+  private val ruleOfEnclosingCode by lazy {
+    val example = definition.matchingTemplate.insideSuchAs
+    if (example.isEmpty()) {
+      null
+    } else {
+      TransformationUtility.inferParserRule(example.content, latraArguments).firstOrNull()
+        ?: error("No grammar rule fits the example of the enclosing code: ${example.content}")
+    }
+  }
+
+  private fun isInsideRequiredCode(match: SparTreeHoleMatch): Boolean {
+    val rule = ruleOfEnclosingCode ?: return true
+    return generateSequence(match.subtreeRoot.parent) { it.parent }.any { it.antlrRule == rule }
+  }
+
   private fun findMatches(tree: SparTree): List<SparTreeHoleMatch> {
     val matches =
       TransformationUtility
@@ -59,7 +74,7 @@ open class LatraTransformation(
           suchAsClause = definition.matchingTemplate.suchAs,
           rootToStartMatching = tree.realRoot,
           latraArguments = latraArguments,
-        )
+        ).filter { isInsideRequiredCode(it) }
     latraArguments.log { "Found matches: ${matches.size} in transformation ${definition.name}" }
     return matches.sortedWith(compareByDescending { it.subtreeRoot.leafTokenCount })
   }

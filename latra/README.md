@@ -43,6 +43,9 @@ val ruleName = registerTransformation(
 where `:[label+]` indicates matching one or more tokens
 - **such_as**: Example input that matches the pattern
 (optional but improves accuracy)
+- **inside_such_as**: Example program with one kind of code marked;
+the pattern then matches only inside code of that kind (optional).
+For example, `int main() {:{ int a; }:}` limits a rule to function bodies
 
 #### Rewriting Template
 - **to**: Rewrite pattern (can be empty to delete)

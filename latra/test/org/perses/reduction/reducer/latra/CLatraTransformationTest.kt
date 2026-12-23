@@ -466,6 +466,19 @@ class CLatraTransformationTest :
   }
 
   @Test
+  fun testLocalToGlobalDoesNotReorderGlobals() {
+    testTransformation(
+      transformation = transformationList.localToGlobal,
+      source = "int a; char b; int main() { int test; }",
+      expectOutput1 = "int test; int a; char b; int main() { }",
+    )
+    testTransformation(
+      transformation = transformationList.localToGlobal,
+      source = "int a; char b; int main() { }",
+    )
+  }
+
+  @Test
   fun testVoidFunctionDefReturnNoMatch() {
     testTransformation(
       transformation = transformationList.voidReturnFuncDef,

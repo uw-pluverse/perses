@@ -87,6 +87,7 @@ object CTransformationList : AbstractLatraTransformationList() {
     registerTransformation(
       name = "LocalToGlobalTransformation",
       from = ":[type] :[name];",
+      inside_such_as = "int main() {:{ int a; }:}",
       insert = {
         insert(pattern = ":[type] :[name];", location = "top")
       },
