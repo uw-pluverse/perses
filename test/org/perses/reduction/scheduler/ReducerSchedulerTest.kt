@@ -38,6 +38,7 @@ import org.perses.reduction.scheduler.ReducerExecutionPlan.AbstractCondition.Con
 import org.perses.reduction.scheduler.ReducerExecutionPlan.Companion.atomic
 import org.perses.reduction.scheduler.ReducerExecutionPlan.Companion.concatenate
 import org.perses.reduction.scheduler.ReducerExecutionPlan.Companion.fixpoint
+import org.perses.reduction.scheduler.ReducerExecutionPlan.Companion.globalFixpoint
 import org.perses.reduction.scheduler.ReducerExecutionPlan.Companion.ifProgressed
 import org.perses.reduction.scheduler.ReducerScheduler.FixpointDecision
 import org.perses.util.hashing.EnumShaAlgorithm
@@ -276,6 +277,41 @@ class ReducerSchedulerTest {
   }
 
   @Test
+  fun testTheGlobalFixpointRunsTheSlowStepsOnceBetweenTwoLoops() {
+    val plan =
+      globalFixpoint(
+        repeatedSteps = concatenate(atomic(FAKE_REDUCER), atomic(OTHER_REDUCER)),
+        slowSteps = atomic(SLOW_REDUCER),
+      )
+    assertThat(plan.toDefinition().prettyPrint()).isEqualTo(
+      """
+      fixpoint (smaller) {
+          fake
+          other
+      }
+      if (slow) {
+          fixpoint (smaller) {
+              fake
+              other
+          }
+      }
+      """.trimIndent(),
+    )
+  }
+
+  @Test
+  fun testTheGlobalFixpointWithoutSlowStepsIsASingleLoop() {
+    val plan = globalFixpoint(repeatedSteps = atomic(FAKE_REDUCER), slowSteps = null)
+    assertThat(plan.toDefinition().prettyPrint()).isEqualTo(
+      """
+      fixpoint (smaller) {
+          fake
+      }
+      """.trimIndent(),
+    )
+  }
+
+  @Test
   fun testAPlanListsEveryReducerItCanRunInOrder() {
     val plan =
       ReducerExecutionPlan(
@@ -358,6 +394,7 @@ class ReducerSchedulerTest {
     /** Never asked to create anything: the scheduler under test is given the reducers directly. */
     private val FAKE_REDUCER = fakeReducer("fake")
     private val OTHER_REDUCER = fakeReducer("other")
+    private val SLOW_REDUCER = fakeReducer("slow")
 
     private fun fakeReducer(name: String) =
       object : ReducerAnnotation(

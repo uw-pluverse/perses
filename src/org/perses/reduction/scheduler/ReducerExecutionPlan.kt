@@ -31,6 +31,22 @@ class ReducerExecutionPlan(
       return fixpoint(AbstractCondition.ContinueOnSmallSize.INSTANCE) { body }
     }
 
+    /**
+     * Repeats [repeatedSteps] to a fixpoint, then runs [slowSteps] once. If they changed the program,
+     * even without shrinking it, [repeatedSteps] get a second fixpoint to build on the change.
+     */
+    fun globalFixpoint(
+      repeatedSteps: AbstractExecutionPlanStep,
+      slowSteps: AbstractExecutionPlanStep?,
+    ): AbstractExecutionPlanStep {
+      val loop = makeSureToWrapWithFixpoint(repeatedSteps)
+      return if (slowSteps == null) {
+        loop
+      } else {
+        concatenate(loop, ifProgressed(slowSteps) { loop })
+      }
+    }
+
     fun concatenate(steps: List<AbstractExecutionPlanStep>): AbstractExecutionPlanStep =
       when (steps.size) {
         0 -> error("Execution plan must have at least one step")

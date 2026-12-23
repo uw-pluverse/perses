@@ -29,7 +29,10 @@ class ReductionControlFlagGroup :
   @JvmField
   @Parameter(
     names = ["--global-fixpoint"],
-    description = "iterative reduction till fixpoint, globally",
+    description =
+      "Repeat the whole pipeline until the program stops shrinking. Vulcan and SFC are too " +
+        "slow to repeat: they run once after that, and the rest of the pipeline is repeated " +
+        "again if they changed the program.",
     arity = 1,
     order = 0,
   )

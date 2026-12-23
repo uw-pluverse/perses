@@ -267,17 +267,19 @@ abstract class AbstractProgramReductionDriver(
     atomicMainReducerStep: AtomicReducerStep,
     cleanupReducerStep: AtomicReducerStep,
   ): ReducerExecutionPlan {
-    val sequentialSteps =
-      concatenate(
-        EnumPipelineStage.entries.mapNotNull {
-          buildBuiltinStage(it, atomicMainReducerStep, cleanupReducerStep)
-        },
-      )
+    fun buildStages(stages: List<EnumPipelineStage>) =
+      stages.mapNotNull { buildBuiltinStage(it, atomicMainReducerStep, cleanupReducerStep) }
+
     val mainPlan =
       if (configuration.globalFixpoint) {
-        ReducerExecutionPlan.makeSureToWrapWithFixpoint(sequentialSteps)
+        val (slowStages, repeatedStages) =
+          EnumPipelineStage.entries.partition { it.excludedFromGlobalFixpoint }
+        ReducerExecutionPlan.globalFixpoint(
+          repeatedSteps = concatenate(buildStages(repeatedStages)),
+          slowSteps = buildStages(slowStages).takeIf { it.isNotEmpty() }?.let { concatenate(it) },
+        )
       } else {
-        sequentialSteps
+        concatenate(buildStages(EnumPipelineStage.entries))
       }
     // C-Reduce refines the final result, so weave it in as the last step, after the global
     // fixpoint has converged. It runs only when the user asked for it on the command line.

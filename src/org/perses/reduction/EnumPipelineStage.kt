@@ -20,7 +20,10 @@ package org.perses.reduction
  * The stages of the default reduction pipeline, in their natural (coarse-to-fine) order. The driver
  * builds one step per stage, so this enum is the single source of truth for the pipeline's order.
  */
-enum class EnumPipelineStage {
+enum class EnumPipelineStage(
+  /** Too slow to repeat in every round of `--global-fixpoint`, so it runs once, between two loops. */
+  val excludedFromGlobalFixpoint: Boolean = false,
+) {
   /** Coarse-grit latra, run before the main tree reducer. */
   COARSE_GRIT_LATRA,
 
@@ -40,7 +43,7 @@ enum class EnumPipelineStage {
   MEDIUM_GRIT_LATRA,
 
   /** Fine-grit vulcan reducers. */
-  FINE_GRIT_VULCAN,
+  FINE_GRIT_VULCAN(excludedFromGlobalFixpoint = true),
 
   /**
    * Fine-grit reducers based on structure form conversion.
@@ -50,5 +53,5 @@ enum class EnumPipelineStage {
    *   What stands in the way is that each stage is repeated to a fixpoint under a flag of its
    *   own, --vulcan-fixpoint and --sfc-fixpoint, so a single stage needs one answer for both.
    */
-  FINE_GRIT_SFC,
+  FINE_GRIT_SFC(excludedFromGlobalFixpoint = true),
 }
