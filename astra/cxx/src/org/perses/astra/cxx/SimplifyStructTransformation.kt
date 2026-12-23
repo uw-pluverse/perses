@@ -17,10 +17,14 @@
 package org.perses.astra.cxx
 
 import com.google.common.collect.ImmutableList
+import org.eclipse.cdt.core.dom.ast.IASTArrayDeclarator
 import org.eclipse.cdt.core.dom.ast.IASTCompositeTypeSpecifier
 import org.eclipse.cdt.core.dom.ast.IASTDeclSpecifier
+import org.eclipse.cdt.core.dom.ast.IASTDeclarator
 import org.eclipse.cdt.core.dom.ast.IASTElaboratedTypeSpecifier
+import org.eclipse.cdt.core.dom.ast.IASTEnumerationSpecifier
 import org.eclipse.cdt.core.dom.ast.IASTFieldReference
+import org.eclipse.cdt.core.dom.ast.IASTFunctionDeclarator
 import org.eclipse.cdt.core.dom.ast.IASTName
 import org.eclipse.cdt.core.dom.ast.IASTSimpleDeclaration
 import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
@@ -34,9 +38,14 @@ import org.perses.astra.Transformation
 /**
  * A translation of CReduce's `SimplifyStruct` (clang_delta) transformation.
  *
- * It replaces a struct that has exactly one field -- whose type is a named struct/union -- with that
- * inner type. Every `struct S2` type is rewritten to the inner `struct S1`, and the single-field
- * member access is elided (`v.f.x` becomes `v.x`). One variant is produced per such struct.
+ * It replaces a struct that has exactly one field with the type of that field. Every `struct S2` type
+ * is rewritten to the inner `struct S1`, and the single-field member access is elided (`v.f.x`
+ * becomes `v.x`). One variant is produced per such struct.
+ *
+ * CReduce requires the field to be a named struct/union. This port also accepts any type that is
+ * written entirely before the field name, such as `int` or a typedef name, so `struct S { int f; } v;`
+ * becomes `int v;`. The width of a bit-field is dropped. Pointer, array and function fields do not
+ * qualify, because a part of their type belongs to the declarator.
  *
  * Unlike CReduce, const/volatile qualifiers on the field are not propagated to variables of the
  * struct; the resulting variant may drop a qualifier, which is fine since variants are filtered
@@ -49,7 +58,7 @@ class SimplifyStructTransformation(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {
     // All `struct S2`/elaborated specifiers, keyed by the struct type; plus, for each qualifying
-    // struct, the single field and the replacement spelling (the inner `struct S1`).
+    // struct, the single field and the replacement spelling (the type of the field).
     val specifiersByKey = LinkedHashMap<Any, MutableList<IASTDeclSpecifier>>()
     val eligible = LinkedHashMap<Any, FieldReplacement>()
 
@@ -66,50 +75,86 @@ class SimplifyStructTransformation(
 
     val transformations = ImmutableList.builder<Transformation>()
     for ((key, eligibleField) in eligible) {
-      val (field, replacement) = eligibleField
+      val (field, replacement, isRecord) = eligibleField
       val replacements = ArrayList<SingleTextReplacement>()
-      // Rewrite every `struct S2` (definition + uses) to the inner type.
       for (specifier in specifiersByKey[key].orEmpty()) {
-        replaceNode(specifier, replacement)?.let { replacements.add(it) }
+        val declaration = specifier.parent
+        // `struct S1;` is harmless, but compilers warn about `int;`, and property tests often reject
+        // programs with such a warning.
+        val declaresNothing =
+          declaration is IASTSimpleDeclaration && declaration.declarators.isEmpty()
+        val rewrite =
+          if (declaresNothing && !isRecord) {
+            deleteNode(declaration)
+          } else {
+            replaceNode(specifier, replacement)
+          }
+        rewrite?.let { replacements.add(it) }
       }
-      // Elide the single-field access: `owner.f` -> `owner`.
       for (reference in translationUnit.getReferences(field)) {
         val fieldReference = reference.parent as? IASTFieldReference ?: continue
-        fieldReference.fieldOwner?.let { owner ->
-          replaceNode(fieldReference, owner.rawSignature)?.let { replacements.add(it) }
-        }
+        replacements.addAll(elideFieldAccess(fieldReference))
       }
       multiReplacementOrNull(toDisjointReplacements(replacements))?.let { transformations.add(it) }
     }
     return transformations.build()
   }
 
-  /** A struct's single field paired with the spelling its `struct S2` type should be replaced by. */
+  /**
+   * A struct's single field paired with the spelling its `struct S2` type should be replaced by.
+   * [isRecord] tells whether that spelling is `struct S1`/`union S1`.
+   */
   private data class FieldReplacement(
     val field: IField,
     val replacement: String,
+    val isRecord: Boolean,
   )
 
-  /** The single field of [composite] when [composite] is a struct with exactly one named-record
-   *  field; returns that field paired with the inner type's spelling (`struct S1`/`union S1`). */
+  /**
+   * Rewrites `owner.f` to `owner`, and `owner->f` to `(*owner)`. The text of the owner is not
+   * touched, so that accesses nested in it, as in `a[v.f].f`, can be rewritten too.
+   */
+  private fun elideFieldAccess(access: IASTFieldReference): List<SingleTextReplacement> {
+    val owner = access.fieldOwner ?: return emptyList()
+    val ownerEnd = owner.fileLocation?.nodeEnd ?: return emptyList()
+    val accessEnd = access.fileLocation?.nodeEnd ?: return emptyList()
+    val isArrow = access.isPointerDereference
+    val suffix =
+      SingleTextReplacement(
+        offset = ownerEnd,
+        length = accessEnd - ownerEnd,
+        replacement = if (isArrow) ")" else "",
+      )
+    return if (isArrow) listOfNotNull(insertBeforeNode(owner, "(*"), suffix) else listOf(suffix)
+  }
+
+  /** The single field of [composite] and its type, or null if [composite] does not qualify. */
   private fun qualifyingField(composite: IASTCompositeTypeSpecifier): FieldReplacement? {
     if (composite.key != IASTCompositeTypeSpecifier.k_struct) {
       return null
     }
-    val declarators =
-      composite.members.filterIsInstance<IASTSimpleDeclaration>().flatMap {
-        it.declarators.asList()
-      }
-    if (declarators.size != 1) {
+    val members = composite.members.filterIsInstance<IASTSimpleDeclaration>()
+    val declarator = members.flatMap { it.declarators.asList() }.singleOrNull() ?: return null
+    val field = declarator.name.resolveBinding() as? IField ?: return null
+    val fieldType = unwrapType(field.type)
+    if (fieldType is ICompositeType && fieldType.name.isNotEmpty()) {
+      return FieldReplacement(field, compositeTypeName(fieldType), isRecord = true)
+    }
+    val specifier = members.first { declarator in it.declarators }.declSpecifier
+    // Copying a definition to every use would define the type several times.
+    val definesType =
+      specifier is IASTCompositeTypeSpecifier || specifier is IASTEnumerationSpecifier
+    if (definesType || !isTypeBeforeName(declarator)) {
       return null
     }
-    val field = declarators[0].name.resolveBinding() as? IField ?: return null
-    val fieldType = unwrapType(field.type) as? ICompositeType ?: return null
-    if (fieldType.name.isEmpty()) {
-      return null
-    }
-    return FieldReplacement(field, compositeTypeName(fieldType))
+    return FieldReplacement(field, specifier.rawSignature, isRecord = false)
   }
+
+  private fun isTypeBeforeName(declarator: IASTDeclarator): Boolean =
+    declarator.pointerOperators.isEmpty() &&
+      declarator.nestedDeclarator == null &&
+      declarator !is IASTArrayDeclarator &&
+      declarator !is IASTFunctionDeclarator
 
   private fun typeKey(name: IASTName): Any {
     val binding = name.resolveBinding()

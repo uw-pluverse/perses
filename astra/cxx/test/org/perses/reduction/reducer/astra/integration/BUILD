@@ -25,8 +25,8 @@ sanity_test(
 # replace-undefined-function (callexpr-to-value zeroes the calls and remove-unused-function then drops
 # the now-unused declarations), simplify-struct-union-decl (aggregate-to-scalar scalarizes the field
 # accesses and empty-struct-to-int then rewrites the now-empty struct to int, so no
-# definition+variable pair survives to combine), simplify-struct (no nested single-field struct in the
-# seed, and aggregate-to-scalar would scalarize one anyway), param-to-local (param-to-global runs first and lifts
+# definition+variable pair survives to combine), simplify-struct (aggregate-to-scalar scalarizes the
+# single-field structs first), param-to-local (param-to-global runs first and lifts
 # the same parameters), replace-array-access-with-index / reduce-array-size (aggregate-to-scalar
 # scalarizes the array accesses first), replace-array-index-var (aggregate-to-scalar scalarizes
 # the `local[i]` access in the for-loop before this late pass runs), reduce-array-dim

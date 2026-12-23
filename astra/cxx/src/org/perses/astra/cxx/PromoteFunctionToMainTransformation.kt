@@ -19,6 +19,7 @@ package org.perses.astra.cxx
 import com.google.common.collect.ImmutableList
 import org.eclipse.cdt.core.dom.ast.IASTDeclarator
 import org.eclipse.cdt.core.dom.ast.IASTFunctionDefinition
+import org.eclipse.cdt.core.dom.ast.IASTName
 import org.eclipse.cdt.core.dom.ast.IASTNode
 import org.eclipse.cdt.core.dom.ast.IASTSimpleDeclaration
 import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
@@ -38,11 +39,15 @@ import org.perses.astra.Transformation
  * the variant is `V main() { return (V){main}; }`. A compiler crash rarely depends on what `main`
  * does, only on the program still linking.
  *
- * One variant per function definition other than `main`, emitted only when `main` is defined. Every
- * declaration of `main` is removed; every declaration and reference of `f` is renamed. Remaining
- * references to the old `main` are left as they are and now name `f`. The result is often not
- * standard C (`main` may get a non-`int` return type or parameters it does not allow); property
- * testing decides. CReduce has no counterpart.
+ * For every function definition other than `main`, there is one variant that keeps the return type of
+ * `f`, and a second one that makes it `int` (also dropping specifiers such as `static`) if it is
+ * spelled differently. Both are needed: a program may depend on the type, as above, while many
+ * property tests reject `void main`. Variants are emitted only when `main` is defined.
+ *
+ * Every declaration of `main` is removed; every declaration and reference of `f` is renamed.
+ * Remaining references to the old `main` are left as they are and now name `f`. The result is often
+ * not standard C (`main` may get parameters it does not allow); property testing decides. CReduce
+ * has no counterpart.
  */
 class PromoteFunctionToMainTransformation(
   dialect: CdtDialect = CdtDialect.C,
@@ -62,19 +67,58 @@ class PromoteFunctionToMainTransformation(
       if (function == main || function.name.isEmpty()) {
         continue
       }
-      val renames = ArrayList<SingleTextReplacement>()
-      for (name in translationUnit.getDeclarationsInAST(function)) {
-        replaceNode(name, MAIN)?.let { renames.add(it) }
-      }
-      for (name in translationUnit.getReferences(function)) {
-        replaceNode(name, MAIN)?.let { renames.add(it) }
-      }
-      val outsideMain = renames.filter { rename -> mainRemovals.none { it.overlaps(rename) } }
-      multiReplacementOrNull(toDisjointReplacements(mainRemovals + outsideMain))?.let {
-        transformations.add(it)
+      val declarations = translationUnit.getDeclarationsInAST(function).asList()
+      val referenceRenames =
+        translationUnit.getReferences(function).mapNotNull { replaceNode(it, MAIN) }
+      val sameType = declarations.mapNotNull { replaceNode(it, MAIN) }
+      val changesType = declarations.any { replaceTypeAndNameWithIntMain(it) != null }
+      val intType =
+        declarations.mapNotNull { replaceTypeAndNameWithIntMain(it) ?: replaceNode(it, MAIN) }
+
+      for (declarationRewrites in if (changesType) {
+        listOf(
+          sameType,
+          intType,
+        )
+      } else {
+        listOf(sameType)
+      }) {
+        val outsideMain =
+          (declarationRewrites + referenceRenames).filter { rename ->
+            mainRemovals.none { it.overlaps(rename) }
+          }
+        multiReplacementOrNull(toDisjointReplacements(mainRemovals + outsideMain))?.let {
+          transformations.add(it)
+        }
       }
     }
     return transformations.build()
+  }
+
+  /**
+   * Replaces the return type and the [name] of a declared function with `int main`. Returns null if
+   * the type is `int` already, or if it cannot be replaced on its own: another declarator shares it,
+   * or a part of it follows the name, as in `int (*f(void))(int)`.
+   */
+  private fun replaceTypeAndNameWithIntMain(name: IASTName): SingleTextReplacement? {
+    val declarator = name.parent as? IASTDeclarator ?: return null
+    val owner = declarator.parent
+    val specifier =
+      when {
+        owner is IASTFunctionDefinition -> owner.declSpecifier
+        owner is IASTSimpleDeclaration && owner.declarators.size == 1 -> owner.declSpecifier
+        else -> return null
+      }
+    if (declarator.pointerOperators.isEmpty() && specifier.rawSignature.trim() in INT_SPELLINGS) {
+      return null
+    }
+    val start = owner.fileLocation?.nodeOffset ?: return null
+    val end = name.fileLocation?.nodeEnd ?: return null
+    return SingleTextReplacement(
+      offset = start,
+      length = end - start,
+      replacement = "int $MAIN",
+    )
   }
 
   /** Deletions of every declaration of [main], or null if one of them cannot be located. */
@@ -122,5 +166,8 @@ class PromoteFunctionToMainTransformation(
 
   companion object {
     private const val MAIN = "main"
+
+    /** The empty spelling is C's implicit `int`. */
+    private val INT_SPELLINGS = setOf("", "int")
   }
 }

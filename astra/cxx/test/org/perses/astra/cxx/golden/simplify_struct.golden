@@ -1,4 +1,4 @@
-// number of variants: 1
+// number of variants: 2
 
 
 // ============================================================
@@ -13,10 +13,28 @@ int main() { return w.inner.x + p.a; }
 
 
 // ============================================================
-// ==================  variant 1 / 1 (unified diff against the original)  ==================
+// ==================  variant 1 / 2 (unified diff against the original)  ==================
 // ============================================================
 --- original
-+++ variant 1 / 1
++++ variant 1 / 2
+@@ -1,7 +1,7 @@
+-struct Inner { int x; };
+-struct Wrapper { struct Inner inner; };
++
++struct Wrapper { int inner; };
+ struct Wrapper w;
+ struct Plain { int a; int b; };
+ struct Plain p;
+-int main() { return w.inner.x + p.a; }
++int main() { return w.inner + p.a; }
+ 
+
+
+// ============================================================
+// ==================  variant 2 / 2 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 2
 @@ -1,7 +1,7 @@
  struct Inner { int x; };
 -struct Wrapper { struct Inner inner; };

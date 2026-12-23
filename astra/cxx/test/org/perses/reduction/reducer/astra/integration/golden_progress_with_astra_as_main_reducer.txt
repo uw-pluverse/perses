@@ -5588,8 +5588,28 @@ Edit: AnyNodeReplace:[replace_439515_with_442772]
 
 
 FixPt[1][astra_cxx_reducer](246/321)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
-FixPt[1][astra_cxx_reducer](246/321)  PromoteFunctionToMainTransformation produced 1 candidate variant(s).
+FixPt[1][astra_cxx_reducer](246/321)  PromoteFunctionToMainTransformation produced 2 candidate variant(s).
 ==========Testing the following program (71): fail==========
+
+// edit action set type: Agentic coded transformation: PromoteFunctionToMainTransformation
+    --file: prog.c--
+    typedef int myint;
+    typedef int ti1, ti2;
+    enum E { USED = 1, UNUSED };
+    struct S { int x; int gone; };
+    struct U { int a; int b; };
+    struct Z { };
+    int sink;
+    ti1 t1g;
+    ti2 t2g;
+    int main();
+    void (*fp)() = main;
+    int pp;
+    int main() { pp; }
+------------------------------------------------------------
+
+
+==========Testing the following program (72): fail==========
 
 // edit action set type: Agentic coded transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
@@ -5610,7 +5630,7 @@ FixPt[1][astra_cxx_reducer](246/321)  PromoteFunctionToMainTransformation produc
 
 
 FixPt[1][astra_cxx_reducer](246/321)  RemoveUnusedEnumMemberTransformation produced 1 candidate variant(s).
-==========Testing the following program (72): pass==========
+==========Testing the following program (73): pass==========
 
 // edit action set type: Agentic coded transformation: RemoveUnusedEnumMemberTransformation
     --file: prog.c--
@@ -5655,7 +5675,7 @@ FixPt[1][astra_cxx_reducer](246/321)  RemoveUnusedEnumMemberTransformation produ
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -5668,13 +5688,13 @@ FixPt[1][astra_cxx_reducer](246/321)  RemoveUnusedEnumMemberTransformation produ
 ================The best program is updated.================
 
 token count change 246 -> 244
-Edit: AnyNodeReplace:[replace_442772_with_444727]
+Edit: AnyNodeReplace:[replace_442772_with_445108]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](244/321)  RemoveUnusedEnumMemberTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](244/321)  RemoveEnumMemberValueTransformation produced 1 candidate variant(s).
-==========Testing the following program (73): pass==========
+==========Testing the following program (74): pass==========
 
 // edit action set type: Agentic coded transformation: RemoveEnumMemberValueTransformation
     --file: prog.c--
@@ -5719,7 +5739,7 @@ FixPt[1][astra_cxx_reducer](244/321)  RemoveEnumMemberValueTransformation produc
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -5732,13 +5752,13 @@ FixPt[1][astra_cxx_reducer](244/321)  RemoveEnumMemberValueTransformation produc
 ================The best program is updated.================
 
 token count change 244 -> 242
-Edit: AnyNodeReplace:[replace_444727_with_446293]
+Edit: AnyNodeReplace:[replace_445108_with_446674]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](242/321)  RemoveEnumMemberValueTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](242/321)  SimplifyIfTransformation produced 3 candidate variant(s).
-==========Testing the following program (74): pass==========
+==========Testing the following program (75): pass==========
 
 // edit action set type: Agentic coded transformation: SimplifyIfTransformation
     --file: prog.c--
@@ -5796,7 +5816,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -5809,12 +5829,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 242 -> 240
-Edit: AnyNodeReplace:[replace_446293_with_447838]
+Edit: AnyNodeReplace:[replace_446674_with_448219]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](240/321)  SimplifyIfTransformation produced 2 candidate variant(s).
-==========Testing the following program (75): pass==========
+==========Testing the following program (76): pass==========
 
 // edit action set type: Agentic coded transformation: SimplifyIfTransformation
     --file: prog.c--
@@ -5864,7 +5884,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -5877,12 +5897,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 240 -> 238
-Edit: AnyNodeReplace:[replace_447838_with_452473]
+Edit: AnyNodeReplace:[replace_448219_with_452854]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](238/321)  SimplifyIfTransformation produced 1 candidate variant(s).
-==========Testing the following program (76): pass==========
+==========Testing the following program (77): pass==========
 
 // edit action set type: Agentic coded transformation: SimplifyIfTransformation
     --file: prog.c--
@@ -5924,7 +5944,7 @@ FixPt[1][astra_cxx_reducer](238/321)  SimplifyIfTransformation produced 1 candid
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -5937,7 +5957,7 @@ FixPt[1][astra_cxx_reducer](238/321)  SimplifyIfTransformation produced 1 candid
 ================The best program is updated.================
 
 token count change 238 -> 236
-Edit: AnyNodeReplace:[replace_452473_with_455563]
+Edit: AnyNodeReplace:[replace_452854_with_455944]
 ------------------------------------------------------------
 
 
@@ -5945,7 +5965,7 @@ FixPt[1][astra_cxx_reducer](236/321)  SimplifyIfTransformation produced 0 candid
 FixPt[1][astra_cxx_reducer](236/321)  ReduceArrayDimTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](236/321)  ReduceArraySizeTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](236/321)  MoveFunctionBodyTransformation produced 1 candidate variant(s).
-==========Testing the following program (77): fail==========
+==========Testing the following program (78): fail==========
 
 // edit action set type: Agentic coded transformation: MoveFunctionBodyTransformation
     --file: prog.c--
@@ -5986,7 +6006,7 @@ FixPt[1][astra_cxx_reducer](236/321)  MoveFunctionBodyTransformation produced 1 
 
 
 FixPt[1][astra_cxx_reducer](236/321)  SimplifyCommaExprTransformation produced 1 candidate variant(s).
-==========Testing the following program (78): pass==========
+==========Testing the following program (79): pass==========
 
 // edit action set type: Agentic coded transformation: SimplifyCommaExprTransformation
     --file: prog.c--
@@ -6028,7 +6048,7 @@ FixPt[1][astra_cxx_reducer](236/321)  SimplifyCommaExprTransformation produced 1
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-1 entries are removed: 3 --> 2.
+1 entries are removed: 4 --> 3.
 ------------------------------------------------------------
 
 
@@ -6041,13 +6061,13 @@ FixPt[1][astra_cxx_reducer](236/321)  SimplifyCommaExprTransformation produced 1
 ================The best program is updated.================
 
 token count change 236 -> 236
-Edit: AnyNodeReplace:[replace_455563_with_458653]
+Edit: AnyNodeReplace:[replace_455944_with_459034]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](236/321)  SimplifyCommaExprTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](236/321)  AssignmentToCompoundAssignmentTransformation produced 2 candidate variant(s).
-==========Testing the following program (79): pass==========
+==========Testing the following program (80): pass==========
 
 // edit action set type: Agentic coded transformation: AssignmentToCompoundAssignmentTransformation
     --file: prog.c--
@@ -6096,7 +6116,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -6109,12 +6129,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 236 -> 234
-Edit: AnyNodeReplace:[replace_458653_with_460187]
+Edit: AnyNodeReplace:[replace_459034_with_460568]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](234/321)  AssignmentToCompoundAssignmentTransformation produced 1 candidate variant(s).
-==========Testing the following program (80): pass==========
+==========Testing the following program (81): pass==========
 
 // edit action set type: Agentic coded transformation: AssignmentToCompoundAssignmentTransformation
     --file: prog.c--
@@ -6156,7 +6176,7 @@ FixPt[1][astra_cxx_reducer](234/321)  AssignmentToCompoundAssignmentTransformati
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -6169,13 +6189,13 @@ FixPt[1][astra_cxx_reducer](234/321)  AssignmentToCompoundAssignmentTransformati
 ================The best program is updated.================
 
 token count change 234 -> 232
-Edit: AnyNodeReplace:[replace_460187_with_463233]
+Edit: AnyNodeReplace:[replace_460568_with_463614]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](232/321)  AssignmentToCompoundAssignmentTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](232/321)  CompoundAssignmentToIncrementTransformation produced 2 candidate variant(s).
-==========Testing the following program (81): pass==========
+==========Testing the following program (82): pass==========
 
 // edit action set type: Agentic coded transformation: CompoundAssignmentToIncrementTransformation
     --file: prog.c--
@@ -6224,7 +6244,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -6237,12 +6257,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 232 -> 231
-Edit: AnyNodeReplace:[replace_463233_with_464745]
+Edit: AnyNodeReplace:[replace_463614_with_465126]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](231/321)  CompoundAssignmentToIncrementTransformation produced 1 candidate variant(s).
-==========Testing the following program (82): pass==========
+==========Testing the following program (83): pass==========
 
 // edit action set type: Agentic coded transformation: CompoundAssignmentToIncrementTransformation
     --file: prog.c--
@@ -6284,7 +6304,7 @@ FixPt[1][astra_cxx_reducer](231/321)  CompoundAssignmentToIncrementTransformatio
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -6297,13 +6317,13 @@ FixPt[1][astra_cxx_reducer](231/321)  CompoundAssignmentToIncrementTransformatio
 ================The best program is updated.================
 
 token count change 231 -> 230
-Edit: AnyNodeReplace:[replace_464745_with_467757]
+Edit: AnyNodeReplace:[replace_465126_with_468138]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](230/321)  CompoundAssignmentToIncrementTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](230/321)  CountDownLoopTransformation produced 1 candidate variant(s).
-==========Testing the following program (83): pass==========
+==========Testing the following program (84): pass==========
 
 // edit action set type: Agentic coded transformation: CountDownLoopTransformation
     --file: prog.c--
@@ -6344,7 +6364,7 @@ FixPt[1][astra_cxx_reducer](230/321)  CountDownLoopTransformation produced 1 can
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -6357,14 +6377,14 @@ FixPt[1][astra_cxx_reducer](230/321)  CountDownLoopTransformation produced 1 can
 ================The best program is updated.================
 
 token count change 230 -> 230
-Edit: AnyNodeReplace:[replace_467757_with_469257]
+Edit: AnyNodeReplace:[replace_468138_with_469638]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](230/321)  CountDownLoopTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](230/321)  ForToWhileTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](230/321)  TypedefToTypeTransformation produced 3 candidate variant(s).
-==========Testing the following program (84): pass==========
+==========Testing the following program (85): pass==========
 
 // edit action set type: Agentic coded transformation: TypedefToTypeTransformation
     --file: prog.c--
@@ -6418,7 +6438,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -6431,12 +6451,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 230 -> 226
-Edit: AnyNodeReplace:[replace_469257_with_470743]
+Edit: AnyNodeReplace:[replace_469638_with_471124]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](226/321)  TypedefToTypeTransformation produced 2 candidate variant(s).
-==========Testing the following program (85): pass==========
+==========Testing the following program (86): pass==========
 
 // edit action set type: Agentic coded transformation: TypedefToTypeTransformation
     --file: prog.c--
@@ -6483,7 +6503,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -6496,12 +6516,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 226 -> 226
-Edit: AnyNodeReplace:[replace_470743_with_475182]
+Edit: AnyNodeReplace:[replace_471124_with_475563]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](226/321)  TypedefToTypeTransformation produced 1 candidate variant(s).
-==========Testing the following program (86): pass==========
+==========Testing the following program (87): pass==========
 
 // edit action set type: Agentic coded transformation: TypedefToTypeTransformation
     --file: prog.c--
@@ -6541,7 +6561,7 @@ FixPt[1][astra_cxx_reducer](226/321)  TypedefToTypeTransformation produced 1 can
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -6554,13 +6574,13 @@ FixPt[1][astra_cxx_reducer](226/321)  TypedefToTypeTransformation produced 1 can
 ================The best program is updated.================
 
 token count change 226 -> 226
-Edit: AnyNodeReplace:[replace_475182_with_478118]
+Edit: AnyNodeReplace:[replace_475563_with_478499]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](226/321)  TypedefToTypeTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](226/321)  ReplaceSimpleTypedefTransformation produced 2 candidate variant(s).
-==========Testing the following program (87): pass==========
+==========Testing the following program (88): pass==========
 
 // edit action set type: Agentic coded transformation: ReplaceSimpleTypedefTransformation
     --file: prog.c--
@@ -6607,7 +6627,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -6620,12 +6640,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 226 -> 224
-Edit: AnyNodeReplace:[replace_478118_with_479585]
+Edit: AnyNodeReplace:[replace_478499_with_479966]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](224/321)  ReplaceSimpleTypedefTransformation produced 1 candidate variant(s).
-==========Testing the following program (88): pass==========
+==========Testing the following program (89): pass==========
 
 // edit action set type: Agentic coded transformation: ReplaceSimpleTypedefTransformation
     --file: prog.c--
@@ -6664,7 +6684,7 @@ FixPt[1][astra_cxx_reducer](224/321)  ReplaceSimpleTypedefTransformation produce
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -6677,7 +6697,7 @@ FixPt[1][astra_cxx_reducer](224/321)  ReplaceSimpleTypedefTransformation produce
 ================The best program is updated.================
 
 token count change 224 -> 220
-Edit: AnyNodeReplace:[replace_479585_with_482499]
+Edit: AnyNodeReplace:[replace_479966_with_482880]
 ------------------------------------------------------------
 
 
@@ -6685,7 +6705,7 @@ FixPt[1][astra_cxx_reducer](220/321)  ReplaceSimpleTypedefTransformation produce
 FixPt[1][astra_cxx_reducer](220/321)  ReplaceOneLevelTypedefTypeTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](220/321)  FoldBuiltinSizeofTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](220/321)  RemoveUnusedStructFieldTransformation produced 4 candidate variant(s).
-==========Testing the following program (89): pass==========
+==========Testing the following program (90): pass==========
 
 // edit action set type: Agentic coded transformation: RemoveUnusedStructFieldTransformation
     --file: prog.c--
@@ -6745,7 +6765,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -6758,12 +6778,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 220 -> 217
-Edit: AnyNodeReplace:[replace_482499_with_485366]
+Edit: AnyNodeReplace:[replace_482880_with_485747]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](217/321)  RemoveUnusedStructFieldTransformation produced 3 candidate variant(s).
-==========Testing the following program (90): pass==========
+==========Testing the following program (91): pass==========
 
 // edit action set type: Agentic coded transformation: RemoveUnusedStructFieldTransformation
     --file: prog.c--
@@ -6816,7 +6836,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -6829,12 +6849,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 217 -> 214
-Edit: AnyNodeReplace:[replace_485366_with_489644]
+Edit: AnyNodeReplace:[replace_485747_with_490025]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](214/321)  RemoveUnusedStructFieldTransformation produced 2 candidate variant(s).
-==========Testing the following program (91): pass==========
+==========Testing the following program (92): pass==========
 
 // edit action set type: Agentic coded transformation: RemoveUnusedStructFieldTransformation
     --file: prog.c--
@@ -6880,7 +6900,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -6893,12 +6913,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 214 -> 211
-Edit: AnyNodeReplace:[replace_489644_with_493876]
+Edit: AnyNodeReplace:[replace_490025_with_494257]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](211/321)  RemoveUnusedStructFieldTransformation produced 1 candidate variant(s).
-==========Testing the following program (92): pass==========
+==========Testing the following program (93): pass==========
 
 // edit action set type: Agentic coded transformation: RemoveUnusedStructFieldTransformation
     --file: prog.c--
@@ -6937,7 +6957,7 @@ FixPt[1][astra_cxx_reducer](211/321)  RemoveUnusedStructFieldTransformation prod
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -6950,13 +6970,13 @@ FixPt[1][astra_cxx_reducer](211/321)  RemoveUnusedStructFieldTransformation prod
 ================The best program is updated.================
 
 token count change 211 -> 208
-Edit: AnyNodeReplace:[replace_493876_with_496666]
+Edit: AnyNodeReplace:[replace_494257_with_497047]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](208/321)  RemoveUnusedStructFieldTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](208/321)  EmptyStructToIntTransformation produced 3 candidate variant(s).
-==========Testing the following program (93): pass==========
+==========Testing the following program (94): pass==========
 
 // edit action set type: Agentic coded transformation: EmptyStructToIntTransformation
     --file: prog.c--
@@ -7009,7 +7029,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -7022,12 +7042,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 208 -> 205
-Edit: AnyNodeReplace:[replace_496666_with_498045]
+Edit: AnyNodeReplace:[replace_497047_with_498426]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](205/321)  EmptyStructToIntTransformation produced 2 candidate variant(s).
-==========Testing the following program (94): pass==========
+==========Testing the following program (95): pass==========
 
 // edit action set type: Agentic coded transformation: EmptyStructToIntTransformation
     --file: prog.c--
@@ -7073,7 +7093,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -7086,12 +7106,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 205 -> 202
-Edit: AnyNodeReplace:[replace_498045_with_502155]
+Edit: AnyNodeReplace:[replace_498426_with_502536]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](202/321)  EmptyStructToIntTransformation produced 1 candidate variant(s).
-==========Testing the following program (95): pass==========
+==========Testing the following program (96): pass==========
 
 // edit action set type: Agentic coded transformation: EmptyStructToIntTransformation
     --file: prog.c--
@@ -7130,7 +7150,7 @@ FixPt[1][astra_cxx_reducer](202/321)  EmptyStructToIntTransformation produced 1 
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -7143,14 +7163,14 @@ FixPt[1][astra_cxx_reducer](202/321)  EmptyStructToIntTransformation produced 1 
 ================The best program is updated.================
 
 token count change 202 -> 199
-Edit: AnyNodeReplace:[replace_502155_with_504877]
+Edit: AnyNodeReplace:[replace_502536_with_505258]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](199/321)  EmptyStructToIntTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](199/321)  RemovePointerTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](199/321)  ReducePointerPairsTransformation produced 1 candidate variant(s).
-==========Testing the following program (96): pass==========
+==========Testing the following program (97): pass==========
 
 // edit action set type: Agentic coded transformation: ReducePointerPairsTransformation
     --file: prog.c--
@@ -7189,7 +7209,7 @@ FixPt[1][astra_cxx_reducer](199/321)  ReducePointerPairsTransformation produced 
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -7202,14 +7222,14 @@ FixPt[1][astra_cxx_reducer](199/321)  ReducePointerPairsTransformation produced 
 ================The best program is updated.================
 
 token count change 199 -> 197
-Edit: AnyNodeReplace:[replace_504877_with_506229]
+Edit: AnyNodeReplace:[replace_505258_with_506610]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](197/321)  ReducePointerPairsTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](197/321)  RemoveArrayTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](197/321)  RemoveAddrTakenTransformation produced 2 candidate variant(s).
-==========Testing the following program (97): pass==========
+==========Testing the following program (98): pass==========
 
 // edit action set type: Agentic coded transformation: RemoveAddrTakenTransformation
     --file: prog.c--
@@ -7255,7 +7275,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -7268,12 +7288,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 197 -> 196
-Edit: AnyNodeReplace:[replace_506229_with_507569]
+Edit: AnyNodeReplace:[replace_506610_with_507950]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](196/321)  RemoveAddrTakenTransformation produced 1 candidate variant(s).
-==========Testing the following program (98): pass==========
+==========Testing the following program (99): pass==========
 
 // edit action set type: Agentic coded transformation: RemoveAddrTakenTransformation
     --file: prog.c--
@@ -7312,7 +7332,7 @@ FixPt[1][astra_cxx_reducer](196/321)  RemoveAddrTakenTransformation produced 1 c
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -7325,7 +7345,7 @@ FixPt[1][astra_cxx_reducer](196/321)  RemoveAddrTakenTransformation produced 1 c
 ================The best program is updated.================
 
 token count change 196 -> 195
-Edit: AnyNodeReplace:[replace_507569_with_510237]
+Edit: AnyNodeReplace:[replace_507950_with_510618]
 ------------------------------------------------------------
 
 
@@ -7335,7 +7355,7 @@ FixPt[1][astra_cxx_reducer](195/321)  ReplaceUndefinedFunctionTransformation pro
 FixPt[1][astra_cxx_reducer](195/321)  ReplaceArrayIndexVarTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](195/321)  ReplaceArrayAccessWithIndexTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](195/321)  LocalToGlobalTransformation produced 10 candidate variant(s).
-==========Testing the following program (99): pass==========
+=========Testing the following program (100): pass==========
 
 // edit action set type: Agentic coded transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -7437,7 +7457,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -7450,12 +7470,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 195 -> 195
-Edit: AnyNodeReplace:[replace_510237_with_511565]
+Edit: AnyNodeReplace:[replace_510618_with_511946]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](195/321)  LocalToGlobalTransformation produced 9 candidate variant(s).
-=========Testing the following program (100): pass==========
+=========Testing the following program (101): pass==========
 
 // edit action set type: Agentic coded transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -7551,7 +7571,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -7564,12 +7584,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 195 -> 195
-Edit: AnyNodeReplace:[replace_511565_with_524845]
+Edit: AnyNodeReplace:[replace_511946_with_525226]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](195/321)  LocalToGlobalTransformation produced 8 candidate variant(s).
-=========Testing the following program (101): pass==========
+=========Testing the following program (102): pass==========
 
 // edit action set type: Agentic coded transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -7658,7 +7678,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -7671,12 +7691,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 195 -> 195
-Edit: AnyNodeReplace:[replace_524845_with_536797]
+Edit: AnyNodeReplace:[replace_525226_with_537178]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](195/321)  LocalToGlobalTransformation produced 7 candidate variant(s).
-=========Testing the following program (102): pass==========
+=========Testing the following program (103): pass==========
 
 // edit action set type: Agentic coded transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -7758,7 +7778,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -7771,12 +7791,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 195 -> 195
-Edit: AnyNodeReplace:[replace_536797_with_547421]
+Edit: AnyNodeReplace:[replace_537178_with_547802]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](195/321)  LocalToGlobalTransformation produced 6 candidate variant(s).
-=========Testing the following program (103): pass==========
+=========Testing the following program (104): pass==========
 
 // edit action set type: Agentic coded transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -7851,7 +7871,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 2 --> 2.
+0 entries are removed: 3 --> 3.
 ------------------------------------------------------------
 
 
@@ -7864,12 +7884,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 195 -> 195
-Edit: AnyNodeReplace:[replace_547421_with_558045]
+Edit: AnyNodeReplace:[replace_547802_with_558426]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](195/321)  LocalToGlobalTransformation produced 5 candidate variant(s).
-=========Testing the following program (104): fail==========
+=========Testing the following program (105): fail==========
 
 // edit action set type: Agentic coded transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -7907,7 +7927,7 @@ FixPt[1][astra_cxx_reducer](195/321)  LocalToGlobalTransformation produced 5 can
 ------------------------------------------------------------
 
 
-=========Testing the following program (105): fail==========
+=========Testing the following program (106): fail==========
 
 // edit action set type: Agentic coded transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -7945,7 +7965,7 @@ FixPt[1][astra_cxx_reducer](195/321)  LocalToGlobalTransformation produced 5 can
 ------------------------------------------------------------
 
 
-=========Testing the following program (106): pass==========
+=========Testing the following program (107): pass==========
 
 // edit action set type: Agentic coded transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -8000,7 +8020,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-2 entries are removed: 4 --> 2.
+2 entries are removed: 5 --> 3.
 ------------------------------------------------------------
 
 
@@ -8013,50 +8033,11 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 195 -> 195
-Edit: AnyNodeReplace:[replace_558045_with_568669]
+Edit: AnyNodeReplace:[replace_558426_with_569050]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](195/321)  LocalToGlobalTransformation produced 4 candidate variant(s).
-=========Testing the following program (107): fail==========
-
-// edit action set type: Agentic coded transformation: LocalToGlobalTransformation
-    --file: prog.c--
-    enum E { USED };
-    int;
-    int;
-    int;
-    int sink;
-    int t1g;
-    int t2g;
-    static void kept();
-    void (*fp)() = kept;
-    int main_dead;
-    int main_local_1 = 2;
-    int main_local_0 = 2;
-    int main_ptr;
-    int main_a = 1;
-    int main___inl_tmp_1;
-    int main_p = &sink;
-    void main() {
-      int i = 0;
-      int pq = &main_p;
-      main_local_0 = 1;
-      main_local_1 = 1;
-       i; i = 2; while (i--) sink++;
-      sink++;
-      USED == USED; sink = 2;
-       { main___inl_tmp_1 = 7; } main_a = 7; 1; sink = 2;
-      main_ptr == 0; sink = 9;
-      main_dead; sink = (1);
-       int __inl_tmp_3; { __inl_tmp_3 = 0; } sink = 2 + USED + (pq != 0) + (fp != 0) + 0 + t1g + t2g;
-      0;
-    }
-    int pp;
-    void kept() { pp; }
-------------------------------------------------------------
-
-
 =========Testing the following program (108): fail==========
 
 // edit action set type: Agentic coded transformation: LocalToGlobalTransformation
@@ -8076,6 +8057,45 @@ FixPt[1][astra_cxx_reducer](195/321)  LocalToGlobalTransformation produced 4 can
     int main_ptr;
     int main_a = 1;
     int main___inl_tmp_1;
+    int main_p = &sink;
+    void main() {
+      int i = 0;
+      int pq = &main_p;
+      main_local_0 = 1;
+      main_local_1 = 1;
+       i; i = 2; while (i--) sink++;
+      sink++;
+      USED == USED; sink = 2;
+       { main___inl_tmp_1 = 7; } main_a = 7; 1; sink = 2;
+      main_ptr == 0; sink = 9;
+      main_dead; sink = (1);
+       int __inl_tmp_3; { __inl_tmp_3 = 0; } sink = 2 + USED + (pq != 0) + (fp != 0) + 0 + t1g + t2g;
+      0;
+    }
+    int pp;
+    void kept() { pp; }
+------------------------------------------------------------
+
+
+=========Testing the following program (109): fail==========
+
+// edit action set type: Agentic coded transformation: LocalToGlobalTransformation
+    --file: prog.c--
+    enum E { USED };
+    int;
+    int;
+    int;
+    int sink;
+    int t1g;
+    int t2g;
+    static void kept();
+    void (*fp)() = kept;
+    int main_dead;
+    int main_local_1 = 2;
+    int main_local_0 = 2;
+    int main_ptr;
+    int main_a = 1;
+    int main___inl_tmp_1;
     int main_pq = &p;
     void main() {
       int i = 0;
@@ -8096,7 +8116,7 @@ FixPt[1][astra_cxx_reducer](195/321)  LocalToGlobalTransformation produced 4 can
 ------------------------------------------------------------
 
 
-=========Testing the following program (109): pass==========
+=========Testing the following program (110): pass==========
 
 // edit action set type: Agentic coded transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -8145,7 +8165,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-2 entries are removed: 4 --> 2.
+2 entries are removed: 5 --> 3.
 ------------------------------------------------------------
 
 
@@ -8158,12 +8178,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 195 -> 195
-Edit: AnyNodeReplace:[replace_568669_with_575309]
+Edit: AnyNodeReplace:[replace_569050_with_575690]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](195/321)  LocalToGlobalTransformation produced 3 candidate variant(s).
-=========Testing the following program (110): fail==========
+=========Testing the following program (111): fail==========
 
 // edit action set type: Agentic coded transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -8203,7 +8223,7 @@ FixPt[1][astra_cxx_reducer](195/321)  LocalToGlobalTransformation produced 3 can
 ------------------------------------------------------------
 
 
-=========Testing the following program (111): fail==========
+=========Testing the following program (112): fail==========
 
 // edit action set type: Agentic coded transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -8243,7 +8263,7 @@ FixPt[1][astra_cxx_reducer](195/321)  LocalToGlobalTransformation produced 3 can
 ------------------------------------------------------------
 
 
-=========Testing the following program (112): pass==========
+=========Testing the following program (113): pass==========
 
 // edit action set type: Agentic coded transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -8285,7 +8305,7 @@ FixPt[1][astra_cxx_reducer](195/321)  LocalToGlobalTransformation produced 3 can
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 4 --> 4.
+0 entries are removed: 5 --> 5.
 ------------------------------------------------------------
 
 
@@ -8298,12 +8318,12 @@ FixPt[1][astra_cxx_reducer](195/321)  LocalToGlobalTransformation produced 3 can
 ================The best program is updated.================
 
 token count change 195 -> 195
-Edit: AnyNodeReplace:[replace_575309_with_576637]
+Edit: AnyNodeReplace:[replace_575690_with_577018]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](195/321)  LocalToGlobalTransformation produced 2 candidate variant(s).
-=========Testing the following program (113): fail==========
+=========Testing the following program (114): fail==========
 
 // edit action set type: Agentic coded transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -8343,7 +8363,7 @@ FixPt[1][astra_cxx_reducer](195/321)  LocalToGlobalTransformation produced 2 can
 ------------------------------------------------------------
 
 
-=========Testing the following program (114): fail==========
+=========Testing the following program (115): fail==========
 
 // edit action set type: Agentic coded transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -8384,7 +8404,7 @@ FixPt[1][astra_cxx_reducer](195/321)  LocalToGlobalTransformation produced 2 can
 
 
 FixPt[1][astra_cxx_reducer](195/321)  RenameFunTransformation produced 1 candidate variant(s).
-=========Testing the following program (115): pass==========
+=========Testing the following program (116): pass==========
 
 // edit action set type: Agentic coded transformation: RenameFunTransformation
     --file: prog.c--
@@ -8426,7 +8446,7 @@ FixPt[1][astra_cxx_reducer](195/321)  RenameFunTransformation produced 1 candida
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-2 entries are removed: 6 --> 4.
+2 entries are removed: 7 --> 5.
 ------------------------------------------------------------
 
 
@@ -8439,14 +8459,14 @@ FixPt[1][astra_cxx_reducer](195/321)  RenameFunTransformation produced 1 candida
 ================The best program is updated.================
 
 token count change 195 -> 195
-Edit: AnyNodeReplace:[replace_576637_with_583277]
+Edit: AnyNodeReplace:[replace_577018_with_583658]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](195/321)  RenameFunTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](195/321)  RenameParamTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](195/321)  RenameVarTransformation produced 1 candidate variant(s).
-=========Testing the following program (116): pass==========
+=========Testing the following program (117): pass==========
 
 // edit action set type: Agentic coded transformation: RenameVarTransformation
     --file: prog.c--
@@ -8488,7 +8508,7 @@ FixPt[1][astra_cxx_reducer](195/321)  RenameVarTransformation produced 1 candida
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-3 entries are removed: 4 --> 1.
+3 entries are removed: 5 --> 2.
 ------------------------------------------------------------
 
 
@@ -8501,13 +8521,13 @@ FixPt[1][astra_cxx_reducer](195/321)  RenameVarTransformation produced 1 candida
 ================The best program is updated.================
 
 token count change 195 -> 195
-Edit: AnyNodeReplace:[replace_583277_with_584605]
+Edit: AnyNodeReplace:[replace_583658_with_584986]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](195/321)  RenameVarTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](195/321)  CombineGlobalVarDeclTransformation produced 11 candidate variant(s).
-=========Testing the following program (117): pass==========
+=========Testing the following program (118): pass==========
 
 // edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -8618,7 +8638,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 1 --> 1.
+0 entries are removed: 2 --> 2.
 ------------------------------------------------------------
 
 
@@ -8631,12 +8651,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 195 -> 194
-Edit: AnyNodeReplace:[replace_584605_with_585933]
+Edit: AnyNodeReplace:[replace_584986_with_586314]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](194/321)  CombineGlobalVarDeclTransformation produced 10 candidate variant(s).
-=========Testing the following program (118): pass==========
+=========Testing the following program (119): pass==========
 
 // edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -8739,7 +8759,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 1 --> 1.
+0 entries are removed: 2 --> 2.
 ------------------------------------------------------------
 
 
@@ -8752,12 +8772,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 194 -> 193
-Edit: AnyNodeReplace:[replace_585933_with_600489]
+Edit: AnyNodeReplace:[replace_586314_with_600870]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](193/321)  CombineGlobalVarDeclTransformation produced 9 candidate variant(s).
-=========Testing the following program (119): pass==========
+=========Testing the following program (120): pass==========
 
 // edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -8852,7 +8872,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 1 --> 1.
+0 entries are removed: 2 --> 2.
 ------------------------------------------------------------
 
 
@@ -8865,12 +8885,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 193 -> 192
-Edit: AnyNodeReplace:[replace_600489_with_613651]
+Edit: AnyNodeReplace:[replace_600870_with_614032]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](192/321)  CombineGlobalVarDeclTransformation produced 8 candidate variant(s).
-=========Testing the following program (120): pass==========
+=========Testing the following program (121): pass==========
 
 // edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -8957,7 +8977,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 1 --> 1.
+0 entries are removed: 2 --> 2.
 ------------------------------------------------------------
 
 
@@ -8970,12 +8990,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 192 -> 191
-Edit: AnyNodeReplace:[replace_613651_with_625433]
+Edit: AnyNodeReplace:[replace_614032_with_625814]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](191/321)  CombineGlobalVarDeclTransformation produced 7 candidate variant(s).
-=========Testing the following program (121): pass==========
+=========Testing the following program (122): pass==========
 
 // edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -9054,7 +9074,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 1 --> 1.
+0 entries are removed: 2 --> 2.
 ------------------------------------------------------------
 
 
@@ -9067,12 +9087,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 191 -> 190
-Edit: AnyNodeReplace:[replace_625433_with_635849]
+Edit: AnyNodeReplace:[replace_625814_with_636230]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](190/321)  CombineGlobalVarDeclTransformation produced 6 candidate variant(s).
-=========Testing the following program (122): pass==========
+=========Testing the following program (123): pass==========
 
 // edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -9143,7 +9163,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 1 --> 1.
+0 entries are removed: 2 --> 2.
 ------------------------------------------------------------
 
 
@@ -9156,12 +9176,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 190 -> 189
-Edit: AnyNodeReplace:[replace_635849_with_644901]
+Edit: AnyNodeReplace:[replace_636230_with_645282]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](189/321)  CombineGlobalVarDeclTransformation produced 5 candidate variant(s).
-=========Testing the following program (123): pass==========
+=========Testing the following program (124): pass==========
 
 // edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -9224,7 +9244,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 1 --> 1.
+0 entries are removed: 2 --> 2.
 ------------------------------------------------------------
 
 
@@ -9237,12 +9257,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 189 -> 188
-Edit: AnyNodeReplace:[replace_644901_with_652607]
+Edit: AnyNodeReplace:[replace_645282_with_652988]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](188/321)  CombineGlobalVarDeclTransformation produced 4 candidate variant(s).
-=========Testing the following program (124): pass==========
+=========Testing the following program (125): pass==========
 
 // edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -9297,7 +9317,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 1 --> 1.
+0 entries are removed: 2 --> 2.
 ------------------------------------------------------------
 
 
@@ -9310,12 +9330,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 188 -> 187
-Edit: AnyNodeReplace:[replace_652607_with_658993]
+Edit: AnyNodeReplace:[replace_652988_with_659374]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](187/321)  CombineGlobalVarDeclTransformation produced 3 candidate variant(s).
-=========Testing the following program (125): pass==========
+=========Testing the following program (126): pass==========
 
 // edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -9362,7 +9382,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 1 --> 1.
+0 entries are removed: 2 --> 2.
 ------------------------------------------------------------
 
 
@@ -9375,12 +9395,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 187 -> 186
-Edit: AnyNodeReplace:[replace_658993_with_664067]
+Edit: AnyNodeReplace:[replace_659374_with_664448]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](186/321)  CombineGlobalVarDeclTransformation produced 2 candidate variant(s).
-=========Testing the following program (126): pass==========
+=========Testing the following program (127): pass==========
 
 // edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -9419,7 +9439,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 1 --> 1.
+0 entries are removed: 2 --> 2.
 ------------------------------------------------------------
 
 
@@ -9432,12 +9452,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 186 -> 185
-Edit: AnyNodeReplace:[replace_664067_with_667851]
+Edit: AnyNodeReplace:[replace_664448_with_668232]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](185/321)  CombineGlobalVarDeclTransformation produced 1 candidate variant(s).
-=========Testing the following program (127): pass==========
+=========Testing the following program (128): pass==========
 
 // edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -9468,7 +9488,7 @@ FixPt[1][astra_cxx_reducer](185/321)  CombineGlobalVarDeclTransformation produce
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 1 --> 1.
+0 entries are removed: 2 --> 2.
 ------------------------------------------------------------
 
 
@@ -9481,13 +9501,13 @@ FixPt[1][astra_cxx_reducer](185/321)  CombineGlobalVarDeclTransformation produce
 ================The best program is updated.================
 
 token count change 185 -> 184
-Edit: AnyNodeReplace:[replace_667851_with_670359]
+Edit: AnyNodeReplace:[replace_668232_with_670740]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](184/321)  CombineGlobalVarDeclTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](184/321)  CombineLocalVarDeclTransformation produced 1 candidate variant(s).
-=========Testing the following program (128): pass==========
+=========Testing the following program (129): pass==========
 
 // edit action set type: Agentic coded transformation: CombineLocalVarDeclTransformation
     --file: prog.c--
@@ -9517,7 +9537,7 @@ FixPt[1][astra_cxx_reducer](184/321)  CombineLocalVarDeclTransformation produced
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 1 --> 1.
+0 entries are removed: 2 --> 2.
 ------------------------------------------------------------
 
 
@@ -9530,14 +9550,14 @@ FixPt[1][astra_cxx_reducer](184/321)  CombineLocalVarDeclTransformation produced
 ================The best program is updated.================
 
 token count change 184 -> 183
-Edit: AnyNodeReplace:[replace_670359_with_671605]
+Edit: AnyNodeReplace:[replace_670740_with_671986]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](183/321)  CombineLocalVarDeclTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](183/321)  SimplifyStructUnionDeclTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](183/321)  MoveGlobalVarTransformation produced 1 candidate variant(s).
-=========Testing the following program (129): fail==========
+=========Testing the following program (130): fail==========
 
 // edit action set type: Agentic coded transformation: MoveGlobalVarTransformation
     --file: prog.c--
@@ -9566,7 +9586,7 @@ FixPt[1][astra_cxx_reducer](183/321)  MoveGlobalVarTransformation produced 1 can
 
 
 FixPt[1][astra_cxx_reducer](183/321)  UnifyFunctionDeclTransformation produced 1 candidate variant(s).
-=========Testing the following program (130): fail==========
+=========Testing the following program (131): fail==========
 
 // edit action set type: Agentic coded transformation: UnifyFunctionDeclTransformation
     --file: prog.c--
@@ -9594,7 +9614,7 @@ FixPt[1][astra_cxx_reducer](183/321)  UnifyFunctionDeclTransformation produced 1
 
 
 FixPt[1][astra_cxx_reducer](183/321)  ReplaceFunctionDefWithDeclTransformation produced 2 candidate variant(s).
-=========Testing the following program (131): fail==========
+=========Testing the following program (132): fail==========
 
 // edit action set type: Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation
     --file: prog.c--
@@ -9610,7 +9630,7 @@ FixPt[1][astra_cxx_reducer](183/321)  ReplaceFunctionDefWithDeclTransformation p
 ------------------------------------------------------------
 
 
-=========Testing the following program (132): fail==========
+=========Testing the following program (133): fail==========
 
 // edit action set type: Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation
     --file: prog.c--
@@ -9649,7 +9669,7 @@ FixPt[1][astra_cxx_reducer](183/321)  ReducePointerLevelTransformation produced 
 FixPt[1][astra_cxx_reducer](183/321)  LiftAssignmentExprTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](183/321)  FoldAssignmentIntoDeclarationTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](183/321)  CopyPropagationTransformation produced 2 candidate variant(s).
-=========Testing the following program (133): fail==========
+=========Testing the following program (134): fail==========
 
 // edit action set type: Agentic coded transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -9677,7 +9697,7 @@ FixPt[1][astra_cxx_reducer](183/321)  CopyPropagationTransformation produced 2 c
 ------------------------------------------------------------
 
 
-=========Testing the following program (134): fail==========
+=========Testing the following program (135): fail==========
 
 // edit action set type: Agentic coded transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -9706,7 +9726,7 @@ FixPt[1][astra_cxx_reducer](183/321)  CopyPropagationTransformation produced 2 c
 
 
 FixPt[1][astra_cxx_reducer](183/321)  ExpressionPropagationTransformation produced 1 candidate variant(s).
-=========Testing the following program (135): pass==========
+=========Testing the following program (136): pass==========
 
 // edit action set type: Agentic coded transformation: ExpressionPropagationTransformation
     --file: prog.c--
@@ -9736,7 +9756,7 @@ FixPt[1][astra_cxx_reducer](183/321)  ExpressionPropagationTransformation produc
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 7 --> 7.
+0 entries are removed: 8 --> 8.
 ------------------------------------------------------------
 
 
@@ -9749,7 +9769,7 @@ FixPt[1][astra_cxx_reducer](183/321)  ExpressionPropagationTransformation produc
 ================The best program is updated.================
 
 token count change 183 -> 184
-Edit: AnyNodeReplace:[replace_671605_with_679385]
+Edit: AnyNodeReplace:[replace_671986_with_679766]
 ------------------------------------------------------------
 
 
@@ -9759,7 +9779,7 @@ FixPt[1][astra_cxx_reducer](184/321)  CallExprToValueTransformation produced 0 c
 FixPt[1][astra_cxx_reducer](184/321)  ReplaceCallExprTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](184/321)  SimplifyCallExprTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](184/321)  RemoveUnusedVarTransformation produced 2 candidate variant(s).
-=========Testing the following program (136): fail==========
+=========Testing the following program (137): fail==========
 
 // edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -9786,7 +9806,7 @@ FixPt[1][astra_cxx_reducer](184/321)  RemoveUnusedVarTransformation produced 2 c
 ------------------------------------------------------------
 
 
-=========Testing the following program (137): pass==========
+=========Testing the following program (138): pass==========
 
 // edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -9816,7 +9836,7 @@ FixPt[1][astra_cxx_reducer](184/321)  RemoveUnusedVarTransformation produced 2 c
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-4 entries are removed: 8 --> 4.
+4 entries are removed: 9 --> 5.
 ------------------------------------------------------------
 
 
@@ -9829,12 +9849,12 @@ FixPt[1][astra_cxx_reducer](184/321)  RemoveUnusedVarTransformation produced 2 c
 ================The best program is updated.================
 
 token count change 184 -> 179
-Edit: AnyNodeReplace:[replace_679385_with_681817]
+Edit: AnyNodeReplace:[replace_679766_with_682198]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](179/321)  RemoveUnusedVarTransformation produced 1 candidate variant(s).
-=========Testing the following program (138): fail==========
+=========Testing the following program (139): fail==========
 
 // edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -9863,8 +9883,23 @@ FixPt[1][astra_cxx_reducer](179/321)  RemoveUnusedVarTransformation produced 1 c
 
 FixPt[1][astra_cxx_reducer](179/321)  RedirectFunctionReferenceTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](179/321)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
-FixPt[1][astra_cxx_reducer](179/321)  PromoteFunctionToMainTransformation produced 1 candidate variant(s).
-=========Testing the following program (139): fail==========
+FixPt[1][astra_cxx_reducer](179/321)  PromoteFunctionToMainTransformation produced 2 candidate variant(s).
+=========Testing the following program (140): fail==========
+
+// edit action set type: Agentic coded transformation: PromoteFunctionToMainTransformation
+    --file: prog.c--
+    enum E { USED };
+    int;
+    int;
+    int;
+    int a, b, c, e, f = 2, g = 2, h, i = 1, j, k, l = 0, o;
+    int main();
+    void (*fp)() = main;
+    int main() { o; }
+------------------------------------------------------------
+
+
+=========Testing the following program (141): fail==========
 
 // edit action set type: Agentic coded transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
@@ -9885,7 +9920,7 @@ FixPt[1][astra_cxx_reducer](179/321)  SimplifyIfTransformation produced 0 candid
 FixPt[1][astra_cxx_reducer](179/321)  ReduceArrayDimTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](179/321)  ReduceArraySizeTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](179/321)  MoveFunctionBodyTransformation produced 1 candidate variant(s).
-=========Testing the following program (140): pass==========
+=========Testing the following program (142): pass==========
 
 // edit action set type: Agentic coded transformation: MoveFunctionBodyTransformation
     --file: prog.c--
@@ -9915,7 +9950,7 @@ FixPt[1][astra_cxx_reducer](179/321)  MoveFunctionBodyTransformation produced 1 
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 6 --> 6.
+0 entries are removed: 8 --> 8.
 ------------------------------------------------------------
 
 
@@ -9928,7 +9963,7 @@ FixPt[1][astra_cxx_reducer](179/321)  MoveFunctionBodyTransformation produced 1 
 ================The best program is updated.================
 
 token count change 179 -> 179
-Edit: AnyNodeReplace:[replace_681817_with_684526]
+Edit: AnyNodeReplace:[replace_682198_with_685254]
 ------------------------------------------------------------
 
 
@@ -9948,7 +9983,7 @@ FixPt[1][astra_cxx_reducer](179/321)  RemovePointerTransformation produced 0 can
 FixPt[1][astra_cxx_reducer](179/321)  ReducePointerPairsTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](179/321)  RemoveArrayTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](179/321)  RemoveAddrTakenTransformation produced 1 candidate variant(s).
-=========Testing the following program (141): pass==========
+=========Testing the following program (143): pass==========
 
 // edit action set type: Agentic coded transformation: RemoveAddrTakenTransformation
     --file: prog.c--
@@ -9978,7 +10013,7 @@ FixPt[1][astra_cxx_reducer](179/321)  RemoveAddrTakenTransformation produced 1 c
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 6 --> 6.
+0 entries are removed: 8 --> 8.
 ------------------------------------------------------------
 
 
@@ -9991,7 +10026,7 @@ FixPt[1][astra_cxx_reducer](179/321)  RemoveAddrTakenTransformation produced 1 c
 ================The best program is updated.================
 
 token count change 179 -> 178
-Edit: AnyNodeReplace:[replace_684526_with_685734]
+Edit: AnyNodeReplace:[replace_685254_with_686462]
 ------------------------------------------------------------
 
 
@@ -10001,7 +10036,7 @@ FixPt[1][astra_cxx_reducer](178/321)  ReplaceUndefinedFunctionTransformation pro
 FixPt[1][astra_cxx_reducer](178/321)  ReplaceArrayIndexVarTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](178/321)  ReplaceArrayAccessWithIndexTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](178/321)  LocalToGlobalTransformation produced 1 candidate variant(s).
-=========Testing the following program (142): fail==========
+=========Testing the following program (144): fail==========
 
 // edit action set type: Agentic coded transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -10032,7 +10067,7 @@ FixPt[1][astra_cxx_reducer](178/321)  LocalToGlobalTransformation produced 1 can
 FixPt[1][astra_cxx_reducer](178/321)  RenameFunTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](178/321)  RenameParamTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](178/321)  RenameVarTransformation produced 1 candidate variant(s).
-=========Testing the following program (143): pass==========
+=========Testing the following program (145): pass==========
 
 // edit action set type: Agentic coded transformation: RenameVarTransformation
     --file: prog.c--
@@ -10062,7 +10097,7 @@ FixPt[1][astra_cxx_reducer](178/321)  RenameVarTransformation produced 1 candida
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-1 entries are removed: 7 --> 6.
+1 entries are removed: 9 --> 8.
 ------------------------------------------------------------
 
 
@@ -10075,7 +10110,7 @@ FixPt[1][astra_cxx_reducer](178/321)  RenameVarTransformation produced 1 candida
 ================The best program is updated.================
 
 token count change 178 -> 178
-Edit: AnyNodeReplace:[replace_685734_with_688138]
+Edit: AnyNodeReplace:[replace_686462_with_688866]
 ------------------------------------------------------------
 
 
@@ -10084,7 +10119,7 @@ FixPt[1][astra_cxx_reducer](178/321)  CombineGlobalVarDeclTransformation produce
 FixPt[1][astra_cxx_reducer](178/321)  CombineLocalVarDeclTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](178/321)  SimplifyStructUnionDeclTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](178/321)  MoveGlobalVarTransformation produced 1 candidate variant(s).
-=========Testing the following program (144): fail==========
+=========Testing the following program (146): fail==========
 
 // edit action set type: Agentic coded transformation: MoveGlobalVarTransformation
     --file: prog.c--
@@ -10113,7 +10148,7 @@ FixPt[1][astra_cxx_reducer](178/321)  MoveGlobalVarTransformation produced 1 can
 
 
 FixPt[1][astra_cxx_reducer](178/321)  UnifyFunctionDeclTransformation produced 1 candidate variant(s).
-=========Testing the following program (145): pass==========
+=========Testing the following program (147): pass==========
 
 // edit action set type: Agentic coded transformation: UnifyFunctionDeclTransformation
     --file: prog.c--
@@ -10142,7 +10177,7 @@ FixPt[1][astra_cxx_reducer](178/321)  UnifyFunctionDeclTransformation produced 1
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-3 entries are removed: 7 --> 4.
+3 entries are removed: 9 --> 6.
 ------------------------------------------------------------
 
 
@@ -10155,13 +10190,13 @@ FixPt[1][astra_cxx_reducer](178/321)  UnifyFunctionDeclTransformation produced 1
 ================The best program is updated.================
 
 token count change 178 -> 173
-Edit: AnyNodeReplace:[replace_688138_with_690542]
+Edit: AnyNodeReplace:[replace_688866_with_691270]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](173/321)  UnifyFunctionDeclTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](173/321)  ReplaceFunctionDefWithDeclTransformation produced 2 candidate variant(s).
-=========Testing the following program (146): fail==========
+=========Testing the following program (148): fail==========
 
 // edit action set type: Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation
     --file: prog.c--
@@ -10176,7 +10211,7 @@ FixPt[1][astra_cxx_reducer](173/321)  ReplaceFunctionDefWithDeclTransformation p
 ------------------------------------------------------------
 
 
-=========Testing the following program (147): fail==========
+=========Testing the following program (149): fail==========
 
 // edit action set type: Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation
     --file: prog.c--
@@ -10214,7 +10249,7 @@ FixPt[1][astra_cxx_reducer](173/321)  ReducePointerLevelTransformation produced 
 FixPt[1][astra_cxx_reducer](173/321)  LiftAssignmentExprTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](173/321)  FoldAssignmentIntoDeclarationTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](173/321)  CopyPropagationTransformation produced 2 candidate variant(s).
-=========Testing the following program (148): fail==========
+=========Testing the following program (150): fail==========
 
 // edit action set type: Agentic coded transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -10241,7 +10276,7 @@ FixPt[1][astra_cxx_reducer](173/321)  CopyPropagationTransformation produced 2 c
 ------------------------------------------------------------
 
 
-=========Testing the following program (149): fail==========
+=========Testing the following program (151): fail==========
 
 // edit action set type: Agentic coded transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -10269,7 +10304,7 @@ FixPt[1][astra_cxx_reducer](173/321)  CopyPropagationTransformation produced 2 c
 
 
 FixPt[1][astra_cxx_reducer](173/321)  ExpressionPropagationTransformation produced 1 candidate variant(s).
-=========Testing the following program (150): pass==========
+=========Testing the following program (152): pass==========
 
 // edit action set type: Agentic coded transformation: ExpressionPropagationTransformation
     --file: prog.c--
@@ -10298,7 +10333,7 @@ FixPt[1][astra_cxx_reducer](173/321)  ExpressionPropagationTransformation produc
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 8 --> 8.
+0 entries are removed: 10 --> 10.
 ------------------------------------------------------------
 
 
@@ -10311,7 +10346,7 @@ FixPt[1][astra_cxx_reducer](173/321)  ExpressionPropagationTransformation produc
 ================The best program is updated.================
 
 token count change 173 -> 174
-Edit: AnyNodeReplace:[replace_690542_with_695614]
+Edit: AnyNodeReplace:[replace_691270_with_696342]
 ------------------------------------------------------------
 
 
@@ -10321,7 +10356,7 @@ FixPt[1][astra_cxx_reducer](174/321)  CallExprToValueTransformation produced 0 c
 FixPt[1][astra_cxx_reducer](174/321)  ReplaceCallExprTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](174/321)  SimplifyCallExprTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](174/321)  RemoveUnusedVarTransformation produced 2 candidate variant(s).
-=========Testing the following program (151): fail==========
+=========Testing the following program (153): fail==========
 
 // edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -10347,7 +10382,7 @@ FixPt[1][astra_cxx_reducer](174/321)  RemoveUnusedVarTransformation produced 2 c
 ------------------------------------------------------------
 
 
-=========Testing the following program (152): pass==========
+=========Testing the following program (154): pass==========
 
 // edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -10375,7 +10410,7 @@ FixPt[1][astra_cxx_reducer](174/321)  RemoveUnusedVarTransformation produced 2 c
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-4 entries are removed: 9 --> 5.
+4 entries are removed: 11 --> 7.
 ------------------------------------------------------------
 
 
@@ -10388,12 +10423,12 @@ FixPt[1][astra_cxx_reducer](174/321)  RemoveUnusedVarTransformation produced 2 c
 ================The best program is updated.================
 
 token count change 174 -> 168
-Edit: AnyNodeReplace:[replace_695614_with_697930]
+Edit: AnyNodeReplace:[replace_696342_with_698658]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](168/321)  RemoveUnusedVarTransformation produced 1 candidate variant(s).
-=========Testing the following program (153): fail==========
+=========Testing the following program (155): fail==========
 
 // edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -10420,8 +10455,22 @@ FixPt[1][astra_cxx_reducer](168/321)  RemoveUnusedVarTransformation produced 1 c
 
 FixPt[1][astra_cxx_reducer](168/321)  RedirectFunctionReferenceTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](168/321)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
-FixPt[1][astra_cxx_reducer](168/321)  PromoteFunctionToMainTransformation produced 1 candidate variant(s).
-=========Testing the following program (154): fail==========
+FixPt[1][astra_cxx_reducer](168/321)  PromoteFunctionToMainTransformation produced 2 candidate variant(s).
+=========Testing the following program (156): fail==========
+
+// edit action set type: Agentic coded transformation: PromoteFunctionToMainTransformation
+    --file: prog.c--
+    enum E { USED };
+    int;
+    int;
+    int;
+    int a, b, c, d, e = 2, f = 2, g, h = 1, i, j, k = 0, l;
+    int main() { l; }
+    void (*fp)() = main;
+------------------------------------------------------------
+
+
+=========Testing the following program (157): fail==========
 
 // edit action set type: Agentic coded transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
@@ -10456,7 +10505,7 @@ FixPt[1][astra_cxx_reducer](168/321)  RemovePointerTransformation produced 0 can
 FixPt[1][astra_cxx_reducer](168/321)  ReducePointerPairsTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](168/321)  RemoveArrayTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](168/321)  RemoveAddrTakenTransformation produced 1 candidate variant(s).
-=========Testing the following program (155): pass==========
+=========Testing the following program (158): pass==========
 
 // edit action set type: Agentic coded transformation: RemoveAddrTakenTransformation
     --file: prog.c--
@@ -10484,7 +10533,7 @@ FixPt[1][astra_cxx_reducer](168/321)  RemoveAddrTakenTransformation produced 1 c
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-0 entries are removed: 7 --> 7.
+0 entries are removed: 10 --> 10.
 ------------------------------------------------------------
 
 
@@ -10497,7 +10546,7 @@ FixPt[1][astra_cxx_reducer](168/321)  RemoveAddrTakenTransformation produced 1 c
 ================The best program is updated.================
 
 token count change 168 -> 167
-Edit: AnyNodeReplace:[replace_697930_with_700485]
+Edit: AnyNodeReplace:[replace_698658_with_701538]
 ------------------------------------------------------------
 
 
@@ -10514,7 +10563,7 @@ FixPt[1][astra_cxx_reducer](167/321)  CombineGlobalVarDeclTransformation produce
 FixPt[1][astra_cxx_reducer](167/321)  CombineLocalVarDeclTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](167/321)  SimplifyStructUnionDeclTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](167/321)  MoveGlobalVarTransformation produced 1 candidate variant(s).
-=========Testing the following program (156): fail==========
+=========Testing the following program (159): fail==========
 
 // edit action set type: Agentic coded transformation: MoveGlobalVarTransformation
     --file: prog.c--
@@ -10543,7 +10592,7 @@ FixPt[1][astra_cxx_reducer](167/321)  MoveGlobalVarTransformation produced 1 can
 FixPt[1][astra_cxx_reducer](167/321)  UnifyFunctionDeclTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](167/321)  ReplaceFunctionDefWithDeclTransformation produced 2 candidate variant(s).
 FixPt[1][astra_cxx_reducer](167/321)  An edit (description=Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation) is skipped in AstraCxxReducer because it was visited before.
-=========Testing the following program (157): fail==========
+=========Testing the following program (160): fail==========
 
 // edit action set type: Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation
     --file: prog.c--
@@ -10581,7 +10630,7 @@ FixPt[1][astra_cxx_reducer](167/321)  LiftAssignmentExprTransformation produced 
 FixPt[1][astra_cxx_reducer](167/321)  FoldAssignmentIntoDeclarationTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](167/321)  CopyPropagationTransformation produced 6 candidate variant(s).
 FixPt[1][astra_cxx_reducer](167/321)  An edit (description=Agentic coded transformation: CopyPropagationTransformation) is skipped in AstraCxxReducer because it was visited before.
-=========Testing the following program (158): fail==========
+=========Testing the following program (161): fail==========
 
 // edit action set type: Agentic coded transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -10607,7 +10656,7 @@ FixPt[1][astra_cxx_reducer](167/321)  An edit (description=Agentic coded transfo
 ------------------------------------------------------------
 
 
-=========Testing the following program (159): fail==========
+=========Testing the following program (162): fail==========
 
 // edit action set type: Agentic coded transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -10633,7 +10682,7 @@ FixPt[1][astra_cxx_reducer](167/321)  An edit (description=Agentic coded transfo
 ------------------------------------------------------------
 
 
-=========Testing the following program (160): pass==========
+=========Testing the following program (163): pass==========
 
 // edit action set type: Agentic coded transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -10675,7 +10724,7 @@ It took less than 1 second to cancel the task.
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-3 entries are removed: 11 --> 8.
+3 entries are removed: 14 --> 11.
 ------------------------------------------------------------
 
 
@@ -10688,12 +10737,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 167 -> 167
-Edit: AnyNodeReplace:[replace_700485_with_706517]
+Edit: AnyNodeReplace:[replace_701538_with_707570]
 ------------------------------------------------------------
 
 
 FixPt[1][astra_cxx_reducer](167/321)  CopyPropagationTransformation produced 2 candidate variant(s).
-=========Testing the following program (161): fail==========
+=========Testing the following program (164): fail==========
 
 // edit action set type: Agentic coded transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -10719,7 +10768,7 @@ FixPt[1][astra_cxx_reducer](167/321)  CopyPropagationTransformation produced 2 c
 ------------------------------------------------------------
 
 
-=========Testing the following program (162): fail==========
+=========Testing the following program (165): fail==========
 
 // edit action set type: Agentic coded transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -10751,7 +10800,7 @@ FixPt[1][astra_cxx_reducer](167/321)  CallExprToValueTransformation produced 0 c
 FixPt[1][astra_cxx_reducer](167/321)  ReplaceCallExprTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](167/321)  SimplifyCallExprTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](167/321)  RemoveUnusedVarTransformation produced 1 candidate variant(s).
-=========Testing the following program (163): fail==========
+=========Testing the following program (166): fail==========
 
 // edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -10778,7 +10827,8 @@ FixPt[1][astra_cxx_reducer](167/321)  RemoveUnusedVarTransformation produced 1 c
 
 FixPt[1][astra_cxx_reducer](167/321)  RedirectFunctionReferenceTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](167/321)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
-FixPt[1][astra_cxx_reducer](167/321)  PromoteFunctionToMainTransformation produced 1 candidate variant(s).
+FixPt[1][astra_cxx_reducer](167/321)  PromoteFunctionToMainTransformation produced 2 candidate variant(s).
+FixPt[1][astra_cxx_reducer](167/321)  An edit (description=Agentic coded transformation: PromoteFunctionToMainTransformation) is skipped in AstraCxxReducer because it was visited before.
 FixPt[1][astra_cxx_reducer](167/321)  An edit (description=Agentic coded transformation: PromoteFunctionToMainTransformation) is skipped in AstraCxxReducer because it was visited before.
 FixPt[1][astra_cxx_reducer](167/321)  RemoveUnusedEnumMemberTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](167/321)  RemoveEnumMemberValueTransformation produced 0 candidate variant(s).
@@ -10813,7 +10863,7 @@ FixPt[1][astra_cxx_reducer](167/321)  CombineGlobalVarDeclTransformation produce
 FixPt[1][astra_cxx_reducer](167/321)  CombineLocalVarDeclTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](167/321)  SimplifyStructUnionDeclTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](167/321)  MoveGlobalVarTransformation produced 1 candidate variant(s).
-=========Testing the following program (164): fail==========
+=========Testing the following program (167): fail==========
 
 // edit action set type: Agentic coded transformation: MoveGlobalVarTransformation
     --file: prog.c--
@@ -10842,7 +10892,7 @@ FixPt[1][astra_cxx_reducer](167/321)  MoveGlobalVarTransformation produced 1 can
 FixPt[1][astra_cxx_reducer](167/321)  UnifyFunctionDeclTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](167/321)  ReplaceFunctionDefWithDeclTransformation produced 2 candidate variant(s).
 FixPt[1][astra_cxx_reducer](167/321)  An edit (description=Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation) is skipped in AstraCxxReducer because it was visited before.
-=========Testing the following program (165): fail==========
+=========Testing the following program (168): fail==========
 
 // edit action set type: Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation
     --file: prog.c--
@@ -10890,7 +10940,8 @@ FixPt[1][astra_cxx_reducer](167/321)  RemoveUnusedVarTransformation produced 1 c
 FixPt[1][astra_cxx_reducer](167/321)  An edit (description=Agentic coded transformation: RemoveUnusedVarTransformation) is skipped in AstraCxxReducer because it was visited before.
 FixPt[1][astra_cxx_reducer](167/321)  RedirectFunctionReferenceTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](167/321)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
-FixPt[1][astra_cxx_reducer](167/321)  PromoteFunctionToMainTransformation produced 1 candidate variant(s).
+FixPt[1][astra_cxx_reducer](167/321)  PromoteFunctionToMainTransformation produced 2 candidate variant(s).
+FixPt[1][astra_cxx_reducer](167/321)  An edit (description=Agentic coded transformation: PromoteFunctionToMainTransformation) is skipped in AstraCxxReducer because it was visited before.
 FixPt[1][astra_cxx_reducer](167/321)  An edit (description=Agentic coded transformation: PromoteFunctionToMainTransformation) is skipped in AstraCxxReducer because it was visited before.
 FixPt[1][astra_cxx_reducer](167/321)  RemoveUnusedEnumMemberTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](167/321)  RemoveEnumMemberValueTransformation produced 0 candidate variant(s).
@@ -10995,7 +11046,8 @@ FixPt[2][astra_cxx_reducer](167/321)  RemoveUnusedVarTransformation produced 1 c
 FixPt[2][astra_cxx_reducer](167/321)  An edit (description=Agentic coded transformation: RemoveUnusedVarTransformation) is skipped in AstraCxxReducer because it was visited before.
 FixPt[2][astra_cxx_reducer](167/321)  RedirectFunctionReferenceTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](167/321)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
-FixPt[2][astra_cxx_reducer](167/321)  PromoteFunctionToMainTransformation produced 1 candidate variant(s).
+FixPt[2][astra_cxx_reducer](167/321)  PromoteFunctionToMainTransformation produced 2 candidate variant(s).
+FixPt[2][astra_cxx_reducer](167/321)  An edit (description=Agentic coded transformation: PromoteFunctionToMainTransformation) is skipped in AstraCxxReducer because it was visited before.
 FixPt[2][astra_cxx_reducer](167/321)  An edit (description=Agentic coded transformation: PromoteFunctionToMainTransformation) is skipped in AstraCxxReducer because it was visited before.
 FixPt[2][astra_cxx_reducer](167/321)  RemoveUnusedEnumMemberTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](167/321)  RemoveEnumMemberValueTransformation produced 0 candidate variant(s).
@@ -11403,7 +11455,7 @@ compilationUnit{id=1,slot_type=compilationUnit}
 
 ===========TestScriptExecutionCacheEntryEviction============
 
-3 entries are removed: 13 --> 10.
+3 entries are removed: 16 --> 13.
 ------------------------------------------------------------
 
 
@@ -11416,20 +11468,20 @@ compilationUnit{id=1,slot_type=compilationUnit}
 ================The best program is updated.================
 
 token count change 167 -> 167
-Edit: AnyNodeReplace:[replace_1_with_706517]
+Edit: AnyNodeReplace:[replace_1_with_707570]
 ------------------------------------------------------------
 
 
 ----------------------- Reduction History and Statistics -----------------------
 ----------------------------------- History ------------------------------------
 ID                           Reducer Worked #NonDeletions #Tokens #NonBlankChars Queries Duration(sec)
- 0                 astra_cxx_reducer     99            39    -154           -400     166   time-hidden
+ 0                 astra_cxx_reducer     99            39    -154           -400     169   time-hidden
  1                 astra_cxx_reducer      0             0       0              0       0   time-hidden
  2 spartree_root_replacement_reducer      1             1       0              0       0   time-hidden
 
 ----------------------------------- Summary ------------------------------------
                           Reducer Times Worked #NonDeletions #Tokens #NonBlankChars Queries Duration(sec)
-                astra_cxx_reducer     2     99            39    -154           -400     166   time-hidden
+                astra_cxx_reducer     2     99            39    -154           -400     169   time-hidden
 spartree_root_replacement_reducer     1      1             1       0              0       0   time-hidden
 
 ------------------------------- Transformations --------------------------------
@@ -11471,7 +11523,7 @@ spartree_root_replacement_reducer.RootReplacement      1             1       0  
                   astra_cxx_reducer.SimpleInliner      2             2      13             58
 ------------------------------------- End --------------------------------------
 #test success = 99
-#test failure = 67
+#test failure = 70
 #test result cache hits = 0
 #test execution cancelled = 257
 #node edit action set cache hits = 0

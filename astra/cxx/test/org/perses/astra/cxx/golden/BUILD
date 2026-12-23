@@ -657,6 +657,13 @@ astra_transformation_golden_test(
 )
 
 astra_transformation_golden_test(
+    name = "simplify_struct_scalar",
+    golden_file = "simplify_struct_scalar.golden",
+    input_files = ["simplify_struct_scalar.c"],
+    transformation = "org.perses.astra.cxx.SimplifyStructTransformation",
+)
+
+astra_transformation_golden_test(
     name = "simplify_struct_none",
     golden_file = "simplify_struct_none.golden",
     input_files = ["simplify_struct_none.c"],
@@ -730,6 +737,13 @@ astra_transformation_golden_test(
     name = "promote_function_to_main",
     golden_file = "promote_function_to_main.golden",
     input_files = ["promote_function_to_main.c"],
+    transformation = "org.perses.astra.cxx.PromoteFunctionToMainTransformation",
+)
+
+astra_transformation_golden_test(
+    name = "promote_function_to_main_return_type",
+    golden_file = "promote_function_to_main_return_type.golden",
+    input_files = ["promote_function_to_main_return_type.c"],
     transformation = "org.perses.astra.cxx.PromoteFunctionToMainTransformation",
 )
 

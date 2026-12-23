@@ -1,0 +1,177 @@
+// number of variants: 5
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+typedef unsigned word;
+struct Unused { int only; };
+struct A { int a; } b;
+struct Bits { signed low : 18; };
+struct Alias { word value; };
+struct Pointer { int *p; };
+struct Array { int items[2]; };
+struct Two { int x; int y; };
+enum Color { RED };
+struct Paint { enum Color color; };
+int data[4];
+int use(struct A *p) { return p->a + data[b.a]; }
+int main() {
+  struct A g = {1};
+  struct Bits bits;
+  struct Alias alias;
+  struct Pointer pointer;
+  struct Array array;
+  struct Two two;
+  struct Paint paint;
+  bits.low = 3;
+  alias.value = 4;
+  paint.color = RED;
+  b = g;
+  g.a = data[b.a];
+  return b.a ? b.a : *pointer.p + array.items[0] + two.x + use(&g);
+}
+
+
+// ============================================================
+// ==================  variant 1 / 5 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 5
+@@ -1,5 +1,5 @@
+ typedef unsigned word;
+-struct Unused { int only; };
++
+ struct A { int a; } b;
+ struct Bits { signed low : 18; };
+ struct Alias { word value; };
+
+
+// ============================================================
+// ==================  variant 2 / 5 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 5
+@@ -1,6 +1,6 @@
+ typedef unsigned word;
+ struct Unused { int only; };
+-struct A { int a; } b;
++int b;
+ struct Bits { signed low : 18; };
+ struct Alias { word value; };
+ struct Pointer { int *p; };
+@@ -9,9 +9,9 @@
+ enum Color { RED };
+ struct Paint { enum Color color; };
+ int data[4];
+-int use(struct A *p) { return p->a + data[b.a]; }
++int use(int *p) { return (*p) + data[b]; }
+ int main() {
+-  struct A g = {1};
++  int g = {1};
+   struct Bits bits;
+   struct Alias alias;
+   struct Pointer pointer;
+@@ -22,7 +22,7 @@
+   alias.value = 4;
+   paint.color = RED;
+   b = g;
+-  g.a = data[b.a];
+-  return b.a ? b.a : *pointer.p + array.items[0] + two.x + use(&g);
++  g = data[b];
++  return b ? b : *pointer.p + array.items[0] + two.x + use(&g);
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 3 / 5 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 5
+@@ -1,7 +1,7 @@
+ typedef unsigned word;
+ struct Unused { int only; };
+ struct A { int a; } b;
+-struct Bits { signed low : 18; };
++
+ struct Alias { word value; };
+ struct Pointer { int *p; };
+ struct Array { int items[2]; };
+@@ -12,13 +12,13 @@
+ int use(struct A *p) { return p->a + data[b.a]; }
+ int main() {
+   struct A g = {1};
+-  struct Bits bits;
++  signed bits;
+   struct Alias alias;
+   struct Pointer pointer;
+   struct Array array;
+   struct Two two;
+   struct Paint paint;
+-  bits.low = 3;
++  bits = 3;
+   alias.value = 4;
+   paint.color = RED;
+   b = g;
+
+
+// ============================================================
+// ==================  variant 4 / 5 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 5
+@@ -2,7 +2,7 @@
+ struct Unused { int only; };
+ struct A { int a; } b;
+ struct Bits { signed low : 18; };
+-struct Alias { word value; };
++
+ struct Pointer { int *p; };
+ struct Array { int items[2]; };
+ struct Two { int x; int y; };
+@@ -13,13 +13,13 @@
+ int main() {
+   struct A g = {1};
+   struct Bits bits;
+-  struct Alias alias;
++  word alias;
+   struct Pointer pointer;
+   struct Array array;
+   struct Two two;
+   struct Paint paint;
+   bits.low = 3;
+-  alias.value = 4;
++  alias = 4;
+   paint.color = RED;
+   b = g;
+   g.a = data[b.a];
+
+
+// ============================================================
+// ==================  variant 5 / 5 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 5
+@@ -7,7 +7,7 @@
+ struct Array { int items[2]; };
+ struct Two { int x; int y; };
+ enum Color { RED };
+-struct Paint { enum Color color; };
++
+ int data[4];
+ int use(struct A *p) { return p->a + data[b.a]; }
+ int main() {
+@@ -17,10 +17,10 @@
+   struct Pointer pointer;
+   struct Array array;
+   struct Two two;
+-  struct Paint paint;
++  enum Color paint;
+   bits.low = 3;
+   alias.value = 4;
+-  paint.color = RED;
++  paint = RED;
+   b = g;
+   g.a = data[b.a];
+   return b.a ? b.a : *pointer.p + array.items[0] + two.x + use(&g);

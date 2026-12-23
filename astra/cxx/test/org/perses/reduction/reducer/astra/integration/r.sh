@@ -4,5 +4,9 @@
 # (not just a compile) keeps main defined -- so its body survives and the in-body transformations
 # stay visible -- while a helper made uncalled by callexpr-to-value can still have its body dropped
 # by replace-function-def-with-decl.
+#
+# `fp != 0` occurs only in the body of the original main. Without this check,
+# promote-function-to-main would replace that main with the tiny `kept`, and most transformations
+# would have nothing left to work on.
 set -o nounset
-gcc -w prog.c -o tmp 2>/dev/null
+grep -q "fp != 0" prog.c && gcc -w prog.c -o tmp 2>/dev/null

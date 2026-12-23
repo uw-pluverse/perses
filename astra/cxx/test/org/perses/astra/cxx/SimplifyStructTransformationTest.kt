@@ -40,4 +40,10 @@ class SimplifyStructTransformationTest {
     val variants = transformation.transform(source)
     assertThat(variants.any { it.contains("struct S1 v;") && it.contains("v.f1") }).isTrue()
   }
+
+  @Test
+  fun testSingleScalarFieldStructReplacedByScalar() {
+    val variants = transformation.transform("struct S { int f; } v;\nint main() { return v.f; }")
+    assertThat(variants.any { it.contains("int v;") && it.contains("return v;") }).isTrue()
+  }
 }
