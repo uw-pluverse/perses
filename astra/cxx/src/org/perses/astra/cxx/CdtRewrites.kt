@@ -54,6 +54,7 @@ import org.eclipse.cdt.core.dom.ast.IQualifierType
 import org.eclipse.cdt.core.dom.ast.IType
 import org.eclipse.cdt.core.dom.ast.ITypedef
 import org.eclipse.cdt.core.dom.ast.IVariable
+import org.eclipse.cdt.core.dom.ast.cpp.ICPPASTRangeBasedForStatement
 import org.eclipse.cdt.core.dom.ast.gnu.c.ICASTKnRFunctionDeclarator
 import org.perses.astra.MultiTextReplacement
 import org.perses.astra.SingleTextReplacement
@@ -227,7 +228,7 @@ internal data class StatementInsertionPoint(
  * ancestor statement of [node] that is either a direct child of a compound statement (no braces
  * needed) or the braceless body/branch of a control-flow statement (`if`/`for`/`while`/`do`; braces
  * needed). Returns null when there is no enclosing statement (e.g. a file-scope initializer). Used by
- * the hoisting passes (remove-nested-function, simple-inliner).
+ * the hoisting passes (remove-nested-function, simple-inliner, simplify-if).
  */
 internal fun enclosingStatementForInsertion(node: IASTNode): StatementInsertionPoint? {
   var current: IASTNode = node
@@ -255,6 +256,7 @@ private fun isControlFlowBody(
     is IASTForStatement -> parent.body === child
     is IASTWhileStatement -> parent.body === child
     is IASTDoStatement -> parent.body === child
+    is ICPPASTRangeBasedForStatement -> parent.body === child
     else -> false
   }
 

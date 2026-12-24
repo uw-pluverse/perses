@@ -21,7 +21,8 @@ import org.junit.Test
 
 /**
  * Comprehensive behavior (else handling, nesting, no-opportunity) is covered by the golden tests
- * under `golden/`. This inline case is a convenient debugger entry point with a coarse assertion.
+ * under `golden/`. The first inline case is a convenient debugger entry point with a coarse
+ * assertion; the second covers the C++-only loop, which the goldens parse as C and so cannot.
  */
 class SimplifyIfTransformationTest {
   private val transformation = SimplifyIfTransformation()
@@ -40,5 +41,13 @@ class SimplifyIfTransformationTest {
     // The condition `a` is hoisted out and the `if (a)` head removed.
     val variants = transformation.transform(source)
     assertThat(variants.any { it.contains("a; b = 3") }).isTrue()
+  }
+
+  @Test
+  fun testConditionStaysInsideRangeBasedFor() {
+    val source = "int main() { int a[2]; for (int x : a) if (x) x = 3; }"
+
+    val variants = SimplifyIfTransformation(CdtDialect.CPP).transform(source)
+    assertThat(variants).contains("int main() { int a[2]; for (int x : a) { x; x = 3; } }")
   }
 }

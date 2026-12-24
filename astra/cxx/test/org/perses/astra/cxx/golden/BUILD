@@ -174,6 +174,13 @@ astra_transformation_golden_test(
 )
 
 astra_transformation_golden_test(
+    name = "simplify_if_braceless",
+    golden_file = "simplify_if_braceless.golden",
+    input_files = ["simplify_if_braceless.c"],
+    transformation = "org.perses.astra.cxx.SimplifyIfTransformation",
+)
+
+astra_transformation_golden_test(
     name = "simplify_if_none",
     golden_file = "simplify_if_none.golden",
     input_files = ["simplify_if_none.c"],
