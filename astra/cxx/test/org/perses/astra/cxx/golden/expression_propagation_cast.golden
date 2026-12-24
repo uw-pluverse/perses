@@ -1,0 +1,255 @@
+// number of variants: 14
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+typedef unsigned short u16;
+struct S { int f; } s;
+int table[4];
+int differs(int a, double x) {
+  unsigned minus = 1 - a;
+  long widened = minus;
+  short literal = 0xB001;
+  const u16 aliased = s.f;
+  unsigned long long flipped = ~a;
+  float narrowed = x;
+  char own_cast = (char)a;
+  long both = ((unsigned)(a + 2));
+  int index;
+  index = x * 2;
+  return widened + literal + aliased + flipped + narrowed + own_cast + both +
+         index[table];
+}
+int skipped(int a, int *p) {
+  int same = a;
+  short twice = a;
+  int *pointer = p + 1;
+  long own_target = 0;
+  own_target = (short)own_target;
+  long effect = a++;
+  return same + twice * twice + *pointer + own_target + effect;
+}
+
+
+// ============================================================
+// ==================  variant 1 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 14
+@@ -3,7 +3,7 @@
+ int table[4];
+ int differs(int a, double x) {
+   unsigned minus = 1 - a;
+-  long widened = minus;
++  long widened = 1 - a;
+   short literal = 0xB001;
+   const u16 aliased = s.f;
+   unsigned long long flipped = ~a;
+
+
+// ============================================================
+// ==================  variant 2 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 14
+@@ -3,7 +3,7 @@
+ int table[4];
+ int differs(int a, double x) {
+   unsigned minus = 1 - a;
+-  long widened = minus;
++  long widened = (unsigned)(1 - a);
+   short literal = 0xB001;
+   const u16 aliased = s.f;
+   unsigned long long flipped = ~a;
+
+
+// ============================================================
+// ==================  variant 3 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 14
+@@ -12,7 +12,7 @@
+   long both = ((unsigned)(a + 2));
+   int index;
+   index = x * 2;
+-  return widened + literal + aliased + flipped + narrowed + own_cast + both +
++  return (long)minus + literal + aliased + flipped + narrowed + own_cast + both +
+          index[table];
+ }
+ int skipped(int a, int *p) {
+
+
+// ============================================================
+// ==================  variant 4 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 14
+@@ -12,7 +12,7 @@
+   long both = ((unsigned)(a + 2));
+   int index;
+   index = x * 2;
+-  return widened + literal + aliased + flipped + narrowed + own_cast + both +
++  return widened + (short)0xB001 + aliased + flipped + narrowed + own_cast + both +
+          index[table];
+ }
+ int skipped(int a, int *p) {
+
+
+// ============================================================
+// ==================  variant 5 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 14
+@@ -12,7 +12,7 @@
+   long both = ((unsigned)(a + 2));
+   int index;
+   index = x * 2;
+-  return widened + literal + aliased + flipped + narrowed + own_cast + both +
++  return widened + literal + (unsigned short)s.f + flipped + narrowed + own_cast + both +
+          index[table];
+ }
+ int skipped(int a, int *p) {
+
+
+// ============================================================
+// ==================  variant 6 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 6 / 14
+@@ -12,7 +12,7 @@
+   long both = ((unsigned)(a + 2));
+   int index;
+   index = x * 2;
+-  return widened + literal + aliased + flipped + narrowed + own_cast + both +
++  return widened + literal + aliased + ~a + narrowed + own_cast + both +
+          index[table];
+ }
+ int skipped(int a, int *p) {
+
+
+// ============================================================
+// ==================  variant 7 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 7 / 14
+@@ -12,7 +12,7 @@
+   long both = ((unsigned)(a + 2));
+   int index;
+   index = x * 2;
+-  return widened + literal + aliased + flipped + narrowed + own_cast + both +
++  return widened + literal + aliased + (unsigned long long)~a + narrowed + own_cast + both +
+          index[table];
+ }
+ int skipped(int a, int *p) {
+
+
+// ============================================================
+// ==================  variant 8 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 8 / 14
+@@ -12,7 +12,7 @@
+   long both = ((unsigned)(a + 2));
+   int index;
+   index = x * 2;
+-  return widened + literal + aliased + flipped + narrowed + own_cast + both +
++  return widened + literal + aliased + flipped + (float)x + own_cast + both +
+          index[table];
+ }
+ int skipped(int a, int *p) {
+
+
+// ============================================================
+// ==================  variant 9 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 9 / 14
+@@ -12,7 +12,7 @@
+   long both = ((unsigned)(a + 2));
+   int index;
+   index = x * 2;
+-  return widened + literal + aliased + flipped + narrowed + own_cast + both +
++  return widened + literal + aliased + flipped + narrowed + (char)a + both +
+          index[table];
+ }
+ int skipped(int a, int *p) {
+
+
+// ============================================================
+// ==================  variant 10 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 10 / 14
+@@ -12,7 +12,7 @@
+   long both = ((unsigned)(a + 2));
+   int index;
+   index = x * 2;
+-  return widened + literal + aliased + flipped + narrowed + own_cast + both +
++  return widened + literal + aliased + flipped + narrowed + own_cast + (a + 2) +
+          index[table];
+ }
+ int skipped(int a, int *p) {
+
+
+// ============================================================
+// ==================  variant 11 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 11 / 14
+@@ -12,7 +12,7 @@
+   long both = ((unsigned)(a + 2));
+   int index;
+   index = x * 2;
+-  return widened + literal + aliased + flipped + narrowed + own_cast + both +
++  return widened + literal + aliased + flipped + narrowed + own_cast + (long)(unsigned)(a + 2) +
+          index[table];
+ }
+ int skipped(int a, int *p) {
+
+
+// ============================================================
+// ==================  variant 12 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 12 / 14
+@@ -13,7 +13,7 @@
+   int index;
+   index = x * 2;
+   return widened + literal + aliased + flipped + narrowed + own_cast + both +
+-         index[table];
++         (x * 2)[table];
+ }
+ int skipped(int a, int *p) {
+   int same = a;
+
+
+// ============================================================
+// ==================  variant 13 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 13 / 14
+@@ -13,7 +13,7 @@
+   int index;
+   index = x * 2;
+   return widened + literal + aliased + flipped + narrowed + own_cast + both +
+-         index[table];
++         ((int)(x * 2))[table];
+ }
+ int skipped(int a, int *p) {
+   int same = a;
+
+
+// ============================================================
+// ==================  variant 14 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 14 / 14
+@@ -22,6 +22,6 @@
+   long own_target = 0;
+   own_target = (short)own_target;
+   long effect = a++;
+-  return same + twice * twice + *pointer + own_target + effect;
++  return same + twice * twice + *(p + 1) + own_target + effect;
+ }
+ 

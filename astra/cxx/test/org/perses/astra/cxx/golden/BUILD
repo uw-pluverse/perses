@@ -867,6 +867,13 @@ astra_transformation_golden_test(
 )
 
 astra_transformation_golden_test(
+    name = "expression_propagation_cast",
+    golden_file = "expression_propagation_cast.golden",
+    input_files = ["expression_propagation_cast.c"],
+    transformation = "org.perses.astra.cxx.ExpressionPropagationTransformation",
+)
+
+astra_transformation_golden_test(
     name = "expression_propagation_none",
     golden_file = "expression_propagation_none.golden",
     input_files = ["expression_propagation_none.c"],

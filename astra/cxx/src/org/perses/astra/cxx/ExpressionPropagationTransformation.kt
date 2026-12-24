@@ -17,8 +17,10 @@
 package org.perses.astra.cxx
 
 import com.google.common.collect.ImmutableList
+import org.eclipse.cdt.core.dom.ast.ASTTypeUtil
 import org.eclipse.cdt.core.dom.ast.IASTArraySubscriptExpression
 import org.eclipse.cdt.core.dom.ast.IASTBinaryExpression
+import org.eclipse.cdt.core.dom.ast.IASTCastExpression
 import org.eclipse.cdt.core.dom.ast.IASTEqualsInitializer
 import org.eclipse.cdt.core.dom.ast.IASTExpression
 import org.eclipse.cdt.core.dom.ast.IASTExpressionStatement
@@ -30,8 +32,8 @@ import org.eclipse.cdt.core.dom.ast.IASTLiteralExpression
 import org.eclipse.cdt.core.dom.ast.IASTReturnStatement
 import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
 import org.eclipse.cdt.core.dom.ast.IASTUnaryExpression
+import org.eclipse.cdt.core.dom.ast.IBasicType
 import org.eclipse.cdt.core.dom.ast.IVariable
-import org.perses.astra.SingleTextReplacement
 import org.perses.astra.Transformation
 
 /**
@@ -43,15 +45,24 @@ import org.perses.astra.Transformation
  * member accesses, subscripts and literals, so it misses even `-5`. This pass covers the rest, limited
  * to values without side effects: calls, assignments, `++` and `--` are skipped, since copying them
  * repeats the effect. Like the CReduce port it ignores intervening writes; property testing decides.
+ *
+ * Both passes drop the conversion that storing the value in `d` applies: after `unsigned d = 1 - a;`,
+ * a read of `d` is never negative but a read of `1 - a` can be. When the types differ, or the value
+ * has a cast of its own, a second variant keeps the conversion: `(unsigned)(1 - a)`. It covers the
+ * values of [CopyPropagationTransformation] too, so that pass can stay a plain port. It is limited to
+ * a variable of arithmetic type with a single later read, because every cast adds tokens.
  */
 class ExpressionPropagationTransformation(
   dialect: CdtDialect = CdtDialect.C,
 ) : AbstractCdtTransformation(dialect) {
   private class Copy(
     val variable: IVariable,
-    val value: IASTExpression,
+    /** The value as written, casts included. */
+    val rawValue: IASTExpression,
     val offset: Int,
-  )
+  ) {
+    val value: IASTExpression = unwrapExpression(rawValue)
+  }
 
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
@@ -85,15 +96,24 @@ class ExpressionPropagationTransformation(
 
     val transformations = ImmutableList.builder<Transformation>()
     for (copy in copies.sortedBy { it.offset }) {
-      val replacements = ArrayList<SingleTextReplacement>()
-      for (read in reads) {
-        val offset = read.fileLocation?.nodeOffset ?: continue
-        if (offset <= copy.offset || read.name.resolveBinding() != copy.variable) {
-          continue
+      val laterReads =
+        reads.filter {
+          val offset = it.fileLocation?.nodeOffset
+          offset != null && offset > copy.offset && it.name.resolveBinding() == copy.variable
         }
-        replaceNode(read, replacementText(read, copy.value))?.let { replacements.add(it) }
+      if (!isCopyPropagationValue(copy.value)) {
+        val replacements =
+          laterReads.mapNotNull { replaceNode(it, replacementText(it, copy.value)) }
+        multiReplacementOrNull(toDisjointReplacements(replacements))
+          ?.let { transformations.add(it) }
       }
-      multiReplacementOrNull(toDisjointReplacements(replacements))?.let { transformations.add(it) }
+      laterReads
+        .singleOrNull()
+        ?.let { read ->
+          convertedValueText(copy)?.let { text ->
+            replaceNode(read, if (isPostfixBase(read)) "($text)" else text)
+          }
+        }?.let { transformations.add(it) }
     }
     return transformations.build()
   }
@@ -103,14 +123,50 @@ class ExpressionPropagationTransformation(
     rawValue: IASTExpression,
     copies: MutableList<Copy>,
   ) {
-    val value = unwrapExpression(rawValue)
     // A value reading its own target (`s = s + 2`) would re-create the read it replaces, so the
     // reduction loop would keep growing the program.
-    if (isCopyPropagationValue(value) || hasSideEffect(value) || readsVariable(value, variable)) {
+    if (hasSideEffect(rawValue) || readsVariable(rawValue, variable)) {
       return
     }
-    val offset = value.fileLocation?.nodeOffset ?: return
-    copies.add(Copy(variable, value, offset))
+    val offset = unwrapExpression(rawValue).fileLocation?.nodeOffset ?: return
+    copies.add(Copy(variable, rawValue, offset))
+  }
+
+  /**
+   * The value of [copy] with the conversions applied on the way into its variable, or null when there
+   * are none or the variable is not of arithmetic type.
+   */
+  private fun convertedValueText(copy: Copy): String? {
+    val variableType = unwrapType(copy.variable.type) as? IBasicType ?: return null
+    val value = stripParentheses(copy.rawValue)
+    val text = value.rawSignature
+    if (unwrapType(value.expressionType)?.isSameType(variableType) == true) {
+      return if (value is IASTCastExpression) text else null
+    }
+    val needsParentheses = value !is IASTCastExpression && !isPrimaryOrUnary(value)
+    return "(${shortTypeName(variableType)})" + if (needsParentheses) "($text)" else text
+  }
+
+  private fun stripParentheses(expression: IASTExpression): IASTExpression {
+    var current = expression
+    while (current is IASTUnaryExpression &&
+      current.operator == IASTUnaryExpression.op_bracketedPrimary
+    ) {
+      current = current.operand
+    }
+    return current
+  }
+
+  private fun isPrimaryOrUnary(value: IASTExpression): Boolean =
+    isCopyPropagationValue(value) || value is IASTUnaryExpression
+
+  /** Drops the optional `int`, as in `unsigned int` and `long int`, to save a token. */
+  private fun shortTypeName(type: IBasicType): String =
+    ASTTypeUtil.getType(type).removeSuffix(" int")
+
+  private fun isPostfixBase(read: IASTIdExpression): Boolean {
+    val parent = read.parent
+    return parent is IASTArraySubscriptExpression && parent.arrayExpression === read
   }
 
   /** The values [CopyPropagationTransformation] already propagates. */
