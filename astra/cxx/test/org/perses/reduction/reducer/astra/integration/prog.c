@@ -36,6 +36,11 @@ int main() {
     sink = local[1];
   if (ptr == 0)
     sink = 9;
+  while (sink) {
+    if (a)
+      break;
+    sink = 5;
+  }
   sink = (dead, a);
   sink = sink + e + (pq != 0) + (fp != 0) + olds(helper()) + t1g + t2g;
   return 0;

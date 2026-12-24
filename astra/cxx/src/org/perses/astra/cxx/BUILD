@@ -65,6 +65,7 @@ kt_jvm_library(
         "TypedefToTypeTransformation.kt",
         "UnifyFunctionDeclTransformation.kt",
         "UnionToStructTransformation.kt",
+        "UnwrapLoopTransformation.kt",
     ],
     deps = [
         "//:guava",

@@ -600,6 +600,17 @@ kt_jvm_test(
 )
 
 kt_jvm_test(
+    name = "UnwrapLoopTransformationTest",
+    srcs = ["UnwrapLoopTransformationTest.kt"],
+    test_class = "org.perses.astra.cxx.UnwrapLoopTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//astra/cxx/src/org/perses/astra/cxx",
+    ],
+)
+
+kt_jvm_test(
     name = "AssignmentToCompoundAssignmentTransformationTest",
     srcs = ["AssignmentToCompoundAssignmentTransformationTest.kt"],
     test_class = "org.perses.astra.cxx.AssignmentToCompoundAssignmentTransformationTest",

@@ -811,6 +811,20 @@ astra_transformation_golden_test(
 )
 
 astra_transformation_golden_test(
+    name = "unwrap_loop",
+    golden_file = "unwrap_loop.golden",
+    input_files = ["unwrap_loop.c"],
+    transformation = "org.perses.astra.cxx.UnwrapLoopTransformation",
+)
+
+astra_transformation_golden_test(
+    name = "unwrap_loop_none",
+    golden_file = "unwrap_loop_none.golden",
+    input_files = ["unwrap_loop_none.c"],
+    transformation = "org.perses.astra.cxx.UnwrapLoopTransformation",
+)
+
+astra_transformation_golden_test(
     name = "param_to_local_knr",
     golden_file = "param_to_local_knr.golden",
     input_files = ["param_knr.c"],

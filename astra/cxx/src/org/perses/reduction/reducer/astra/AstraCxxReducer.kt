@@ -74,6 +74,7 @@ import org.perses.astra.cxx.SimplifyStructUnionDeclTransformation
 import org.perses.astra.cxx.TypedefToTypeTransformation
 import org.perses.astra.cxx.UnifyFunctionDeclTransformation
 import org.perses.astra.cxx.UnionToStructTransformation
+import org.perses.astra.cxx.UnwrapLoopTransformation
 import org.perses.grammar.cpp.LanguageCpp
 import org.perses.reduction.ReducerContext
 
@@ -162,6 +163,8 @@ class AstraCxxReducer(
       AssignmentToCompoundAssignmentTransformation(dialect),
       // Not a CReduce pass; a one-token peephole beside the other expression simplifications.
       CompoundAssignmentToIncrementTransformation(dialect),
+      // Not a CReduce pass; before the two loop-header passes, which matter only if the loop stays.
+      UnwrapLoopTransformation(dialect),
       // Not a CReduce pass; after compound-assignment-to-increment, whose `i++` its step must be.
       CountDownLoopTransformation(dialect),
       // Not a CReduce pass; a loop-header peephole beside count-down-loop.

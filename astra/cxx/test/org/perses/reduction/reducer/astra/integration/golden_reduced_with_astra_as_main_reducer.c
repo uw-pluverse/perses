@@ -13,6 +13,10 @@ void main() {
   USED == USED; a = 2;
    { i = 7; } h = 7; 1; a = 2;
   g == 0; a = 9;
+  {
+    1; goto end;
+    a = 5;
+  } end:;
   d; a = (1);
     { j = 0; } a = 2 + USED + (  2 != 0) + (fp != 0) + 0 + b + c;
   0;

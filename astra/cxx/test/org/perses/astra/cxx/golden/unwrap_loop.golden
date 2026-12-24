@@ -1,0 +1,216 @@
+// number of variants: 7
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+int f(int);
+int while_break(int n) {
+  while (n) {
+    if (f(n))
+      break;
+    n--;
+  }
+  return n;
+}
+int for_with_init(int n) {
+  for (int i = 0; i < n; i++) {
+    if (f(i))
+      continue;
+    if (f(n))
+      break;
+    n--;
+  }
+  return n;
+}
+int do_continue(int n) {
+  do {
+    if (f(n))
+      continue;
+    n--;
+  } while (n);
+  return n;
+}
+int nested(int n) {
+  for (;;) {
+    while (f(n))
+      if (n)
+        break;
+    switch (n) {
+    case 1:
+      break;
+    case 2:
+      continue;
+    }
+    break;
+  }
+  return n;
+}
+int braceless(int n) {
+  if (n)
+    while (f(n))
+      break;
+  else
+    goto end;
+end:
+  return n;
+}
+
+
+// ============================================================
+// ==================  variant 1 / 7 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 7
+@@ -1,10 +1,10 @@
+ int f(int);
+ int while_break(int n) {
+-  while (n) {
++  {
+     if (f(n))
+-      break;
++      goto end1;
+     n--;
+-  }
++  } end1:;
+   return n;
+ }
+ int for_with_init(int n) {
+
+
+// ============================================================
+// ==================  variant 2 / 7 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 7
+@@ -8,13 +8,13 @@
+   return n;
+ }
+ int for_with_init(int n) {
+-  for (int i = 0; i < n; i++) {
++  {
+     if (f(i))
+-      continue;
++      goto end1;
+     if (f(n))
+-      break;
++      goto end1;
+     n--;
+-  }
++  } end1:;
+   return n;
+ }
+ int do_continue(int n) {
+
+
+// ============================================================
+// ==================  variant 3 / 7 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 7
+@@ -8,13 +8,13 @@
+   return n;
+ }
+ int for_with_init(int n) {
+-  for (int i = 0; i < n; i++) {
++  { int i = 0; {
+     if (f(i))
+-      continue;
++      goto end1;
+     if (f(n))
+-      break;
++      goto end1;
+     n--;
+-  }
++  } end1:; }
+   return n;
+ }
+ int do_continue(int n) {
+
+
+// ============================================================
+// ==================  variant 4 / 7 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 7
+@@ -18,11 +18,11 @@
+   return n;
+ }
+ int do_continue(int n) {
+-  do {
++  {
+     if (f(n))
+-      continue;
++      goto end1;
+     n--;
+-  } while (n);
++  } end1:;
+   return n;
+ }
+ int nested(int n) {
+
+
+// ============================================================
+// ==================  variant 5 / 7 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 7
+@@ -27,9 +27,8 @@
+ }
+ int nested(int n) {
+   for (;;) {
+-    while (f(n))
+-      if (n)
+-        break;
++    if (n)
++        goto end1; end1:;
+     switch (n) {
+     case 1:
+       break;
+
+
+// ============================================================
+// ==================  variant 6 / 7 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 6 / 7
+@@ -26,7 +26,7 @@
+   return n;
+ }
+ int nested(int n) {
+-  for (;;) {
++  {
+     while (f(n))
+       if (n)
+         break;
+@@ -34,10 +34,10 @@
+     case 1:
+       break;
+     case 2:
+-      continue;
++      goto end1;
+     }
+-    break;
+-  }
++    goto end1;
++  } end1:;
+   return n;
+ }
+ int braceless(int n) {
+
+
+// ============================================================
+// ==================  variant 7 / 7 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 7 / 7
+@@ -42,8 +42,7 @@
+ }
+ int braceless(int n) {
+   if (n)
+-    while (f(n))
+-      break;
++    { goto end1; end1:; }
+   else
+     goto end;
+ end:
