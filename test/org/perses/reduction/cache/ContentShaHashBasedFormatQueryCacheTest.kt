@@ -55,6 +55,20 @@ class ContentShaHashBasedFormatQueryCacheTest :
     assertThat(cache.cacheSize()).isEqualTo(1)
   }
 
+  @Test
+  fun test_two_candidates_with_the_same_text_can_both_be_recorded() {
+    val first = outputManagerFor("int a;")
+    val second = outputManagerFor("int a;")
+    assertThat(cache.lookUp(first).isMiss).isTrue()
+    assertThat(cache.lookUp(second).isMiss).isTrue()
+
+    recordUninteresting(first)
+    recordUninteresting(second)
+
+    assertThat(cache.lookUp(first).isHit).isTrue()
+    assertThat(cache.cacheSize()).isEqualTo(1)
+  }
+
   /**
    * The list-minimizer evaluation driver clears the cache before every measurement, so that several
    * minimizers sharing one process each start as empty as a separate process would. Nothing else

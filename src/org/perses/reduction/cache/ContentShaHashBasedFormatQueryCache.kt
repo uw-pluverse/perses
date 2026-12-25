@@ -70,11 +70,9 @@ class ContentShaHashBasedFormatQueryCache(
     val nanoDuration =
       measureNanoTime {
         check(result.isNotInteresting)
-        val shaHashCode = outputManager.shaHashCode
-        check(cache.getIfPresent(shaHashCode) == null) {
-          "The key is already in the cache $shaHashCode"
-        }
-        cache.put(shaHashCode, perFileNonBlankCharacterCounts)
+        // The key may already be present: with several threads, two candidates with the same text can
+        // both miss the cache before either result is recorded.
+        cache.put(outputManager.shaHashCode, perFileNonBlankCharacterCounts)
       }
     profiler.afterCacheProgramAndResult(cache = this, nanoDuration = nanoDuration)
   }
