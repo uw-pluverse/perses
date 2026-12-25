@@ -168,10 +168,8 @@ Cache setting: query-caching=true, edit-caching=true, query-cache-type=CONTENT_S
             }
         }
     }
-    fixpoint (10) {
-        if (token_pattern_reducer) {
-            node_priority
-        }
+    if (token_pattern_reducer) {
+        node_priority
     }
     fixpoint (10) {
         if (token_replacer) {

@@ -374,24 +374,26 @@ abstract class AbstractProgramReductionDriver(
 
       EnumPipelineStage.FINE_GRIT_VULCAN ->
         createExecutionPlanForFineGritReducers(
-          cleanupReducerStep = cleanupReducerStep,
-          reducerAnnotations =
-            listOfNotNull(
-              LocalExhaustivePatternReducer.META.takeIf { cmd.vulcanFlags.enableVulcan },
-              IdentifierReplacementReducer.META.takeIf { cmd.vulcanFlags.enableVulcan },
-              SubTreeReplacementReducer.META.takeIf { cmd.vulcanFlags.enableVulcan },
-            ).plus(
-              cmd.experimentFlags.onDemandFineGritReducerAnnotationClasses.map {
-                reducerFactory.getReductionAlgorithm(it.name)
-              },
-            ),
+          steps =
+            buildList {
+              if (cmd.vulcanFlags.enableVulcan) {
+                // Not repeated: on the 15 C and Rust benchmarks where a second run was triggered,
+                // it deleted nothing.
+                add(runOnceWithCleanup(LocalExhaustivePatternReducer.META, cleanupReducerStep))
+                add(repeatWithCleanup(IdentifierReplacementReducer.META, cleanupReducerStep))
+                add(repeatWithCleanup(SubTreeReplacementReducer.META, cleanupReducerStep))
+              }
+              cmd.experimentFlags.onDemandFineGritReducerAnnotationClasses.forEach {
+                val reducer = reducerFactory.getReductionAlgorithm(it.name)
+                add(repeatWithCleanup(reducer, cleanupReducerStep))
+              }
+            },
           overallFixpoint = configuration.vulcanConfig.vulcanFixpoint,
         )
 
       EnumPipelineStage.FINE_GRIT_SFC ->
         createExecutionPlanForFineGritReducers(
-          cleanupReducerStep = cleanupReducerStep,
-          reducerAnnotations = sfcReducerAnnotations(),
+          steps = sfcReducerAnnotations().map { repeatWithCleanup(it, cleanupReducerStep) },
           overallFixpoint = cmd.sfcFlags.enableFixpoint,
         )
     }
@@ -518,21 +520,27 @@ abstract class AbstractProgramReductionDriver(
     }
   }
 
-  private fun createExecutionPlanForFineGritReducers(
+  private fun runOnceWithCleanup(
+    reducer: ReducerAnnotation,
     cleanupReducerStep: AtomicReducerStep,
-    reducerAnnotations: List<ReducerAnnotation>,
+  ): AbstractExecutionPlanStep = ifProgressed(reducer) { cleanupReducerStep }
+
+  private fun repeatWithCleanup(
+    reducer: ReducerAnnotation,
+    cleanupReducerStep: AtomicReducerStep,
+  ): AbstractExecutionPlanStep =
+    fixpoint(ContinueOnChange(configuration.vulcanConfig.nonDeletionIterationLimit)) {
+      runOnceWithCleanup(reducer, cleanupReducerStep)
+    }
+
+  private fun createExecutionPlanForFineGritReducers(
+    steps: List<AbstractExecutionPlanStep>,
     overallFixpoint: Boolean,
   ): AbstractExecutionPlanStep? {
-    if (reducerAnnotations.isEmpty()) {
+    if (steps.isEmpty()) {
       return null
     }
-    val reducers =
-      reducerAnnotations.map {
-        fixpoint(ContinueOnChange(configuration.vulcanConfig.nonDeletionIterationLimit)) {
-          ifProgressed(it) { cleanupReducerStep }
-        }
-      }
-    val concatenated = concatenate(reducers)
+    val concatenated = concatenate(steps)
     return if (overallFixpoint) {
       fixpoint { concatenated }
     } else {
