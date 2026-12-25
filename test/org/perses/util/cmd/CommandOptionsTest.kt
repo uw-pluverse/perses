@@ -111,6 +111,31 @@ class CommandOptionsTest {
     assertThat(options.reductionControlFlags.globalFixpoint).isTrue()
   }
 
+  private fun createOptions(
+    enableVulcan: Boolean,
+    enableTokenPatternReducer: Boolean,
+  ) = ExposedPersesCommandOptions().apply {
+    vulcanFlags.enableVulcan = enableVulcan
+    algorithmControlFlags.enableTokenPatternReducer = enableTokenPatternReducer
+  }
+
+  @Test
+  fun testVulcanWithoutTokenPatternReducerIsRejected() {
+    val options = createOptions(enableVulcan = true, enableTokenPatternReducer = false)
+    val e = assertThrows(IllegalArgumentException::class.java) { options.validateExtra() }
+    assertThat(e).hasMessageThat().contains("--enable-token-pattern-reducer true")
+  }
+
+  @Test
+  fun testVulcanWithTokenPatternReducerIsAllowed() {
+    createOptions(enableVulcan = true, enableTokenPatternReducer = true).validateExtra()
+  }
+
+  @Test
+  fun testTokenPatternReducerWithoutVulcanIsAllowed() {
+    createOptions(enableVulcan = false, enableTokenPatternReducer = true).validateExtra()
+  }
+
   @Test
   fun testCopyParameterValuesFrom() {
     val filled = PersesCommandOptions()

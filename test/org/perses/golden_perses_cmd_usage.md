@@ -50,7 +50,7 @@ Usage: org.perses.Main [options]
 | `--enable-token-slicer` | Enable token slicer after syntax-guided reduction is done. Maybe slow. | `false` |
 | `--enable-tree-slicer` | Enable tree slicer after syntax-guided reduction, and before token slicer | `false` |
 | `--enable-delimiter-pair-reducer` | Enable the delimiter pair reducer after syntax-guided reduction, before the token slicer: delete matching (), {} and \[\] pairs while keeping their contents. | `false` |
-| `--enable-token-pattern-reducer` | Enable the token pattern reducer near the end of the pipeline: slide a window over every level of the parse tree and try all deletions of two or more nodes in it. Slow. --enable-vulcan already includes it. | `false` |
+| `--enable-token-pattern-reducer` | Enable the token pattern reducer near the end of the pipeline: slide a window over every level of the parse tree and try all deletions of two or more nodes in it. Slow. Required by --enable-vulcan. | `false` |
 | `--window-size` | The window size of the token pattern reducer. | `4` |
 | `--line-slicer` | whether to run the line slicer (after syntax-guided reduction, before the token slicer): auto (only for files that do not parse under their real grammar), on (every file), or off<br>Possible values: `AUTO`, `ON`, `OFF` | `AUTO` |
 | `--min-slicing-window-size` | The minimum window size of the windowed slicer. | `1` |
@@ -76,7 +76,7 @@ Usage: org.perses.Main [options]
 
 | Flag | Description | Default |
 | --- | --- | --- |
-| `--enable-vulcan` | Enable vulcan (using auxiliary reducers to help produce smaller reduction output). | `false` |
+| `--enable-vulcan` | Enable vulcan (using auxiliary reducers to help produce smaller reduction output). Requires --enable-token-pattern-reducer true, as the token pattern reducer is one of the three reducers of vulcan. | `false` |
 | `--non-deletion-iteration-limit` | The maximum number of continuous non-deletion iterations allowed. | `10` |
 | `--vulcan-fixpoint` | Enable vulcan fixpoint iteratively using auxiliary reducers until no progress can be made | `false` |
 

@@ -87,7 +87,7 @@ Usage: org.perses.Main [options]
     --enable-token-pattern-reducer
       Enable the token pattern reducer near the end of the pipeline: slide a 
       window over every level of the parse tree and try all deletions of two 
-      or more nodes in it. Slow. --enable-vulcan already includes it.
+      or more nodes in it. Slow. Required by --enable-vulcan.
       Default: false
     --window-size
       The window size of the token pattern reducer.
@@ -129,7 +129,8 @@ Usage: org.perses.Main [options]
 [Vulcan Reducer Control]  Options:
     --enable-vulcan
       Enable vulcan (using auxiliary reducers to help produce smaller 
-      reduction output).
+      reduction output). Requires --enable-token-pattern-reducer true, as the 
+      token pattern reducer is one of the three reducers of vulcan.
       Default: false
     --non-deletion-iteration-limit
       The maximum number of continuous non-deletion iterations allowed.

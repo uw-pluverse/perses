@@ -99,7 +99,7 @@ class ReductionAlgorithmControlFlagGroup :
     description =
       "Enable the token pattern reducer near the end of the pipeline: slide a window over every " +
         "level of the parse tree and try all deletions of two or more nodes in it. Slow. " +
-        "--enable-vulcan already includes it.",
+        "Required by --enable-vulcan.",
     arity = 1,
     order = 46,
   )

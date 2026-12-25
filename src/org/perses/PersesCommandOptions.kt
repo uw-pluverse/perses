@@ -96,6 +96,10 @@ open class PersesCommandOptions : AbstractPersesCommandOptions() {
         "own line, so line slicing would degenerate into token slicing. Please pick a different " +
         "--code-format, e.g. ${EnumFormatControl.COMPACT_ORIG_FORMAT}."
     }
+    require(!vulcanFlags.enableVulcan || algorithmControlFlags.enableTokenPatternReducer) {
+      "--enable-vulcan true requires --enable-token-pattern-reducer true: Vulcan consists of " +
+        "three reducers, and the token pattern reducer is one of them."
+    }
     forceGlobalFixpointOffUnderListMinimizerEvaluation()
   }
 

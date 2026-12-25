@@ -124,6 +124,8 @@ def reduce_multiple_files(
 
     if enable_vulcan != None:
         args.append("--enable-vulcan %s" % ("true" if enable_vulcan else "false"))
+        if enable_vulcan:
+            args.append("--enable-token-pattern-reducer true")
     else:
         args.append("--enable-vulcan false")
 
