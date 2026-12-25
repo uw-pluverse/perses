@@ -120,6 +120,7 @@ PERSES_COMPLETION_FLAGS="
 --enable-latra={true,false}
 --enable-lpr={true,false}
 --enable-sfc={true,false}
+--enable-token-pattern-reducer={true,false}
 --enable-token-slicer={true,false}
 --enable-trec={true,false}
 --enable-tree-slicer={true,false}

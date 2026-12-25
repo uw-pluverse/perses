@@ -15,7 +15,7 @@ reduction_golden_test(
     golden_progress_file = "golden_reduction_progress.txt",
     golden_reduced_file = "golden_reduced_t.c",
     other_flags = {
-        "--on-demand-fine-grit-reducer-annotations": "org.perses.reduction.reducer.vulcan.pattern.LocalExhaustivePatternReducer\\$$META",
+        "--enable-token-pattern-reducer": "true",
         "--verbosity": "FINE",
     },
     perses_bin = "//src/org/perses:perses",
@@ -70,4 +70,21 @@ reduction_golden_test(
     source_file = "t.c",
     test_script = "grep_r.sh",
     thread_count = 3,
+)
+
+reduction_golden_test(
+    # The plan in this progress log must list the token pattern reducer only once.
+    name = "enabled_together_with_vulcan_golden_test",
+    enable_edit_caching = True,
+    enable_query_caching = True,
+    enable_vulcan = True,
+    golden_progress_file = "golden_reduction_progress_with_vulcan.txt",
+    golden_reduced_file = "golden_reduced_t_with_vulcan.c",
+    other_flags = {
+        "--enable-latra": "false",
+        "--enable-token-pattern-reducer": "true",
+    },
+    progress_dump_file = "reduction_progress_with_vulcan.txt",
+    source_file = "t.c",
+    test_script = "grep_r.sh",
 )

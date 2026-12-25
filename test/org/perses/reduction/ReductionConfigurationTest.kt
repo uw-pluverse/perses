@@ -117,11 +117,11 @@ class ReductionConfigurationTest {
           ReductionConfiguration.ListMinimizerConfig(
             minSlidingWindowSize = 1,
             maxSlidingWindowSize = 5,
+            windowSizeForLocalExhaustivePatternReduction = 4,
           ),
         vulcanConfig =
           ReductionConfiguration.VulcanConfig(
             nonDeletionIterationLimit = 10,
-            windowSizeForLocalExhaustivePatternReduction = 4,
             vulcanFixpoint = false,
           ),
         lprConfig =

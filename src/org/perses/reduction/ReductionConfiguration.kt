@@ -83,11 +83,15 @@ class ReductionConfiguration(
   data class ListMinimizerConfig(
     val minSlidingWindowSize: Int,
     val maxSlidingWindowSize: Int,
+    val windowSizeForLocalExhaustivePatternReduction: Int,
   ) {
     init {
       require(0 < minSlidingWindowSize) { minSlidingWindowSize }
       require(minSlidingWindowSize <= maxSlidingWindowSize) {
         "$minSlidingWindowSize $maxSlidingWindowSize"
+      }
+      require(windowSizeForLocalExhaustivePatternReduction > 0) {
+        "$windowSizeForLocalExhaustivePatternReduction"
       }
     }
   }
@@ -137,15 +141,11 @@ class ReductionConfiguration(
   // Need to generate hashcode and equals.
   class VulcanConfig(
     val nonDeletionIterationLimit: Int,
-    val windowSizeForLocalExhaustivePatternReduction: Int,
     val vulcanFixpoint: Boolean,
   ) {
     init {
       require(nonDeletionIterationLimit > 0) {
         "Non deletion iteration limit: $nonDeletionIterationLimit"
-      }
-      require(windowSizeForLocalExhaustivePatternReduction > 0) {
-        "$windowSizeForLocalExhaustivePatternReduction"
       }
     }
   }

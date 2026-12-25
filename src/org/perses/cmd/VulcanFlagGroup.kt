@@ -38,13 +38,6 @@ class VulcanFlagGroup : AbstractCommandLineFlagGroup(groupName = "Vulcan Reducer
   var nonDeletionIterationLimit = 10
 
   @Parameter(
-    names = ["--window-size"],
-    description = "The window size used to perform local exhaustive pattern reduction.",
-    order = 2,
-  )
-  var windowSize = 4
-
-  @Parameter(
     names = ["--vulcan-fixpoint"],
     description =
       "Enable vulcan fixpoint iteratively using auxiliary reducers until no " +
@@ -57,10 +50,6 @@ class VulcanFlagGroup : AbstractCommandLineFlagGroup(groupName = "Vulcan Reducer
   override fun validate() {
     check(nonDeletionIterationLimit > 0) {
       "--non-deletion-iteration-limit must be non-negative."
-    }
-    check(windowSize in 3..6) {
-      "--window-size must be in [3, 6]: larger than 2 for the pattern enumeration and no " +
-        "larger than the largest precomputed pattern set."
     }
   }
 }

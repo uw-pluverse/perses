@@ -877,11 +877,7 @@ abstract class AbstractSparTreeReducer protected constructor(
           ),
       localExhaustMinimizerArguments =
         LocalExhaustMinimizerArguments(
-          windowSize =
-            reducerContext
-              .configuration
-              .vulcanConfig
-              .windowSizeForLocalExhaustivePatternReduction,
+          windowSize = listMinimizerConfig.windowSizeForLocalExhaustivePatternReduction,
         ),
       adaptiveGainDrivenMinimizerArguments =
         AdaptiveGainDrivenMinimizerArguments(

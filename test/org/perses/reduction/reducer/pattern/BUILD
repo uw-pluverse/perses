@@ -4,7 +4,7 @@ kt_jvm_test(
     name = "LocalExhaustivePatternReducerTest",
     srcs = ["LocalExhaustivePatternReducerTest.kt"],
     associates = [
-        "//src/org/perses/reduction/reducer/vulcan/pattern",
+        "//src/org/perses/reduction/reducer/pattern",
     ],
     deps = [
         "//:guava",

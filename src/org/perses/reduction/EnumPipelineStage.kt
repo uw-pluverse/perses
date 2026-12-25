@@ -42,6 +42,9 @@ enum class EnumPipelineStage(
   /** Medium-grit fine latra transformative reducer. */
   MEDIUM_GRIT_LATRA,
 
+  /** The token pattern reducer on its own, when vulcan, which includes it, is off. */
+  FINE_GRIT_TOKEN_PATTERN(excludedFromGlobalFixpoint = true),
+
   /** Fine-grit vulcan reducers. */
   FINE_GRIT_VULCAN(excludedFromGlobalFixpoint = true),
 

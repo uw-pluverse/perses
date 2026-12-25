@@ -30,9 +30,9 @@ class ReductionControlFlagGroup :
   @Parameter(
     names = ["--global-fixpoint"],
     description =
-      "Repeat the whole pipeline until the program stops shrinking. Vulcan and SFC are too " +
-        "slow to repeat: they run once after that, and the rest of the pipeline is repeated " +
-        "again if they changed the program.",
+      "Repeat the whole pipeline until the program stops shrinking. The token pattern " +
+        "reducer, Vulcan and SFC are too slow to repeat: they run once after that, and the " +
+        "rest of the pipeline is repeated again if they changed the program.",
     arity = 1,
     order = 0,
   )

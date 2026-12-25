@@ -95,6 +95,25 @@ class ReductionAlgorithmControlFlagGroup :
   var enableDelimiterPairReducer = false
 
   @Parameter(
+    names = ["--enable-token-pattern-reducer"],
+    description =
+      "Enable the token pattern reducer near the end of the pipeline: slide a window over every " +
+        "level of the parse tree and try all deletions of two or more nodes in it. Slow. " +
+        "--enable-vulcan already includes it.",
+    arity = 1,
+    order = 46,
+  )
+  var enableTokenPatternReducer = false
+
+  @Parameter(
+    names = ["--window-size"],
+    description = "The window size of the token pattern reducer.",
+    arity = 1,
+    order = 47,
+  )
+  var tokenPatternWindowSize = 4
+
+  @Parameter(
     names = ["--line-slicer"],
     description =
       "whether to run the line slicer (after syntax-guided reduction, before the token slicer): " +
@@ -133,6 +152,10 @@ class ReductionAlgorithmControlFlagGroup :
     require(minSlicingWindowSize > 0) { "minSlicingWindowSize must be greater than 0" }
     require(maxSlicingWindowSize >= minSlicingWindowSize) {
       "maxSlicingWindowSize must be greater than or equal to minSlicingWindowSize"
+    }
+    require(tokenPatternWindowSize in 3..6) {
+      "--window-size must be in [3, 6]: larger than 2 for the pattern enumeration and no " +
+        "larger than the largest precomputed pattern set."
     }
   }
 }

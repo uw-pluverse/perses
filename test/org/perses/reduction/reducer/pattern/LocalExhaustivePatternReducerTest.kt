@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License along with
  * Perses; see the file LICENSE.  If not see <http://www.gnu.org/licenses/>.
  */
-package org.perses.reduction.reducer.vulcan.pattern
+package org.perses.reduction.reducer.pattern
 
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test

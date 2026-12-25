@@ -21,9 +21,10 @@ Usage: org.perses.Main [options]
 
 [General Reduction Control]  Options:
     --global-fixpoint
-      Repeat the whole pipeline until the program stops shrinking. Vulcan and 
-      SFC are too slow to repeat: they run once after that, and the rest of 
-      the pipeline is repeated again if they changed the program.
+      Repeat the whole pipeline until the program stops shrinking. The token 
+      pattern reducer, Vulcan and SFC are too slow to repeat: they run once 
+      after that, and the rest of the pipeline is repeated again if they 
+      changed the program.
       Default: false
     --fixpoint
       iterative reduction till fixpoint, for the main reducer only
@@ -83,6 +84,14 @@ Usage: org.perses.Main [options]
       the token slicer: delete matching (), {} and [] pairs while keeping 
       their contents.
       Default: false
+    --enable-token-pattern-reducer
+      Enable the token pattern reducer near the end of the pipeline: slide a 
+      window over every level of the parse tree and try all deletions of two 
+      or more nodes in it. Slow. --enable-vulcan already includes it.
+      Default: false
+    --window-size
+      The window size of the token pattern reducer.
+      Default: 4
     --line-slicer
       whether to run the line slicer (after syntax-guided reduction, before 
       the token slicer): auto (only for files that do not parse under their 
@@ -125,9 +134,6 @@ Usage: org.perses.Main [options]
     --non-deletion-iteration-limit
       The maximum number of continuous non-deletion iterations allowed.
       Default: 10
-    --window-size
-      The window size used to perform local exhaustive pattern reduction.
-      Default: 4
     --vulcan-fixpoint
       Enable vulcan fixpoint iteratively using auxiliary reducers until no 
       progress can be made

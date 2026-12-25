@@ -112,7 +112,7 @@ rustc to run".
 
 `scripts/check_prerequisite.sh` is the authoritative list of tools, with one exception: `valgrind`,
 which it does not gate on but which
-`//test/org/perses/reduction/reducer/vulcan/expr_stmt_for_tokenpattern_system_test` needs.
+`//test/org/perses/reduction/reducer/pattern/expr_stmt_for_tokenpattern_system_test` needs.
 
 ## Version-pinned compilers the image cannot bake (`PERSES_DOCKER_MOUNTS`)
 

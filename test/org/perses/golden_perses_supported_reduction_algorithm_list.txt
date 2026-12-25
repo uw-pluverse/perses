@@ -525,7 +525,7 @@ All available reduction algorithms:
 
 132: token_pattern_reducer
     desc : traverse all the sets that contain a fixed number (pattern size) of consecutive nodes in each level of the parse tree, and try all possible patterns of deletions.
-    class: org.perses.reduction.reducer.vulcan.pattern.LocalExhaustivePatternReducer$META
+    class: org.perses.reduction.reducer.pattern.LocalExhaustivePatternReducer$META
 
 133: token_replacer
     desc : Randomly pick up an identifier or a set of identifiers, and replace it with another identifier.

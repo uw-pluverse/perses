@@ -11,9 +11,6 @@ kt_jvm_library(
         "SubTreeReplacementReducer.kt",
         "TokenEditUtility.kt",
     ],
-    exports = [
-        "//src/org/perses/reduction/reducer/vulcan/pattern",
-    ],
     deps = [
         "//:antlr_runtime",
         "//:antlr_tool",

@@ -33,6 +33,7 @@ import org.perses.reduction.reducer.lpr.LlmBasedDataTypeSimplificationReducer
 import org.perses.reduction.reducer.lpr.LlmBasedFunctionInliningReducer
 import org.perses.reduction.reducer.lpr.LlmBasedLoopUnrollingReducer
 import org.perses.reduction.reducer.lpr.LlmBasedVariableEliminationReducer
+import org.perses.reduction.reducer.pattern.LocalExhaustivePatternReducer
 import org.perses.reduction.reducer.sfc.IdentifierUseEliminationReducer
 import org.perses.reduction.reducer.sfc.SmallerStructureReplacementReducer
 import org.perses.reduction.reducer.sfc.StructureCanonicalizationReducer
@@ -51,7 +52,6 @@ import org.perses.reduction.reducer.token.TokenSlicer
 import org.perses.reduction.reducer.trec.TokenCanonicalizer
 import org.perses.reduction.reducer.vulcan.IdentifierReplacementReducer
 import org.perses.reduction.reducer.vulcan.SubTreeReplacementReducer
-import org.perses.reduction.reducer.vulcan.pattern.LocalExhaustivePatternReducer
 import org.perses.util.ktInfo
 import org.perses.util.ktWarning
 import org.perses.util.lazyAssert

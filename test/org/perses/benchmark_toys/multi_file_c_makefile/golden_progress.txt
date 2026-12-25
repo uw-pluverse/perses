@@ -55,6 +55,8 @@ algorithmControlFlags:
   enableTokenSlicer: false
   enableTreeSlicer: false
   enableDelimiterPairReducer: false
+  enableTokenPatternReducer: false
+  tokenPatternWindowSize: 4
   lineSlicer: "AUTO"
   defaultListMinimizerTypeForHDD: "CDD"
   minSlicingWindowSize: 1
@@ -83,7 +85,6 @@ vulcanFlags:
   groupName: "Vulcan Reducer Control"
   enableVulcan: false
   nonDeletionIterationLimit: 10
-  windowSize: 4
   vulcanFixpoint: false
 trecFlags:
   groupName: "T-Rec Reducer Control"

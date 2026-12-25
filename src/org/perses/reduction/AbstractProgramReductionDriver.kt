@@ -66,6 +66,7 @@ import org.perses.reduction.reducer.lpr.LlmBasedDataTypeSimplificationReducer
 import org.perses.reduction.reducer.lpr.LlmBasedFunctionInliningReducer
 import org.perses.reduction.reducer.lpr.LlmBasedLoopUnrollingReducer
 import org.perses.reduction.reducer.lpr.LlmBasedVariableEliminationReducer
+import org.perses.reduction.reducer.pattern.LocalExhaustivePatternReducer
 import org.perses.reduction.reducer.sfc.IdentifierUseEliminationReducer
 import org.perses.reduction.reducer.sfc.SmallerStructureReplacementReducer
 import org.perses.reduction.reducer.sfc.StructureCanonicalizationReducer
@@ -75,7 +76,6 @@ import org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer
 import org.perses.reduction.reducer.trec.TokenCanonicalizer
 import org.perses.reduction.reducer.vulcan.IdentifierReplacementReducer
 import org.perses.reduction.reducer.vulcan.SubTreeReplacementReducer
-import org.perses.reduction.reducer.vulcan.pattern.LocalExhaustivePatternReducer
 import org.perses.reduction.scheduler.ReducerExecutionPlan
 import org.perses.reduction.scheduler.ReducerExecutionPlan.AbstractCondition.ContinueOnChange
 import org.perses.reduction.scheduler.ReducerExecutionPlan.AbstractExecutionPlanStep
@@ -371,6 +371,13 @@ abstract class AbstractProgramReductionDriver(
             ),
           overallFixpoint = cmd.latraFlags.enableFixpoint,
         )
+
+      EnumPipelineStage.FINE_GRIT_TOKEN_PATTERN ->
+        LocalExhaustivePatternReducer.META
+          .takeIf {
+            // Vulcan runs this reducer itself, so it must not run twice.
+            cmd.algorithmControlFlags.enableTokenPatternReducer && !cmd.vulcanFlags.enableVulcan
+          }?.let { runOnceWithCleanup(it, cleanupReducerStep) }
 
       EnumPipelineStage.FINE_GRIT_VULCAN ->
         createExecutionPlanForFineGritReducers(
@@ -1085,8 +1092,9 @@ abstract class AbstractProgramReductionDriver(
         "RECORD mode records the main reduction algorithm alone, but the plan also runs " +
           "${others.toList()}. Turn the other stages off -- --enable-latra false " +
           "--enable-trec false --dyck-node-reducer OFF --line-slicer OFF, and " +
-          "--enable-token-slicer, --enable-tree-slicer, --enable-vulcan, --enable-sfc, " +
-          "--enable-astra, --enable-lpr and --cleanup-reduction-algorithm if set -- or unset " +
+          "--enable-token-slicer, --enable-tree-slicer, --enable-token-pattern-reducer, " +
+          "--enable-vulcan, --enable-sfc, --enable-astra, --enable-lpr and " +
+          "--cleanup-reduction-algorithm if set -- or unset " +
           "--list-minimizer-microbenchmarking-mode."
       }
     }
@@ -1310,13 +1318,13 @@ abstract class AbstractProgramReductionDriver(
             ReductionConfiguration.ListMinimizerConfig(
               minSlidingWindowSize = it.minSlicingWindowSize,
               maxSlidingWindowSize = it.maxSlicingWindowSize,
+              windowSizeForLocalExhaustivePatternReduction = it.tokenPatternWindowSize,
             )
           },
         vulcanConfig =
           cmd.vulcanFlags.let {
             ReductionConfiguration.VulcanConfig(
               nonDeletionIterationLimit = it.nonDeletionIterationLimit,
-              windowSizeForLocalExhaustivePatternReduction = it.windowSize,
               vulcanFixpoint = it.vulcanFixpoint,
             )
           },
