@@ -32,6 +32,7 @@ import org.perses.reduction.scheduler.ExecutionPlanYamlDefinition.AbstractExecut
 import org.perses.reduction.scheduler.ExecutionPlanYamlDefinition.AtomicReducerStepDef
 import org.perses.reduction.scheduler.ExecutionPlanYamlDefinition.FixpointLoopStepDef
 import org.perses.reduction.scheduler.ExecutionPlanYamlDefinition.IfProgressedThenStepDef
+import org.perses.reduction.scheduler.ExecutionPlanYamlDefinition.IfWithinTokenLimitThenStepDef
 import org.perses.reduction.scheduler.ExecutionPlanYamlDefinition.SequenceDef
 import org.perses.reduction.scheduler.ReducerExecutionPlan.AbstractCondition.ContinueOnChange
 import org.perses.reduction.scheduler.ReducerExecutionPlan.AbstractCondition.ContinueOnSmallSize
@@ -40,6 +41,7 @@ import org.perses.reduction.scheduler.ReducerExecutionPlan.Companion.concatenate
 import org.perses.reduction.scheduler.ReducerExecutionPlan.Companion.fixpoint
 import org.perses.reduction.scheduler.ReducerExecutionPlan.Companion.globalFixpoint
 import org.perses.reduction.scheduler.ReducerExecutionPlan.Companion.ifProgressed
+import org.perses.reduction.scheduler.ReducerExecutionPlan.Companion.ifWithinTokenLimit
 import org.perses.reduction.scheduler.ReducerScheduler.FixpointDecision
 import org.perses.util.hashing.EnumShaAlgorithm
 
@@ -66,6 +68,10 @@ class ReducerSchedulerTest {
                       body = AtomicReducerStepDef(reducer = "reducer-then"),
                       condition = "20",
                     ),
+                ),
+                IfWithinTokenLimitThenStepDef(
+                  tokenLimit = 1000,
+                  then = AtomicReducerStepDef(reducer = "slow"),
                 ),
               ),
           ),
@@ -329,6 +335,71 @@ class ReducerSchedulerTest {
     assertThat(visited).containsExactly("fake", "other", "fake", "other").inOrder()
   }
 
+  @Test
+  fun testATokenLimitIsPrintedInThePlan() {
+    val plan = ifWithinTokenLimit(1000) { ifProgressed(SLOW_REDUCER) { atomic(FAKE_REDUCER) } }
+    assertThat(plan.toDefinition().prettyPrint()).isEqualTo(
+      """
+      if (tokens <= 1000) {
+          if (slow) {
+              fake
+          }
+      }
+      """.trimIndent(),
+    )
+  }
+
+  @Test
+  fun testAProgramAtTheTokenLimitIsReduced() {
+    assertThat(runTokenLimitedStep(tokenLimit = 100, tokenCountBeforeStep = 100))
+      .isEqualTo(
+        TokenLimitedRun(reducers = listOf("fake", "slow"), exceedingTokenCounts = listOf()),
+      )
+  }
+
+  @Test
+  fun testAProgramOverTheTokenLimitIsSkippedAndReported() {
+    assertThat(runTokenLimitedStep(tokenLimit = 100, tokenCountBeforeStep = 101))
+      .isEqualTo(TokenLimitedRun(reducers = listOf("fake"), exceedingTokenCounts = listOf(101)))
+  }
+
+  private data class TokenLimitedRun(
+    val reducers: List<String>,
+    val exceedingTokenCounts: List<Int>,
+  )
+
+  /** The first reducer shrinks a 200-token program, so only the size it leaves behind may count. */
+  private fun runTokenLimitedStep(
+    tokenLimit: Int,
+    tokenCountBeforeStep: Int,
+  ): TokenLimitedRun {
+    var tokenCount = 200
+    val reducers = mutableListOf<String>()
+    val exceedingTokenCounts = mutableListOf<Int>()
+    ReducerScheduler(
+      reducerExecutionPlan =
+        ReducerExecutionPlan(
+          steps =
+            concatenate(
+              atomic(FAKE_REDUCER),
+              ifWithinTokenLimit(tokenLimit) { atomic(SLOW_REDUCER) },
+            ),
+        ),
+      createReducers = { ImmutableList.of(it) },
+      reducerAnnotationOf = { it },
+      computeStatistics = {
+        stats(tokenCount = tokenCount, characterCount = 505, fileContent = "v$tokenCount")
+      },
+      onTokenLimitExceeded = { _, count -> exceedingTokenCounts.add(count) },
+      reducerRunner = {
+        reducers.add(it.shortName)
+        tokenCount = tokenCountBeforeStep
+        ReducerResult.Skipped
+      },
+    ).runAndGetGlobalMinimalProgramSize()
+    return TokenLimitedRun(reducers, exceedingTokenCounts)
+  }
+
   /**
    * Runs one fixpoint loop whose body is a single reducer, feeding it [trace] one snapshot per
    * reducer call, and returns how many times the body ran.
@@ -352,6 +423,7 @@ class ReducerSchedulerTest {
         }
         trace[statsIndex++]
       },
+      onTokenLimitExceeded = { _, _ -> error("The plan has no token limit.") },
       reducerRunner = {
         ++callCount
         ReducerResult.Skipped

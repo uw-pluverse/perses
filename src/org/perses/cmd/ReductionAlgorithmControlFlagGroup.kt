@@ -114,6 +114,16 @@ class ReductionAlgorithmControlFlagGroup :
   var tokenPatternWindowSize = 4
 
   @Parameter(
+    names = ["--token-pattern-reducer-token-limit"],
+    description =
+      "Skip the token pattern reducer if the program still has more tokens than this when the " +
+        "reducer is about to run, as its cost grows with the program. Ignored by --enable-vulcan.",
+    arity = 1,
+    order = 48,
+  )
+  var tokenPatternReducerTokenLimit = 1000
+
+  @Parameter(
     names = ["--line-slicer"],
     description =
       "whether to run the line slicer (after syntax-guided reduction, before the token slicer): " +
@@ -156,6 +166,9 @@ class ReductionAlgorithmControlFlagGroup :
     require(tokenPatternWindowSize in 3..6) {
       "--window-size must be in [3, 6]: larger than 2 for the pattern enumeration and no " +
         "larger than the largest precomputed pattern set."
+    }
+    require(tokenPatternReducerTokenLimit > 0) {
+      "--token-pattern-reducer-token-limit must be greater than 0"
     }
   }
 }

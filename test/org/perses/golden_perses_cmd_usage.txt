@@ -92,6 +92,11 @@ Usage: org.perses.Main [options]
     --window-size
       The window size of the token pattern reducer.
       Default: 4
+    --token-pattern-reducer-token-limit
+      Skip the token pattern reducer if the program still has more tokens than 
+      this when the reducer is about to run, as its cost grows with the 
+      program. Ignored by --enable-vulcan.
+      Default: 1000
     --line-slicer
       whether to run the line slicer (after syntax-guided reduction, before 
       the token slicer): auto (only for files that do not parse under their 

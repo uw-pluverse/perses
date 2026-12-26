@@ -76,6 +76,12 @@ class ReducerExecutionPlan(
       then: () -> AbstractExecutionPlanStep,
     ): IfProgressedThenStep = ifProgressed(atomic(condition), then)
 
+    fun ifWithinTokenLimit(
+      tokenLimit: Int,
+      then: () -> AbstractExecutionPlanStep,
+    ): IfWithinTokenLimitThenStep =
+      IfWithinTokenLimitThenStep(tokenLimit = tokenLimit, then = then())
+
     fun atomic(reducer: ReducerAnnotation): AtomicReducerStep = AtomicReducerStep(reducer)
   }
 
@@ -132,6 +138,24 @@ class ReducerExecutionPlan(
     override fun toDefinition(): ExecutionPlanYamlDefinition.IfProgressedThenStepDef =
       ExecutionPlanYamlDefinition.IfProgressedThenStepDef(
         condition = condition.toDefinition(),
+        then = then.toDefinition(),
+      )
+  }
+
+  /** The program is measured when the plan reaches this step, not when the plan is built. */
+  class IfWithinTokenLimitThenStep(
+    val tokenLimit: Int,
+    val then: AbstractExecutionPlanStep,
+  ) : AbstractExecutionPlanStep() {
+    init {
+      require(tokenLimit > 0) { tokenLimit }
+    }
+
+    override fun visitReducers(visitor: (ReducerAnnotation) -> Unit) = then.visitReducers(visitor)
+
+    override fun toDefinition(): ExecutionPlanYamlDefinition.IfWithinTokenLimitThenStepDef =
+      ExecutionPlanYamlDefinition.IfWithinTokenLimitThenStepDef(
+        tokenLimit = tokenLimit,
         then = then.toDefinition(),
       )
   }

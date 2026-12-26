@@ -83,6 +83,7 @@ import org.perses.reduction.scheduler.ReducerExecutionPlan.AtomicReducerStep
 import org.perses.reduction.scheduler.ReducerExecutionPlan.Companion.concatenate
 import org.perses.reduction.scheduler.ReducerExecutionPlan.Companion.fixpoint
 import org.perses.reduction.scheduler.ReducerExecutionPlan.Companion.ifProgressed
+import org.perses.reduction.scheduler.ReducerExecutionPlan.Companion.ifWithinTokenLimit
 import org.perses.reduction.scheduler.ReducerScheduler
 import org.perses.reduction.semantics.ISemanticsProvider
 import org.perses.reduction.semantics.ISemanticsProviderCreator
@@ -377,13 +378,18 @@ abstract class AbstractProgramReductionDriver(
           .takeIf {
             // Vulcan runs this reducer itself, so it must not run twice.
             cmd.algorithmControlFlags.enableTokenPatternReducer && !cmd.vulcanFlags.enableVulcan
-          }?.let { runOnceWithCleanup(it, cleanupReducerStep) }
+          }?.let {
+            ifWithinTokenLimit(cmd.algorithmControlFlags.tokenPatternReducerTokenLimit) {
+              runOnceWithCleanup(it, cleanupReducerStep)
+            }
+          }
 
       EnumPipelineStage.FINE_GRIT_VULCAN ->
         createExecutionPlanForFineGritReducers(
           steps =
             buildList {
               if (cmd.vulcanFlags.enableVulcan) {
+                // No token limit, to stay faithful to the published algorithm.
                 // Not repeated: on the 15 C and Rust benchmarks where a second run was triggered,
                 // it deleted nothing.
                 add(runOnceWithCleanup(LocalExhaustivePatternReducer.META, cleanupReducerStep))
@@ -565,6 +571,9 @@ abstract class AbstractProgramReductionDriver(
         createReducers = { it.create(reducerContext) },
         reducerAnnotationOf = { it.reducerAnnotation },
         computeStatistics = this::computeStatistics,
+        onTokenLimitExceeded = { step, tokenCount ->
+          reportTokenLimitExceeded(reductionStartEvent, step, tokenCount)
+        },
         reducerRunner = { callReducer(reductionStartEvent, it) },
       )
     val minimalProgramSize =
@@ -599,6 +608,24 @@ abstract class AbstractProgramReductionDriver(
         ),
       )
     }
+  }
+
+  private fun reportTokenLimitExceeded(
+    reductionStartEvent: ReductionStartEvent,
+    step: ReducerExecutionPlan.IfWithinTokenLimitThenStep,
+    tokenCount: Int,
+  ) {
+    listenerManager.onAdHocMessageEvent(
+      reductionStartEvent.createAdHocMessageEvent(
+        perFileSizeMetrics = inputRepresentation.computePerFileSizeMetrics(),
+        prefixLabelFromRootToHere = "",
+        messageComputer = {
+          "Skipped the steps below, because the program has $tokenCount tokens, " +
+            "more than the limit of ${step.tokenLimit}:\n" +
+            step.then.toDefinition().prettyPrint()
+        },
+      ),
+    )
   }
 
   // The canonical token count comes from inputRepresentation.tree.programSnapshot, which the

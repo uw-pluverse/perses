@@ -177,6 +177,7 @@ PERSES_COMPLETION_FLAGS="
 --test-script=path
 --test=path
 --threads=
+--token-pattern-reducer-token-limit=
 --verbosity=
 --version
 --vulcan-fixpoint={true,false}

@@ -52,6 +52,7 @@ Usage: org.perses.Main [options]
 | `--enable-delimiter-pair-reducer` | Enable the delimiter pair reducer after syntax-guided reduction, before the token slicer: delete matching (), {} and \[\] pairs while keeping their contents. | `false` |
 | `--enable-token-pattern-reducer` | Enable the token pattern reducer near the end of the pipeline: slide a window over every level of the parse tree and try all deletions of two or more nodes in it. Slow. Required by --enable-vulcan. | `false` |
 | `--window-size` | The window size of the token pattern reducer. | `4` |
+| `--token-pattern-reducer-token-limit` | Skip the token pattern reducer if the program still has more tokens than this when the reducer is about to run, as its cost grows with the program. Ignored by --enable-vulcan. | `1000` |
 | `--line-slicer` | whether to run the line slicer (after syntax-guided reduction, before the token slicer): auto (only for files that do not parse under their real grammar), on (every file), or off<br>Possible values: `AUTO`, `ON`, `OFF` | `AUTO` |
 | `--min-slicing-window-size` | The minimum window size of the windowed slicer. | `1` |
 | `--max-slicing-window-size` | The maximum window size of the windowed slicer. | `14` |

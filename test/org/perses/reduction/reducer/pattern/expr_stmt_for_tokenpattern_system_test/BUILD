@@ -26,6 +26,23 @@ reduction_golden_test(
 )
 
 reduction_golden_test(
+    name = "over_token_limit_reduction_golden_test",
+    enable_edit_caching = False,
+    enable_query_caching = False,
+    golden_progress_file = "golden_over_token_limit_reduction_progress.txt",
+    golden_reduced_file = "golden_over_token_limit_reduced_t.c",
+    other_flags = {
+        "--enable-token-pattern-reducer": "true",
+        "--token-pattern-reducer-token-limit": "1",
+    },
+    perses_bin = "//src/org/perses:perses",
+    progress_dump_file = "over_token_limit_reduction_progress.txt",
+    reduction_algorithm = "node_priority",
+    source_file = "t.c",
+    test_script = "r.sh",
+)
+
+reduction_golden_test(
     # A fast, compiler-free (grep-based) example that uses the token pattern reducer directly as the
     # main reduction algorithm. Every other reducer is disabled -- latra and trec (trec is off by
     # default), the top-down regular-rule/kleene reduction, and mimir -- both to keep the example

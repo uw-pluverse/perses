@@ -27,6 +27,7 @@ import org.perses.reduction.scheduler.AbstractSchedulerEvent.ReducerCallEvent
 import org.perses.reduction.scheduler.AbstractSchedulerEvent.StatsSnapshotEvent
 import org.perses.reduction.scheduler.ReducerExecutionPlan.AbstractCondition.ContinueOnChange
 import org.perses.reduction.scheduler.ReducerExecutionPlan.AbstractCondition.ContinueOnSmallSize
+import org.perses.reduction.scheduler.ReducerExecutionPlan.IfWithinTokenLimitThenStep
 import org.perses.spartree.SparTree
 import org.perses.util.lazyAssert
 
@@ -42,6 +43,7 @@ class ReducerScheduler<ReducerType : Any>(
   private val createReducers: (ReducerAnnotation) -> ImmutableList<ReducerType>,
   private val reducerAnnotationOf: (ReducerType) -> ReducerAnnotation,
   private val computeStatistics: () -> StatsOfFilesBeingReduced,
+  private val onTokenLimitExceeded: (step: IfWithinTokenLimitThenStep, tokenCount: Int) -> Unit,
   reducerRunner: (ReducerType) -> ReducerResult,
 ) {
   private val schedulerEvents = SchedulerEventHistory()
@@ -81,6 +83,10 @@ class ReducerScheduler<ReducerType : Any>(
 
       is ReducerExecutionPlan.IfProgressedThenStep -> {
         executeIfReducedThenStep(planElement)
+      }
+
+      is IfWithinTokenLimitThenStep -> {
+        executeIfWithinTokenLimitThenStep(planElement)
       }
     }
 
@@ -144,6 +150,20 @@ class ReducerScheduler<ReducerType : Any>(
     val conditionResult = computeFixpointDecision(executePlan(step.condition))
     if (conditionResult.continueFixpoint) {
       executePlan(step.then)
+    }
+    val after = recordStatsSnapshotIfNotYet()
+    return PlanExecutionBeforeAndAfterStats(before = before, after = after)
+  }
+
+  private fun executeIfWithinTokenLimitThenStep(
+    step: IfWithinTokenLimitThenStep,
+  ): PlanExecutionBeforeAndAfterStats {
+    val before = recordStatsSnapshotIfNotYet()
+    val tokenCount = before.stats.size.canonicalTokenCount
+    if (tokenCount <= step.tokenLimit) {
+      executePlan(step.then)
+    } else {
+      onTokenLimitExceeded(step, tokenCount)
     }
     val after = recordStatsSnapshotIfNotYet()
     return PlanExecutionBeforeAndAfterStats(before = before, after = after)

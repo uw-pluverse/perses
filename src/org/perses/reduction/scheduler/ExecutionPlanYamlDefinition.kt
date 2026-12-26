@@ -33,6 +33,7 @@ class ExecutionPlanYamlDefinition {
     JsonSubTypes.Type(value = SequenceDef::class, name = "sequence"),
     JsonSubTypes.Type(value = AtomicReducerStepDef::class, name = "atomic"),
     JsonSubTypes.Type(value = IfProgressedThenStepDef::class, name = "if"),
+    JsonSubTypes.Type(value = IfWithinTokenLimitThenStepDef::class, name = "ifWithinTokenLimit"),
   )
   sealed class AbstractExecutionPlanStepDef {
     fun toYamlString(): String =
@@ -124,6 +125,21 @@ class ExecutionPlanYamlDefinition {
       builder.append("if (")
       condition.prettyPrint(builder, indent)
       builder.append(") {").appendLine()
+      builder.append(" ".repeat(indent + INDENT))
+      then.prettyPrint(builder, indent + INDENT)
+      builder.appendLine().append(" ".repeat(indent)).append("}")
+    }
+  }
+
+  class IfWithinTokenLimitThenStepDef(
+    val tokenLimit: Int,
+    val then: AbstractExecutionPlanStepDef,
+  ) : AbstractExecutionPlanStepDef() {
+    override fun prettyPrint(
+      builder: StringBuilder,
+      indent: Int,
+    ) {
+      builder.appendLine("if (tokens <= $tokenLimit) {")
       builder.append(" ".repeat(indent + INDENT))
       then.prettyPrint(builder, indent + INDENT)
       builder.appendLine().append(" ".repeat(indent)).append("}")

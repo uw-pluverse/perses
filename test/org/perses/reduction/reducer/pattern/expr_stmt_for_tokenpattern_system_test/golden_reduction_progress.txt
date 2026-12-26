@@ -52,6 +52,7 @@ algorithmControlFlags:
   enableDelimiterPairReducer: false
   enableTokenPatternReducer: true
   tokenPatternWindowSize: 4
+  tokenPatternReducerTokenLimit: 1000
   lineSlicer: "AUTO"
   defaultListMinimizerTypeForHDD: "CDD"
   minSlicingWindowSize: 1
@@ -169,8 +170,10 @@ Cache setting: query-caching=false, edit-caching=false, query-cache-type=CONTENT
             }
         }
     }
-    if (token_pattern_reducer) {
-        node_priority
+    if (tokens <= 1000) {
+        if (token_pattern_reducer) {
+            node_priority
+        }
     }
 
 

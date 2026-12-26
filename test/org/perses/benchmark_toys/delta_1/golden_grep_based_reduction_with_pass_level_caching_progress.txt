@@ -52,6 +52,7 @@ algorithmControlFlags:
   enableDelimiterPairReducer: false
   enableTokenPatternReducer: false
   tokenPatternWindowSize: 4
+  tokenPatternReducerTokenLimit: 1000
   lineSlicer: "ON"
   defaultListMinimizerTypeForHDD: "CDD"
   minSlicingWindowSize: 1
