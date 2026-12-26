@@ -18,11 +18,14 @@ package org.perses.reduction.reducer.pattern
 
 import com.google.common.collect.ImmutableList
 import org.perses.listminimizer.EnumListMinimizerType
+import org.perses.listminimizer.IPropertyTester
 import org.perses.listminimizer.localexhaust.CachedUniformLengthDeletionPatternSets
 import org.perses.reduction.AbstractSparTreeReducer
 import org.perses.reduction.FixpointReductionState
+import org.perses.reduction.NodeContainerForListMinimizer
 import org.perses.reduction.ReducerAnnotation
 import org.perses.reduction.ReducerContext
+import org.perses.reduction.SparTreeListMinimizerPayload
 import org.perses.spartree.AbstractSparTreeNode
 import org.perses.spartree.ContextDescription
 import org.perses.spartree.SparTree
@@ -33,6 +36,8 @@ class LocalExhaustivePatternReducer(
 ) : AbstractSparTreeReducer(META, reducerContext) {
   private val windowSize =
     reducerContext.configuration.listMinimizerConfig.windowSizeForLocalExhaustivePatternReduction
+
+  private val failedDeletionsCache = FailedDeletionsCache()
 
   init {
     // Lower bound comes from LocalExhaustMinimizerArguments (window size must be > 2); upper bound
@@ -48,6 +53,11 @@ class LocalExhaustivePatternReducer(
 
   override fun computeDefaultListMinimizerType(): EnumListMinimizerType =
     EnumListMinimizerType.LOCAL_EXHAUSTIVE_PATTERN_ENUMERATION
+
+  override fun decoratePropertyTester(
+    propertyTester: IPropertyTester<NodeContainerForListMinimizer, SparTreeListMinimizerPayload>,
+  ): IPropertyTester<NodeContainerForListMinimizer, SparTreeListMinimizerPayload> =
+    FailedDeletionSkippingPropertyTester(propertyTester, failedDeletionsCache)
 
   override fun internalReduce(fixpointReductionState: FixpointReductionState) {
     val tree = fixpointReductionState.inputRepresentation.tree

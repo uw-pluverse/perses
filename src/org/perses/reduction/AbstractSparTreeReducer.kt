@@ -101,6 +101,11 @@ abstract class AbstractSparTreeReducer protected constructor(
    */
   protected open fun computeWindowedSlicerArguments(): WindowedSlicerSpecificArguments? = null
 
+  /** Lets a reducer decide which candidates of a list minimizer reach [propertyTester]. */
+  protected open fun decoratePropertyTester(
+    propertyTester: IPropertyTester<NodeContainerForListMinimizer, SparTreeListMinimizerPayload>,
+  ): IPropertyTester<NodeContainerForListMinimizer, SparTreeListMinimizerPayload> = propertyTester
+
   val reducerAnnotation: ReducerAnnotation
     get() = nameAndDesc as ReducerAnnotation
 
@@ -848,10 +853,12 @@ abstract class AbstractSparTreeReducer protected constructor(
   ): ListMinimizerArguments<NodeContainerForListMinimizer, SparTreeListMinimizerPayload> {
     val listMinimizerConfig = reducerContext.configuration.listMinimizerConfig
     val propertyTester =
-      createPropertyTester(
-        actionSetDescriptionPrefix = contextDescription,
-        tree,
-        fixpointReductionState,
+      decoratePropertyTester(
+        createPropertyTester(
+          actionSetDescriptionPrefix = contextDescription,
+          tree,
+          fixpointReductionState,
+        ),
       )
     return ListMinimizerArguments(
       needToTestEmpty = needToTestEmpty,
