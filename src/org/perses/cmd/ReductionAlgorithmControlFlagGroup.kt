@@ -99,8 +99,8 @@ class ReductionAlgorithmControlFlagGroup :
     description =
       "whether to run the token pattern reducer near the end of the pipeline, which slides a " +
         "window over every level of the parse tree and tries all deletions of two or more nodes " +
-        "in it: auto (every language but SMT-LIB), true (every language), or false. " +
-        "--enable-vulcan includes this reducer for every language, and rejects false.",
+        "in it: auto (on when reducing a single file that is not SMT-LIB), true (always on), or " +
+        "false. --enable-vulcan always includes this reducer, and rejects false.",
     arity = 1,
     order = 46,
   )

@@ -421,8 +421,12 @@ abstract class AbstractProgramReductionDriver(
       when (cmd.algorithmControlFlags.enableTokenPatternReducer) {
         EnumAutoBoolean.TRUE -> true
         EnumAutoBoolean.FALSE -> false
-        // The reducer deleted nothing on the 8 SMT benchmarks it was measured on.
-        EnumAutoBoolean.AUTO -> languageKind() != LanguageSmtLibV2
+        // The reducer deleted nothing on the 8 SMT benchmarks it was measured on. With several files
+        // it runs again in every sweep: on two Java projects that added about 80% to the time and
+        // also deleted nothing. See https://github.com/chengniansun/perses-private/issues/1060
+        EnumAutoBoolean.AUTO ->
+          languageKind() != LanguageSmtLibV2 &&
+            ioManager.originalReductionInputs.mutableFiles.size == 1
       }
 
   /**

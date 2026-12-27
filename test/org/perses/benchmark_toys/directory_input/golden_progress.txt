@@ -737,11 +737,6 @@ Cache setting: query-caching=true, edit-caching=true, query-cache-type=CONTENT_S
             }
         }
     }
-    if (tokens <= 1000) {
-        if (token_pattern_reducer) {
-            node_priority
-        }
-    }
 
 
 (4/15)  Rebuilding spar-tree: The spartree is not dirty, and thus the rebuilding is skipped.
@@ -1010,21 +1005,6 @@ FixPt[4][FineGritLatraReducer][SimplifyStructDecl](4/15)  Found matches: 0 in tr
 FixPt[4][FineGritLatraReducer][ReplaceDefByDecl](4/15)  Found matches: 0 in transformation ReplaceDefByDecl
 FixPt[4][FineGritLatraReducer][CombineLocalVarDecl](4/15)  Found matches: 0 in transformation CombineLocalVarDecl
 FixPt[4][FineGritLatraReducer][UnifyFunctionDecl](4/15)  Found matches: 0 in transformation UnifyFunctionDecl
-(4/15)  Rebuilding spar-tree: The spartree is rebuilt.
-====Fixpoint iteration 5. Reducer: token_pattern_reducer====
-
-Parser Facade: class org.perses.grammar.c.PnfCParserFacade
-The spar-tree is the following.
-compilationUnit{id=23468,slot_type=compilationUnit}
-|___(?){id=23469,slot_type=optional__compilationUnit_1}
-    |___(+){id=23471,slot_type=[translationUnit,kleene_plus__translationUnit_3]}
-        |___aux_rule__declaration_3{id=23474,slot_type=[aux_rule__translationUnit_2,declaration,aux_rule__declaration_3]}
-            |___(+){id=23475,slot_type=declarationSpecifiers}
-            |   |___Token:KEEP_A{id=23481,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,typedefName,Identifier]}
-            |___Token:;{id=23476,slot_type=Semi}
-------------------------------------------------------------
-
-
 Cache setting: query-caching=true, edit-caching=true, query-cache-type=CONTENT_SHA_HASH_FORMAT
 (4/15)  The reducer execution plan is listed below.
     fixpoint (smaller) {
@@ -1037,15 +1017,10 @@ Cache setting: query-caching=true, edit-caching=true, query-cache-type=CONTENT_S
             }
         }
     }
-    if (tokens <= 1000) {
-        if (token_pattern_reducer) {
-            node_priority
-        }
-    }
 
 
 (4/15)  Rebuilding spar-tree: The spartree is not dirty, and thus the rebuilding is skipped.
-========Fixpoint iteration 6. Reducer: node_priority========
+========Fixpoint iteration 5. Reducer: node_priority========
 
 Parser Facade: class org.perses.grammar.c.PnfCParserFacade
 The spar-tree is the following.
@@ -1059,8 +1034,8 @@ compilationUnit{id=1,slot_type=compilationUnit}
 ------------------------------------------------------------
 
 
-FixPt[6][node_priority](4/15)  Starting to retrieve the semantics provider
-FixPt[6][node_priority](4/15)  Retrieved semantics provider null
+FixPt[5][node_priority](4/15)  Starting to retrieve the semantics provider
+FixPt[5][node_priority](4/15)  Retrieved semantics provider null
 ==================Reducing node 2, size=4===================
 
 The current best program is the following
@@ -1072,8 +1047,8 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-FixPt[6][node_priority][DFS](4/15)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:4/15=26.67%
-FixPt[6][node_priority][DFS](4/15)  Testing the empty input. Global ratio:4/15=26.67%
+FixPt[5][node_priority][DFS](4/15)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:4/15=26.67%
+FixPt[5][node_priority][DFS](4/15)  Testing the empty input. Global ratio:4/15=26.67%
 =====Cache hit for the following uninteresting program:=====
 
     --file: a.c--
@@ -1082,9 +1057,9 @@ FixPt[6][node_priority][DFS](4/15)  Testing the empty input. Global ratio:4/15=2
 ------------------------------------------------------------
 
 
-FixPt[6][node_priority][DFS](4/15)  Try deleting [0]#1: Uninteresting. Local ratio: 1/1=100.00%. Global ratio:4/15=26.67%
-FixPt[6][node_priority][DFS](4/15)  There is only one element in the input, and the empty input has been tested. Global ratio:4/15=26.67%
-FixPt[6][node_priority][DFS](4/15)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:4/15=26.67%
+FixPt[5][node_priority][DFS](4/15)  Try deleting [0]#1: Uninteresting. Local ratio: 1/1=100.00%. Global ratio:4/15=26.67%
+FixPt[5][node_priority][DFS](4/15)  There is only one element in the input, and the empty input has been tested. Global ratio:4/15=26.67%
+FixPt[5][node_priority][DFS](4/15)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:4/15=26.67%
 ===================Node reduction is done===================
 
 Failed to reduce node 2
@@ -1109,8 +1084,8 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-FixPt[6][node_priority][DFS](4/15)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:4/15=26.67%
-FixPt[6][node_priority][DFS](4/15)  Testing the empty input. Global ratio:4/15=26.67%
+FixPt[5][node_priority][DFS](4/15)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:4/15=26.67%
+FixPt[5][node_priority][DFS](4/15)  Testing the empty input. Global ratio:4/15=26.67%
 =====Cache hit for the following uninteresting program:=====
 
     --file: a.c--
@@ -1119,9 +1094,9 @@ FixPt[6][node_priority][DFS](4/15)  Testing the empty input. Global ratio:4/15=2
 ------------------------------------------------------------
 
 
-FixPt[6][node_priority][DFS](4/15)  Try deleting [0]#1: Uninteresting. Local ratio: 1/1=100.00%. Global ratio:4/15=26.67%
-FixPt[6][node_priority][DFS](4/15)  There is only one element in the input, and the empty input has been tested. Global ratio:4/15=26.67%
-FixPt[6][node_priority][DFS](4/15)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:4/15=26.67%
+FixPt[5][node_priority][DFS](4/15)  Try deleting [0]#1: Uninteresting. Local ratio: 1/1=100.00%. Global ratio:4/15=26.67%
+FixPt[5][node_priority][DFS](4/15)  There is only one element in the input, and the empty input has been tested. Global ratio:4/15=26.67%
+FixPt[5][node_priority][DFS](4/15)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:4/15=26.67%
 ===================Node reduction is done===================
 
 Failed to reduce node 4
@@ -1189,8 +1164,8 @@ The current best program is the following
 ------------------------------------------------------------
 
 
-FixPt[6][node_priority][DFS](4/15)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:4/15=26.67%
-FixPt[6][node_priority][DFS](4/15)  Testing the empty input. Global ratio:4/15=26.67%
+FixPt[5][node_priority][DFS](4/15)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:4/15=26.67%
+FixPt[5][node_priority][DFS](4/15)  Testing the empty input. Global ratio:4/15=26.67%
 =====Cache hit for the following uninteresting program:=====
 
     --file: a.c--
@@ -1200,9 +1175,9 @@ FixPt[6][node_priority][DFS](4/15)  Testing the empty input. Global ratio:4/15=2
 ------------------------------------------------------------
 
 
-FixPt[6][node_priority][DFS](4/15)  Try deleting [0]#1: Uninteresting. Local ratio: 1/1=100.00%. Global ratio:4/15=26.67%
-FixPt[6][node_priority][DFS](4/15)  There is only one element in the input, and the empty input has been tested. Global ratio:4/15=26.67%
-FixPt[6][node_priority][DFS](4/15)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:4/15=26.67%
+FixPt[5][node_priority][DFS](4/15)  Try deleting [0]#1: Uninteresting. Local ratio: 1/1=100.00%. Global ratio:4/15=26.67%
+FixPt[5][node_priority][DFS](4/15)  There is only one element in the input, and the empty input has been tested. Global ratio:4/15=26.67%
+FixPt[5][node_priority][DFS](4/15)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:4/15=26.67%
 ===================Node reduction is done===================
 
 Failed to reduce node 8
@@ -1227,7 +1202,7 @@ Failed to reduce node 14
 
 
 (4/15)  Rebuilding spar-tree: The spartree is not dirty, and thus the rebuilding is skipped.
-====Fixpoint iteration 7. Reducer: FineGritLatraReducer=====
+====Fixpoint iteration 6. Reducer: FineGritLatraReducer=====
 
 Parser Facade: class org.perses.grammar.c.PnfCParserFacade
 The spar-tree is the following.
@@ -1241,8 +1216,8 @@ compilationUnit{id=1,slot_type=compilationUnit}
 ------------------------------------------------------------
 
 
-FixPt[7][FineGritLatraReducer](4/15)  For c, there are 46 transformations.
-FixPt[7][FineGritLatraReducer](4/15)  Reparsing the best spartree to faithfully reflect the syntactic structure.
+FixPt[6][FineGritLatraReducer](4/15)  For c, there are 46 transformations.
+FixPt[6][FineGritLatraReducer](4/15)  Reparsing the best spartree to faithfully reflect the syntactic structure.
 ===========TestScriptExecutionCacheEntryEviction============
 
 0 entries are removed: 8 --> 8.
@@ -1262,68 +1237,53 @@ Edit: AnyNodeReplace:[replace_1_with_16]
 ------------------------------------------------------------
 
 
-FixPt[7][FineGritLatraReducer][AggregateStructToScalar1ArgTransformation](4/15)  Found matches: 0 in transformation AggregateStructToScalar1ArgTransformation
-FixPt[7][FineGritLatraReducer][AggregateStructToScalar2ArgsTransformation](4/15)  Found matches: 0 in transformation AggregateStructToScalar2ArgsTransformation
-FixPt[7][FineGritLatraReducer][DivideOperationSimplification](4/15)  Found matches: 0 in transformation DivideOperationSimplification
-FixPt[7][FineGritLatraReducer][MultiplyOperationSimplification](4/15)  Found matches: 0 in transformation MultiplyOperationSimplification
-FixPt[7][FineGritLatraReducer][MinusOperationSimplification](4/15)  Found matches: 0 in transformation MinusOperationSimplification
-FixPt[7][FineGritLatraReducer][PlusOperationSimplification](4/15)  Found matches: 0 in transformation PlusOperationSimplification
-FixPt[7][FineGritLatraReducer][LocalToGlobalTransformation](4/15)  Found matches: 0 in transformation LocalToGlobalTransformation
-FixPt[7][FineGritLatraReducer][UnionToStruct](4/15)  Found matches: 0 in transformation UnionToStruct
-FixPt[7][FineGritLatraReducer][VoidReturnFunctionDeclLatraTransformation](4/15)  Found matches: 0 in transformation VoidReturnFunctionDeclLatraTransformation
-FixPt[7][FineGritLatraReducer][VoidReturnFunctionDefLatraTransformation](4/15)  Found matches: 0 in transformation VoidReturnFunctionDefLatraTransformation
-FixPt[7][FineGritLatraReducer][FunctionInlining4Args](4/15)  Found matches: 0 in transformation FunctionInlining4Args
-FixPt[7][FineGritLatraReducer][FunctionInlining4ArgsNoType](4/15)  Found matches: 0 in transformation FunctionInlining4ArgsNoType
-FixPt[7][FineGritLatraReducer][FunctionInliningLatraTransformation](4/15)  Found matches: 0 in transformation FunctionInliningLatraTransformation
-FixPt[7][FineGritLatraReducer][FunctionInlining3ArgsNoType](4/15)  Found matches: 0 in transformation FunctionInlining3ArgsNoType
-FixPt[7][FineGritLatraReducer][FunctionInlining2Args](4/15)  Found matches: 0 in transformation FunctionInlining2Args
-FixPt[7][FineGritLatraReducer][FunctionInlining2ArgsNoType](4/15)  Found matches: 0 in transformation FunctionInlining2ArgsNoType
-FixPt[7][FineGritLatraReducer][FunctionInlining1Arg](4/15)  Found matches: 0 in transformation FunctionInlining1Arg
-FixPt[7][FineGritLatraReducer][FunctionInlining1ArgNoType](4/15)  Found matches: 0 in transformation FunctionInlining1ArgNoType
-FixPt[7][FineGritLatraReducer][FunctionInliningNoArg](4/15)  Found matches: 0 in transformation FunctionInliningNoArg
-FixPt[7][FineGritLatraReducer][LiftAssignmentExpr](4/15)  Found matches: 0 in transformation LiftAssignmentExpr
-FixPt[7][FineGritLatraReducer][CopyPropagation](4/15)  Found matches: 0 in transformation CopyPropagation
-FixPt[7][FineGritLatraReducer][CallExprToValue](4/15)  Found matches: 0 in transformation CallExprToValue
-FixPt[7][FineGritLatraReducer][ReplaceCallExpr1Arg](4/15)  Found matches: 0 in transformation ReplaceCallExpr1Arg
-FixPt[7][FineGritLatraReducer][ReplaceCallExpr2Arg](4/15)  Found matches: 0 in transformation ReplaceCallExpr2Arg
-FixPt[7][FineGritLatraReducer][ReplaceCallExpr3Arg](4/15)  Found matches: 0 in transformation ReplaceCallExpr3Arg
-FixPt[7][FineGritLatraReducer][SimplifyCallExpr](4/15)  Found matches: 0 in transformation SimplifyCallExpr
-FixPt[7][FineGritLatraReducer][SimplifyIf](4/15)  Found matches: 0 in transformation SimplifyIf
-FixPt[7][FineGritLatraReducer][SimplifyIf2](4/15)  Found matches: 0 in transformation SimplifyIf2
-FixPt[7][FineGritLatraReducer][ReduceArrayDim3](4/15)  Found matches: 0 in transformation ReduceArrayDim3
-FixPt[7][FineGritLatraReducer][ReduceArrayDim2](4/15)  Found matches: 0 in transformation ReduceArrayDim2
-FixPt[7][FineGritLatraReducer][ReduceArrayDim](4/15)  Found matches: 0 in transformation ReduceArrayDim
-FixPt[7][FineGritLatraReducer][MoveFuncDefToDecl](4/15)  Found matches: 0 in transformation MoveFuncDefToDecl
-FixPt[7][FineGritLatraReducer][MoveFuncDefToDecl2](4/15)  Found matches: 0 in transformation MoveFuncDefToDecl2
-FixPt[7][FineGritLatraReducer][MoveFuncDefToDeclNoParam](4/15)  Found matches: 0 in transformation MoveFuncDefToDeclNoParam
-FixPt[7][FineGritLatraReducer][MoveFuncDefToDeclNoParam2](4/15)  Found matches: 0 in transformation MoveFuncDefToDeclNoParam2
-FixPt[7][FineGritLatraReducer][SimplifyComma](4/15)  Found matches: 0 in transformation SimplifyComma
-FixPt[7][FineGritLatraReducer][TypeDefTransform](4/15)  Found matches: 0 in transformation TypeDefTransform
-FixPt[7][FineGritLatraReducer][EmptyStructToInt](4/15)  Found matches: 0 in transformation EmptyStructToInt
-FixPt[7][FineGritLatraReducer][RemoveAssignment](4/15)  Found matches: 0 in transformation RemoveAssignment
-FixPt[7][FineGritLatraReducer][RemoveAddrTaken](4/15)  Found matches: 0 in transformation RemoveAddrTaken
-FixPt[7][FineGritLatraReducer][ReplaceArrayAccessWithIndex](4/15)  Found matches: 0 in transformation ReplaceArrayAccessWithIndex
-FixPt[7][FineGritLatraReducer][SimplifyUnionDecl](4/15)  Found matches: 0 in transformation SimplifyUnionDecl
-FixPt[7][FineGritLatraReducer][SimplifyStructDecl](4/15)  Found matches: 0 in transformation SimplifyStructDecl
-FixPt[7][FineGritLatraReducer][ReplaceDefByDecl](4/15)  Found matches: 0 in transformation ReplaceDefByDecl
-FixPt[7][FineGritLatraReducer][CombineLocalVarDecl](4/15)  Found matches: 0 in transformation CombineLocalVarDecl
-FixPt[7][FineGritLatraReducer][UnifyFunctionDecl](4/15)  Found matches: 0 in transformation UnifyFunctionDecl
-(4/15)  Rebuilding spar-tree: The spartree is rebuilt.
-====Fixpoint iteration 8. Reducer: token_pattern_reducer====
-
-Parser Facade: class org.perses.grammar.c.PnfCParserFacade
-The spar-tree is the following.
-compilationUnit{id=23468,slot_type=compilationUnit}
-|___(?){id=23469,slot_type=optional__compilationUnit_1}
-    |___(+){id=23471,slot_type=[translationUnit,kleene_plus__translationUnit_3]}
-        |___aux_rule__declaration_3{id=23474,slot_type=[aux_rule__translationUnit_2,declaration,aux_rule__declaration_3]}
-            |___(+){id=23475,slot_type=declarationSpecifiers}
-            |   |___Token:KEEP_B{id=23481,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,typedefName,Identifier]}
-            |___Token:;{id=23476,slot_type=Semi}
-------------------------------------------------------------
-
-
-=====Fixpoint iteration 9. Reducer: multi-file-deletion=====
+FixPt[6][FineGritLatraReducer][AggregateStructToScalar1ArgTransformation](4/15)  Found matches: 0 in transformation AggregateStructToScalar1ArgTransformation
+FixPt[6][FineGritLatraReducer][AggregateStructToScalar2ArgsTransformation](4/15)  Found matches: 0 in transformation AggregateStructToScalar2ArgsTransformation
+FixPt[6][FineGritLatraReducer][DivideOperationSimplification](4/15)  Found matches: 0 in transformation DivideOperationSimplification
+FixPt[6][FineGritLatraReducer][MultiplyOperationSimplification](4/15)  Found matches: 0 in transformation MultiplyOperationSimplification
+FixPt[6][FineGritLatraReducer][MinusOperationSimplification](4/15)  Found matches: 0 in transformation MinusOperationSimplification
+FixPt[6][FineGritLatraReducer][PlusOperationSimplification](4/15)  Found matches: 0 in transformation PlusOperationSimplification
+FixPt[6][FineGritLatraReducer][LocalToGlobalTransformation](4/15)  Found matches: 0 in transformation LocalToGlobalTransformation
+FixPt[6][FineGritLatraReducer][UnionToStruct](4/15)  Found matches: 0 in transformation UnionToStruct
+FixPt[6][FineGritLatraReducer][VoidReturnFunctionDeclLatraTransformation](4/15)  Found matches: 0 in transformation VoidReturnFunctionDeclLatraTransformation
+FixPt[6][FineGritLatraReducer][VoidReturnFunctionDefLatraTransformation](4/15)  Found matches: 0 in transformation VoidReturnFunctionDefLatraTransformation
+FixPt[6][FineGritLatraReducer][FunctionInlining4Args](4/15)  Found matches: 0 in transformation FunctionInlining4Args
+FixPt[6][FineGritLatraReducer][FunctionInlining4ArgsNoType](4/15)  Found matches: 0 in transformation FunctionInlining4ArgsNoType
+FixPt[6][FineGritLatraReducer][FunctionInliningLatraTransformation](4/15)  Found matches: 0 in transformation FunctionInliningLatraTransformation
+FixPt[6][FineGritLatraReducer][FunctionInlining3ArgsNoType](4/15)  Found matches: 0 in transformation FunctionInlining3ArgsNoType
+FixPt[6][FineGritLatraReducer][FunctionInlining2Args](4/15)  Found matches: 0 in transformation FunctionInlining2Args
+FixPt[6][FineGritLatraReducer][FunctionInlining2ArgsNoType](4/15)  Found matches: 0 in transformation FunctionInlining2ArgsNoType
+FixPt[6][FineGritLatraReducer][FunctionInlining1Arg](4/15)  Found matches: 0 in transformation FunctionInlining1Arg
+FixPt[6][FineGritLatraReducer][FunctionInlining1ArgNoType](4/15)  Found matches: 0 in transformation FunctionInlining1ArgNoType
+FixPt[6][FineGritLatraReducer][FunctionInliningNoArg](4/15)  Found matches: 0 in transformation FunctionInliningNoArg
+FixPt[6][FineGritLatraReducer][LiftAssignmentExpr](4/15)  Found matches: 0 in transformation LiftAssignmentExpr
+FixPt[6][FineGritLatraReducer][CopyPropagation](4/15)  Found matches: 0 in transformation CopyPropagation
+FixPt[6][FineGritLatraReducer][CallExprToValue](4/15)  Found matches: 0 in transformation CallExprToValue
+FixPt[6][FineGritLatraReducer][ReplaceCallExpr1Arg](4/15)  Found matches: 0 in transformation ReplaceCallExpr1Arg
+FixPt[6][FineGritLatraReducer][ReplaceCallExpr2Arg](4/15)  Found matches: 0 in transformation ReplaceCallExpr2Arg
+FixPt[6][FineGritLatraReducer][ReplaceCallExpr3Arg](4/15)  Found matches: 0 in transformation ReplaceCallExpr3Arg
+FixPt[6][FineGritLatraReducer][SimplifyCallExpr](4/15)  Found matches: 0 in transformation SimplifyCallExpr
+FixPt[6][FineGritLatraReducer][SimplifyIf](4/15)  Found matches: 0 in transformation SimplifyIf
+FixPt[6][FineGritLatraReducer][SimplifyIf2](4/15)  Found matches: 0 in transformation SimplifyIf2
+FixPt[6][FineGritLatraReducer][ReduceArrayDim3](4/15)  Found matches: 0 in transformation ReduceArrayDim3
+FixPt[6][FineGritLatraReducer][ReduceArrayDim2](4/15)  Found matches: 0 in transformation ReduceArrayDim2
+FixPt[6][FineGritLatraReducer][ReduceArrayDim](4/15)  Found matches: 0 in transformation ReduceArrayDim
+FixPt[6][FineGritLatraReducer][MoveFuncDefToDecl](4/15)  Found matches: 0 in transformation MoveFuncDefToDecl
+FixPt[6][FineGritLatraReducer][MoveFuncDefToDecl2](4/15)  Found matches: 0 in transformation MoveFuncDefToDecl2
+FixPt[6][FineGritLatraReducer][MoveFuncDefToDeclNoParam](4/15)  Found matches: 0 in transformation MoveFuncDefToDeclNoParam
+FixPt[6][FineGritLatraReducer][MoveFuncDefToDeclNoParam2](4/15)  Found matches: 0 in transformation MoveFuncDefToDeclNoParam2
+FixPt[6][FineGritLatraReducer][SimplifyComma](4/15)  Found matches: 0 in transformation SimplifyComma
+FixPt[6][FineGritLatraReducer][TypeDefTransform](4/15)  Found matches: 0 in transformation TypeDefTransform
+FixPt[6][FineGritLatraReducer][EmptyStructToInt](4/15)  Found matches: 0 in transformation EmptyStructToInt
+FixPt[6][FineGritLatraReducer][RemoveAssignment](4/15)  Found matches: 0 in transformation RemoveAssignment
+FixPt[6][FineGritLatraReducer][RemoveAddrTaken](4/15)  Found matches: 0 in transformation RemoveAddrTaken
+FixPt[6][FineGritLatraReducer][ReplaceArrayAccessWithIndex](4/15)  Found matches: 0 in transformation ReplaceArrayAccessWithIndex
+FixPt[6][FineGritLatraReducer][SimplifyUnionDecl](4/15)  Found matches: 0 in transformation SimplifyUnionDecl
+FixPt[6][FineGritLatraReducer][SimplifyStructDecl](4/15)  Found matches: 0 in transformation SimplifyStructDecl
+FixPt[6][FineGritLatraReducer][ReplaceDefByDecl](4/15)  Found matches: 0 in transformation ReplaceDefByDecl
+FixPt[6][FineGritLatraReducer][CombineLocalVarDecl](4/15)  Found matches: 0 in transformation CombineLocalVarDecl
+FixPt[6][FineGritLatraReducer][UnifyFunctionDecl](4/15)  Found matches: 0 in transformation UnifyFunctionDecl
+=====Fixpoint iteration 7. Reducer: multi-file-deletion=====
 
 The spar-tree is the following.
 a.c: 12 characters
@@ -1333,23 +1293,20 @@ b.c: 12 characters
 
 ----------------------- Reduction History and Statistics -----------------------
 ----------------------------------- History ------------------------------------
-ID               Reducer Worked #NonDeletions #Tokens #NonBlankChars Queries Duration(sec)
- 0         node_priority      2             0      -7            -31       5   time-hidden
- 1         node_priority      2             0      -4            -13       5   time-hidden
- 2         node_priority      0             0       0              0       2   time-hidden
- 3  FineGritLatraReducer      1             1       0              0       0   time-hidden
- 4 token_pattern_reducer      0             0       0              0       0   time-hidden
- 5         node_priority      0             0       0              0       0   time-hidden
- 6  FineGritLatraReducer      1             1       0              0       0   time-hidden
- 7 token_pattern_reducer      0             0       0              0       0   time-hidden
- 8   multi-file-deletion      0             0       0              0       0   time-hidden
+ID              Reducer Worked #NonDeletions #Tokens #NonBlankChars Queries Duration(sec)
+ 0        node_priority      2             0      -7            -31       5   time-hidden
+ 1        node_priority      2             0      -4            -13       5   time-hidden
+ 2        node_priority      0             0       0              0       2   time-hidden
+ 3 FineGritLatraReducer      1             1       0              0       0   time-hidden
+ 4        node_priority      0             0       0              0       0   time-hidden
+ 5 FineGritLatraReducer      1             1       0              0       0   time-hidden
+ 6  multi-file-deletion      0             0       0              0       0   time-hidden
 
 ----------------------------------- Summary ------------------------------------
-              Reducer Times Worked #NonDeletions #Tokens #NonBlankChars Queries Duration(sec)
-        node_priority     4      4             0     -11            -44      12   time-hidden
- FineGritLatraReducer     2      2             2       0              0       0   time-hidden
-  multi-file-deletion     1      0             0       0              0       0   time-hidden
-token_pattern_reducer     2      0             0       0              0       0   time-hidden
+             Reducer Times Worked #NonDeletions #Tokens #NonBlankChars Queries Duration(sec)
+       node_priority     4      4             0     -11            -44      12   time-hidden
+FineGritLatraReducer     2      2             2       0              0       0   time-hidden
+ multi-file-deletion     1      0             0       0              0       0   time-hidden
 
 ------------------------------- Transformations --------------------------------
               Transformation Worked #NonDeletions #Tokens #NonBlankChars

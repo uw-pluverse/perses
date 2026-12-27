@@ -23,6 +23,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.runners.JUnit4
 import org.perses.PersesCommandOptions
+import org.perses.cmd.EnumAutoBoolean
 import org.perses.grammar.SingleParserFacadeFactory.Companion.builderWithBuiltinLanguages
 import org.perses.program.ProgramSize
 import org.perses.program.SourceFile
@@ -37,6 +38,7 @@ import org.perses.util.shell.Shells
 import org.perses.util.transformToImmutableList
 import java.nio.file.Files
 import kotlin.io.path.createFile
+import kotlin.io.path.readText
 import kotlin.io.path.writeText
 
 @RunWith(JUnit4::class)
@@ -319,6 +321,37 @@ class PerFileReductionDriverTest {
     val cFile = inputs.mutableFiles[0] as SourceFile
     val resolution = driver.resolveCurrentFacade(cFile, malformedButLexableC)
     assertThat(resolution.facade::class).isNotEqualTo(realFacadeClassFor(cFile))
+  }
+
+  @Test
+  fun autoSkipsTokenPatternReducerForSeveralFiles() {
+    assertThat(reduceSeparatedPairInFileA(EnumAutoBoolean.AUTO)).contains("int p;")
+  }
+
+  @Test
+  fun tokenPatternReducerCanBeEnabledForSeveralFiles() {
+    assertThat(reduceSeparatedPairInFileA(EnumAutoBoolean.TRUE)).doesNotContain("int p;")
+  }
+
+  /**
+   * Reduces two files, the first with two declarations that can be deleted only together and are not
+   * neighbours, which takes the token pattern reducer. Returns the reduced first file.
+   */
+  private fun reduceSeparatedPairInFileA(enableTokenPatternReducer: EnumAutoBoolean): String {
+    cmd.algorithmControlFlags.enableTokenPatternReducer = enableTokenPatternReducer
+    fileA.writeText("int p;\nint keep1;\nint q;\nint keep2;\n")
+    fileB.writeText("int ccc;")
+    scriptFile.writeText(
+      """
+      |${Shells.SHEBANG_BASH}
+      |grep "int keep1;" a.c && grep "int keep2;" a.c && grep "int ccc;" b.c || exit 1
+      |[[ $(grep -c "int p;" a.c) == $(grep -c "int q;" a.c) ]]
+      |
+      """.trimMargin(),
+    )
+    val (inputs, driver) = createInputsAndDriver()
+    driver.reduce()
+    return outputDir.resolve(inputs.getRelativePathForOrigFile(inputs.mutableFiles[0])).readText()
   }
 
   private fun realFacadeClassFor(file: SourceFile) =
