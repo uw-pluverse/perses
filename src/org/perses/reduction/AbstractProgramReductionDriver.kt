@@ -1137,7 +1137,8 @@ abstract class AbstractProgramReductionDriver(
         "RECORD mode records the main reduction algorithm alone, but the plan also runs " +
           "${others.toList()}. Turn the other stages off -- --enable-latra false " +
           "--enable-astra false --enable-trec false --enable-token-pattern-reducer false " +
-          "--dyck-node-reducer OFF --line-slicer OFF, and --enable-token-slicer, " +
+          "--enable-delimiter-pair-reducer false --dyck-node-reducer OFF --line-slicer OFF, " +
+          "and --enable-token-slicer, " +
           "--enable-tree-slicer, --enable-vulcan, --enable-sfc, --enable-lpr and " +
           "--cleanup-reduction-algorithm if set -- or unset " +
           "--list-minimizer-microbenchmarking-mode."

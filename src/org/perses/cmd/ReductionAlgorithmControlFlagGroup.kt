@@ -92,7 +92,7 @@ class ReductionAlgorithmControlFlagGroup :
     arity = 1,
     order = 45,
   )
-  var enableDelimiterPairReducer = false
+  var enableDelimiterPairReducer = true
 
   @Parameter(
     names = ["--enable-token-pattern-reducer"],

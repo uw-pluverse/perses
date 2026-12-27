@@ -133,8 +133,9 @@ def reduce_multiple_files(
         args.append("--enable-token-pattern-reducer false")
 
     # On by default in Perses; off here so that the tests of the other reducers are not affected.
-    if "--enable-astra" not in (other_flags or {}):
-        args.append("--enable-astra false")
+    for flag in ["--enable-astra", "--enable-delimiter-pair-reducer"]:
+        if flag not in (other_flags or {}):
+            args.append(flag + " false")
 
     if call_formatter != None:
         args.append("--call-formatter %s" % ("true" if call_formatter else "false"))

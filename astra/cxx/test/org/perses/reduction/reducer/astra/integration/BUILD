@@ -73,9 +73,10 @@ reduction_golden_test(
     golden_progress_file = "golden_progress_with_default_main_reducer.txt",
     golden_reduced_file = "golden_reduced_with_default_main_reducer.c",
     other_flags = {
-        # Both are the defaults of Perses, which the test macro turns off. The plan in the progress
+        # These are the defaults of Perses, which the test macro turns off. The plan in the progress
         # golden shows that the token pattern reducer runs after astra and latra.
         "--enable-astra": "true",
+        "--enable-delimiter-pair-reducer": "true",
         "--enable-token-pattern-reducer": "auto",
     },
     progress_dump_file = "progress_with_default_main_reducer.txt",

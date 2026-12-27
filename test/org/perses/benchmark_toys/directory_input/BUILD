@@ -31,6 +31,7 @@ genrule(
         "--hide-timestamps true",
         "--fully-deterministic-mode true",
         "--enable-astra false",
+        "--enable-delimiter-pair-reducer false",
         "--enable-trec false",
         "--enable-vulcan false",
         "--code-format COMPACT_ORIG_FORMAT",

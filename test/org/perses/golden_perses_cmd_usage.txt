@@ -83,7 +83,7 @@ Usage: org.perses.Main [options]
       Enable the delimiter pair reducer after syntax-guided reduction, before 
       the token slicer: delete matching (), {} and [] pairs while keeping 
       their contents.
-      Default: false
+      Default: true
     --enable-token-pattern-reducer
       whether to run the token pattern reducer near the end of the pipeline, 
       which slides a window over every level of the parse tree and tries all 
@@ -200,10 +200,11 @@ Usage: org.perses.Main [options]
       RECORD captures each list minimization problem the main reduction 
       algorithm encounters, and refuses to run while any other stage is on 
       (--enable-latra false --enable-astra false --enable-trec false 
-      --enable-token-pattern-reducer false --dyck-node-reducer OFF 
-      --line-slicer OFF turn off the ones on by default). EVALUATE runs one 
-      minimizer against one recorded problem and reports its cost and result. 
-      Unset (the default) runs a normal reduction.
+      --enable-token-pattern-reducer false --enable-delimiter-pair-reducer 
+      false --dyck-node-reducer OFF --line-slicer OFF turn off the ones on by 
+      default). EVALUATE runs one minimizer against one recorded problem and 
+      reports its cost and result. Unset (the default) runs a normal 
+      reduction. 
       Possible Values: [RECORD, EVALUATE]
     --list-minimizer-microbenchmark-output
       RECORD: the directory to write recorded microbenchmarks to, one folder 

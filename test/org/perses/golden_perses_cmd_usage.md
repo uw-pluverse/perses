@@ -49,7 +49,7 @@ Usage: org.perses.Main [options]
 | `--reparse-each-iteration` | Reparse the program before the start of each fixpoint iteration. | `true` |
 | `--enable-token-slicer` | Enable token slicer after syntax-guided reduction is done. Maybe slow. | `false` |
 | `--enable-tree-slicer` | Enable tree slicer after syntax-guided reduction, and before token slicer | `false` |
-| `--enable-delimiter-pair-reducer` | Enable the delimiter pair reducer after syntax-guided reduction, before the token slicer: delete matching (), {} and \[\] pairs while keeping their contents. | `false` |
+| `--enable-delimiter-pair-reducer` | Enable the delimiter pair reducer after syntax-guided reduction, before the token slicer: delete matching (), {} and \[\] pairs while keeping their contents. | `true` |
 | `--enable-token-pattern-reducer` | whether to run the token pattern reducer near the end of the pipeline, which slides a window over every level of the parse tree and tries all deletions of two or more nodes in it: auto (on when reducing a single file that is not SMT-LIB), true (always on), or false. --enable-vulcan always includes this reducer, and rejects false.<br>Possible values: `AUTO`, `TRUE`, `FALSE` | `AUTO` |
 | `--window-size` | The window size of the token pattern reducer. | `4` |
 | `--token-pattern-reducer-token-limit` | Skip the token pattern reducer if the program still has more tokens than this when the reducer is about to run, as its cost grows with the program. Ignored by --enable-vulcan. | `1000` |
@@ -115,7 +115,7 @@ Usage: org.perses.Main [options]
 
 | Flag | Description | Default |
 | --- | --- | --- |
-| `--list-minimizer-microbenchmarking-mode` | RECORD captures each list minimization problem the main reduction algorithm encounters, and refuses to run while any other stage is on (--enable-latra false --enable-astra false --enable-trec false --enable-token-pattern-reducer false --dyck-node-reducer OFF --line-slicer OFF turn off the ones on by default). EVALUATE runs one minimizer against one recorded problem and reports its cost and result. Unset (the default) runs a normal reduction.<br>Possible values: `RECORD`, `EVALUATE` |  |
+| `--list-minimizer-microbenchmarking-mode` | RECORD captures each list minimization problem the main reduction algorithm encounters, and refuses to run while any other stage is on (--enable-latra false --enable-astra false --enable-trec false --enable-token-pattern-reducer false --enable-delimiter-pair-reducer false --dyck-node-reducer OFF --line-slicer OFF turn off the ones on by default). EVALUATE runs one minimizer against one recorded problem and reports its cost and result. Unset (the default) runs a normal reduction.<br>Possible values: `RECORD`, `EVALUATE` |  |
 | `--list-minimizer-microbenchmark-output` | RECORD: the directory to write recorded microbenchmarks to, one folder each. |  |
 | `--min-list-size-to-record` | RECORD: skip problems whose list is shorter than this. Lists of one or two elements leave a minimizer no room to differ, so they say nothing about which one to prefer. | `6` |
 | `--max-microbenchmarks-to-record` | RECORD: stop recording after this many microbenchmarks. Unset means no bound. |  |

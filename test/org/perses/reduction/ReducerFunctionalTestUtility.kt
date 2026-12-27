@@ -57,6 +57,7 @@ class ReducerFunctionalTestUtility(
       it.reductionControlFlags.fixpointForMainReducer = true
       it.trecFlags.enableTRec = false
       it.algorithmControlFlags.enableTokenPatternReducer = EnumAutoBoolean.FALSE
+      it.algorithmControlFlags.enableDelimiterPairReducer = false
       it.astraFlags.enableAstra = false
       it.algorithmControlFlags.mainReductionAlgorithm = reducerAnnotation.shortName
       it.resultOutputFlags.outputDir = outputDir
