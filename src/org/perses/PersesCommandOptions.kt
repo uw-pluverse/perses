@@ -19,6 +19,7 @@ package org.perses
 import com.google.common.flogger.FluentLogger
 import org.perses.cmd.AstraFlagGroup
 import org.perses.cmd.CacheControlFlagGroup
+import org.perses.cmd.EnumAutoBoolean
 import org.perses.cmd.EnumListMinimizerMicrobenchmarkingMode
 import org.perses.cmd.EnumPassMode
 import org.perses.cmd.ExperimentFlagGroup
@@ -96,8 +97,11 @@ open class PersesCommandOptions : AbstractPersesCommandOptions() {
         "own line, so line slicing would degenerate into token slicing. Please pick a different " +
         "--code-format, e.g. ${EnumFormatControl.COMPACT_ORIG_FORMAT}."
     }
-    require(!vulcanFlags.enableVulcan || algorithmControlFlags.enableTokenPatternReducer) {
-      "--enable-vulcan true requires --enable-token-pattern-reducer true: Vulcan consists of " +
+    require(
+      !vulcanFlags.enableVulcan ||
+        algorithmControlFlags.enableTokenPatternReducer != EnumAutoBoolean.FALSE,
+    ) {
+      "--enable-vulcan true rejects --enable-token-pattern-reducer false: Vulcan consists of " +
         "three reducers, and the token pattern reducer is one of them."
     }
     forceGlobalFixpointOffUnderListMinimizerEvaluation()

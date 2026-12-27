@@ -1,0 +1,805 @@
+The sanity check has been performed. The result is Passing
+=====================Reduction starts.======================
+
+The initial program size is 25
+The command line options are:
+---
+helpFlags:
+  groupName: "Help"
+  help: false
+  helpCompletion: false
+verbosityFlags:
+  groupName: "Verbosity"
+  verbosity: "INFO"
+  listVerbosity: false
+  hideTimestamps: true
+  fullyDeterministicMode: false
+versionFlags:
+  groupName: "Version"
+  version: false
+resultOutputFlags:
+  groupName: "Outputs"
+  outputDir: "result_auto_token_pattern_reducer_golden_test_node_priority_hello.smt2"
+inputFlags:
+  groupName: "Inputs"
+  testScript: "r.sh"
+  inputFiles:
+  - "hello.smt2"
+  deps: []
+reductionControlFlags:
+  groupName: "General Reduction Control"
+  globalFixpoint: false
+  fixpointForMainReducer: true
+  numOfThreads: 1
+  codeFormat: "COMPACT_ORIG_FORMAT"
+  testScriptExecutionTimeoutInSeconds: 600
+  testScriptExecutionKeepWaitingAfterTimeout: true
+outputRefiningFlags:
+  groupName: "Output Refining Control"
+  callFormatter: false
+  formatCmd: ""
+  callCReduce: false
+  creduceCmd: "creduce"
+algorithmControlFlags:
+  groupName: "Reduction Algorithm Control"
+  mainReductionAlgorithm: "node_priority"
+  cleanupReductionAlgorithm: null
+  listAllReductionAlgorithms: false
+  listAllListMinimizers: false
+  rebuildParseTreeEachIteration: true
+  enableTokenSlicer: false
+  enableTreeSlicer: false
+  enableDelimiterPairReducer: false
+  enableTokenPatternReducer: "AUTO"
+  tokenPatternWindowSize: 4
+  tokenPatternReducerTokenLimit: 1000
+  lineSlicer: "AUTO"
+  defaultListMinimizerTypeForHDD: "CDD"
+  minSlicingWindowSize: 1
+  maxSlicingWindowSize: 14
+languageControlFlags:
+  groupName: "Language Control"
+  languageName: ""
+  listLangs: false
+  designatedParserFacadeClassName: ""
+  listParserFacades: false
+  languageJarFiles: []
+  underlyingLexerClassForDyckParser: ""
+persesFlags:
+  groupName: "Classical Perses Reducer Control"
+  enableTopDownReduction: true
+  enableReductionOnRegularNodes: true
+  maxEditCountForRegularRuleNode: 100
+  maxBfsDepthForRegularRuleNode: 5
+  enableLiteralReplacementForRegularRuleNode: false
+  enableLiteralReplacementForListMinimizer: false
+  stopAtFirstCompatibleChildForRegularRuleNode: false
+  listMinimizerTypeForKleene: "DFS"
+  enableReductionOnKleeneAndOptionalNodes: true
+  anticipatedTokenCountInResult: 150
+vulcanFlags:
+  groupName: "Vulcan Reducer Control"
+  enableVulcan: false
+  nonDeletionIterationLimit: 10
+  vulcanFixpoint: false
+trecFlags:
+  groupName: "T-Rec Reducer Control"
+  enableTRec: false
+profilingFlags:
+  groupName: "Profiling"
+  progressDumpFile: "auto_token_pattern_reducer_progress.txt"
+  actionsetEffectProfile: null
+  statDumpFile: null
+  profileQueryCacheTime: null
+  profileQueryCacheTimeCSV: null
+  profileQueryCacheMemory: null
+  actionSetProfiler: null
+  profileListMinimizer: null
+  profileProgramSizeTrend: null
+  profileReductionProcessDifferentialAnalysis: null
+  enableWebUi: false
+  webUiPort: 9000
+cacheControlFlags:
+  groupName: "Cache Control"
+  queryCaching: true
+  nodeActionSetCaching: true
+  enablePassCache: true
+  enableGlobalCache: false
+  globalCacheFile: null
+  pathToSaveUpdatedGlobalCache: null
+  defaultShaAlgorithm: "SHA256"
+listMinimizerMicrobenchmarkingFlags:
+  groupName: "List Minimizer Microbenchmarking"
+  mode: null
+  microbenchmarkOutputDirectory: null
+  minListSizeToRecord: 6
+  maxMicrobenchmarksToRecord: null
+  microbenchmarkFile: null
+  listMinimizersToEvaluate: []
+  evaluationOutputDirectory: null
+experimentFlags:
+  groupName: "Experiment Control"
+  onDemandFineGritReducerAnnotationClasses: []
+  onDemandMediumGritReducerAnnotationClasses: []
+  onDemandCoarseGritReducerAnnotationClasses: []
+  keepReductionHistory: false
+  enableErrorTolerantGrammar: true
+  dyckNodeReducer: "AUTO"
+lprFlags:
+  groupName: "LPR Reducer Control"
+  enableLPR: false
+  lprFixpoint: false
+  llmClientPath: null
+latraFlags:
+  groupName: "Latra Reducer Control"
+  enableLatra: true
+  enableFixpoint: true
+  transformationListMinimizer: "WPROBDD"
+sfcFlags:
+  groupName: "SFC (Structure Form Conversion) Reducer Control"
+  enableSfc: false
+  enableFixpoint: true
+  subtreeTokenCountLimit: 64
+  candidateLimit: 64
+mimirFlags:
+  groupName: "Mimir Reducer Control"
+  nodeCountThresholdToUseOneByOne: 10
+  enableBottomUpReductionAfterMainReductionLoop: true
+  bottomUpReductionMaxDepth: 5
+  mimirReductionAlgorithm: "FINE_DAG_AS_LIST"
+  enableMimirForRegularNode: true
+  enableMimirDeleteDefWithAllItsConcreteUses: false
+  javaLanguageServerCmd: "start_jdtls.sh"
+  clanguageServerCmd: "clangd-18"
+astraFlags:
+  groupName: "Astra Reducer Control"
+  enableAstra: false
+
+------------------------------------------------------------
+
+
+Cache setting: query-caching=true, edit-caching=true, query-cache-type=CONTENT_SHA_HASH_FORMAT
+(25/25)  The reducer execution plan is listed below.
+    fixpoint (smaller) {
+        node_priority
+    }
+    fixpoint (10) {
+        if (FineGritLatraReducer) {
+            fixpoint (smaller) {
+                node_priority
+            }
+        }
+    }
+
+
+(25/25)  Rebuilding spar-tree: The spartree is not dirty, and thus the rebuilding is skipped.
+========Fixpoint iteration 1. Reducer: node_priority========
+
+Parser Facade: class org.perses.grammar.smtlibv2.SmtLibV2ParserFacade
+The spar-tree is the following.
+start{id=1,slot_type=start}
+|___(*){id=2,slot_type=script}
+    |___command{id=3,slot_type=command}
+    |   |___Token:({id=74,slot_type=ParOpen}
+    |   |___aux_rule__command_29{id=77,slot_type=[alt_block__command_12,aux_rule__command_29]}
+    |   |   |___aux_rule__command_37{id=84,slot_type=[alt_block__command_14,aux_rule__command_37]}
+    |   |   |   |___aux_rule__command_39{id=87,slot_type=[alt_block__command_18,aux_rule__command_39]}
+    |   |   |   |   |___Token:declare-fun{id=93,slot_type=[cmd_declareFun,CMD_DeclareFun]}
+    |   |   |   |   |___Token:hello_world{id=92,slot_type=[symbol,simpleSymbol,UndefinedSymbol]}
+    |   |   |   |   |___Token:({id=90,slot_type=ParOpen}
+    |   |   |   |___Token:){id=86,slot_type=ParClose}
+    |   |   |___Token:Bool{id=83,slot_type=[sort,identifier,symbol,simpleSymbol,PS_Bool]}
+    |   |___Token:){id=76,slot_type=ParClose}
+    |___command{id=4,slot_type=command}
+    |   |___Token:({id=31,slot_type=ParOpen}
+    |   |___aux_rule__command_31{id=34,slot_type=[alt_block__command_12,aux_rule__command_31]}
+    |   |   |___Token:assert{id=73,slot_type=[alt_block__command_16,cmd_assert,CMD_Assert]}
+    |   |   |___aux_rule__term_10{id=37,slot_type=[term,aux_rule__term_10]}
+    |   |       |___Token:({id=38,slot_type=ParOpen}
+    |   |       |___aux_rule__term_11{id=41,slot_type=[alt_block__term_7,aux_rule__term_11]}
+    |   |       |   |___Token:={id=71,slot_type=[qual_identifier,identifier,symbol,simpleSymbol,UndefinedSymbol]}
+    |   |       |   |___(+){id=43,slot_type=kleene_plus__term_1}
+    |   |       |       |___Token:A{id=67,slot_type=[term,qual_identifier,identifier,symbol,simpleSymbol,UndefinedSymbol]}
+    |   |       |       |___aux_rule__term_10{id=46,slot_type=[term,aux_rule__term_10]}
+    |   |       |           |___Token:({id=47,slot_type=ParOpen}
+    |   |       |           |___aux_rule__term_11{id=50,slot_type=[alt_block__term_7,aux_rule__term_11]}
+    |   |       |           |   |___Token:B{id=62,slot_type=[qual_identifier,identifier,symbol,simpleSymbol,UndefinedSymbol]}
+    |   |       |           |   |___(+){id=52,slot_type=kleene_plus__term_1}
+    |   |       |           |       |___Token:x{id=58,slot_type=[term,qual_identifier,identifier,symbol,simpleSymbol,UndefinedSymbol]}
+    |   |       |           |___Token:){id=49,slot_type=ParClose}
+    |   |       |___Token:){id=40,slot_type=ParClose}
+    |   |___Token:){id=33,slot_type=ParClose}
+    |___command{id=5,slot_type=command}
+        |___Token:({id=6,slot_type=ParOpen}
+        |___aux_rule__command_31{id=9,slot_type=[alt_block__command_12,aux_rule__command_31]}
+        |   |___Token:assert{id=30,slot_type=[alt_block__command_16,cmd_assert,CMD_Assert]}
+        |   |___aux_rule__term_10{id=12,slot_type=[term,aux_rule__term_10]}
+        |       |___Token:({id=13,slot_type=ParOpen}
+        |       |___aux_rule__term_11{id=16,slot_type=[alt_block__term_7,aux_rule__term_11]}
+        |       |   |___Token:not{id=28,slot_type=[qual_identifier,identifier,symbol,simpleSymbol,PS_Not]}
+        |       |   |___(+){id=18,slot_type=kleene_plus__term_1}
+        |       |       |___Token:A{id=24,slot_type=[term,qual_identifier,identifier,symbol,simpleSymbol,UndefinedSymbol]}
+        |       |___Token:){id=15,slot_type=ParClose}
+        |___Token:){id=8,slot_type=ParClose}
+------------------------------------------------------------
+
+
+FixPt[1][node_priority](25/25)  Starting to retrieve the semantics provider
+FixPt[1][node_priority](25/25)  Retrieved semantics provider null
+==================Reducing node 2, size=25==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+    (assert (= A (B x)))
+    (assert ( not A ))
+------------------------------------------------------------
+
+
+FixPt[1][node_priority][DFS](25/25)  Minimizer UnweightedDfsListMinimizer starts. Input=[0-2]#3. Global ratio:25/25=100.00%
+FixPt[1][node_priority][DFS](25/25)  Testing the empty input. Global ratio:25/25=100.00%
+==========Testing the following program (0): fail===========
+
+// edit action set type: DFS in node_priority(PersesNodeReducer)[kleene_star:script]dd@#nodes=3,#parts=3#total-parts=3
+    --file: hello.smt2--
+------------------------------------------------------------
+
+
+FixPt[1][node_priority][DFS](25/25)  Try deleting [0-2]#3: Uninteresting. Local ratio: 3/3=100.00%. Global ratio:25/25=100.00%
+==========Testing the following program (1): pass===========
+
+// edit action set type: DFS in node_priority(PersesNodeReducer)[kleene_star:script]dd@#nodes=1,#parts=1#total-parts=3
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+    (assert (= A (B x)))
+------------------------------------------------------------
+
+
+FixPt[1][node_priority][DFS](25/25)  Try deleting [2]#1: Interesting. Local ratio: 3/3=100.00%. Global ratio:25/25=100.00%
+===========TestScriptExecutionCacheEntryEviction============
+
+0 entries are removed: 1 --> 1.
+------------------------------------------------------------
+
+
+===========Node edit action set cache is cleared.===========
+
+    size before clearance = 2
+------------------------------------------------------------
+
+
+================The best program is updated.================
+
+token count change 25 -> 18
+Edit: [delete_5]
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: hello.smt2--
+------------------------------------------------------------
+
+
+FixPt[1][node_priority][DFS](18/25)  Try deleting [0-1]#2: Uninteresting. Local ratio: 2/3=66.67%. Global ratio:18/25=72.00%
+==========Testing the following program (2): pass===========
+
+// edit action set type: DFS in node_priority(PersesNodeReducer)[kleene_star:script]dd@#nodes=1,#parts=1#total-parts=2
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+FixPt[1][node_priority][DFS](18/25)  Try deleting [1]#1: Interesting. Local ratio: 2/3=66.67%. Global ratio:18/25=72.00%
+===========TestScriptExecutionCacheEntryEviction============
+
+0 entries are removed: 1 --> 1.
+------------------------------------------------------------
+
+
+===========Node edit action set cache is cleared.===========
+
+    size before clearance = 2
+------------------------------------------------------------
+
+
+================The best program is updated.================
+
+token count change 18 -> 7
+Edit: [delete_4]
+------------------------------------------------------------
+
+
+=====Cache hit for the following uninteresting program:=====
+
+    --file: hello.smt2--
+------------------------------------------------------------
+
+
+FixPt[1][node_priority][DFS](7/25)  Try deleting [0]#1: Uninteresting. Local ratio: 1/3=33.33%. Global ratio:7/25=28.00%
+FixPt[1][node_priority][DFS](7/25)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/3=33.33%. Global ratio:7/25=28.00%
+===================Node reduction is done===================
+
+Succeeded to reduce node 2 from 25 to 7
+------------------------------------------------------------
+
+
+==================Reducing node 3, size=7===================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+==============Node edit action set cache hit.===============
+
+    structure: [delete_3]
+    context: [regular_node]can be epsilon
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 3
+------------------------------------------------------------
+
+
+==================Reducing node 77, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 77
+------------------------------------------------------------
+
+
+==================Reducing node 84, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 84
+------------------------------------------------------------
+
+
+==================Reducing node 87, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 87
+------------------------------------------------------------
+
+
+==================Reducing node 93, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 93
+------------------------------------------------------------
+
+
+==================Reducing node 92, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 92
+------------------------------------------------------------
+
+
+==================Reducing node 90, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 90
+------------------------------------------------------------
+
+
+==================Reducing node 86, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 86
+------------------------------------------------------------
+
+
+==================Reducing node 83, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 83
+------------------------------------------------------------
+
+
+==================Reducing node 76, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 76
+------------------------------------------------------------
+
+
+==================Reducing node 74, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 74
+------------------------------------------------------------
+
+
+(7/25)  Rebuilding spar-tree: The spartree is rebuilt.
+========Fixpoint iteration 2. Reducer: node_priority========
+
+Parser Facade: class org.perses.grammar.smtlibv2.SmtLibV2ParserFacade
+The spar-tree is the following.
+start{id=95,slot_type=start}
+|___(*){id=96,slot_type=script}
+    |___command{id=97,slot_type=command}
+        |___Token:({id=98,slot_type=ParOpen}
+        |___aux_rule__command_29{id=101,slot_type=[alt_block__command_12,aux_rule__command_29]}
+        |   |___aux_rule__command_37{id=108,slot_type=[alt_block__command_14,aux_rule__command_37]}
+        |   |   |___aux_rule__command_39{id=111,slot_type=[alt_block__command_18,aux_rule__command_39]}
+        |   |   |   |___Token:declare-fun{id=117,slot_type=[cmd_declareFun,CMD_DeclareFun]}
+        |   |   |   |___Token:hello_world{id=116,slot_type=[symbol,simpleSymbol,UndefinedSymbol]}
+        |   |   |   |___Token:({id=114,slot_type=ParOpen}
+        |   |   |___Token:){id=110,slot_type=ParClose}
+        |   |___Token:Bool{id=107,slot_type=[sort,identifier,symbol,simpleSymbol,PS_Bool]}
+        |___Token:){id=100,slot_type=ParClose}
+------------------------------------------------------------
+
+
+FixPt[2][node_priority](7/25)  Starting to retrieve the semantics provider
+FixPt[2][node_priority](7/25)  Retrieved semantics provider null
+==================Reducing node 96, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+FixPt[2][node_priority][DFS](7/25)  Minimizer UnweightedDfsListMinimizer starts. Input=[0]#1. Global ratio:7/25=28.00%
+FixPt[2][node_priority][DFS](7/25)  Testing the empty input. Global ratio:7/25=28.00%
+=====Cache hit for the following uninteresting program:=====
+
+    --file: hello.smt2--
+------------------------------------------------------------
+
+
+FixPt[2][node_priority][DFS](7/25)  Try deleting [0]#1: Uninteresting. Local ratio: 1/1=100.00%. Global ratio:7/25=28.00%
+FixPt[2][node_priority][DFS](7/25)  There is only one element in the input, and the empty input has been tested. Global ratio:7/25=28.00%
+FixPt[2][node_priority][DFS](7/25)  Minimizer UnweightedDfsListMinimizer ends. Result=[0]#1. Local ratio: 1/1=100.00%. Global ratio:7/25=28.00%
+===================Node reduction is done===================
+
+Failed to reduce node 96
+------------------------------------------------------------
+
+
+==================Reducing node 97, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+==============Node edit action set cache hit.===============
+
+    structure: [delete_97]
+    context: [regular_node]can be epsilon
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 97
+------------------------------------------------------------
+
+
+=================Reducing node 101, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 101
+------------------------------------------------------------
+
+
+=================Reducing node 108, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 108
+------------------------------------------------------------
+
+
+=================Reducing node 111, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 111
+------------------------------------------------------------
+
+
+=================Reducing node 117, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 117
+------------------------------------------------------------
+
+
+=================Reducing node 116, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 116
+------------------------------------------------------------
+
+
+=================Reducing node 114, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 114
+------------------------------------------------------------
+
+
+=================Reducing node 110, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 110
+------------------------------------------------------------
+
+
+=================Reducing node 107, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 107
+------------------------------------------------------------
+
+
+=================Reducing node 100, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 100
+------------------------------------------------------------
+
+
+==================Reducing node 98, size=7==================
+
+The current best program is the following
+
+    --file: hello.smt2--
+    (declare-fun hello_world () Bool)
+------------------------------------------------------------
+
+
+===================Node reduction is done===================
+
+Failed to reduce node 98
+------------------------------------------------------------
+
+
+(7/25)  Rebuilding spar-tree: The spartree is not dirty, and thus the rebuilding is skipped.
+====Fixpoint iteration 3. Reducer: FineGritLatraReducer=====
+
+Parser Facade: class org.perses.grammar.smtlibv2.SmtLibV2ParserFacade
+The spar-tree is the following.
+start{id=95,slot_type=start}
+|___(*){id=96,slot_type=script}
+    |___command{id=97,slot_type=command}
+        |___Token:({id=98,slot_type=ParOpen}
+        |___aux_rule__command_29{id=101,slot_type=[alt_block__command_12,aux_rule__command_29]}
+        |   |___aux_rule__command_37{id=108,slot_type=[alt_block__command_14,aux_rule__command_37]}
+        |   |   |___aux_rule__command_39{id=111,slot_type=[alt_block__command_18,aux_rule__command_39]}
+        |   |   |   |___Token:declare-fun{id=117,slot_type=[cmd_declareFun,CMD_DeclareFun]}
+        |   |   |   |___Token:hello_world{id=116,slot_type=[symbol,simpleSymbol,UndefinedSymbol]}
+        |   |   |   |___Token:({id=114,slot_type=ParOpen}
+        |   |   |___Token:){id=110,slot_type=ParClose}
+        |   |___Token:Bool{id=107,slot_type=[sort,identifier,symbol,simpleSymbol,PS_Bool]}
+        |___Token:){id=100,slot_type=ParClose}
+------------------------------------------------------------
+
+
+FixPt[3][FineGritLatraReducer](7/25)  For smtlibv2, there are 13 transformations.
+FixPt[3][FineGritLatraReducer](7/25)  Reparsing the best spartree to faithfully reflect the syntactic structure.
+===========TestScriptExecutionCacheEntryEviction============
+
+0 entries are removed: 1 --> 1.
+------------------------------------------------------------
+
+
+===========Node edit action set cache is cleared.===========
+
+    size before clearance = 1
+------------------------------------------------------------
+
+
+================The best program is updated.================
+
+token count change 7 -> 7
+Edit: AnyNodeReplace:[replace_95_with_119]
+------------------------------------------------------------
+
+
+FixPt[3][FineGritLatraReducer][AnnotationRemovalTransformation](7/25)  Found matches: 0 in transformation AnnotationRemovalTransformation
+FixPt[3][FineGritLatraReducer][BvConvertionTransformation](7/25)  Found matches: 0 in transformation BvConvertionTransformation
+FixPt[3][FineGritLatraReducer][CheckSatAssuminTransformation](7/25)  Found matches: 0 in transformation CheckSatAssuminTransformation
+FixPt[3][FineGritLatraReducer][DoubleNegElimTransformation](7/25)  Found matches: 0 in transformation DoubleNegElimTransformation
+FixPt[3][FineGritLatraReducer][DoubleNotElimTransformation](7/25)  Found matches: 0 in transformation DoubleNotElimTransformation
+FixPt[3][FineGritLatraReducer][EvalFalseTransformation](7/25)  Found matches: 0 in transformation EvalFalseTransformation
+FixPt[3][FineGritLatraReducer][ExistsRemovalTransformation](7/25)  Found matches: 0 in transformation ExistsRemovalTransformation
+FixPt[3][FineGritLatraReducer][ForallRemovalTransformation](7/25)  Found matches: 0 in transformation ForallRemovalTransformation
+FixPt[3][FineGritLatraReducer][LetSubstitution](7/25)  Found matches: 0 in transformation LetSubstitution
+FixPt[3][FineGritLatraReducer][MergeAndTransformation](7/25)  Found matches: 0 in transformation MergeAndTransformation
+FixPt[3][FineGritLatraReducer][MergePlusTransformation](7/25)  Found matches: 0 in transformation MergePlusTransformation
+FixPt[3][FineGritLatraReducer][MergeVariableTransformation](7/25)  Found matches: 1 in transformation MergeVariableTransformation
+FixPt[3][FineGritLatraReducer][MergeVariableTransformation](7/25)  Built a LatraGeneralActionSet subroot(id=119,#7) in MergeVariableTransformation
+=====Cache hit for the following uninteresting program:=====
+
+    --file: hello.smt2--
+------------------------------------------------------------
+
+
+FixPt[3][FineGritLatraReducer][SubstituteWithConstTransformation](7/25)  Found matches: 0 in transformation SubstituteWithConstTransformation
+----------------------- Reduction History and Statistics -----------------------
+----------------------------------- History ------------------------------------
+ID              Reducer Worked #NonDeletions #Tokens #NonBlankChars Queries Duration(sec)
+ 0        node_priority      2             0     -18            -30       3   time-hidden
+ 1        node_priority      0             0       0              0       0   time-hidden
+ 2 FineGritLatraReducer      1             1       0              0       0   time-hidden
+
+----------------------------------- Summary ------------------------------------
+             Reducer Times Worked #NonDeletions #Tokens #NonBlankChars Queries Duration(sec)
+       node_priority     2      2             0     -18            -30       3   time-hidden
+FineGritLatraReducer     1      1             1       0              0       0   time-hidden
+
+------------------------------- Transformations --------------------------------
+              Transformation Worked #NonDeletions #Tokens #NonBlankChars
+      node_priority.Deletion      2             0     -18            -30
+FineGritLatraReducer.Reparse      1             1       0              0
+------------------------------------- End --------------------------------------
+#test success = 2
+#test failure = 1
+#test result cache hits = 4
+#test execution cancelled = 0
+#node edit action set cache hits = 2
+#external test execution cache hits = 0

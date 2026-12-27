@@ -124,10 +124,13 @@ def reduce_multiple_files(
 
     if enable_vulcan != None:
         args.append("--enable-vulcan %s" % ("true" if enable_vulcan else "false"))
-        if enable_vulcan:
-            args.append("--enable-token-pattern-reducer true")
     else:
         args.append("--enable-vulcan false")
+
+    # On by default in Perses, but it makes a test slower and its progress golden many times longer.
+    # A test that wants it sets the flag in other_flags; vulcan includes it and rejects "false".
+    if not enable_vulcan and "--enable-token-pattern-reducer" not in (other_flags or {}):
+        args.append("--enable-token-pattern-reducer false")
 
     if call_formatter != None:
         args.append("--call-formatter %s" % ("true" if call_formatter else "false"))

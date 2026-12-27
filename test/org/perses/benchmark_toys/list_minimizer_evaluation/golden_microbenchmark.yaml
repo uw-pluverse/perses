@@ -73,7 +73,7 @@ recordingContext:
     \n  cleanupReductionAlgorithm: null\n  listAllReductionAlgorithms: false\n  listAllListMinimizers:\
     \ false\n  rebuildParseTreeEachIteration: true\n  enableTokenSlicer: false\n \
     \ enableTreeSlicer: false\n  enableDelimiterPairReducer: false\n  enableTokenPatternReducer:\
-    \ false\n  tokenPatternWindowSize: 4\n  tokenPatternReducerTokenLimit: 1000\n\
+    \ \"FALSE\"\n  tokenPatternWindowSize: 4\n  tokenPatternReducerTokenLimit: 1000\n\
     \  lineSlicer: \"OFF\"\n  defaultListMinimizerTypeForHDD: \"CDD\"\n  minSlicingWindowSize:\
     \ 1\n  maxSlicingWindowSize: 14\nlanguageControlFlags:\n  groupName: \"Language\
     \ Control\"\n  languageName: \"\"\n  listLangs: false\n  designatedParserFacadeClassName:\

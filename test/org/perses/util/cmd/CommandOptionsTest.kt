@@ -22,6 +22,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.runners.JUnit4
 import org.perses.PersesCommandOptions
+import org.perses.cmd.EnumAutoBoolean
 import org.perses.cmd.EnumListMinimizerMicrobenchmarkingMode
 import org.perses.cmd.EnumPassMode
 import org.perses.program.EnumFormatControl
@@ -113,7 +114,7 @@ class CommandOptionsTest {
 
   private fun createOptions(
     enableVulcan: Boolean,
-    enableTokenPatternReducer: Boolean,
+    enableTokenPatternReducer: EnumAutoBoolean,
   ) = ExposedPersesCommandOptions().apply {
     vulcanFlags.enableVulcan = enableVulcan
     algorithmControlFlags.enableTokenPatternReducer = enableTokenPatternReducer
@@ -121,19 +122,24 @@ class CommandOptionsTest {
 
   @Test
   fun testVulcanWithoutTokenPatternReducerIsRejected() {
-    val options = createOptions(enableVulcan = true, enableTokenPatternReducer = false)
+    val options =
+      createOptions(enableVulcan = true, enableTokenPatternReducer = EnumAutoBoolean.FALSE)
     val e = assertThrows(IllegalArgumentException::class.java) { options.validateExtra() }
-    assertThat(e).hasMessageThat().contains("--enable-token-pattern-reducer true")
+    assertThat(e).hasMessageThat().contains("--enable-token-pattern-reducer false")
   }
 
   @Test
   fun testVulcanWithTokenPatternReducerIsAllowed() {
-    createOptions(enableVulcan = true, enableTokenPatternReducer = true).validateExtra()
+    for (value in listOf(EnumAutoBoolean.AUTO, EnumAutoBoolean.TRUE)) {
+      createOptions(enableVulcan = true, enableTokenPatternReducer = value).validateExtra()
+    }
   }
 
   @Test
-  fun testTokenPatternReducerWithoutVulcanIsAllowed() {
-    createOptions(enableVulcan = false, enableTokenPatternReducer = true).validateExtra()
+  fun testEveryValueOfTokenPatternReducerIsAllowedWithoutVulcan() {
+    for (value in EnumAutoBoolean.entries) {
+      createOptions(enableVulcan = false, enableTokenPatternReducer = value).validateExtra()
+    }
   }
 
   @Test

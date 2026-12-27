@@ -20,6 +20,7 @@ import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertWithMessage
 import org.perses.Main
 import org.perses.PersesCommandOptions
+import org.perses.cmd.EnumAutoBoolean
 import org.perses.program.ProgramSize
 import org.perses.program.SourceFile
 import org.perses.reduction.event.ReductionStartEvent
@@ -55,6 +56,7 @@ class ReducerFunctionalTestUtility(
       it.inputFlags.testScript = tempTestScript
       it.reductionControlFlags.fixpointForMainReducer = true
       it.trecFlags.enableTRec = false
+      it.algorithmControlFlags.enableTokenPatternReducer = EnumAutoBoolean.FALSE
       it.algorithmControlFlags.mainReductionAlgorithm = reducerAnnotation.shortName
       it.resultOutputFlags.outputDir = outputDir
       cmdCustomizer.invoke(it)

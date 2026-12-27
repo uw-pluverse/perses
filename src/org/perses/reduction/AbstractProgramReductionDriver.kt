@@ -21,6 +21,7 @@ import com.google.common.collect.ImmutableList
 import com.google.common.collect.ImmutableMap
 import com.google.common.flogger.FluentLogger
 import org.perses.PersesCommandOptions
+import org.perses.cmd.EnumAutoBoolean
 import org.perses.cmd.EnumListMinimizerMicrobenchmarkingMode
 import org.perses.cmd.EnumPassMode
 import org.perses.cmd.MimirFlagGroup
@@ -30,6 +31,7 @@ import org.perses.grammar.ParseErrorHandling
 import org.perses.grammar.c.LanguageC
 import org.perses.grammar.dyck.AbstractDyckParserFacade
 import org.perses.grammar.java.LanguageJava
+import org.perses.grammar.smtlibv2.LanguageSmtLibV2
 import org.perses.listminimizer.AbstractListMinimizerListener
 import org.perses.listminimizer.ListMinimizerProgressListener
 import org.perses.listminimizer.NullListMinimizerListener
@@ -376,8 +378,11 @@ abstract class AbstractProgramReductionDriver(
       EnumPipelineStage.FINE_GRIT_TOKEN_PATTERN ->
         LocalExhaustivePatternReducer.META
           .takeIf {
-            // Vulcan runs this reducer itself, so it must not run twice.
-            cmd.algorithmControlFlags.enableTokenPatternReducer && !cmd.vulcanFlags.enableVulcan
+            // Vulcan runs this reducer itself, and --alg may choose it as the main algorithm; it
+            // must not run twice.
+            tokenPatternReducerEnabled &&
+              !cmd.vulcanFlags.enableVulcan &&
+              it != atomicMainReducerStep.reducer
           }?.let {
             ifWithinTokenLimit(cmd.algorithmControlFlags.tokenPatternReducerTokenLimit) {
               runOnceWithCleanup(it, cleanupReducerStep)
@@ -410,6 +415,15 @@ abstract class AbstractProgramReductionDriver(
           overallFixpoint = cmd.sfcFlags.enableFixpoint,
         )
     }
+
+  private val tokenPatternReducerEnabled: Boolean
+    get() =
+      when (cmd.algorithmControlFlags.enableTokenPatternReducer) {
+        EnumAutoBoolean.TRUE -> true
+        EnumAutoBoolean.FALSE -> false
+        // The reducer deleted nothing on the 8 SMT benchmarks it was measured on.
+        EnumAutoBoolean.AUTO -> languageKind() != LanguageSmtLibV2
+      }
 
   /**
    * The auxiliary reducers of Figure 3 of the SFC paper, in its order: get rid of an identifier,
@@ -1118,8 +1132,8 @@ abstract class AbstractProgramReductionDriver(
       check(others.isEmpty()) {
         "RECORD mode records the main reduction algorithm alone, but the plan also runs " +
           "${others.toList()}. Turn the other stages off -- --enable-latra false " +
-          "--enable-trec false --dyck-node-reducer OFF --line-slicer OFF, and " +
-          "--enable-token-slicer, --enable-tree-slicer, --enable-token-pattern-reducer, " +
+          "--enable-trec false --enable-token-pattern-reducer false --dyck-node-reducer OFF " +
+          "--line-slicer OFF, and --enable-token-slicer, --enable-tree-slicer, " +
           "--enable-vulcan, --enable-sfc, --enable-astra, --enable-lpr and " +
           "--cleanup-reduction-algorithm if set -- or unset " +
           "--list-minimizer-microbenchmarking-mode."

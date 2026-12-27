@@ -97,13 +97,14 @@ class ReductionAlgorithmControlFlagGroup :
   @Parameter(
     names = ["--enable-token-pattern-reducer"],
     description =
-      "Enable the token pattern reducer near the end of the pipeline: slide a window over every " +
-        "level of the parse tree and try all deletions of two or more nodes in it. Slow. " +
-        "Required by --enable-vulcan.",
+      "whether to run the token pattern reducer near the end of the pipeline, which slides a " +
+        "window over every level of the parse tree and tries all deletions of two or more nodes " +
+        "in it: auto (every language but SMT-LIB), true (every language), or false. " +
+        "--enable-vulcan includes this reducer for every language, and rejects false.",
     arity = 1,
     order = 46,
   )
-  var enableTokenPatternReducer = false
+  var enableTokenPatternReducer: EnumAutoBoolean = EnumAutoBoolean.AUTO
 
   @Parameter(
     names = ["--window-size"],

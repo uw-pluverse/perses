@@ -50,7 +50,7 @@ algorithmControlFlags:
   enableTokenSlicer: true
   enableTreeSlicer: false
   enableDelimiterPairReducer: false
-  enableTokenPatternReducer: false
+  enableTokenPatternReducer: "FALSE"
   tokenPatternWindowSize: 4
   tokenPatternReducerTokenLimit: 1000
   lineSlicer: "AUTO"

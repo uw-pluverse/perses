@@ -369,6 +369,7 @@ kt_jvm_library(
         "//src/org/perses/grammar/c:language_kind",
         "//src/org/perses/grammar/flattokenlist:parser_facade",
         "//src/org/perses/grammar/java:language_kind",
+        "//src/org/perses/grammar/smtlibv2:language_kind",
         "//src/org/perses/listminimizer/microbenchmark:list_minimization_microbenchmark",
         "//src/org/perses/listminimizer/microbenchmark:list_minimizer_evaluation_run_log",
         "//src/org/perses/listminimizer/microbenchmark:list_minimizer_metrics_collector",

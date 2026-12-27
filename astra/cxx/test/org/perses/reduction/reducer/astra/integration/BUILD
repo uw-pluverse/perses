@@ -72,7 +72,12 @@ reduction_golden_test(
     name = "astra_enabled_with_default_main_reducer",
     golden_progress_file = "golden_progress_with_default_main_reducer.txt",
     golden_reduced_file = "golden_reduced_with_default_main_reducer.c",
-    other_flags = {"--enable-astra": "true"},
+    other_flags = {
+        "--enable-astra": "true",
+        # The default of Perses, which the test macro turns off. The plan in the progress golden
+        # shows that this reducer runs after astra and latra.
+        "--enable-token-pattern-reducer": "auto",
+    },
     progress_dump_file = "progress_with_default_main_reducer.txt",
     source_file = "default_main_prog.c",
     test_script = "default_main_r.sh",

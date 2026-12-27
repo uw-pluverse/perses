@@ -19,6 +19,7 @@ kt_jvm_library(
     srcs = [
         "AstraFlagGroup.kt",
         "CacheControlFlagGroup.kt",
+        "EnumAutoBoolean.kt",
         "EnumListMinimizerMicrobenchmarkingMode.kt",
         "EnumPassMode.kt",
         "ExperimentFlagGroup.kt",

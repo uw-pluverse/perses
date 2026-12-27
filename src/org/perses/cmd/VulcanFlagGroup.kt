@@ -24,8 +24,8 @@ class VulcanFlagGroup : AbstractCommandLineFlagGroup(groupName = "Vulcan Reducer
     names = ["--enable-vulcan"],
     description =
       "Enable vulcan (using auxiliary reducers to help produce " +
-        "smaller reduction output). Requires --enable-token-pattern-reducer true, as the token " +
-        "pattern reducer is one of the three reducers of vulcan.",
+        "smaller reduction output). Incompatible with --enable-token-pattern-reducer false, as " +
+        "the token pattern reducer is one of the three reducers of vulcan.",
     arity = 1,
     order = 0,
   )
