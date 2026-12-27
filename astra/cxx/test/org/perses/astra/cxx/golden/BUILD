@@ -314,6 +314,20 @@ astra_transformation_golden_test(
 )
 
 astra_transformation_golden_test(
+    name = "merge_declarations_across_types",
+    golden_file = "merge_declarations_across_types.golden",
+    input_files = ["merge_declarations_across_types.c"],
+    transformation = "org.perses.astra.cxx.MergeDeclarationsAcrossTypesTransformation",
+)
+
+astra_transformation_golden_test(
+    name = "merge_declarations_across_types_none",
+    golden_file = "merge_declarations_across_types_none.golden",
+    input_files = ["merge_declarations_across_types_none.c"],
+    transformation = "org.perses.astra.cxx.MergeDeclarationsAcrossTypesTransformation",
+)
+
+astra_transformation_golden_test(
     name = "replace_undefined_function",
     golden_file = "replace_undefined_function.golden",
     input_files = ["replace_undefined_function.c"],

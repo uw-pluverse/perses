@@ -35,6 +35,7 @@ import org.perses.astra.cxx.FoldBuiltinSizeofTransformation
 import org.perses.astra.cxx.ForToWhileTransformation
 import org.perses.astra.cxx.LiftAssignmentExprTransformation
 import org.perses.astra.cxx.LocalToGlobalTransformation
+import org.perses.astra.cxx.MergeDeclarationsAcrossTypesTransformation
 import org.perses.astra.cxx.MoveFunctionBodyTransformation
 import org.perses.astra.cxx.MoveGlobalVarTransformation
 import org.perses.astra.cxx.ParamToGlobalTransformation
@@ -192,6 +193,8 @@ class AstraCxxReducer(
       RenameVarTransformation(dialect),
       CombineGlobalVarDeclTransformation(dialect),
       CombineLocalVarDeclTransformation(dialect),
+      // Not a CReduce pass; after the two passes above, so that only different types are left.
+      MergeDeclarationsAcrossTypesTransformation(dialect),
       SimplifyStructUnionDeclTransformation(dialect),
       MoveGlobalVarTransformation(dialect),
       UnifyFunctionDeclTransformation(dialect),

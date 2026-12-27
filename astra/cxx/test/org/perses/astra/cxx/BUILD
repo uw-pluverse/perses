@@ -237,6 +237,17 @@ kt_jvm_test(
 )
 
 kt_jvm_test(
+    name = "MergeDeclarationsAcrossTypesTransformationTest",
+    srcs = ["MergeDeclarationsAcrossTypesTransformationTest.kt"],
+    test_class = "org.perses.astra.cxx.MergeDeclarationsAcrossTypesTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//astra/cxx/src/org/perses/astra/cxx",
+    ],
+)
+
+kt_jvm_test(
     name = "CombineLocalVarDeclTransformationTest",
     srcs = ["CombineLocalVarDeclTransformationTest.kt"],
     test_class = "org.perses.astra.cxx.CombineLocalVarDeclTransformationTest",

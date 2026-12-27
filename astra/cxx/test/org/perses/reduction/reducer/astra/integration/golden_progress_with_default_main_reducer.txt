@@ -6336,6 +6336,7 @@ FixPt[3][astra_cxx_reducer](23/68)  RenameParamTransformation produced 0 candida
 FixPt[3][astra_cxx_reducer](23/68)  RenameVarTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  CombineGlobalVarDeclTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  CombineLocalVarDeclTransformation produced 0 candidate variant(s).
+FixPt[3][astra_cxx_reducer](23/68)  MergeDeclarationsAcrossTypesTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  SimplifyStructUnionDeclTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  MoveGlobalVarTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  UnifyFunctionDeclTransformation produced 0 candidate variant(s).
@@ -6439,6 +6440,7 @@ FixPt[3][astra_cxx_reducer](23/68)  RenameParamTransformation produced 0 candida
 FixPt[3][astra_cxx_reducer](23/68)  RenameVarTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  CombineGlobalVarDeclTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  CombineLocalVarDeclTransformation produced 0 candidate variant(s).
+FixPt[3][astra_cxx_reducer](23/68)  MergeDeclarationsAcrossTypesTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  SimplifyStructUnionDeclTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  MoveGlobalVarTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  UnifyFunctionDeclTransformation produced 0 candidate variant(s).
@@ -8259,6 +8261,7 @@ FixPt[5][astra_cxx_reducer](23/68)  RenameParamTransformation produced 0 candida
 FixPt[5][astra_cxx_reducer](23/68)  RenameVarTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  CombineGlobalVarDeclTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  CombineLocalVarDeclTransformation produced 0 candidate variant(s).
+FixPt[5][astra_cxx_reducer](23/68)  MergeDeclarationsAcrossTypesTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  SimplifyStructUnionDeclTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  MoveGlobalVarTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  UnifyFunctionDeclTransformation produced 0 candidate variant(s).

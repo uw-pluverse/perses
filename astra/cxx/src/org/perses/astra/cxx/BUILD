@@ -26,6 +26,7 @@ kt_jvm_library(
         "ForToWhileTransformation.kt",
         "LiftAssignmentExprTransformation.kt",
         "LocalToGlobalTransformation.kt",
+        "MergeDeclarationsAcrossTypesTransformation.kt",
         "MoveFunctionBodyTransformation.kt",
         "MoveGlobalVarTransformation.kt",
         "ParamToGlobalTransformation.kt",

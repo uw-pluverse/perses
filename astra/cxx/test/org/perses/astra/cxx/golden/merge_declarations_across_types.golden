@@ -1,0 +1,274 @@
+// number of variants: 14
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+struct S {
+  signed f;
+  long g : 3;
+  signed h;
+};
+static int a = 1, *b;
+unsigned c[2];
+struct S s;
+int main() {
+  short d = 1;
+  d++;
+  const char e = 2;
+  {
+    unsigned long g;
+    int h;
+  }
+  return 0;
+}
+
+
+// ============================================================
+// ==================  variant 1 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 14
+@@ -3,8 +3,8 @@
+   long g : 3;
+   signed h;
+ };
+-static int a = 1, *b;
+-unsigned c[2];
++static int a = 1, *b, c[2];
++
+ struct S s;
+ int main() {
+   short d = 1;
+
+
+// ============================================================
+// ==================  variant 2 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 14
+@@ -3,8 +3,8 @@
+   long g : 3;
+   signed h;
+ };
+-static int a = 1, *b;
+-unsigned c[2];
++unsigned a = 1, *b, c[2];
++
+ struct S s;
+ int main() {
+   short d = 1;
+
+
+// ============================================================
+// ==================  variant 3 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 14
+@@ -3,9 +3,9 @@
+   long g : 3;
+   signed h;
+ };
+-static int a = 1, *b;
++static int a = 1, *b, s;
+ unsigned c[2];
+-struct S s;
++
+ int main() {
+   short d = 1;
+   d++;
+
+
+// ============================================================
+// ==================  variant 4 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 14
+@@ -3,9 +3,9 @@
+   long g : 3;
+   signed h;
+ };
+-static int a = 1, *b;
++struct S a = 1, *b, s;
+ unsigned c[2];
+-struct S s;
++
+ int main() {
+   short d = 1;
+   d++;
+
+
+// ============================================================
+// ==================  variant 5 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 14
+@@ -4,8 +4,8 @@
+   signed h;
+ };
+ static int a = 1, *b;
+-unsigned c[2];
+-struct S s;
++unsigned c[2], s;
++
+ int main() {
+   short d = 1;
+   d++;
+
+
+// ============================================================
+// ==================  variant 6 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 6 / 14
+@@ -4,8 +4,8 @@
+   signed h;
+ };
+ static int a = 1, *b;
+-unsigned c[2];
+-struct S s;
++struct S c[2], s;
++
+ int main() {
+   short d = 1;
+   d++;
+
+
+// ============================================================
+// ==================  variant 7 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 7 / 14
+@@ -1,6 +1,6 @@
+ struct S {
+-  signed f;
+-  long g : 3;
++  signed f, g : 3;
++  
+   signed h;
+ };
+ static int a = 1, *b;
+
+
+// ============================================================
+// ==================  variant 8 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 8 / 14
+@@ -1,6 +1,6 @@
+ struct S {
+-  signed f;
+-  long g : 3;
++  long f, g : 3;
++  
+   signed h;
+ };
+ static int a = 1, *b;
+
+
+// ============================================================
+// ==================  variant 9 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 9 / 14
+@@ -1,7 +1,7 @@
+ struct S {
+-  signed f;
++  signed f, h;
+   long g : 3;
+-  signed h;
++  
+ };
+ static int a = 1, *b;
+ unsigned c[2];
+
+
+// ============================================================
+// ==================  variant 10 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 10 / 14
+@@ -1,7 +1,7 @@
+ struct S {
+   signed f;
+-  long g : 3;
+-  signed h;
++  long g : 3, h;
++  
+ };
+ static int a = 1, *b;
+ unsigned c[2];
+
+
+// ============================================================
+// ==================  variant 11 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 11 / 14
+@@ -7,9 +7,9 @@
+ unsigned c[2];
+ struct S s;
+ int main() {
+-  short d = 1;
++  short d = 1, e = 2;
+   d++;
+-  const char e = 2;
++  
+   {
+     unsigned long g;
+     int h;
+
+
+// ============================================================
+// ==================  variant 12 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 12 / 14
+@@ -7,9 +7,9 @@
+ unsigned c[2];
+ struct S s;
+ int main() {
+-  short d = 1;
++  const char d = 1, e = 2;
+   d++;
+-  const char e = 2;
++  
+   {
+     unsigned long g;
+     int h;
+
+
+// ============================================================
+// ==================  variant 13 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 13 / 14
+@@ -11,8 +11,8 @@
+   d++;
+   const char e = 2;
+   {
+-    unsigned long g;
+-    int h;
++    unsigned long g, h;
++    
+   }
+   return 0;
+ }
+
+
+// ============================================================
+// ==================  variant 14 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 14 / 14
+@@ -11,8 +11,8 @@
+   d++;
+   const char e = 2;
+   {
+-    unsigned long g;
+-    int h;
++    int g, h;
++    
+   }
+   return 0;
+ }
