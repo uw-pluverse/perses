@@ -17,6 +17,8 @@ kt_jvm_library(
         "CombineLocalVarDeclTransformation.kt",
         "CompoundAssignmentToIncrementTransformation.kt",
         "CompoundLiteralPropagationTransformation.kt",
+        "ConditionToNegationTransformation.kt",
+        "ConditionalToLogicalTransformation.kt",
         "CopyPropagationTransformation.kt",
         "CountDownLoopTransformation.kt",
         "EmptyStructToIntTransformation.kt",

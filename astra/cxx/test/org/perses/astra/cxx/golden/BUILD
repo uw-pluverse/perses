@@ -790,6 +790,34 @@ astra_transformation_golden_test(
 )
 
 astra_transformation_golden_test(
+    name = "condition_to_negation",
+    golden_file = "condition_to_negation.golden",
+    input_files = ["condition_to_negation.c"],
+    transformation = "org.perses.astra.cxx.ConditionToNegationTransformation",
+)
+
+astra_transformation_golden_test(
+    name = "condition_to_negation_none",
+    golden_file = "condition_to_negation_none.golden",
+    input_files = ["condition_to_negation_none.c"],
+    transformation = "org.perses.astra.cxx.ConditionToNegationTransformation",
+)
+
+astra_transformation_golden_test(
+    name = "conditional_to_logical",
+    golden_file = "conditional_to_logical.golden",
+    input_files = ["conditional_to_logical.c"],
+    transformation = "org.perses.astra.cxx.ConditionalToLogicalTransformation",
+)
+
+astra_transformation_golden_test(
+    name = "conditional_to_logical_none",
+    golden_file = "conditional_to_logical_none.golden",
+    input_files = ["conditional_to_logical_none.c"],
+    transformation = "org.perses.astra.cxx.ConditionalToLogicalTransformation",
+)
+
+astra_transformation_golden_test(
     name = "fold_assignment_into_declaration",
     golden_file = "fold_assignment_into_declaration.golden",
     input_files = ["fold_assignment_into_declaration.c"],

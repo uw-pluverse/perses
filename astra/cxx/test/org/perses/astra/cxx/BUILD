@@ -578,6 +578,28 @@ kt_jvm_test(
 )
 
 kt_jvm_test(
+    name = "ConditionToNegationTransformationTest",
+    srcs = ["ConditionToNegationTransformationTest.kt"],
+    test_class = "org.perses.astra.cxx.ConditionToNegationTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//astra/cxx/src/org/perses/astra/cxx",
+    ],
+)
+
+kt_jvm_test(
+    name = "ConditionalToLogicalTransformationTest",
+    srcs = ["ConditionalToLogicalTransformationTest.kt"],
+    test_class = "org.perses.astra.cxx.ConditionalToLogicalTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//astra/cxx/src/org/perses/astra/cxx",
+    ],
+)
+
+kt_jvm_test(
     name = "FoldAssignmentIntoDeclarationTransformationTest",
     srcs = ["FoldAssignmentIntoDeclarationTransformationTest.kt"],
     test_class = "org.perses.astra.cxx.FoldAssignmentIntoDeclarationTransformationTest",

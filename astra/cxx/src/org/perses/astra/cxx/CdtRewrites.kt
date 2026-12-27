@@ -19,6 +19,7 @@ package org.perses.astra.cxx
 import com.google.common.collect.ImmutableList
 import org.eclipse.cdt.core.dom.ast.ASTTypeUtil
 import org.eclipse.cdt.core.dom.ast.ASTVisitor
+import org.eclipse.cdt.core.dom.ast.ExpansionOverlapsBoundaryException
 import org.eclipse.cdt.core.dom.ast.IASTCastExpression
 import org.eclipse.cdt.core.dom.ast.IASTCompositeTypeSpecifier
 import org.eclipse.cdt.core.dom.ast.IASTCompoundStatement
@@ -310,6 +311,14 @@ internal fun integerLiteralValue(expression: IASTExpression?): Int? {
     null
   }
 }
+
+/** The number of tokens of [expression], or null when it covers only a part of a macro expansion. */
+internal fun tokenCount(expression: IASTExpression): Int? =
+  try {
+    generateSequence(expression.syntax) { it.next }.count()
+  } catch (_: ExpansionOverlapsBoundaryException) {
+    null
+  }
 
 /** Strips enclosing parentheses and casts from [expression], returning the inner expression. */
 internal fun unwrapExpression(expression: IASTExpression): IASTExpression {

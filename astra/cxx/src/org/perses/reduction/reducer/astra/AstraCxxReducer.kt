@@ -26,6 +26,8 @@ import org.perses.astra.cxx.CombineGlobalVarDeclTransformation
 import org.perses.astra.cxx.CombineLocalVarDeclTransformation
 import org.perses.astra.cxx.CompoundAssignmentToIncrementTransformation
 import org.perses.astra.cxx.CompoundLiteralPropagationTransformation
+import org.perses.astra.cxx.ConditionToNegationTransformation
+import org.perses.astra.cxx.ConditionalToLogicalTransformation
 import org.perses.astra.cxx.CopyPropagationTransformation
 import org.perses.astra.cxx.CountDownLoopTransformation
 import org.perses.astra.cxx.EmptyStructToIntTransformation
@@ -170,6 +172,10 @@ class AstraCxxReducer(
       CountDownLoopTransformation(dialect),
       // Not a CReduce pass; a loop-header peephole beside count-down-loop.
       ForToWhileTransformation(dialect),
+      // Not a CReduce pass; before condition-to-negation, which can shrink the `&&` or `||` further.
+      ConditionalToLogicalTransformation(dialect),
+      // Not a CReduce pass; after the loop passes, as count-down-loop needs the `i < n` of the loop.
+      ConditionToNegationTransformation(dialect),
       TypedefToTypeTransformation(dialect),
       ReplaceSimpleTypedefTransformation(dialect),
       ReplaceOneLevelTypedefTypeTransformation(dialect),
