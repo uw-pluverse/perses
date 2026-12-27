@@ -115,7 +115,7 @@ Usage: org.perses.Main [options]
 
 | Flag | Description | Default |
 | --- | --- | --- |
-| `--list-minimizer-microbenchmarking-mode` | RECORD captures each list minimization problem the main reduction algorithm encounters, and refuses to run while any other stage is on (--enable-latra false --enable-trec false --dyck-node-reducer OFF --line-slicer OFF turn off the ones on by default). EVALUATE runs one minimizer against one recorded problem and reports its cost and result. Unset (the default) runs a normal reduction.<br>Possible values: `RECORD`, `EVALUATE` |  |
+| `--list-minimizer-microbenchmarking-mode` | RECORD captures each list minimization problem the main reduction algorithm encounters, and refuses to run while any other stage is on (--enable-latra false --enable-astra false --enable-trec false --enable-token-pattern-reducer false --dyck-node-reducer OFF --line-slicer OFF turn off the ones on by default). EVALUATE runs one minimizer against one recorded problem and reports its cost and result. Unset (the default) runs a normal reduction.<br>Possible values: `RECORD`, `EVALUATE` |  |
 | `--list-minimizer-microbenchmark-output` | RECORD: the directory to write recorded microbenchmarks to, one folder each. |  |
 | `--min-list-size-to-record` | RECORD: skip problems whose list is shorter than this. Lists of one or two elements leave a minimizer no room to differ, so they say nothing about which one to prefer. | `6` |
 | `--max-microbenchmarks-to-record` | RECORD: stop recording after this many microbenchmarks. Unset means no bound. |  |
@@ -160,7 +160,7 @@ Usage: org.perses.Main [options]
 
 | Flag | Description | Default |
 | --- | --- | --- |
-| `--enable-astra` | Enable the astra reducers (program transformations on the AST of the language, to produce smaller reduction output at the cost of more property tests). It has no effect on a language that has no astra reducers. | `false` |
+| `--enable-astra` | Enable the astra reducers (program transformations on the AST of the language, to produce smaller reduction output at the cost of more property tests). It has no effect on a language that has no astra reducers. | `true` |
 
 ## Verbosity
 

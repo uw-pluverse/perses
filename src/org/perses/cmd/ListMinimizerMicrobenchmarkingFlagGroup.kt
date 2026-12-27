@@ -36,8 +36,9 @@ class ListMinimizerMicrobenchmarkingFlagGroup :
     names = ["--list-minimizer-microbenchmarking-mode"],
     description =
       "RECORD captures each list minimization problem the main reduction algorithm encounters, " +
-        "and refuses to run while any other stage is on (--enable-latra false --enable-trec " +
-        "false --dyck-node-reducer OFF --line-slicer OFF turn off the ones on by default). " +
+        "and refuses to run while any other stage is on (--enable-latra false " +
+        "--enable-astra false --enable-trec false --enable-token-pattern-reducer false " +
+        "--dyck-node-reducer OFF --line-slicer OFF turn off the ones on by default). " +
         "EVALUATE runs one minimizer " +
         "against one recorded problem and reports its cost and result. Unset (the default) runs " +
         "a normal reduction.",

@@ -34,7 +34,7 @@ class AstraFlagGroup : AbstractCommandLineFlagGroup(groupName = "Astra Reducer C
     arity = 1,
     order = 0,
   )
-  var enableAstra = false
+  var enableAstra = true
 
   override fun validate() = Unit
 }

@@ -18,13 +18,13 @@ variant they produce is checked by the property test, so a transformation may be
 
 ## Running
 
-Astra runs in the main `perses` binary. `--enable-astra true` adds the astra reducer of the input's
-language to the default pipeline, right after the main reducer, and runs the cross-file
-transformations of the inputs' languages after the per-file reduction.
+Astra runs in the main `perses` binary. By default, the astra reducer of the input's language
+runs in the pipeline right after the main reducer, and the cross-file transformations of the inputs'
+languages run after the per-file reduction. `--enable-astra false` turns both off.
 
 ```
 bazelisk run //src/org/perses:perses -- \
-    --test-script r.sh --input-file t.c --enable-astra true
+    --test-script r.sh --input-file t.c
 ```
 
 The flag has no effect on an input whose language has no astra reducer. Like the other reducers,

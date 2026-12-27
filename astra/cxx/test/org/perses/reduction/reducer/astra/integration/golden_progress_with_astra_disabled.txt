@@ -19,7 +19,7 @@ versionFlags:
   version: false
 resultOutputFlags:
   groupName: "Outputs"
-  outputDir: "result_astra_disabled_by_default_node_priority_default_main_prog.c"
+  outputDir: "result_astra_disabled_node_priority_default_main_prog.c"
 inputFlags:
   groupName: "Inputs"
   testScript: "default_main_r.sh"

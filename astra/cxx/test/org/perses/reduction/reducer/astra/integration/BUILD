@@ -43,7 +43,7 @@ sanity_test(
 #
 # Only the astra reducer should run: the token reducer (trec) is off by default and latra is disabled
 # (--enable-latra false), so the progress dump reflects astra's transformations alone. --alg selects
-# astra without --enable-astra, which only adds astra to the default pipeline.
+# astra even with --enable-astra false, which only removes astra from the default pipeline.
 reduction_golden_test(
     name = "astra_cxx_reducer_integration",
     enable_token_reducer = False,
@@ -73,9 +73,9 @@ reduction_golden_test(
     golden_progress_file = "golden_progress_with_default_main_reducer.txt",
     golden_reduced_file = "golden_reduced_with_default_main_reducer.c",
     other_flags = {
+        # Both are the defaults of Perses, which the test macro turns off. The plan in the progress
+        # golden shows that the token pattern reducer runs after astra and latra.
         "--enable-astra": "true",
-        # The default of Perses, which the test macro turns off. The plan in the progress golden
-        # shows that this reducer runs after astra and latra.
         "--enable-token-pattern-reducer": "auto",
     },
     progress_dump_file = "progress_with_default_main_reducer.txt",
@@ -84,14 +84,15 @@ reduction_golden_test(
 )
 
 # The counterpart of astra_enabled_with_default_main_reducer: the same seed and property, but
-# without --enable-astra, which is off by default. The progress golden has no astra step in the plan,
+# with --enable-astra false. The progress golden has no astra step in the plan,
 # and the reduced golden keeps the `int base = 42;` variable that only astra's copy-propagation
 # removes, so the two tests together pin down what the flag switches on. Regenerate the goldens with
-# the `astra_disabled_by_default_update` and `astra_disabled_by_default_progress_test_update` targets.
+# the `astra_disabled_update` and `astra_disabled_progress_test_update` targets.
 reduction_golden_test(
-    name = "astra_disabled_by_default",
+    name = "astra_disabled",
     golden_progress_file = "golden_progress_with_astra_disabled.txt",
     golden_reduced_file = "golden_reduced_with_astra_disabled.c",
+    other_flags = {"--enable-astra": "false"},
     progress_dump_file = "progress_with_astra_disabled.txt",
     source_file = "default_main_prog.c",
     test_script = "default_main_r.sh",

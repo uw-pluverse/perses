@@ -132,6 +132,10 @@ def reduce_multiple_files(
     if not enable_vulcan and "--enable-token-pattern-reducer" not in (other_flags or {}):
         args.append("--enable-token-pattern-reducer false")
 
+    # On by default in Perses; off here so that the tests of the other reducers are not affected.
+    if "--enable-astra" not in (other_flags or {}):
+        args.append("--enable-astra false")
+
     if call_formatter != None:
         args.append("--call-formatter %s" % ("true" if call_formatter else "false"))
     if progress_dump_file:

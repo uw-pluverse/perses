@@ -30,6 +30,7 @@ genrule(
         "--threads 1",
         "--hide-timestamps true",
         "--fully-deterministic-mode true",
+        "--enable-astra false",
         "--enable-trec false",
         "--enable-vulcan false",
         "--code-format COMPACT_ORIG_FORMAT",
