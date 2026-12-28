@@ -47,6 +47,13 @@ class ProgramSize<PayloadType : Any>(
       { it.surrogateTokenCount },
     )
 
+  /**
+   * Unlike [compareTo], this ignores characters: a rewrite that keeps the token count, such as a
+   * canonicalization, does not grow the program.
+   */
+  fun hasFewerTokensThan(other: ProgramSize<*>): Boolean =
+    canonicalTokenCount < other.canonicalTokenCount
+
   fun <T : Any> withNewPayload(newPayload: T): ProgramSize<T> =
     ProgramSize(
       payload = newPayload,

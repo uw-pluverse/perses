@@ -19,6 +19,7 @@ package org.perses.reduction.scheduler
 import com.google.common.annotations.VisibleForTesting
 import com.google.common.collect.ImmutableList
 import org.perses.program.ProgramSize
+import org.perses.program.TokenizedProgram
 import org.perses.reduction.ReducerAnnotation
 import org.perses.reduction.ReducerAnnotation.ReductionResultSizeTrend.BEST_RESULT_SIZE_INCREASE
 import org.perses.reduction.ReducerResult
@@ -28,7 +29,6 @@ import org.perses.reduction.scheduler.AbstractSchedulerEvent.StatsSnapshotEvent
 import org.perses.reduction.scheduler.ReducerExecutionPlan.AbstractCondition.ContinueOnChange
 import org.perses.reduction.scheduler.ReducerExecutionPlan.AbstractCondition.ContinueOnSmallSize
 import org.perses.reduction.scheduler.ReducerExecutionPlan.IfWithinTokenLimitThenStep
-import org.perses.spartree.SparTree
 import org.perses.util.lazyAssert
 
 /**
@@ -44,20 +44,16 @@ class ReducerScheduler<ReducerType : Any>(
   private val reducerAnnotationOf: (ReducerType) -> ReducerAnnotation,
   private val computeStatistics: () -> StatsOfFilesBeingReduced,
   private val onTokenLimitExceeded: (step: IfWithinTokenLimitThenStep, tokenCount: Int) -> Unit,
+  private val createReducerToGoBackTo: (ProgramSize<TokenizedProgram>) -> ReducerType,
   reducerRunner: (ReducerType) -> ReducerResult,
 ) {
   private val schedulerEvents = SchedulerEventHistory()
 
-  /**
-   * @return the minimal program size if the minimal tree is smaller than the current best tree
-   *          that is being reduced.
-   */
-  fun runAndGetGlobalMinimalProgramSize(): ProgramSize<SparTree>? {
+  /** Returns null if no reducer ran. The program being reduced can end up larger than the result. */
+  fun runAndGetSmallestProgram(): ProgramSize<TokenizedProgram>? {
     // Always run the main reducers first, continuously if fixpoint is enabled.
     executePlan(reducerExecutionPlan.steps)
-
-    val minProgramSize = schedulerEvents.findTreeWithMinimalProgramSizeFromHistory()
-    return minProgramSize
+    return schedulerEvents.smallestProgram
   }
 
   private data class PlanExecutionBeforeAndAfterStats(
@@ -98,7 +94,8 @@ class ReducerScheduler<ReducerType : Any>(
 
     while (true) {
       val result = executePlan(fixpointLoop.body)
-      val decision = computeFixpointDecision(result.before, result.after)
+      val decision =
+        computeFixpointDecision(result.before, goBackToSmallestProgram(fixpointLoop, result.after))
       if (!decision.continueFixpoint) {
         break
       }
@@ -123,6 +120,26 @@ class ReducerScheduler<ReducerType : Any>(
     }
     val after = recordStatsSnapshotIfNotYet()
     return PlanExecutionBeforeAndAfterStats(before = before, after = after)
+  }
+
+  /**
+   * A reducer may grow the program to give the others new opportunities. An iteration is the time the
+   * growth has to pay off. A loop over a single reducer is part of such an iteration, e.g. the cleanup
+   * after Astra, so it is too early to tell there.
+   */
+  private fun goBackToSmallestProgram(
+    fixpointLoop: ReducerExecutionPlan.FixpointLoopStep,
+    current: StatsSnapshotEvent,
+  ): StatsSnapshotEvent {
+    if (fixpointLoop.body is ReducerExecutionPlan.AtomicReducerStep) {
+      return current
+    }
+    val smallestProgram = schedulerEvents.smallestProgram ?: return current
+    if (!smallestProgram.hasFewerTokensThan(current.stats.size)) {
+      return current
+    }
+    callReducer(createReducerToGoBackTo(smallestProgram))
+    return recordStatsSnapshotIfNotYet()
   }
 
   private fun executeUnconditionalSequence(
@@ -222,15 +239,15 @@ class ReducerScheduler<ReducerType : Any>(
         thrownException = e
         null
       }
-    val (exceptionStackTrace, programSizeAfterReduction) =
+    val (exceptionStackTrace, smallestProgram) =
       when (result) {
-        is ReducerResult.Reduced -> result.exception?.stackTraceToString() to result.tree
+        is ReducerResult.Reduced -> result.exception?.stackTraceToString() to result.smallestProgram
         is ReducerResult.Skipped -> null to null
         null -> thrownException?.stackTraceToString() to null
       }
     schedulerEvents.addReducerCallEvent(
       ReducerCallEvent(reducerAnnotationOf(reducer), exceptionStackTrace),
-      programSizeAfterReduction = programSizeAfterReduction,
+      smallestProgram = smallestProgram,
     )
     recordStatsSnapshotIfNotYet()
   }
@@ -301,7 +318,8 @@ class ReducerScheduler<ReducerType : Any>(
   }
 
   class SchedulerEventHistory {
-    private var minimalProgramSize: ProgramSize<SparTree>? = null
+    var smallestProgram: ProgramSize<TokenizedProgram>? = null
+      private set
 
     private val history = mutableListOf<AbstractSchedulerEvent>()
 
@@ -310,31 +328,16 @@ class ReducerScheduler<ReducerType : Any>(
       return predicate(last)
     }
 
-    /**
-     * TODO(cnsun): need to be unit-tested.
-     */
-    fun findTreeWithMinimalProgramSizeFromHistory(): ProgramSize<SparTree>? = minimalProgramSize
-
-    private fun updateMinimalProgramSize(newProgramSize: ProgramSize<SparTree>?) {
-      if (newProgramSize == null) {
-        return
-      }
-      val localMin = minimalProgramSize
-      if (localMin == null || newProgramSize < localMin) {
-        minimalProgramSize = newProgramSize
-      }
-    }
-
     fun addStatsEvent(event: StatsSnapshotEvent) {
       add(event)
     }
 
     fun addReducerCallEvent(
       event: ReducerCallEvent,
-      programSizeAfterReduction: ProgramSize<SparTree>?,
+      smallestProgram: ProgramSize<TokenizedProgram>?,
     ) {
       add(event)
-      updateMinimalProgramSize(programSizeAfterReduction)
+      this.smallestProgram = listOfNotNull(this.smallestProgram, smallestProgram).minOrNull()
     }
 
     private fun add(event: AbstractSchedulerEvent): AbstractSchedulerEvent {

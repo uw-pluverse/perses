@@ -114,4 +114,16 @@ class ProgramSizeTest {
     val size10 = ProgramSize("B", 10, 20, 100, 9)
     assertThat(size9.compareTo(size10)).isEqualTo(0)
   }
+
+  @Test
+  fun testHasFewerTokensThanIgnoresCharacters() {
+    val longText = ProgramSize("A", 10, 20, 100, 90)
+    val shortText = ProgramSize("B", 10, 20, 50, 40)
+    val moreTokens = ProgramSize("C", 11, 20, 50, 40)
+
+    assertThat(shortText).isLessThan(longText)
+    assertThat(shortText.hasFewerTokensThan(longText)).isFalse()
+    assertThat(longText.hasFewerTokensThan(moreTokens)).isTrue()
+    assertThat(moreTokens.hasFewerTokensThan(longText)).isFalse()
+  }
 }

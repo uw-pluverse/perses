@@ -270,11 +270,11 @@ class RegularProgramReductionDriverTest {
     val r3 = ReducerCallEvent(reducer, exceptionStackTrace = null)
 
     history.addStatsEvent(s1)
-    history.addReducerCallEvent(r1, programSizeAfterReduction = null)
+    history.addReducerCallEvent(r1, smallestProgram = null)
     history.addStatsEvent(s2)
-    history.addReducerCallEvent(r2, programSizeAfterReduction = null)
+    history.addReducerCallEvent(r2, smallestProgram = null)
     history.addStatsEvent(s3)
-    history.addReducerCallEvent(r3, programSizeAfterReduction = null)
+    history.addReducerCallEvent(r3, smallestProgram = null)
     history.addStatsEvent(s4)
 
     assertThat(history.findAllReducerEventsBetween(s1, s4)).containsExactly(r1, r2, r3).inOrder()
@@ -316,7 +316,7 @@ class RegularProgramReductionDriverTest {
     )
     history.addReducerCallEvent(
       ReducerCallEvent(reducer, exceptionStackTrace = null),
-      programSizeAfterReduction = null,
+      smallestProgram = null,
     )
     val exception =
       assertThrows(Exception::class.java) {

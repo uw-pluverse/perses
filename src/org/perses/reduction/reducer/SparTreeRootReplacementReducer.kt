@@ -25,14 +25,15 @@ import org.perses.spartree.AbstractSparTreeNode
 
 class SparTreeRootReplacementReducer(
   reducerContext: ReducerContext,
-  private val newRootNode: AbstractSparTreeNode,
+  /** Called when the reducer runs, as the tree may be rebuilt with another parser before that. */
+  private val createNewRootNode: () -> AbstractSparTreeNode,
   private val canonicalTokenCount: Int?,
 ) : AbstractSparTreeReducer(META, reducerContext) {
   override fun internalReduce(fixpointReductionState: FixpointReductionState) {
     val tree = fixpointReductionState.inputRepresentation.tree
     val edit =
       tree.createRootReplacementEdit(
-        newRoot = newRootNode,
+        newRoot = createNewRootNode(),
         contextDescription =
           "The current best file is not the minimal one. " +
             "Replace the best file " +

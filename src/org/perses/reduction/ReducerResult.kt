@@ -17,11 +17,16 @@
 package org.perses.reduction
 
 import org.perses.program.ProgramSize
-import org.perses.spartree.SparTree
+import org.perses.program.TokenizedProgram
 
 sealed interface ReducerResult {
   data class Reduced(
-    val tree: ProgramSize<SparTree>,
+    /**
+     * The program with the fewest tokens seen while the reducer ran, including the one it started from,
+     * and the last of those if there are several. The program it ended with can be larger, and is the
+     * one the next reducer continues with.
+     */
+    val smallestProgram: ProgramSize<TokenizedProgram>,
     val exception: Exception?,
   ) : ReducerResult
 

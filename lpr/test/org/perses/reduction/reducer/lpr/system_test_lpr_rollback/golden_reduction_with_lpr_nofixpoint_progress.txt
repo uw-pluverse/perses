@@ -13344,10 +13344,242 @@ compilationUnit{id=24633,slot_type=compilationUnit}
 ================The best program is updated.================
 
 token count change 79 -> 39
-Edit: AnyNodeReplace:[replace_24633_with_1]
+Edit: AnyNodeReplace:[replace_24633_with_882]
 ------------------------------------------------------------
 
 
+(39/39)  Rebuilding spar-tree: The spartree is rebuilt.
+====Fixpoint iteration 10. Reducer: FineGritLatraReducer====
+
+Parser Facade: class org.perses.grammar.c.PnfCParserFacade
+The spar-tree is the following.
+compilationUnit{id=25224,slot_type=compilationUnit}
+|___(?){id=25225,slot_type=optional__compilationUnit_1}
+    |___(+){id=25227,slot_type=[translationUnit,kleene_plus__translationUnit_3]}
+        |___Token:#include <stdio.h>{id=25512,slot_type=[aux_rule__translationUnit_2,IncludeDirective]}
+        |___functionDefinition{id=25230,slot_type=[aux_rule__translationUnit_2,functionDefinition]}
+            |___(?){id=25231,slot_type=optional__functionDefinition_2}
+            |   |___(+){id=25507,slot_type=declarationSpecifiers}
+            |       |___Token:int{id=25511,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,Int]}
+            |___directDeclarator{id=25498,slot_type=[declarator,directDeclarator]}
+            |   |___Token:main{id=25506,slot_type=[aux_rule__directDeclarator_9,Identifier]}
+            |   |___(*){id=25500,slot_type=kleene_star__directDeclarator_7}
+            |       |___aux_rule__directDeclarator_15{id=25502,slot_type=[aux_rule__directDeclarator_8,aux_rule__directDeclarator_15]}
+            |           |___Token:({id=25503,slot_type=LeftParen}
+            |           |___Token:){id=25505,slot_type=RightParen}
+            |___compoundStatement{id=25233,slot_type=compoundStatement}
+                |___Token:{{id=25234,slot_type=LeftBrace}
+                |___(?){id=25235,slot_type=optional__compoundStatement_1}
+                |   |___(+){id=25238,slot_type=[blockItemList,kleene_plus__blockItemList_3]}
+                |       |___aux_rule__declaration_3{id=25462,slot_type=[aux_rule__blockItemList_2,declaration,aux_rule__declaration_3]}
+                |       |   |___(+){id=25463,slot_type=declarationSpecifiers}
+                |       |   |   |___Token:int{id=25497,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,Int]}
+                |       |   |___(?){id=25464,slot_type=optional__declaration_2}
+                |       |   |   |___initDeclarator{id=25467,slot_type=[initDeclaratorList,initDeclarator]}
+                |       |   |       |___Token:a{id=25493,slot_type=[declarator,directDeclarator,aux_rule__directDeclarator_9,Identifier]}
+                |       |   |       |___(?){id=25469,slot_type=optional__initDeclarator_2}
+                |       |   |           |___aux_rule__initDeclarator_1{id=25470,slot_type=aux_rule__initDeclarator_1}
+                |       |   |               |___Token:={id=25471,slot_type=Assign}
+                |       |   |               |___Token:1{id=25490,slot_type=[initializer,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Constant]}
+                |       |   |___Token:;{id=25465,slot_type=Semi}
+                |       |___statement{id=25313,slot_type=[aux_rule__blockItemList_2,statement]}
+                |       |   |___(*){id=25314,slot_type=kleene_star__statement_1}
+                |       |   |   |___aux_rule__statement_7{id=25359,slot_type=[aux_rule__statement_2,aux_rule__statement_7]}
+                |       |   |       |___aux_rule__statement_10{id=25362,slot_type=[alt_block__statement_4,aux_rule__statement_10]}
+                |       |   |       |   |___Token:for{id=25363,slot_type=For}
+                |       |   |       |   |___Token:({id=25364,slot_type=LeftParen}
+                |       |   |       |   |___alt_block__iterationStatement_7{id=25365,slot_type=alt_block__iterationStatement_7}
+                |       |   |       |       |___aux_rule__declaration_3{id=25425,slot_type=[alt_block__iterationStatement_8,declaration,aux_rule__declaration_3]}
+                |       |   |       |       |   |___(+){id=25426,slot_type=declarationSpecifiers}
+                |       |   |       |       |   |   |___Token:int{id=25460,slot_type=[declarationSpecifier,typeSpecifierWithAttrList,typeSpecifier,Int]}
+                |       |   |       |       |   |___(?){id=25427,slot_type=optional__declaration_2}
+                |       |   |       |       |   |   |___initDeclarator{id=25430,slot_type=[initDeclaratorList,initDeclarator]}
+                |       |   |       |       |   |       |___Token:i{id=25456,slot_type=[declarator,directDeclarator,aux_rule__directDeclarator_9,Identifier]}
+                |       |   |       |       |   |       |___(?){id=25432,slot_type=optional__initDeclarator_2}
+                |       |   |       |       |   |           |___aux_rule__initDeclarator_1{id=25433,slot_type=aux_rule__initDeclarator_1}
+                |       |   |       |       |   |               |___Token:={id=25434,slot_type=Assign}
+                |       |   |       |       |   |               |___Token:0{id=25453,slot_type=[initializer,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Constant]}
+                |       |   |       |       |   |___Token:;{id=25428,slot_type=Semi}
+                |       |   |       |       |___(?){id=25367,slot_type=optional__postfixExpression_1}
+                |       |   |       |       |   |___relationalExpression{id=25401,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression]}
+                |       |   |       |       |       |___Token:i{id=25423,slot_type=[shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
+                |       |   |       |       |       |___(*){id=25403,slot_type=kleene_star__relationalExpression_1}
+                |       |   |       |       |           |___aux_rule__relationalExpression_2{id=25404,slot_type=aux_rule__relationalExpression_2}
+                |       |   |       |       |               |___Token:<{id=25415,slot_type=[alt_block__relationalExpression_3,Less]}
+                |       |   |       |       |               |___Token:10{id=25414,slot_type=[shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Constant]}
+                |       |   |       |       |___Token:;{id=25368,slot_type=Semi}
+                |       |   |       |       |___(?){id=25369,slot_type=optional__postfixExpression_1}
+                |       |   |       |           |___postfixExpression{id=25386,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression]}
+                |       |   |       |               |___Token:i{id=25391,slot_type=[aux_rule__postfixExpression_4,Identifier]}
+                |       |   |       |               |___(*){id=25388,slot_type=kleene_star__postfixExpression_2}
+                |       |   |       |                   |___Token:++{id=25390,slot_type=[aux_rule__postfixExpression_3,PlusPlus]}
+                |       |   |       |___Token:){id=25361,slot_type=RightParen}
+                |       |   |___expressionStatement{id=25316,slot_type=[aux_rule__statement_3,expressionStatement]}
+                |       |       |___(?){id=25317,slot_type=optional__postfixExpression_1}
+                |       |       |   |___assignmentExpression{id=25320,slot_type=[expression,assignmentExpression]}
+                |       |       |       |___(*){id=25321,slot_type=kleene_star__assignmentExpression_1}
+                |       |       |       |   |___aux_rule__assignmentExpression_2{id=25350,slot_type=aux_rule__assignmentExpression_2}
+                |       |       |       |       |___Token:a{id=25357,slot_type=[unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
+                |       |       |       |       |___Token:={id=25353,slot_type=[assignmentOperator,Assign]}
+                |       |       |       |___additiveExpression{id=25331,slot_type=[conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression]}
+                |       |       |           |___Token:a{id=25349,slot_type=[multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
+                |       |       |           |___(*){id=25333,slot_type=kleene_star__additiveExpression_1}
+                |       |       |               |___aux_rule__additiveExpression_2{id=25334,slot_type=aux_rule__additiveExpression_2}
+                |       |       |                   |___Token:+{id=25343,slot_type=[alt_block__additiveExpression_3,Plus]}
+                |       |       |                   |___Token:1{id=25342,slot_type=[multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Constant]}
+                |       |       |___Token:;{id=25318,slot_type=Semi}
+                |       |___expressionStatement{id=25244,slot_type=[aux_rule__blockItemList_2,statement,aux_rule__statement_3,expressionStatement]}
+                |           |___(?){id=25245,slot_type=optional__postfixExpression_1}
+                |           |   |___postfixExpression{id=25263,slot_type=[expression,assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression]}
+                |           |       |___Token:printf{id=25312,slot_type=[aux_rule__postfixExpression_4,Identifier]}
+                |           |       |___(*){id=25265,slot_type=kleene_star__postfixExpression_2}
+                |           |           |___aux_rule__postfixExpression_11{id=25267,slot_type=[aux_rule__postfixExpression_3,aux_rule__postfixExpression_11]}
+                |           |               |___Token:({id=25268,slot_type=LeftParen}
+                |           |               |___(?){id=25269,slot_type=optional__postfixExpression_1}
+                |           |               |   |___expression{id=25271,slot_type=expression}
+                |           |               |       |___(+){id=25310,slot_type=[assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,kleene_plus__primaryExpression_1]}
+                |           |               |       |   |___Token:"%d"{id=25311,slot_type=StringLiteral}
+                |           |               |       |___(*){id=25273,slot_type=kleene_star__expression_1}
+                |           |               |           |___aux_rule__expression_2{id=25274,slot_type=aux_rule__expression_2}
+                |           |               |               |___Token:,{id=25275,slot_type=Comma}
+                |           |               |               |___Token:a{id=25293,slot_type=[assignmentExpression,conditionalExpression,logicalOrExpression,logicalAndExpression,inclusiveOrExpression,exclusiveOrExpression,andExpression,equalityExpression,relationalExpression,shiftExpression,additiveExpression,multiplicativeExpression,castExpression,unaryExpression,aux_rule__unaryExpression_3,postfixExpression,aux_rule__postfixExpression_4,Identifier]}
+                |           |               |___Token:){id=25270,slot_type=RightParen}
+                |           |___Token:;{id=25246,slot_type=Semi}
+                |___Token:}{id=25236,slot_type=RightBrace}
+------------------------------------------------------------
+
+
+FixPt[10][FineGritLatraReducer](39/39)  For c, there are 46 transformations.
+FixPt[10][FineGritLatraReducer](39/39)  Reparsing the best spartree to faithfully reflect the syntactic structure.
+===========TestScriptExecutionCacheEntryEviction============
+
+0 entries are removed: 48 --> 48.
+------------------------------------------------------------
+
+
+===========Node edit action set cache is cleared.===========
+
+    size before clearance = 0
+------------------------------------------------------------
+
+
+================The best program is updated.================
+
+token count change 39 -> 39
+Edit: AnyNodeReplace:[replace_25224_with_25514]
+------------------------------------------------------------
+
+
+FixPt[10][FineGritLatraReducer][AggregateStructToScalar1ArgTransformation](39/39)  Found matches: 0 in transformation AggregateStructToScalar1ArgTransformation
+FixPt[10][FineGritLatraReducer][AggregateStructToScalar2ArgsTransformation](39/39)  Found matches: 0 in transformation AggregateStructToScalar2ArgsTransformation
+FixPt[10][FineGritLatraReducer][DivideOperationSimplification](39/39)  Found matches: 0 in transformation DivideOperationSimplification
+FixPt[10][FineGritLatraReducer][MultiplyOperationSimplification](39/39)  Found matches: 0 in transformation MultiplyOperationSimplification
+FixPt[10][FineGritLatraReducer][MinusOperationSimplification](39/39)  Found matches: 0 in transformation MinusOperationSimplification
+FixPt[10][FineGritLatraReducer][PlusOperationSimplification](39/39)  Found matches: 0 in transformation PlusOperationSimplification
+FixPt[10][FineGritLatraReducer][LocalToGlobalTransformation](39/39)  Found matches: 0 in transformation LocalToGlobalTransformation
+FixPt[10][FineGritLatraReducer][UnionToStruct](39/39)  Found matches: 0 in transformation UnionToStruct
+FixPt[10][FineGritLatraReducer][VoidReturnFunctionDeclLatraTransformation](39/39)  Found matches: 0 in transformation VoidReturnFunctionDeclLatraTransformation
+FixPt[10][FineGritLatraReducer][VoidReturnFunctionDefLatraTransformation](39/39)  Found matches: 0 in transformation VoidReturnFunctionDefLatraTransformation
+FixPt[10][FineGritLatraReducer][FunctionInlining4Args](39/39)  Found matches: 0 in transformation FunctionInlining4Args
+FixPt[10][FineGritLatraReducer][FunctionInlining4ArgsNoType](39/39)  Found matches: 0 in transformation FunctionInlining4ArgsNoType
+FixPt[10][FineGritLatraReducer][FunctionInliningLatraTransformation](39/39)  Found matches: 0 in transformation FunctionInliningLatraTransformation
+FixPt[10][FineGritLatraReducer][FunctionInlining3ArgsNoType](39/39)  Found matches: 0 in transformation FunctionInlining3ArgsNoType
+FixPt[10][FineGritLatraReducer][FunctionInlining2Args](39/39)  Found matches: 0 in transformation FunctionInlining2Args
+FixPt[10][FineGritLatraReducer][FunctionInlining2ArgsNoType](39/39)  Found matches: 0 in transformation FunctionInlining2ArgsNoType
+FixPt[10][FineGritLatraReducer][FunctionInlining1Arg](39/39)  Found matches: 0 in transformation FunctionInlining1Arg
+FixPt[10][FineGritLatraReducer][FunctionInlining1ArgNoType](39/39)  Found matches: 0 in transformation FunctionInlining1ArgNoType
+FixPt[10][FineGritLatraReducer][FunctionInliningNoArg](39/39)  Found matches: 1 in transformation FunctionInliningNoArg
+FixPt[10][FineGritLatraReducer][FunctionInliningNoArg](39/39)  Exception: There must be at least one match for this transformation FunctionInliningNoArg
+FixPt[10][FineGritLatraReducer][LiftAssignmentExpr](39/39)  Found matches: 0 in transformation LiftAssignmentExpr
+FixPt[10][FineGritLatraReducer][CopyPropagation](39/39)  Found matches: 2 in transformation CopyPropagation
+FixPt[10][FineGritLatraReducer][CopyPropagation][WPROBDD](39/39)  Minimizer WeightedProbabilisticDeltaDebugger starts. Input=[0-1]#2.
+FixPt[10][FineGritLatraReducer][CopyPropagation][WPROBDD](39/39)  Testing the empty input is disabled.
+FixPt[10][FineGritLatraReducer][CopyPropagation](39/39)  Try to apply transformations for matches subroot(id=25530,#20)
+FixPt[10][FineGritLatraReducer][CopyPropagation][WPROBDD](39/39)  Try deleting [0]#1: null edit. Local ratio: 2/2=100.00%.
+FixPt[10][FineGritLatraReducer][CopyPropagation](39/39)  Try to apply transformations for matches subroot(id=25529,#5)
+FixPt[10][FineGritLatraReducer][CopyPropagation][WPROBDD](39/39)  Try deleting [1]#1: null edit. Local ratio: 2/2=100.00%.
+FixPt[10][FineGritLatraReducer][CopyPropagation][WPROBDD](39/39)  Minimizer WeightedProbabilisticDeltaDebugger ends. Result=[0-1]#2. Local ratio: 2/2=100.00%.
+FixPt[10][FineGritLatraReducer][CallExprToValue](39/39)  Found matches: 0 in transformation CallExprToValue
+FixPt[10][FineGritLatraReducer][ReplaceCallExpr1Arg](39/39)  Found matches: 0 in transformation ReplaceCallExpr1Arg
+FixPt[10][FineGritLatraReducer][ReplaceCallExpr2Arg](39/39)  Found matches: 0 in transformation ReplaceCallExpr2Arg
+FixPt[10][FineGritLatraReducer][ReplaceCallExpr3Arg](39/39)  Found matches: 0 in transformation ReplaceCallExpr3Arg
+FixPt[10][FineGritLatraReducer][SimplifyCallExpr](39/39)  Found matches: 0 in transformation SimplifyCallExpr
+FixPt[10][FineGritLatraReducer][SimplifyIf](39/39)  Found matches: 0 in transformation SimplifyIf
+FixPt[10][FineGritLatraReducer][SimplifyIf2](39/39)  Found matches: 0 in transformation SimplifyIf2
+FixPt[10][FineGritLatraReducer][ReduceArrayDim3](39/39)  Found matches: 0 in transformation ReduceArrayDim3
+FixPt[10][FineGritLatraReducer][ReduceArrayDim2](39/39)  Found matches: 0 in transformation ReduceArrayDim2
+FixPt[10][FineGritLatraReducer][ReduceArrayDim](39/39)  Found matches: 0 in transformation ReduceArrayDim
+FixPt[10][FineGritLatraReducer][MoveFuncDefToDecl](39/39)  Found matches: 0 in transformation MoveFuncDefToDecl
+FixPt[10][FineGritLatraReducer][MoveFuncDefToDecl2](39/39)  Found matches: 0 in transformation MoveFuncDefToDecl2
+FixPt[10][FineGritLatraReducer][MoveFuncDefToDeclNoParam](39/39)  Found matches: 1 in transformation MoveFuncDefToDeclNoParam
+FixPt[10][FineGritLatraReducer][MoveFuncDefToDeclNoParam](39/39)  Exception: There must be at least one match for this transformation MoveFuncDefToDeclNoParam
+FixPt[10][FineGritLatraReducer][MoveFuncDefToDeclNoParam2](39/39)  Found matches: 1 in transformation MoveFuncDefToDeclNoParam2
+FixPt[10][FineGritLatraReducer][MoveFuncDefToDeclNoParam2](39/39)  Exception: There must be at least one match for this transformation MoveFuncDefToDeclNoParam2
+FixPt[10][FineGritLatraReducer][SimplifyComma](39/39)  Found matches: 0 in transformation SimplifyComma
+FixPt[10][FineGritLatraReducer][TypeDefTransform](39/39)  Found matches: 0 in transformation TypeDefTransform
+FixPt[10][FineGritLatraReducer][EmptyStructToInt](39/39)  Found matches: 0 in transformation EmptyStructToInt
+FixPt[10][FineGritLatraReducer][RemoveAssignment](39/39)  Found matches: 2 in transformation RemoveAssignment
+FixPt[10][FineGritLatraReducer][RemoveAssignment][WPROBDD](39/39)  Minimizer WeightedProbabilisticDeltaDebugger starts. Input=[0-1]#2.
+FixPt[10][FineGritLatraReducer][RemoveAssignment][WPROBDD](39/39)  Testing the empty input is disabled.
+FixPt[10][FineGritLatraReducer][RemoveAssignment](39/39)  Try to apply transformations for matches [subroot(id=25756,#3), subroot(id=25719,#3)]
+FixPt[10][FineGritLatraReducer][RemoveAssignment](39/39)  Built a LatraGeneralActionSet [subroot(id=25756,#3), subroot(id=25719,#3)] in RemoveAssignment
+=========Testing the following program (143): fail==========
+
+// edit action set type: Latra Transformation RemoveAssignment created by LatraRewriterBuilderForSimpleFromToPattern
+    --file: t.c--
+    #include <stdio.h>
+    int main() {
+      int     1;
+      for (int     0; i < 10; i++)
+        a = a + 1;
+      printf("%d", a);
+    }
+------------------------------------------------------------
+
+
+FixPt[10][FineGritLatraReducer][RemoveAssignment][WPROBDD](39/39)  Try deleting [0-1]#2: Uninteresting. Local ratio: 2/2=100.00%.
+FixPt[10][FineGritLatraReducer][RemoveAssignment](39/39)  Try to apply transformations for matches subroot(id=25756,#3)
+FixPt[10][FineGritLatraReducer][RemoveAssignment](39/39)  Built a LatraGeneralActionSet subroot(id=25756,#3) in RemoveAssignment
+=========Testing the following program (144): fail==========
+
+// edit action set type: Latra Transformation RemoveAssignment created by LatraRewriterBuilderForSimpleFromToPattern
+    --file: t.c--
+    #include <stdio.h>
+    int main() {
+      int     1;
+      for (int i = 0; i < 10; i++)
+        a = a + 1;
+      printf("%d", a);
+    }
+------------------------------------------------------------
+
+
+FixPt[10][FineGritLatraReducer][RemoveAssignment][WPROBDD](39/39)  Try deleting [0]#1: Uninteresting. Local ratio: 2/2=100.00%.
+FixPt[10][FineGritLatraReducer][RemoveAssignment](39/39)  Try to apply transformations for matches subroot(id=25719,#3)
+FixPt[10][FineGritLatraReducer][RemoveAssignment](39/39)  Built a LatraGeneralActionSet subroot(id=25719,#3) in RemoveAssignment
+=========Testing the following program (145): fail==========
+
+// edit action set type: Latra Transformation RemoveAssignment created by LatraRewriterBuilderForSimpleFromToPattern
+    --file: t.c--
+    #include <stdio.h>
+    int main() {
+      int a = 1;
+      for (int     0; i < 10; i++)
+        a = a + 1;
+      printf("%d", a);
+    }
+------------------------------------------------------------
+
+
+FixPt[10][FineGritLatraReducer][RemoveAssignment][WPROBDD](39/39)  Try deleting [1]#1: Uninteresting. Local ratio: 2/2=100.00%.
+FixPt[10][FineGritLatraReducer][RemoveAssignment][WPROBDD](39/39)  Minimizer WeightedProbabilisticDeltaDebugger ends. Result=[0-1]#2. Local ratio: 2/2=100.00%.
+FixPt[10][FineGritLatraReducer][RemoveAddrTaken](39/39)  Found matches: 0 in transformation RemoveAddrTaken
+FixPt[10][FineGritLatraReducer][ReplaceArrayAccessWithIndex](39/39)  Found matches: 0 in transformation ReplaceArrayAccessWithIndex
+FixPt[10][FineGritLatraReducer][SimplifyUnionDecl](39/39)  Found matches: 0 in transformation SimplifyUnionDecl
+FixPt[10][FineGritLatraReducer][SimplifyStructDecl](39/39)  Found matches: 0 in transformation SimplifyStructDecl
+FixPt[10][FineGritLatraReducer][ReplaceDefByDecl](39/39)  Found matches: 0 in transformation ReplaceDefByDecl
+FixPt[10][FineGritLatraReducer][CombineLocalVarDecl](39/39)  Found matches: 0 in transformation CombineLocalVarDecl
+FixPt[10][FineGritLatraReducer][UnifyFunctionDecl](39/39)  Found matches: 0 in transformation UnifyFunctionDecl
 ----------------------- Reduction History and Statistics -----------------------
 ----------------------------------- History ------------------------------------
 ID                                    Reducer Worked #NonDeletions #Tokens #NonBlankChars Queries Duration(sec)
@@ -13360,11 +13592,12 @@ ID                                    Reducer Worked #NonDeletions #Tokens #NonB
  6     llm_based_variable_elimination_reducer      0             0       0              0       0   time-hidden
  7                       FineGritLatraReducer      1             1       0              0       1   time-hidden
  8          spartree_root_replacement_reducer      1             0     -40            -34       0   time-hidden
+ 9                       FineGritLatraReducer      1             1       0              0       3   time-hidden
 
 ----------------------------------- Summary ------------------------------------
                                    Reducer Times Worked #NonDeletions #Tokens #NonBlankChars Queries Duration(sec)
          spartree_root_replacement_reducer     1      1             0     -40            -34       0   time-hidden
-                      FineGritLatraReducer     1      1             1       0              0       1   time-hidden
+                      FineGritLatraReducer     2      2             2       0              0       4   time-hidden
    llm_based_data_type_elimination_reducer     1      0             0       0              0       0   time-hidden
 llm_based_data_type_simplification_reducer     1      0             0       0              0       0   time-hidden
        llm_based_function_inlining_reducer     1      0             0       0              0       0   time-hidden
@@ -13375,11 +13608,11 @@ llm_based_data_type_simplification_reducer     1      0             0       0   
 ------------------------------- Transformations --------------------------------
                                    Transformation Worked #NonDeletions #Tokens #NonBlankChars
 spartree_root_replacement_reducer.RootReplacement      1             0     -40            -34
-                     FineGritLatraReducer.Reparse      1             1       0              0
+                     FineGritLatraReducer.Reparse      2             2       0              0
   llm_based_loop_unrolling_reducer.LlmReplacement      1             1      40             34
 ------------------------------------- End --------------------------------------
 #test success = 1
-#test failure = 142
+#test failure = 145
 #test result cache hits = 72
 #test execution cancelled = 0
 #node edit action set cache hits = 78

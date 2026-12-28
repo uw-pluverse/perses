@@ -23,6 +23,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.runners.JUnit4
 import org.perses.program.ProgramSize
+import org.perses.program.TokenizedProgram
 import org.perses.reduction.AbstractSparTreeReducer
 import org.perses.reduction.ReducerAnnotation
 import org.perses.reduction.ReducerContext
@@ -363,6 +364,103 @@ class ReducerSchedulerTest {
       .isEqualTo(TokenLimitedRun(reducers = listOf("fake"), exceedingTokenCounts = listOf(101)))
   }
 
+  @Test
+  fun testGrowthThatPaysOffWithinAnIterationIsKept() {
+    val calls =
+      runGrowingLoop(
+        Call(GROWING_REDUCER, end = 120),
+        Call(FAKE_REDUCER, end = 90),
+        Call(FAKE_REDUCER, end = 90),
+        Call(GROWING_REDUCER, end = 90),
+      )
+
+    assertThat(calls).containsExactly("growing", "fake", "fake", "growing").inOrder()
+  }
+
+  @Test
+  fun testGrowthThatDoesNotPayOffIsTakenBackAfterTheCleanup() {
+    val calls =
+      runGrowingLoop(
+        Call(GROWING_REDUCER, end = 120),
+        Call(FAKE_REDUCER, end = 110),
+        Call(FAKE_REDUCER, end = 110),
+      )
+
+    assertThat(calls).containsExactly("growing", "fake", "fake", "back to 100").inOrder()
+  }
+
+  @Test
+  fun testTheSmallestProgramCanBeFromTheMiddleOfAReducer() {
+    val calls =
+      runGrowingLoop(
+        Call(GROWING_REDUCER, end = 95, smallest = 82),
+        Call(FAKE_REDUCER, end = 95),
+        Call(GROWING_REDUCER, end = 82),
+      )
+
+    assertThat(calls).containsExactly("growing", "fake", "back to 82", "growing").inOrder()
+  }
+
+  /** A reducer call that leaves [end] tokens, after having seen a program of [smallest] tokens. */
+  private class Call(
+    val reducer: ReducerAnnotation,
+    val end: Int,
+    val smallest: Int = end,
+  )
+
+  /**
+   * Runs `fixpoint { if (growing) { fixpoint { fake } } }`, the shape of the Astra stage, on a
+   * 100-token program, with [script] as what the reducers do.
+   */
+  private fun runGrowingLoop(vararg script: Call): List<String> {
+    val remaining = ArrayDeque(script.toList())
+    val calls = mutableListOf<String>()
+    var tokenCount = 100
+    var goBackTo = 0
+    ReducerScheduler(
+      reducerExecutionPlan =
+        ReducerExecutionPlan(
+          steps =
+            fixpoint(ReducerExecutionPlan.AbstractCondition.ContinueOnChange(LIMIT)) {
+              ifProgressed(GROWING_REDUCER) { fixpoint { atomic(FAKE_REDUCER) } }
+            },
+        ),
+      createReducers = { ImmutableList.of(it) },
+      reducerAnnotationOf = { it },
+      computeStatistics = {
+        stats(tokenCount = tokenCount, characterCount = 505, fileContent = "v$tokenCount")
+      },
+      onTokenLimitExceeded = { _, _ -> error("The plan has no token limit.") },
+      createReducerToGoBackTo = {
+        goBackTo = it.canonicalTokenCount
+        GOING_BACK_REDUCER
+      },
+      reducerRunner = { reducer ->
+        val start = tokenCount
+        val smallest =
+          if (reducer === GOING_BACK_REDUCER) {
+            calls.add("back to $goBackTo")
+            tokenCount = goBackTo
+            goBackTo
+          } else {
+            val call = remaining.removeFirst()
+            assertThat(call.reducer).isSameInstanceAs(reducer)
+            calls.add(reducer.shortName)
+            tokenCount = call.end
+            minOf(start, call.smallest)
+          }
+        ReducerResult.Reduced(
+          TokenizedProgram(ImmutableList.of()).let {
+            it.computeSize(payload = it, canonicalTokenCount = smallest)
+          },
+          exception = null,
+        )
+      },
+    ).runAndGetSmallestProgram()
+    assertThat(remaining).isEmpty()
+    return calls
+  }
+
   private data class TokenLimitedRun(
     val reducers: List<String>,
     val exceedingTokenCounts: List<Int>,
@@ -391,12 +489,13 @@ class ReducerSchedulerTest {
         stats(tokenCount = tokenCount, characterCount = 505, fileContent = "v$tokenCount")
       },
       onTokenLimitExceeded = { _, count -> exceedingTokenCounts.add(count) },
+      createReducerToGoBackTo = { error("No reducer reports a smaller program.") },
       reducerRunner = {
         reducers.add(it.shortName)
         tokenCount = tokenCountBeforeStep
         ReducerResult.Skipped
       },
-    ).runAndGetGlobalMinimalProgramSize()
+    ).runAndGetSmallestProgram()
     return TokenLimitedRun(reducers, exceedingTokenCounts)
   }
 
@@ -424,11 +523,12 @@ class ReducerSchedulerTest {
         trace[statsIndex++]
       },
       onTokenLimitExceeded = { _, _ -> error("The plan has no token limit.") },
+      createReducerToGoBackTo = { error("No reducer reports a smaller program.") },
       reducerRunner = {
         ++callCount
         ReducerResult.Skipped
       },
-    ).runAndGetGlobalMinimalProgramSize()
+    ).runAndGetSmallestProgram()
     return callCount
   }
 
@@ -467,13 +567,20 @@ class ReducerSchedulerTest {
     private val FAKE_REDUCER = fakeReducer("fake")
     private val OTHER_REDUCER = fakeReducer("other")
     private val SLOW_REDUCER = fakeReducer("slow")
+    private val GOING_BACK_REDUCER = fakeReducer("going back")
+    private val GROWING_REDUCER =
+      fakeReducer("growing", ReducerAnnotation.ReductionResultSizeTrend.BEST_RESULT_SIZE_INCREASE)
 
-    private fun fakeReducer(name: String) =
+    private fun fakeReducer(
+      name: String,
+      sizeTrend: ReducerAnnotation.ReductionResultSizeTrend =
+        ReducerAnnotation.ReductionResultSizeTrend.BEST_RESULT_SIZE_DECREASE,
+    ): ReducerAnnotation =
       object : ReducerAnnotation(
         shortName = name,
         description = name,
         deterministic = true,
-        reductionResultSizeTrend = ReductionResultSizeTrend.BEST_RESULT_SIZE_DECREASE,
+        reductionResultSizeTrend = sizeTrend,
       ) {
         override fun create(
           reducerContext: ReducerContext,

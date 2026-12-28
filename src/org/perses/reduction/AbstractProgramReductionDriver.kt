@@ -42,6 +42,7 @@ import org.perses.mimir.MimirSemanticsProviderCreator
 import org.perses.program.AbstractReductionFile
 import org.perses.program.EnumFormatControl
 import org.perses.program.LanguageKind
+import org.perses.program.ProgramSize
 import org.perses.program.SourceFile
 import org.perses.program.TokenizedProgram
 import org.perses.reduction.AbstractActionSetProfiler.ActionSetProfiler
@@ -91,7 +92,6 @@ import org.perses.reduction.scheduler.ReducerScheduler
 import org.perses.reduction.semantics.ISemanticsProvider
 import org.perses.reduction.semantics.ISemanticsProviderCreator
 import org.perses.spartree.AbstractSparTreeEditListener
-import org.perses.spartree.AbstractTreeNode
 import org.perses.spartree.SparTreeNodeFactory
 import org.perses.spartree.SparTreeParserUtility
 import org.perses.util.FileSystemUtil
@@ -607,41 +607,53 @@ abstract class AbstractProgramReductionDriver(
         onTokenLimitExceeded = { step, tokenCount ->
           reportTokenLimitExceeded(reductionStartEvent, step, tokenCount)
         },
+        createReducerToGoBackTo = ::createReducerToGoBackTo,
         reducerRunner = { callReducer(reductionStartEvent, it) },
       )
-    val minimalProgramSize =
-      reducerScheduler
-        .runAndGetGlobalMinimalProgramSize()
-    val minimalSparTree = minimalProgramSize?.payload
+    val smallestProgram = reducerScheduler.runAndGetSmallestProgram()
     // Per-reducer statistics are no longer reported here, per driver: the scheduler lives for a
     // single internalReduce (one file, one sweep), so a summary printed here covers only that slice.
     // ReducerStatisticsSummaryListener aggregates the whole run instead, off the shared listener
     // manager, and prints once at onReductionEnd.
-    if (minimalSparTree == null) {
+    if (smallestProgram == null) {
       return
     }
-    val bestTree = inputRepresentation.tree
-    check(minimalSparTree.programSnapshot <= bestTree.programSnapshot) {
-      """${minimalSparTree.programSnapshot}
-        |${bestTree.programSnapshot}
-        |
-        |${minimalSparTree.printTreeStructure()}
-        |
-        |${bestTree.printTreeStructure()}
-      """.trimMargin()
-    }
-    if (minimalSparTree.programSnapshot < bestTree.programSnapshot) {
-      val minimalSize = minimalSparTree.programSnapshot
-      callReducer(
-        reductionStartEvent,
-        SparTreeRootReplacementReducer(
-          reducerContext = reducerContext,
-          newRootNode = minimalSparTree.detachRootFromTree(),
-          canonicalTokenCount = minimalSize.canonicalTokenCount,
-        ),
-      )
+    val currentProgram = inputRepresentation.tree.programSnapshot
+    check(smallestProgram <= currentProgram) { "$smallestProgram\n$currentProgram" }
+    if (smallestProgram < currentProgram) {
+      callReducer(reductionStartEvent, createReducerToGoBackTo(smallestProgram))
     }
   }
+
+  private fun createReducerToGoBackTo(
+    program: ProgramSize<TokenizedProgram>,
+  ): AbstractSparTreeReducer =
+    SparTreeRootReplacementReducer(
+      reducerContext = reducerContext,
+      createNewRootNode = {
+        SparTreeParserUtility
+          .buildSparTree(
+            sourceCode = renderFileUnderReduction(program.payload),
+            parserFacade = configuration.canonicalParserFacade,
+            specifiedSparTreeNodeFactory = reducerContext.sparTreeNodeFactory,
+            simplifyTree = false,
+            canonicalTokenCountComputer = { null },
+            errorMode = ParseErrorHandling.TOLERANT,
+            excludeWhitespaceOnlyTokens = shouldExcludeWhitespaceOnlyTokens(),
+          ).detachRootFromTree()
+      },
+      canonicalTokenCount = program.canonicalTokenCount,
+    )
+
+  private fun renderFileUnderReduction(program: TokenizedProgram): String =
+    activeOutputManagerFactory
+      .createManagerFor(program)
+      .fileContentList
+      .pairs
+      .single { it.fileName === fileUnderReduction }
+      .content
+      .asTextFileContent
+      .text
 
   private fun reportTokenLimitExceeded(
     reductionStartEvent: ReductionStartEvent,
@@ -842,8 +854,8 @@ abstract class AbstractProgramReductionDriver(
     }
     if (!inputRepresentation.tree.hasRealRoot()) {
       // The file has been reduced to fully empty (only the sentinel root remains), so there is
-      // nothing to reduce. Skip the whole per-file step here, before simplifySparTree() below and
-      // the end-of-method deepCopy() -- both of which access realRoot and would otherwise throw
+      // nothing to reduce. Skip the whole per-file step here, before simplifySparTree() below, which
+      // accesses realRoot and would otherwise throw
       // "This tree is empty and does not have a root". This happens in multi-file reduction once a
       // dependency file has been emptied and is awaiting whole-file deletion.
       listenerManager.onAdHocMessageEvent(
@@ -876,11 +888,22 @@ abstract class AbstractProgramReductionDriver(
           "Parser Facade: ${inputRepresentation.tree.sparTreeNodeFactory.parserFacade::class}",
       )
     listenerManager.onFixpointIterationStart(fixpointIterationStartEvent)
+    var smallestProgram = inputRepresentation.tree.programSnapshot
     val reductionState = FixpointReductionState(fixpointIterationStartEvent, inputRepresentation)
     val loggingListener = createLoggingListener(reductionState)
+    val smallestProgramListener =
+      object : AbstractSparTreeEditListener() {
+        override fun onAfterSparTreeEditApplied(event: SparTreeEditEvent) {
+          // The later program wins a tie, so that the work of a canonicalizer is kept.
+          if (!smallestProgram.hasFewerTokensThan(event.programSizeAfter)) {
+            smallestProgram = event.programSizeAfter.withNewPayload(event.program)
+          }
+        }
+      }
     var exception: Exception? = null
     try {
       inputRepresentation.tree.registerSparTreeEditListener(loggingListener)
+      inputRepresentation.tree.registerSparTreeEditListener(smallestProgramListener)
       reducer.reduce(reductionState)
     } catch (e: Exception) {
       // TODO(cnsun): need to dump the stack trace to a special file.
@@ -889,6 +912,7 @@ abstract class AbstractProgramReductionDriver(
       exception = e
     } finally {
       inputRepresentation.tree.removeSparTreeEditListener(loggingListener)
+      inputRepresentation.tree.removeSparTreeEditListener(smallestProgramListener)
     }
     listenerManager.onFixpointIterationEnd(
       fixpointIterationStartEvent.createEndEvent(
@@ -897,13 +921,7 @@ abstract class AbstractProgramReductionDriver(
         testScriptStatistics = executorService.statistics.createSnapshot(),
       ),
     )
-    val treeCopy =
-      inputRepresentation
-        .tree
-        .deepCopy(AbstractTreeNode.NodeIdCopyStrategy.ReuseNodeIdStrategy)
-        .result
-    val size = treeCopy.programSnapshot
-    return ReducerResult.Reduced(size.withNewPayload(treeCopy), exception)
+    return ReducerResult.Reduced(smallestProgram, exception)
   }
 
   /**
