@@ -611,6 +611,17 @@ kt_jvm_test(
 )
 
 kt_jvm_test(
+    name = "ReturnValueToZeroTransformationTest",
+    srcs = ["ReturnValueToZeroTransformationTest.kt"],
+    test_class = "org.perses.astra.cxx.ReturnValueToZeroTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//astra/cxx/src/org/perses/astra/cxx",
+    ],
+)
+
+kt_jvm_test(
     name = "InlineTagDefinitionTransformationTest",
     srcs = ["InlineTagDefinitionTransformationTest.kt"],
     test_class = "org.perses.astra.cxx.InlineTagDefinitionTransformationTest",

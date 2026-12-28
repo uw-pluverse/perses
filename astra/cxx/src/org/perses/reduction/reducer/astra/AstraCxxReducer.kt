@@ -69,6 +69,7 @@ import org.perses.astra.cxx.ReplaceFunctionDefWithDeclTransformation
 import org.perses.astra.cxx.ReplaceOneLevelTypedefTypeTransformation
 import org.perses.astra.cxx.ReplaceSimpleTypedefTransformation
 import org.perses.astra.cxx.ReplaceUndefinedFunctionTransformation
+import org.perses.astra.cxx.ReturnValueToZeroTransformation
 import org.perses.astra.cxx.ReturnVoidTransformation
 import org.perses.astra.cxx.SimpleInlinerTransformation
 import org.perses.astra.cxx.SimplifyCallExprTransformation
@@ -142,6 +143,8 @@ class AstraCxxReducer(
       // Not a CReduce pass; after lift-assignment-expr, which turns `return x = e;` into the
       // `x = e; return x;` it shortens.
       AssignmentToReturnTransformation(dialect),
+      // Not a CReduce pass; after assignment-to-return, which creates more returns.
+      ReturnValueToZeroTransformation(dialect),
       // Not a CReduce pass; after lift-assignment-expr, whose hoisted `x = e;` it can fold, and before
       // copy-propagation, which can then propagate the new initializer.
       FoldAssignmentIntoDeclarationTransformation(dialect),

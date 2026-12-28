@@ -1,0 +1,263 @@
+// number of variants: 15
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+struct S { int x; } s;
+enum Color { RED, GREEN };
+int a, b, c[2];
+int g(int p) { return p; }
+int calculation() { return a * (b + 1); }
+int call() { return g(a); }
+int several_returns() {
+  if (a) return b;
+  else return c[1];
+  while (1) return s.x;
+}
+int side_effect() { return a = b++; }
+int parentheses() { return (b); }
+int negative() { return -1; }
+enum Color enumerator() { return GREEN; }
+int *pointer() { return &a; }
+struct S *struct_pointer() { return &s; }
+double floating() { return a / 2.0; }
+int undeclared() { return missing(a); }
+int main() { return a; }
+
+
+// ============================================================
+// ==================  variant 1 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 15
+@@ -1,7 +1,7 @@
+ struct S { int x; } s;
+ enum Color { RED, GREEN };
+ int a, b, c[2];
+-int g(int p) { return p; }
++int g(int p) { return 0; }
+ int calculation() { return a * (b + 1); }
+ int call() { return g(a); }
+ int several_returns() {
+
+
+// ============================================================
+// ==================  variant 2 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 15
+@@ -2,7 +2,7 @@
+ enum Color { RED, GREEN };
+ int a, b, c[2];
+ int g(int p) { return p; }
+-int calculation() { return a * (b + 1); }
++int calculation() { return 0; }
+ int call() { return g(a); }
+ int several_returns() {
+   if (a) return b;
+
+
+// ============================================================
+// ==================  variant 3 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 15
+@@ -3,7 +3,7 @@
+ int a, b, c[2];
+ int g(int p) { return p; }
+ int calculation() { return a * (b + 1); }
+-int call() { return g(a); }
++int call() { return 0; }
+ int several_returns() {
+   if (a) return b;
+   else return c[1];
+
+
+// ============================================================
+// ==================  variant 4 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 15
+@@ -5,7 +5,7 @@
+ int calculation() { return a * (b + 1); }
+ int call() { return g(a); }
+ int several_returns() {
+-  if (a) return b;
++  if (a) return 0;
+   else return c[1];
+   while (1) return s.x;
+ }
+
+
+// ============================================================
+// ==================  variant 5 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 15
+@@ -6,7 +6,7 @@
+ int call() { return g(a); }
+ int several_returns() {
+   if (a) return b;
+-  else return c[1];
++  else return 0;
+   while (1) return s.x;
+ }
+ int side_effect() { return a = b++; }
+
+
+// ============================================================
+// ==================  variant 6 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 6 / 15
+@@ -7,7 +7,7 @@
+ int several_returns() {
+   if (a) return b;
+   else return c[1];
+-  while (1) return s.x;
++  while (1) return 0;
+ }
+ int side_effect() { return a = b++; }
+ int parentheses() { return (b); }
+
+
+// ============================================================
+// ==================  variant 7 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 7 / 15
+@@ -9,7 +9,7 @@
+   else return c[1];
+   while (1) return s.x;
+ }
+-int side_effect() { return a = b++; }
++int side_effect() { return 0; }
+ int parentheses() { return (b); }
+ int negative() { return -1; }
+ enum Color enumerator() { return GREEN; }
+
+
+// ============================================================
+// ==================  variant 8 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 8 / 15
+@@ -10,7 +10,7 @@
+   while (1) return s.x;
+ }
+ int side_effect() { return a = b++; }
+-int parentheses() { return (b); }
++int parentheses() { return 0; }
+ int negative() { return -1; }
+ enum Color enumerator() { return GREEN; }
+ int *pointer() { return &a; }
+
+
+// ============================================================
+// ==================  variant 9 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 9 / 15
+@@ -11,7 +11,7 @@
+ }
+ int side_effect() { return a = b++; }
+ int parentheses() { return (b); }
+-int negative() { return -1; }
++int negative() { return 0; }
+ enum Color enumerator() { return GREEN; }
+ int *pointer() { return &a; }
+ struct S *struct_pointer() { return &s; }
+
+
+// ============================================================
+// ==================  variant 10 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 10 / 15
+@@ -12,7 +12,7 @@
+ int side_effect() { return a = b++; }
+ int parentheses() { return (b); }
+ int negative() { return -1; }
+-enum Color enumerator() { return GREEN; }
++enum Color enumerator() { return 0; }
+ int *pointer() { return &a; }
+ struct S *struct_pointer() { return &s; }
+ double floating() { return a / 2.0; }
+
+
+// ============================================================
+// ==================  variant 11 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 11 / 15
+@@ -13,7 +13,7 @@
+ int parentheses() { return (b); }
+ int negative() { return -1; }
+ enum Color enumerator() { return GREEN; }
+-int *pointer() { return &a; }
++int *pointer() { return 0; }
+ struct S *struct_pointer() { return &s; }
+ double floating() { return a / 2.0; }
+ int undeclared() { return missing(a); }
+
+
+// ============================================================
+// ==================  variant 12 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 12 / 15
+@@ -14,7 +14,7 @@
+ int negative() { return -1; }
+ enum Color enumerator() { return GREEN; }
+ int *pointer() { return &a; }
+-struct S *struct_pointer() { return &s; }
++struct S *struct_pointer() { return 0; }
+ double floating() { return a / 2.0; }
+ int undeclared() { return missing(a); }
+ int main() { return a; }
+
+
+// ============================================================
+// ==================  variant 13 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 13 / 15
+@@ -15,7 +15,7 @@
+ enum Color enumerator() { return GREEN; }
+ int *pointer() { return &a; }
+ struct S *struct_pointer() { return &s; }
+-double floating() { return a / 2.0; }
++double floating() { return 0; }
+ int undeclared() { return missing(a); }
+ int main() { return a; }
+ 
+
+
+// ============================================================
+// ==================  variant 14 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 14 / 15
+@@ -16,6 +16,6 @@
+ int *pointer() { return &a; }
+ struct S *struct_pointer() { return &s; }
+ double floating() { return a / 2.0; }
+-int undeclared() { return missing(a); }
++int undeclared() { return 0; }
+ int main() { return a; }
+ 
+
+
+// ============================================================
+// ==================  variant 15 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 15 / 15
+@@ -17,5 +17,5 @@
+ struct S *struct_pointer() { return &s; }
+ double floating() { return a / 2.0; }
+ int undeclared() { return missing(a); }
+-int main() { return a; }
++int main() { return 0; }
+ 

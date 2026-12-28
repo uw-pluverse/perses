@@ -6139,6 +6139,7 @@ FixPt[3][astra_cxx_reducer](33/68)  SimpleInlinerTransformation produced 0 candi
 FixPt[3][astra_cxx_reducer](33/68)  ReducePointerLevelTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](33/68)  LiftAssignmentExprTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](33/68)  AssignmentToReturnTransformation produced 0 candidate variant(s).
+FixPt[3][astra_cxx_reducer](33/68)  ReturnValueToZeroTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](33/68)  FoldAssignmentIntoDeclarationTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](33/68)  CopyPropagationTransformation produced 2 candidate variant(s).
 =========Testing the following program (110): pass==========
@@ -6414,6 +6415,7 @@ FixPt[3][astra_cxx_reducer](23/68)  SimpleInlinerTransformation produced 0 candi
 FixPt[3][astra_cxx_reducer](23/68)  ReducePointerLevelTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  LiftAssignmentExprTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  AssignmentToReturnTransformation produced 0 candidate variant(s).
+FixPt[3][astra_cxx_reducer](23/68)  ReturnValueToZeroTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  FoldAssignmentIntoDeclarationTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  CopyPropagationTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  ExpressionPropagationTransformation produced 0 candidate variant(s).
@@ -8259,6 +8261,7 @@ FixPt[5][astra_cxx_reducer](23/68)  SimpleInlinerTransformation produced 0 candi
 FixPt[5][astra_cxx_reducer](23/68)  ReducePointerLevelTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  LiftAssignmentExprTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  AssignmentToReturnTransformation produced 0 candidate variant(s).
+FixPt[5][astra_cxx_reducer](23/68)  ReturnValueToZeroTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  FoldAssignmentIntoDeclarationTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  CopyPropagationTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  ExpressionPropagationTransformation produced 0 candidate variant(s).
@@ -8651,6 +8654,7 @@ FixPt[8][astra_cxx_reducer](23/68)  SimpleInlinerTransformation produced 0 candi
 FixPt[8][astra_cxx_reducer](23/68)  ReducePointerLevelTransformation produced 0 candidate variant(s).
 FixPt[8][astra_cxx_reducer](23/68)  LiftAssignmentExprTransformation produced 0 candidate variant(s).
 FixPt[8][astra_cxx_reducer](23/68)  AssignmentToReturnTransformation produced 0 candidate variant(s).
+FixPt[8][astra_cxx_reducer](23/68)  ReturnValueToZeroTransformation produced 0 candidate variant(s).
 FixPt[8][astra_cxx_reducer](23/68)  FoldAssignmentIntoDeclarationTransformation produced 0 candidate variant(s).
 FixPt[8][astra_cxx_reducer](23/68)  CopyPropagationTransformation produced 0 candidate variant(s).
 FixPt[8][astra_cxx_reducer](23/68)  ExpressionPropagationTransformation produced 0 candidate variant(s).

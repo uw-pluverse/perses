@@ -60,6 +60,7 @@ kt_jvm_library(
         "ReplaceOneLevelTypedefTypeTransformation.kt",
         "ReplaceSimpleTypedefTransformation.kt",
         "ReplaceUndefinedFunctionTransformation.kt",
+        "ReturnValueToZeroTransformation.kt",
         "ReturnVoidTransformation.kt",
         "SimpleInlinerTransformation.kt",
         "SimplifyCallExprTransformation.kt",
