@@ -26,6 +26,7 @@ kt_jvm_library(
         "FoldAssignmentIntoDeclarationTransformation.kt",
         "FoldBuiltinSizeofTransformation.kt",
         "ForToWhileTransformation.kt",
+        "InlineTagDefinitionTransformation.kt",
         "LiftAssignmentExprTransformation.kt",
         "LocalToGlobalTransformation.kt",
         "MergeDeclarationsAcrossTypesTransformation.kt",

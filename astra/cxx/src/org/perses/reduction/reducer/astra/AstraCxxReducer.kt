@@ -35,6 +35,7 @@ import org.perses.astra.cxx.ExpressionPropagationTransformation
 import org.perses.astra.cxx.FoldAssignmentIntoDeclarationTransformation
 import org.perses.astra.cxx.FoldBuiltinSizeofTransformation
 import org.perses.astra.cxx.ForToWhileTransformation
+import org.perses.astra.cxx.InlineTagDefinitionTransformation
 import org.perses.astra.cxx.LiftAssignmentExprTransformation
 import org.perses.astra.cxx.LocalToGlobalTransformation
 import org.perses.astra.cxx.MergeDeclarationsAcrossTypesTransformation
@@ -201,6 +202,8 @@ class AstraCxxReducer(
       CombineLocalVarDeclTransformation(dialect),
       // Not a CReduce pass; after the two passes above, so that only different types are left.
       MergeDeclarationsAcrossTypesTransformation(dialect),
+      // Not a CReduce pass; before simplify-struct-union-decl, which keeps the tag.
+      InlineTagDefinitionTransformation(dialect),
       SimplifyStructUnionDeclTransformation(dialect),
       MoveGlobalVarTransformation(dialect),
       UnifyFunctionDeclTransformation(dialect),

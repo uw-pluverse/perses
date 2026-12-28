@@ -1,0 +1,198 @@
+// number of variants: 8
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+struct Local { signed a : 18, b : 1; };
+struct Global { int x; };
+union InField { int i; char c; };
+struct InCast { int x; };
+struct InParameter { int x; };
+struct __attribute__((packed)) WithAttribute { char c; int i; };
+enum Color { RED, GREEN };
+struct Outer { union InField field; } outer;
+static const struct Global first, *second;
+struct WithAttribute packed;
+enum Color color = GREEN;
+int f(struct InParameter *p) { return p->x; }
+int main() {
+  struct Inner { int y; };
+  struct Local local = {1};
+  struct Inner inner;
+  return local.a + ((struct InCast *)&first)->x + sizeof(outer) + inner.y;
+}
+
+
+// ============================================================
+// ==================  variant 1 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 8
+@@ -1,4 +1,4 @@
+-struct Local { signed a : 18, b : 1; };
++
+ struct Global { int x; };
+ union InField { int i; char c; };
+ struct InCast { int x; };
+@@ -12,7 +12,7 @@
+ int f(struct InParameter *p) { return p->x; }
+ int main() {
+   struct Inner { int y; };
+-  struct Local local = {1};
++  struct { signed a : 18, b : 1; } local = {1};
+   struct Inner inner;
+   return local.a + ((struct InCast *)&first)->x + sizeof(outer) + inner.y;
+ }
+
+
+// ============================================================
+// ==================  variant 2 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 8
+@@ -1,12 +1,12 @@
+ struct Local { signed a : 18, b : 1; };
+-struct Global { int x; };
++
+ union InField { int i; char c; };
+ struct InCast { int x; };
+ struct InParameter { int x; };
+ struct __attribute__((packed)) WithAttribute { char c; int i; };
+ enum Color { RED, GREEN };
+ struct Outer { union InField field; } outer;
+-static const struct Global first, *second;
++static const struct { int x; } first, *second;
+ struct WithAttribute packed;
+ enum Color color = GREEN;
+ int f(struct InParameter *p) { return p->x; }
+
+
+// ============================================================
+// ==================  variant 3 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 8
+@@ -1,11 +1,11 @@
+ struct Local { signed a : 18, b : 1; };
+ struct Global { int x; };
+-union InField { int i; char c; };
++
+ struct InCast { int x; };
+ struct InParameter { int x; };
+ struct __attribute__((packed)) WithAttribute { char c; int i; };
+ enum Color { RED, GREEN };
+-struct Outer { union InField field; } outer;
++struct Outer { union { int i; char c; } field; } outer;
+ static const struct Global first, *second;
+ struct WithAttribute packed;
+ enum Color color = GREEN;
+
+
+// ============================================================
+// ==================  variant 4 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 8
+@@ -1,7 +1,7 @@
+ struct Local { signed a : 18, b : 1; };
+ struct Global { int x; };
+ union InField { int i; char c; };
+-struct InCast { int x; };
++
+ struct InParameter { int x; };
+ struct __attribute__((packed)) WithAttribute { char c; int i; };
+ enum Color { RED, GREEN };
+@@ -14,6 +14,6 @@
+   struct Inner { int y; };
+   struct Local local = {1};
+   struct Inner inner;
+-  return local.a + ((struct InCast *)&first)->x + sizeof(outer) + inner.y;
++  return local.a + ((struct { int x; } *)&first)->x + sizeof(outer) + inner.y;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 5 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 8
+@@ -2,14 +2,14 @@
+ struct Global { int x; };
+ union InField { int i; char c; };
+ struct InCast { int x; };
+-struct InParameter { int x; };
++
+ struct __attribute__((packed)) WithAttribute { char c; int i; };
+ enum Color { RED, GREEN };
+ struct Outer { union InField field; } outer;
+ static const struct Global first, *second;
+ struct WithAttribute packed;
+ enum Color color = GREEN;
+-int f(struct InParameter *p) { return p->x; }
++int f(struct { int x; } *p) { return p->x; }
+ int main() {
+   struct Inner { int y; };
+   struct Local local = {1};
+
+
+// ============================================================
+// ==================  variant 6 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 6 / 8
+@@ -3,11 +3,11 @@
+ union InField { int i; char c; };
+ struct InCast { int x; };
+ struct InParameter { int x; };
+-struct __attribute__((packed)) WithAttribute { char c; int i; };
++
+ enum Color { RED, GREEN };
+ struct Outer { union InField field; } outer;
+ static const struct Global first, *second;
+-struct WithAttribute packed;
++struct __attribute__((packed))  { char c; int i; } packed;
+ enum Color color = GREEN;
+ int f(struct InParameter *p) { return p->x; }
+ int main() {
+
+
+// ============================================================
+// ==================  variant 7 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 7 / 8
+@@ -4,11 +4,11 @@
+ struct InCast { int x; };
+ struct InParameter { int x; };
+ struct __attribute__((packed)) WithAttribute { char c; int i; };
+-enum Color { RED, GREEN };
++
+ struct Outer { union InField field; } outer;
+ static const struct Global first, *second;
+ struct WithAttribute packed;
+-enum Color color = GREEN;
++enum { RED, GREEN } color = GREEN;
+ int f(struct InParameter *p) { return p->x; }
+ int main() {
+   struct Inner { int y; };
+
+
+// ============================================================
+// ==================  variant 8 / 8 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 8 / 8
+@@ -11,9 +11,9 @@
+ enum Color color = GREEN;
+ int f(struct InParameter *p) { return p->x; }
+ int main() {
+-  struct Inner { int y; };
++  
+   struct Local local = {1};
+-  struct Inner inner;
++  struct { int y; } inner;
+   return local.a + ((struct InCast *)&first)->x + sizeof(outer) + inner.y;
+ }
+ 
