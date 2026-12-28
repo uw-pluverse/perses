@@ -2425,6 +2425,7 @@ Edit: AnyNodeReplace:[replace_97483_with_101995]
 
 
 FixPt[1][astra_cxx_reducer](356/337)  LiftAssignmentExprTransformation produced 0 candidate variant(s).
+FixPt[1][astra_cxx_reducer](356/337)  AssignmentToReturnTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](356/337)  FoldAssignmentIntoDeclarationTransformation produced 1 candidate variant(s).
 ==========Testing the following program (32): pass==========
 
@@ -10897,6 +10898,7 @@ FixPt[1][astra_cxx_reducer](194/337)  ReturnVoidTransformation produced 0 candid
 FixPt[1][astra_cxx_reducer](194/337)  SimpleInlinerTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](194/337)  ReducePointerLevelTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](194/337)  LiftAssignmentExprTransformation produced 0 candidate variant(s).
+FixPt[1][astra_cxx_reducer](194/337)  AssignmentToReturnTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](194/337)  FoldAssignmentIntoDeclarationTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](194/337)  CopyPropagationTransformation produced 2 candidate variant(s).
 =========Testing the following program (145): fail==========
@@ -11691,6 +11693,7 @@ FixPt[1][astra_cxx_reducer](176/337)  ReturnVoidTransformation produced 0 candid
 FixPt[1][astra_cxx_reducer](176/337)  SimpleInlinerTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](176/337)  ReducePointerLevelTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](176/337)  LiftAssignmentExprTransformation produced 0 candidate variant(s).
+FixPt[1][astra_cxx_reducer](176/337)  AssignmentToReturnTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](176/337)  FoldAssignmentIntoDeclarationTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](176/337)  CopyPropagationTransformation produced 2 candidate variant(s).
 =========Testing the following program (166): fail==========
@@ -12065,6 +12068,7 @@ FixPt[2][astra_cxx_reducer](176/337)  ReturnVoidTransformation produced 0 candid
 FixPt[2][astra_cxx_reducer](176/337)  SimpleInlinerTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](176/337)  ReducePointerLevelTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](176/337)  LiftAssignmentExprTransformation produced 0 candidate variant(s).
+FixPt[2][astra_cxx_reducer](176/337)  AssignmentToReturnTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](176/337)  FoldAssignmentIntoDeclarationTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](176/337)  CopyPropagationTransformation produced 2 candidate variant(s).
 FixPt[2][astra_cxx_reducer](176/337)  An edit (description=Agentic coded transformation: CopyPropagationTransformation) is skipped in AstraCxxReducer because it was visited before.

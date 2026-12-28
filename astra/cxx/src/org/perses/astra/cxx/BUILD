@@ -8,6 +8,7 @@ kt_jvm_library(
         "AbstractCdtTransformation.kt",
         "AggregateToScalarTransformation.kt",
         "AssignmentToCompoundAssignmentTransformation.kt",
+        "AssignmentToReturnTransformation.kt",
         "BinOpSimplificationTransformation.kt",
         "CallExprToValueTransformation.kt",
         "CdtAttributes.kt",

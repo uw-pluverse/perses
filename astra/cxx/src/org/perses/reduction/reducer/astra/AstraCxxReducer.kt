@@ -20,6 +20,7 @@ import com.google.common.collect.ImmutableList
 import org.perses.astra.FileBasedProgramTransformation
 import org.perses.astra.cxx.AggregateToScalarTransformation
 import org.perses.astra.cxx.AssignmentToCompoundAssignmentTransformation
+import org.perses.astra.cxx.AssignmentToReturnTransformation
 import org.perses.astra.cxx.CallExprToValueTransformation
 import org.perses.astra.cxx.CdtDialect
 import org.perses.astra.cxx.CombineGlobalVarDeclTransformation
@@ -138,6 +139,9 @@ class AstraCxxReducer(
       SimpleInlinerTransformation(dialect),
       ReducePointerLevelTransformation(dialect),
       LiftAssignmentExprTransformation(dialect),
+      // Not a CReduce pass; after lift-assignment-expr, which turns `return x = e;` into the
+      // `x = e; return x;` it shortens.
+      AssignmentToReturnTransformation(dialect),
       // Not a CReduce pass; after lift-assignment-expr, whose hoisted `x = e;` it can fold, and before
       // copy-propagation, which can then propagate the new initializer.
       FoldAssignmentIntoDeclarationTransformation(dialect),

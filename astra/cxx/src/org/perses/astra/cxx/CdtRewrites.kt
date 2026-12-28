@@ -33,6 +33,7 @@ import org.eclipse.cdt.core.dom.ast.IASTExpression
 import org.eclipse.cdt.core.dom.ast.IASTFileLocation
 import org.eclipse.cdt.core.dom.ast.IASTForStatement
 import org.eclipse.cdt.core.dom.ast.IASTFunctionCallExpression
+import org.eclipse.cdt.core.dom.ast.IASTFunctionDeclarator
 import org.eclipse.cdt.core.dom.ast.IASTFunctionDefinition
 import org.eclipse.cdt.core.dom.ast.IASTIdExpression
 import org.eclipse.cdt.core.dom.ast.IASTIfStatement
@@ -594,6 +595,15 @@ internal fun applyTextSplices(
   builder.append(text, cursor, text.length)
   return builder.toString()
 }
+
+/** True only when the return type is *confidently* `void`. */
+internal fun returnsVoid(
+  declSpecifier: IASTDeclSpecifier,
+  declarator: IASTFunctionDeclarator,
+): Boolean =
+  declSpecifier is IASTSimpleDeclSpecifier &&
+    declSpecifier.type == IASTSimpleDeclSpecifier.t_void &&
+    declarator.pointerOperators.isEmpty()
 
 /** True for the `void` token in a `(void)` parameter list (which denotes no parameters). */
 internal fun isVoidParameterPlaceholder(parameter: IASTParameterDeclaration): Boolean {

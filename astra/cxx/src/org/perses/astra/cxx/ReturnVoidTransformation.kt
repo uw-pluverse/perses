@@ -17,12 +17,10 @@
 package org.perses.astra.cxx
 
 import com.google.common.collect.ImmutableList
-import org.eclipse.cdt.core.dom.ast.IASTDeclSpecifier
 import org.eclipse.cdt.core.dom.ast.IASTDeclaration
 import org.eclipse.cdt.core.dom.ast.IASTFunctionDeclarator
 import org.eclipse.cdt.core.dom.ast.IASTFunctionDefinition
 import org.eclipse.cdt.core.dom.ast.IASTReturnStatement
-import org.eclipse.cdt.core.dom.ast.IASTSimpleDeclSpecifier
 import org.eclipse.cdt.core.dom.ast.IASTSimpleDeclaration
 import org.eclipse.cdt.core.dom.ast.IASTStatement
 import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
@@ -70,7 +68,7 @@ class ReturnVoidTransformation(
       when (declaration) {
         is IASTFunctionDefinition -> {
           val declarator = declaration.declarator
-          if (!isVoidReturn(declaration.declSpecifier, declarator)) {
+          if (!returnsVoid(declaration.declSpecifier, declarator)) {
             groupFor(declarator).let {
               it.declarators.add(declarator)
               it.containers.add(declaration)
@@ -81,7 +79,7 @@ class ReturnVoidTransformation(
         is IASTSimpleDeclaration -> {
           for (declarator in declaration.declarators) {
             if (declarator is IASTFunctionDeclarator &&
-              !isVoidReturn(declaration.declSpecifier, declarator)
+              !returnsVoid(declaration.declSpecifier, declarator)
             ) {
               groupFor(declarator).let {
                 it.declarators.add(declarator)
@@ -99,15 +97,6 @@ class ReturnVoidTransformation(
     }
     return transformations.build()
   }
-
-  /** True only when the return type is *confidently* `void` (so the function should be skipped). */
-  private fun isVoidReturn(
-    declSpecifier: IASTDeclSpecifier,
-    declarator: IASTFunctionDeclarator,
-  ): Boolean =
-    declSpecifier is IASTSimpleDeclSpecifier &&
-      declSpecifier.type == IASTSimpleDeclSpecifier.t_void &&
-      declarator.pointerOperators.isEmpty()
 
   private fun buildGroupTransformation(group: FunctionGroup): Transformation? {
     val replacements = ArrayList<SingleTextReplacement>()

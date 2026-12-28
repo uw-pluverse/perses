@@ -1,0 +1,275 @@
+// number of variants: 14
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+struct S { int x; } s;
+int a, b, c[2];
+int g(int p) { return p; }
+int end_of_body() { b = a + 1; }
+int end_of_loop() {
+  while (1) {
+    if (a) return 0;
+    b = c[1000];
+  }
+}
+int without_braces() {
+  if (a) b = 1;
+  else s.x = 2;
+  for (;;) c[1] = g(a);
+}
+int returned_after() {
+  int d;
+  d = g(a);
+  return d;
+}
+int declared() { int d = g(a) * 2; }
+int declared_and_returned() {
+  int d = g(3);
+  return (d);
+}
+int element_returned() {
+  c[0] = a;
+  return c[0];
+}
+int labeled() {
+  if (a) goto L;
+  a = 1;
+L:
+  b = a;
+}
+int chained() { a = b = 4; }
+int *pointer() { int *p; p = &a; }
+void *void_pointer() { void *p; p = &a; }
+implicit_int() { a = 5; }
+int main() { return 0; }
+
+
+// ============================================================
+// ==================  variant 1 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 14
+@@ -1,7 +1,7 @@
+ struct S { int x; } s;
+ int a, b, c[2];
+ int g(int p) { return p; }
+-int end_of_body() { b = a + 1; }
++int end_of_body() { return a + 1; }
+ int end_of_loop() {
+   while (1) {
+     if (a) return 0;
+
+
+// ============================================================
+// ==================  variant 2 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 14
+@@ -5,7 +5,7 @@
+ int end_of_loop() {
+   while (1) {
+     if (a) return 0;
+-    b = c[1000];
++    return c[1000];
+   }
+ }
+ int without_braces() {
+
+
+// ============================================================
+// ==================  variant 3 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 14
+@@ -9,7 +9,7 @@
+   }
+ }
+ int without_braces() {
+-  if (a) b = 1;
++  if (a) return 1;
+   else s.x = 2;
+   for (;;) c[1] = g(a);
+ }
+
+
+// ============================================================
+// ==================  variant 4 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 14
+@@ -10,7 +10,7 @@
+ }
+ int without_braces() {
+   if (a) b = 1;
+-  else s.x = 2;
++  else return 2;
+   for (;;) c[1] = g(a);
+ }
+ int returned_after() {
+
+
+// ============================================================
+// ==================  variant 5 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 14
+@@ -11,7 +11,7 @@
+ int without_braces() {
+   if (a) b = 1;
+   else s.x = 2;
+-  for (;;) c[1] = g(a);
++  for (;;) return g(a);
+ }
+ int returned_after() {
+   int d;
+
+
+// ============================================================
+// ==================  variant 6 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 6 / 14
+@@ -15,8 +15,8 @@
+ }
+ int returned_after() {
+   int d;
+-  d = g(a);
+-  return d;
++  return g(a);
++  
+ }
+ int declared() { int d = g(a) * 2; }
+ int declared_and_returned() {
+
+
+// ============================================================
+// ==================  variant 7 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 7 / 14
+@@ -18,7 +18,7 @@
+   d = g(a);
+   return d;
+ }
+-int declared() { int d = g(a) * 2; }
++int declared() { return g(a) * 2; }
+ int declared_and_returned() {
+   int d = g(3);
+   return (d);
+
+
+// ============================================================
+// ==================  variant 8 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 8 / 14
+@@ -20,8 +20,8 @@
+ }
+ int declared() { int d = g(a) * 2; }
+ int declared_and_returned() {
+-  int d = g(3);
+-  return (d);
++  return g(3);
++  
+ }
+ int element_returned() {
+   c[0] = a;
+
+
+// ============================================================
+// ==================  variant 9 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 9 / 14
+@@ -24,8 +24,8 @@
+   return (d);
+ }
+ int element_returned() {
+-  c[0] = a;
+-  return c[0];
++  return a;
++  
+ }
+ int labeled() {
+   if (a) goto L;
+
+
+// ============================================================
+// ==================  variant 10 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 10 / 14
+@@ -31,7 +31,7 @@
+   if (a) goto L;
+   a = 1;
+ L:
+-  b = a;
++  return a;
+ }
+ int chained() { a = b = 4; }
+ int *pointer() { int *p; p = &a; }
+
+
+// ============================================================
+// ==================  variant 11 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 11 / 14
+@@ -33,7 +33,7 @@
+ L:
+   b = a;
+ }
+-int chained() { a = b = 4; }
++int chained() { return b = 4; }
+ int *pointer() { int *p; p = &a; }
+ void *void_pointer() { void *p; p = &a; }
+ implicit_int() { a = 5; }
+
+
+// ============================================================
+// ==================  variant 12 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 12 / 14
+@@ -34,7 +34,7 @@
+   b = a;
+ }
+ int chained() { a = b = 4; }
+-int *pointer() { int *p; p = &a; }
++int *pointer() { int *p; return &a; }
+ void *void_pointer() { void *p; p = &a; }
+ implicit_int() { a = 5; }
+ int main() { return 0; }
+
+
+// ============================================================
+// ==================  variant 13 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 13 / 14
+@@ -35,7 +35,7 @@
+ }
+ int chained() { a = b = 4; }
+ int *pointer() { int *p; p = &a; }
+-void *void_pointer() { void *p; p = &a; }
++void *void_pointer() { void *p; return &a; }
+ implicit_int() { a = 5; }
+ int main() { return 0; }
+ 
+
+
+// ============================================================
+// ==================  variant 14 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 14 / 14
+@@ -36,6 +36,6 @@
+ int chained() { a = b = 4; }
+ int *pointer() { int *p; p = &a; }
+ void *void_pointer() { void *p; p = &a; }
+-implicit_int() { a = 5; }
++implicit_int() { return 5; }
+ int main() { return 0; }
+ 

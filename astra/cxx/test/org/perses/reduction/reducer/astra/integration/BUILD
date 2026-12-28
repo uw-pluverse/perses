@@ -31,10 +31,11 @@ sanity_test(
 # scalarizes the array accesses first), replace-array-index-var (aggregate-to-scalar scalarizes
 # the `local[i]` access in the for-loop before this late pass runs), reduce-array-dim
 # (aggregate-to-scalar scalarizes the `grid[1][2]` access before this pass folds the array's
-# dimensions), and replace-one-level-typedef-type (TypedefToType, //astra's equivalent of
+# dimensions), replace-one-level-typedef-type (TypedefToType, //astra's equivalent of
 # replace-simple-typedef, runs first and rewrites every typedef use, so no typedef is left with the
-# exactly-one use this pass requires), and inline-tag-definition (no struct is left with exactly one
-# use when it runs). All still appear in the progress golden as running.
+# exactly-one use this pass requires), inline-tag-definition (no struct is left with exactly one
+# use when it runs), and assignment-to-return (no block of a non-void function ends in a store when
+# it runs). All still appear in the progress golden as running.
 #
 # The seed is shaped so the newly scheduled passes fire: `olds(helper())` -- a call through the
 # unprototyped `olds`, which the param passes leave alone -- for remove-nested-function, the
