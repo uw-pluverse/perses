@@ -367,6 +367,7 @@ kt_jvm_library(
         "//src/org/perses/grammar:parser_facade_interface",
         "//src/org/perses/grammar:tolerant_fallback_facades",
         "//src/org/perses/grammar/c:language_kind",
+        "//src/org/perses/grammar/cpp:language_kind",
         "//src/org/perses/grammar/flattokenlist:parser_facade",
         "//src/org/perses/grammar/java:language_kind",
         "//src/org/perses/grammar/smtlibv2:language_kind",

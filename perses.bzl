@@ -132,8 +132,9 @@ def reduce_multiple_files(
     if not enable_vulcan and "--enable-token-pattern-reducer" not in (other_flags or {}):
         args.append("--enable-token-pattern-reducer false")
 
-    # On by default in Perses; off here so that the tests of the other reducers are not affected.
-    for flag in ["--enable-astra", "--enable-delimiter-pair-reducer"]:
+    # On by default in Perses (--global-fixpoint for C and C++); off here so that the tests of the
+    # other reducers are not affected.
+    for flag in ["--enable-astra", "--enable-delimiter-pair-reducer", "--global-fixpoint"]:
         if flag not in (other_flags or {}):
             args.append(flag + " false")
 

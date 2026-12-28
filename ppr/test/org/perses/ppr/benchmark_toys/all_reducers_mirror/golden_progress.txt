@@ -29,7 +29,7 @@ inputFlags:
   variantFile: "variant.c"
 reductionControlFlags:
   groupName: "General Reduction Control"
-  globalFixpoint: false
+  globalFixpoint: "FALSE"
   fixpointForMainReducer: false
   numOfThreads: 1
   codeFormat: "COMPACT_ORIG_FORMAT"
@@ -660,7 +660,7 @@ inputFlags:
   enableDiffDdmin: true
 reductionControlFlags:
   groupName: "General Reduction Control"
-  globalFixpoint: false
+  globalFixpoint: "FALSE"
   fixpointForMainReducer: false
   numOfThreads: 1
   codeFormat: "COMPACT_ORIG_FORMAT"
@@ -871,7 +871,7 @@ inputFlags:
   enableDiffDdmin: true
 reductionControlFlags:
   groupName: "General Reduction Control"
-  globalFixpoint: false
+  globalFixpoint: "FALSE"
   fixpointForMainReducer: false
   numOfThreads: 1
   codeFormat: "COMPACT_ORIG_FORMAT"
@@ -1080,7 +1080,7 @@ inputFlags:
   variantFile: "variant.c"
 reductionControlFlags:
   groupName: "General Reduction Control"
-  globalFixpoint: false
+  globalFixpoint: "FALSE"
   fixpointForMainReducer: false
   numOfThreads: 1
   codeFormat: "COMPACT_ORIG_FORMAT"
@@ -4183,7 +4183,7 @@ inputFlags:
   variantFile: "seed.c"
 reductionControlFlags:
   groupName: "General Reduction Control"
-  globalFixpoint: false
+  globalFixpoint: "FALSE"
   fixpointForMainReducer: false
   numOfThreads: 1
   codeFormat: "COMPACT_ORIG_FORMAT"
@@ -6833,7 +6833,7 @@ inputFlags:
   variantFile: "variant.c"
 reductionControlFlags:
   groupName: "General Reduction Control"
-  globalFixpoint: false
+  globalFixpoint: "FALSE"
   fixpointForMainReducer: false
   numOfThreads: 1
   codeFormat: "COMPACT_ORIG_FORMAT"
@@ -7215,7 +7215,7 @@ inputFlags:
   enableDiffDdmin: true
 reductionControlFlags:
   groupName: "General Reduction Control"
-  globalFixpoint: false
+  globalFixpoint: "FALSE"
   fixpointForMainReducer: false
   numOfThreads: 1
   codeFormat: "COMPACT_ORIG_FORMAT"
@@ -7426,7 +7426,7 @@ inputFlags:
   enableDiffDdmin: true
 reductionControlFlags:
   groupName: "General Reduction Control"
-  globalFixpoint: false
+  globalFixpoint: "FALSE"
   fixpointForMainReducer: false
   numOfThreads: 1
   codeFormat: "COMPACT_ORIG_FORMAT"
@@ -7635,7 +7635,7 @@ inputFlags:
   variantFile: "variant.c"
 reductionControlFlags:
   groupName: "General Reduction Control"
-  globalFixpoint: false
+  globalFixpoint: "FALSE"
   fixpointForMainReducer: false
   numOfThreads: 1
   codeFormat: "COMPACT_ORIG_FORMAT"
@@ -10285,7 +10285,7 @@ inputFlags:
   variantFile: "seed.c"
 reductionControlFlags:
   groupName: "General Reduction Control"
-  globalFixpoint: false
+  globalFixpoint: "FALSE"
   fixpointForMainReducer: false
   numOfThreads: 1
   codeFormat: "COMPACT_ORIG_FORMAT"

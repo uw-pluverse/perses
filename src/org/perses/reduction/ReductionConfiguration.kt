@@ -29,7 +29,6 @@ import java.nio.file.Path
  * This is the internal configuration for Perses reducer.
  */
 class ReductionConfiguration(
-  val globalFixpoint: Boolean,
   val mainReducerAnnotation: AbstractReducerNameAndDesc,
   val cleanupReducerAnnotation: AbstractReducerNameAndDesc?,
   val fixpointReductionForMainReducer: Boolean,

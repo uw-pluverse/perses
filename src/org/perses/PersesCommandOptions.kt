@@ -124,10 +124,11 @@ open class PersesCommandOptions : AbstractPersesCommandOptions() {
     ) {
       return
     }
-    if (!reductionControlFlags.globalFixpoint) {
+    val requested = reductionControlFlags.globalFixpoint == EnumAutoBoolean.TRUE
+    reductionControlFlags.globalFixpoint = EnumAutoBoolean.FALSE
+    if (!requested) {
       return
     }
-    reductionControlFlags.globalFixpoint = false
     logger.atWarning().log(
       "--global-fixpoint was requested but is ignored under " +
         "--list-minimizer-microbenchmarking-mode EVALUATE, which runs the minimizer under " +

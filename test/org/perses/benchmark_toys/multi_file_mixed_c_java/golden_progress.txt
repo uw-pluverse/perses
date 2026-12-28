@@ -29,7 +29,7 @@ inputFlags:
   deps: []
 reductionControlFlags:
   groupName: "General Reduction Control"
-  globalFixpoint: false
+  globalFixpoint: "FALSE"
   fixpointForMainReducer: true
   numOfThreads: 1
   codeFormat: "COMPACT_ORIG_FORMAT"

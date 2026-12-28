@@ -64,7 +64,7 @@ recordingContext:
     \  groupName: \"Outputs\"\n  outputDir: \"result_record_mode_golden_test_token_slicer_t.c\"\
     \ninputFlags:\n  groupName: \"Inputs\"\n  testScript: \"r.sh\"\n  inputFiles:\n\
     \  - \"t.c\"\n  deps: []\nreductionControlFlags:\n  groupName: \"General Reduction\
-    \ Control\"\n  globalFixpoint: false\n  fixpointForMainReducer: true\n  numOfThreads:\
+    \ Control\"\n  globalFixpoint: \"FALSE\"\n  fixpointForMainReducer: true\n  numOfThreads:\
     \ 1\n  codeFormat: \"COMPACT_ORIG_FORMAT\"\n  testScriptExecutionTimeoutInSeconds:\
     \ 600\n  testScriptExecutionKeepWaitingAfterTimeout: true\noutputRefiningFlags:\n\
     \  groupName: \"Output Refining Control\"\n  callFormatter: false\n  formatCmd:\

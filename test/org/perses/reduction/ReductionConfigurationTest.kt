@@ -92,7 +92,6 @@ class ReductionConfigurationTest {
         .create()
     val configuration =
       ReductionConfiguration(
-        globalFixpoint = false,
         mainReducerAnnotation = PersesNodeReducerAnnotations.PrioritizedDfs,
         cleanupReducerAnnotation = PersesNodeReducerAnnotations.Dfs,
         fixpointReductionForMainReducer = true,

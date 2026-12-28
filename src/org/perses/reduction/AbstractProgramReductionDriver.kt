@@ -29,6 +29,7 @@ import org.perses.grammar.AbstractParserFacade
 import org.perses.grammar.AntlrFailureException
 import org.perses.grammar.ParseErrorHandling
 import org.perses.grammar.c.LanguageC
+import org.perses.grammar.cpp.LanguageCpp
 import org.perses.grammar.dyck.AbstractDyckParserFacade
 import org.perses.grammar.java.LanguageJava
 import org.perses.grammar.smtlibv2.LanguageSmtLibV2
@@ -274,7 +275,7 @@ abstract class AbstractProgramReductionDriver(
       stages.mapNotNull { buildBuiltinStage(it, atomicMainReducerStep, cleanupReducerStep) }
 
     val mainPlan =
-      if (configuration.globalFixpoint) {
+      if (globalFixpointEnabled) {
         val (slowStages, repeatedStages) =
           EnumPipelineStage.entries.partition { it.excludedFromGlobalFixpoint }
         ReducerExecutionPlan.globalFixpoint(
@@ -415,6 +416,20 @@ abstract class AbstractProgramReductionDriver(
           overallFixpoint = cmd.sfcFlags.enableFixpoint,
         )
     }
+
+  private val globalFixpointEnabled: Boolean
+    get() =
+      when (cmd.reductionControlFlags.globalFixpoint) {
+        EnumAutoBoolean.TRUE -> true
+        EnumAutoBoolean.FALSE -> false
+        // The later stages of the pipeline give the earlier ones new opportunities. On 20 C
+        // programs with the default flags, repeating it saved 1.4% of the tokens for 18% more time.
+        // Other languages have not been measured. With several files, PerFileReductionDriver
+        // already repeats the whole sweep.
+        EnumAutoBoolean.AUTO ->
+          languageKind() in setOf(LanguageC, LanguageCpp) &&
+            ioManager.originalReductionInputs.mutableFiles.size == 1
+      }
 
   private val tokenPatternReducerEnabled: Boolean
     get() =
@@ -1333,7 +1348,6 @@ abstract class AbstractProgramReductionDriver(
           reducerFactory.getReductionAlgorithm(algorithm)
         }
       return ReductionConfiguration(
-        globalFixpoint = cmd.reductionControlFlags.globalFixpoint,
         mainReducerAnnotation = mainReducerAnnotation,
         cleanupReducerAnnotation = cleanupReducerAnnotation,
         fixpointReductionForMainReducer = cmd.reductionControlFlags.fixpointForMainReducer,

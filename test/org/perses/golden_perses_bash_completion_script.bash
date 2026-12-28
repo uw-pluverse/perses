@@ -130,7 +130,7 @@ PERSES_COMPLETION_FLAGS="
 --evaluation-output=path
 --fixpoint={true,false}
 --format-cmd=
---global-fixpoint={true,false}
+--global-fixpoint={AUTO,TRUE,FALSE}
 --help
 --hide-timestamps={true,false}
 --input-file=path

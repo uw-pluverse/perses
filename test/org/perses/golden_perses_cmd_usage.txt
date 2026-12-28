@@ -21,11 +21,13 @@ Usage: org.perses.Main [options]
 
 [General Reduction Control]  Options:
     --global-fixpoint
-      Repeat the whole pipeline until the program stops shrinking. The token 
-      pattern reducer, Vulcan and SFC are too slow to repeat: they run once 
-      after that, and the rest of the pipeline is repeated again if they 
+      Repeat the whole pipeline until the program stops shrinking: auto (on 
+      when reducing a single C or C++ file), true (always on), or false. The 
+      token pattern reducer, Vulcan and SFC are too slow to repeat: they run 
+      once after that, and the rest of the pipeline is repeated again if they 
       changed the program.
-      Default: false
+      Default: AUTO
+      Possible Values: [AUTO, TRUE, FALSE]
     --fixpoint
       iterative reduction till fixpoint, for the main reducer only
       Default: true

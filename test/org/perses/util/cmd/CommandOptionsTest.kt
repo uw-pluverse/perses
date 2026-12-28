@@ -74,7 +74,7 @@ class CommandOptionsTest {
 
   private fun createOptions(
     mode: EnumListMinimizerMicrobenchmarkingMode?,
-    globalFixpoint: Boolean,
+    globalFixpoint: EnumAutoBoolean,
   ) = ExposedPersesCommandOptions().apply {
     listMinimizerMicrobenchmarkingFlags.mode = mode
     reductionControlFlags.globalFixpoint = globalFixpoint
@@ -83,33 +83,42 @@ class CommandOptionsTest {
   @Test
   fun testGlobalFixpointIsForcedOffUnderEvaluation() {
     val options =
-      createOptions(EnumListMinimizerMicrobenchmarkingMode.EVALUATE, globalFixpoint = true)
+      createOptions(
+        EnumListMinimizerMicrobenchmarkingMode.EVALUATE,
+        globalFixpoint = EnumAutoBoolean.TRUE,
+      )
     options.validateExtra()
-    assertThat(options.reductionControlFlags.globalFixpoint).isFalse()
+    assertThat(options.reductionControlFlags.globalFixpoint).isEqualTo(EnumAutoBoolean.FALSE)
   }
 
   @Test
-  fun testGlobalFixpointStaysOffUnderEvaluationWhenNotRequested() {
+  fun testAutoGlobalFixpointIsForcedOffUnderEvaluation() {
     val options =
-      createOptions(EnumListMinimizerMicrobenchmarkingMode.EVALUATE, globalFixpoint = false)
+      createOptions(
+        EnumListMinimizerMicrobenchmarkingMode.EVALUATE,
+        globalFixpoint = EnumAutoBoolean.AUTO,
+      )
     options.validateExtra()
-    assertThat(options.reductionControlFlags.globalFixpoint).isFalse()
+    assertThat(options.reductionControlFlags.globalFixpoint).isEqualTo(EnumAutoBoolean.FALSE)
   }
 
   @Test
   fun testGlobalFixpointIsKeptUnderRecord() {
     // RECORD is an ordinary reduction, which the recording only observes, so its flags stand.
     val options =
-      createOptions(EnumListMinimizerMicrobenchmarkingMode.RECORD, globalFixpoint = true)
+      createOptions(
+        EnumListMinimizerMicrobenchmarkingMode.RECORD,
+        globalFixpoint = EnumAutoBoolean.TRUE,
+      )
     options.validateExtra()
-    assertThat(options.reductionControlFlags.globalFixpoint).isTrue()
+    assertThat(options.reductionControlFlags.globalFixpoint).isEqualTo(EnumAutoBoolean.TRUE)
   }
 
   @Test
   fun testGlobalFixpointIsKeptWhenMicrobenchmarkingIsOff() {
-    val options = createOptions(mode = null, globalFixpoint = true)
+    val options = createOptions(mode = null, globalFixpoint = EnumAutoBoolean.TRUE)
     options.validateExtra()
-    assertThat(options.reductionControlFlags.globalFixpoint).isTrue()
+    assertThat(options.reductionControlFlags.globalFixpoint).isEqualTo(EnumAutoBoolean.TRUE)
   }
 
   private fun createOptions(

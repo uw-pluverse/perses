@@ -29,7 +29,7 @@ inputFlags:
   - "binary_as_fake_dependency_compiled_by_gcc.bin"
 reductionControlFlags:
   groupName: "General Reduction Control"
-  globalFixpoint: false
+  globalFixpoint: "FALSE"
   fixpointForMainReducer: true
   numOfThreads: 1
   codeFormat: "COMPACT_ORIG_FORMAT"

@@ -30,13 +30,14 @@ class ReductionControlFlagGroup :
   @Parameter(
     names = ["--global-fixpoint"],
     description =
-      "Repeat the whole pipeline until the program stops shrinking. The token pattern " +
-        "reducer, Vulcan and SFC are too slow to repeat: they run once after that, and the " +
-        "rest of the pipeline is repeated again if they changed the program.",
+      "Repeat the whole pipeline until the program stops shrinking: auto (on when reducing a " +
+        "single C or C++ file), true (always on), or false. The token pattern reducer, Vulcan " +
+        "and SFC are too slow to repeat: they run once after that, and the rest of the pipeline " +
+        "is repeated again if they changed the program.",
     arity = 1,
     order = 0,
   )
-  var globalFixpoint = false
+  var globalFixpoint: EnumAutoBoolean = EnumAutoBoolean.AUTO
 
   // This flag needs to be true, as the main reducer is always faster than other reducers.
   @JvmField

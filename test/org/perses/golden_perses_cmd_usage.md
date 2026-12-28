@@ -22,7 +22,7 @@ Usage: org.perses.Main [options]
 
 | Flag | Description | Default |
 | --- | --- | --- |
-| `--global-fixpoint` | Repeat the whole pipeline until the program stops shrinking. The token pattern reducer, Vulcan and SFC are too slow to repeat: they run once after that, and the rest of the pipeline is repeated again if they changed the program. | `false` |
+| `--global-fixpoint` | Repeat the whole pipeline until the program stops shrinking: auto (on when reducing a single C or C++ file), true (always on), or false. The token pattern reducer, Vulcan and SFC are too slow to repeat: they run once after that, and the rest of the pipeline is repeated again if they changed the program.<br>Possible values: `AUTO`, `TRUE`, `FALSE` | `AUTO` |
 | `--fixpoint` | iterative reduction till fixpoint, for the main reducer only | `true` |
 | `--threads` | Number of reduction threads: a positive integer, or 'auto'. | `auto` |
 | `--code-format` | The format of the reduced program.<br>Possible values: `SINGLE_TOKEN_PER_LINE`, `ORIG_FORMAT`, `COMPACT_ORIG_FORMAT`, `PYTHON3_FORMAT`, `COMPACT_PYTHON3_FORMAT`, `YAML_FORMAT` |  |
