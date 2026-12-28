@@ -7,5 +7,5 @@ int main() {
   int h = b;
   int k = 3;
   b = b + 2;
-  return d * d + e * e + f * f + h + k + b;
+  return d + e + f + h + k + b;
 }

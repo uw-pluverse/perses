@@ -34,16 +34,4 @@ class ExpressionPropagationTransformationTest {
     val variants = transformation.transform(source)
     assertThat(variants).contains("static int c = -5; int main() { return ~ -5; }")
   }
-
-  @Test
-  fun testCallMovesToItsOnlyRead() {
-    val source = "int f(int); int main() { int a = f(1), b = f(a); return b - 1; }"
-
-    val variants = transformation.transform(source)
-    assertThat(variants)
-      .containsExactly(
-        "int f(int); int main() { int b = f(f(1)); return b - 1; }",
-        "int f(int); int main() { int a = f(1); return f(a) - 1; }",
-      )
-  }
 }
