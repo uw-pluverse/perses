@@ -22,5 +22,5 @@ int skipped(int a, int *p) {
   long own_target = 0;
   own_target = (short)own_target;
   long effect = a++;
-  return same + twice * twice + *pointer + own_target + effect;
+  return same + twice * twice + *pointer + own_target + effect * effect;
 }

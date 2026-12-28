@@ -21,6 +21,8 @@ import org.eclipse.cdt.core.dom.ast.ASTTypeUtil
 import org.eclipse.cdt.core.dom.ast.IASTArraySubscriptExpression
 import org.eclipse.cdt.core.dom.ast.IASTBinaryExpression
 import org.eclipse.cdt.core.dom.ast.IASTCastExpression
+import org.eclipse.cdt.core.dom.ast.IASTCompoundStatement
+import org.eclipse.cdt.core.dom.ast.IASTDeclarationStatement
 import org.eclipse.cdt.core.dom.ast.IASTEqualsInitializer
 import org.eclipse.cdt.core.dom.ast.IASTExpression
 import org.eclipse.cdt.core.dom.ast.IASTExpressionStatement
@@ -30,10 +32,13 @@ import org.eclipse.cdt.core.dom.ast.IASTIdExpression
 import org.eclipse.cdt.core.dom.ast.IASTInitializerList
 import org.eclipse.cdt.core.dom.ast.IASTLiteralExpression
 import org.eclipse.cdt.core.dom.ast.IASTReturnStatement
+import org.eclipse.cdt.core.dom.ast.IASTStatement
 import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
 import org.eclipse.cdt.core.dom.ast.IASTUnaryExpression
 import org.eclipse.cdt.core.dom.ast.IBasicType
+import org.eclipse.cdt.core.dom.ast.IBinding
 import org.eclipse.cdt.core.dom.ast.IVariable
+import org.perses.astra.SingleTextReplacement
 import org.perses.astra.Transformation
 
 /**
@@ -42,9 +47,13 @@ import org.perses.astra.Transformation
  * unparenthesized. One variant per initializer or assignment. A later pass can then drop `d`.
  *
  * CReduce's copy-propagation (ported as [CopyPropagationTransformation]) only propagates variables,
- * member accesses, subscripts and literals, so it misses even `-5`. This pass covers the rest, limited
- * to values without side effects: calls, assignments, `++` and `--` are skipped, since copying them
- * repeats the effect. Like the CReduce port it ignores intervening writes; property testing decides.
+ * member accesses, subscripts and literals, so it misses even `-5`. This pass covers the rest. Like
+ * the CReduce port it ignores intervening writes; property testing decides.
+ *
+ * A value with a side effect (a call, an assignment, `++` or `--`) is moved instead of copied: the
+ * write goes, and with it the variable if nothing else mentions it. Copies of a call to several reads
+ * would grow the program, so it moves only when it is read once before the next write:
+ * `d = f(a); b = d - 1; d = 2;` becomes `b = f(a) - 1; d = 2;`.
  *
  * Both passes drop the conversion that storing the value in `d` applies: after `unsigned d = 1 - a;`,
  * a read of `d` is never negative but a read of `1 - a` can be. When the types differ, or the value
@@ -64,12 +73,21 @@ class ExpressionPropagationTransformation(
     val value: IASTExpression = unwrapExpression(rawValue)
   }
 
+  /** A write to [variable]; [remove] deletes it, given all mentions of the variable. */
+  private class Move(
+    val variable: IVariable,
+    val value: IASTExpression,
+    val valueEnd: Int,
+    val remove: (mentions: List<IASTIdExpression>) -> SingleTextReplacement?,
+  )
+
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {
     val copies = ArrayList<Copy>()
+    val moves = ArrayList<Move>()
     translationUnit.forEachSimpleDeclaration { declaration ->
-      for (declarator in declaration.declarators) {
+      for ((index, declarator) in declaration.declarators.withIndex()) {
         val variable = declarator.name.resolveBinding() as? IVariable ?: continue
         val initializer = declarator.initializer as? IASTEqualsInitializer ?: continue
         if (initializer.initializerClause is IASTInitializerList) {
@@ -77,10 +95,25 @@ class ExpressionPropagationTransformation(
         }
         val value = initializer.initializerClause as? IASTExpression ?: continue
         addCopy(variable, value, copies)
+        addMove(variable, value, moves) { mentions ->
+          val statement = declaration.parent
+          when {
+            mentions.size > 1 -> deleteNode(initializer)
+            declaration.declarators.size == 1 && statement is IASTDeclarationStatement ->
+              removeStatement(statement)
+            else -> removeDeclaratorAt(declaration, index)
+          }
+        }
       }
     }
+    val mentionsOf = HashMap<IBinding, MutableList<IASTIdExpression>>()
     val reads = ArrayList<IASTIdExpression>()
     translationUnit.forEachExpression { expression ->
+      if (expression is IASTIdExpression) {
+        expression.name.resolveBinding()?.let {
+          mentionsOf.getOrPut(it) { ArrayList() }.add(expression)
+        }
+      }
       if (expression is IASTBinaryExpression &&
         expression.operator == IASTBinaryExpression.op_assign
       ) {
@@ -88,6 +121,10 @@ class ExpressionPropagationTransformation(
         val variable = target?.name?.resolveBinding() as? IVariable
         if (variable != null) {
           addCopy(variable, expression.operand2, copies)
+          val statement = expression.parent
+          if (statement is IASTExpressionStatement) {
+            addMove(variable, expression.operand2, moves) { removeStatement(statement) }
+          }
         }
       } else if (expression is IASTIdExpression && !isWrittenOrAddressed(expression)) {
         reads.add(expression)
@@ -115,7 +152,58 @@ class ExpressionPropagationTransformation(
           }
         }?.let { transformations.add(it) }
     }
+    for (move in moves.sortedBy { it.valueEnd }) {
+      val mentions = mentionsOf[move.variable] ?: continue
+      val read = onlyReadBeforeNextWrite(move, mentions) ?: continue
+      multiReplacementOrNull(
+        listOf(
+          move.remove(mentions) ?: continue,
+          replaceNode(read, replacementText(read, move.value)) ?: continue,
+        ),
+      )?.let { transformations.add(it) }
+    }
     return transformations.build()
+  }
+
+  private fun onlyReadBeforeNextWrite(
+    move: Move,
+    mentions: List<IASTIdExpression>,
+  ): IASTIdExpression? {
+    val later = mentions.filter { (it.fileLocation?.nodeOffset ?: -1) >= move.valueEnd }
+    val nextTarget = later.firstOrNull { isAssignmentTarget(it) }
+    // The value assigned by the next write still reads the old one, as in `d = d + 1`.
+    val end = nextTarget?.parent?.fileLocation?.nodeEnd ?: Int.MAX_VALUE
+    return later
+      .filter { it !== nextTarget && (it.fileLocation?.nodeOffset ?: end) < end }
+      .singleOrNull()
+      ?.takeUnless { isWrittenOrAddressed(it) }
+  }
+
+  private fun isAssignmentTarget(expression: IASTIdExpression): Boolean {
+    val parent = expression.parent
+    return parent is IASTBinaryExpression &&
+      parent.operator == IASTBinaryExpression.op_assign &&
+      parent.operand1 === expression
+  }
+
+  /** A `for` initializer and a body without braces have to stay as an empty statement. */
+  private fun removeStatement(statement: IASTStatement): SingleTextReplacement? =
+    if (statement.parent is IASTCompoundStatement) {
+      deleteNode(statement)
+    } else {
+      replaceNode(statement, ";")
+    }
+
+  private fun addMove(
+    variable: IVariable,
+    rawValue: IASTExpression,
+    moves: MutableList<Move>,
+    remove: (mentions: List<IASTIdExpression>) -> SingleTextReplacement?,
+  ) {
+    if (hasSideEffect(rawValue)) {
+      val valueEnd = rawValue.fileLocation?.nodeEnd ?: return
+      moves.add(Move(variable, unwrapExpression(rawValue), valueEnd, remove))
+    }
   }
 
   private fun addCopy(
@@ -229,7 +317,8 @@ class ExpressionPropagationTransformation(
     value: IASTExpression,
   ): Boolean {
     val parent = read.parent
-    if (parent is IASTEqualsInitializer ||
+    if (value is IASTFunctionCallExpression ||
+      parent is IASTEqualsInitializer ||
       parent is IASTExpressionStatement ||
       parent is IASTReturnStatement ||
       (

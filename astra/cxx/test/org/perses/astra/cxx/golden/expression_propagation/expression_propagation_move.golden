@@ -1,0 +1,268 @@
+// number of variants: 12
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+int g(int);
+int a, b;
+int in_a_list() {
+  int c = g(b), d = g(0), e = g(d);
+  b = e - c;
+  return 0;
+}
+int assigned_later() {
+  int c;
+  c = g(a) + 1;
+  return c * 2;
+}
+int other_effects() {
+  int c = a++, d;
+  d = (b = 2);
+  return -c + d;
+}
+int read_in_a_loop() {
+  int c = g(1);
+  while (a) b += c;
+  return 0;
+}
+int written_again() {
+  int c = g(1);
+  b = c;
+  c = g(2);
+  c = c + 1;
+  return c * c;
+}
+int reads_itself(int p) {
+  p = g(p);
+  return p;
+}
+int not_in_a_block() {
+  int d;
+  for (int i = g(5); i;) ;
+  if (a) d = g(6);
+  return d;
+}
+int skipped() {
+  int read_twice = g(1);
+  int addressed = g(2);
+  int incremented = g(3);
+  int unused = g(4);
+  int overwritten = g(5);
+  incremented++;
+  overwritten = 3;
+  return read_twice + read_twice + *&addressed + overwritten;
+}
+
+
+// ============================================================
+// ==================  variant 1 / 12 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 12
+@@ -1,8 +1,8 @@
+ int g(int);
+ int a, b;
+ int in_a_list() {
+-  int c = g(b), d = g(0), e = g(d);
+-  b = e - c;
++  int d = g(0), e = g(d);
++  b = e - g(b);
+   return 0;
+ }
+ int assigned_later() {
+
+
+// ============================================================
+// ==================  variant 2 / 12 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 12
+@@ -1,7 +1,7 @@
+ int g(int);
+ int a, b;
+ int in_a_list() {
+-  int c = g(b), d = g(0), e = g(d);
++  int c = g(b), e = g(g(0));
+   b = e - c;
+   return 0;
+ }
+
+
+// ============================================================
+// ==================  variant 3 / 12 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 12
+@@ -1,8 +1,8 @@
+ int g(int);
+ int a, b;
+ int in_a_list() {
+-  int c = g(b), d = g(0), e = g(d);
+-  b = e - c;
++  int c = g(b), d = g(0);
++  b = g(d) - c;
+   return 0;
+ }
+ int assigned_later() {
+
+
+// ============================================================
+// ==================  variant 4 / 12 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 12
+@@ -7,8 +7,8 @@
+ }
+ int assigned_later() {
+   int c;
+-  c = g(a) + 1;
+-  return c * 2;
++  
++  return (g(a) + 1) * 2;
+ }
+ int other_effects() {
+   int c = a++, d;
+
+
+// ============================================================
+// ==================  variant 5 / 12 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 12
+@@ -11,9 +11,9 @@
+   return c * 2;
+ }
+ int other_effects() {
+-  int c = a++, d;
++  int d;
+   d = (b = 2);
+-  return -c + d;
++  return -(a++) + d;
+ }
+ int read_in_a_loop() {
+   int c = g(1);
+
+
+// ============================================================
+// ==================  variant 6 / 12 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 6 / 12
+@@ -12,8 +12,8 @@
+ }
+ int other_effects() {
+   int c = a++, d;
+-  d = (b = 2);
+-  return -c + d;
++  
++  return -c + (b = 2);
+ }
+ int read_in_a_loop() {
+   int c = g(1);
+
+
+// ============================================================
+// ==================  variant 7 / 12 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 7 / 12
+@@ -16,8 +16,8 @@
+   return -c + d;
+ }
+ int read_in_a_loop() {
+-  int c = g(1);
+-  while (a) b += c;
++  
++  while (a) b += g(1);
+   return 0;
+ }
+ int written_again() {
+
+
+// ============================================================
+// ==================  variant 8 / 12 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 8 / 12
+@@ -21,8 +21,8 @@
+   return 0;
+ }
+ int written_again() {
+-  int c = g(1);
+-  b = c;
++  int c ;
++  b = g(1);
+   c = g(2);
+   c = c + 1;
+   return c * c;
+
+
+// ============================================================
+// ==================  variant 9 / 12 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 9 / 12
+@@ -23,8 +23,8 @@
+ int written_again() {
+   int c = g(1);
+   b = c;
+-  c = g(2);
+-  c = c + 1;
++  
++  c = g(2) + 1;
+   return c * c;
+ }
+ int reads_itself(int p) {
+
+
+// ============================================================
+// ==================  variant 10 / 12 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 10 / 12
+@@ -28,8 +28,8 @@
+   return c * c;
+ }
+ int reads_itself(int p) {
+-  p = g(p);
+-  return p;
++  
++  return g(p);
+ }
+ int not_in_a_block() {
+   int d;
+
+
+// ============================================================
+// ==================  variant 11 / 12 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 11 / 12
+@@ -33,7 +33,7 @@
+ }
+ int not_in_a_block() {
+   int d;
+-  for (int i = g(5); i;) ;
++  for (; g(5);) ;
+   if (a) d = g(6);
+   return d;
+ }
+
+
+// ============================================================
+// ==================  variant 12 / 12 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 12 / 12
+@@ -34,8 +34,8 @@
+ int not_in_a_block() {
+   int d;
+   for (int i = g(5); i;) ;
+-  if (a) d = g(6);
+-  return d;
++  if (a) ;
++  return g(6);
+ }
+ int skipped() {
+   int read_twice = g(1);
