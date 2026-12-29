@@ -6987,6 +6987,8 @@ Edit: AnyNodeReplace:[replace_513649_with_515238]
 
 FixPt[1][astra_cxx_reducer](244/337)  CountDownLoopTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](244/337)  ForToWhileTransformation produced 0 candidate variant(s).
+FixPt[1][astra_cxx_reducer](244/337)  RemoveEmptyThenBranchTransformation produced 0 candidate variant(s).
+FixPt[1][astra_cxx_reducer](244/337)  MergeNestedIfsTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](244/337)  ConditionalToLogicalTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](244/337)  ConditionToNegationTransformation produced 8 candidate variant(s).
 FixPt[1][astra_cxx_reducer](244/337)  An edit (description=Agentic coded transformation: ConditionToNegationTransformation) is skipped in AstraCxxReducer because it was visited before.
@@ -11359,6 +11361,8 @@ FixPt[1][astra_cxx_reducer](181/337)  CompoundAssignmentToIncrementTransformatio
 FixPt[1][astra_cxx_reducer](181/337)  UnwrapLoopTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](181/337)  CountDownLoopTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](181/337)  ForToWhileTransformation produced 0 candidate variant(s).
+FixPt[1][astra_cxx_reducer](181/337)  RemoveEmptyThenBranchTransformation produced 0 candidate variant(s).
+FixPt[1][astra_cxx_reducer](181/337)  MergeNestedIfsTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](181/337)  ConditionalToLogicalTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](181/337)  ConditionToNegationTransformation produced 2 candidate variant(s).
 =========Testing the following program (157): fail==========
@@ -11837,6 +11841,8 @@ FixPt[1][astra_cxx_reducer](176/337)  CompoundAssignmentToIncrementTransformatio
 FixPt[1][astra_cxx_reducer](176/337)  UnwrapLoopTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](176/337)  CountDownLoopTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](176/337)  ForToWhileTransformation produced 0 candidate variant(s).
+FixPt[1][astra_cxx_reducer](176/337)  RemoveEmptyThenBranchTransformation produced 0 candidate variant(s).
+FixPt[1][astra_cxx_reducer](176/337)  MergeNestedIfsTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](176/337)  ConditionalToLogicalTransformation produced 0 candidate variant(s).
 FixPt[1][astra_cxx_reducer](176/337)  ConditionToNegationTransformation produced 2 candidate variant(s).
 =========Testing the following program (171): fail==========
@@ -12101,6 +12107,8 @@ FixPt[2][astra_cxx_reducer](176/337)  CompoundAssignmentToIncrementTransformatio
 FixPt[2][astra_cxx_reducer](176/337)  UnwrapLoopTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](176/337)  CountDownLoopTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](176/337)  ForToWhileTransformation produced 0 candidate variant(s).
+FixPt[2][astra_cxx_reducer](176/337)  RemoveEmptyThenBranchTransformation produced 0 candidate variant(s).
+FixPt[2][astra_cxx_reducer](176/337)  MergeNestedIfsTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](176/337)  ConditionalToLogicalTransformation produced 0 candidate variant(s).
 FixPt[2][astra_cxx_reducer](176/337)  ConditionToNegationTransformation produced 2 candidate variant(s).
 FixPt[2][astra_cxx_reducer](176/337)  An edit (description=Agentic coded transformation: ConditionToNegationTransformation) is skipped in AstraCxxReducer because it was visited before.

@@ -556,6 +556,28 @@ kt_jvm_test(
 )
 
 kt_jvm_test(
+    name = "RemoveEmptyThenBranchTransformationTest",
+    srcs = ["RemoveEmptyThenBranchTransformationTest.kt"],
+    test_class = "org.perses.astra.cxx.RemoveEmptyThenBranchTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//astra/cxx/src/org/perses/astra/cxx",
+    ],
+)
+
+kt_jvm_test(
+    name = "MergeNestedIfsTransformationTest",
+    srcs = ["MergeNestedIfsTransformationTest.kt"],
+    test_class = "org.perses.astra.cxx.MergeNestedIfsTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//astra/cxx/src/org/perses/astra/cxx",
+    ],
+)
+
+kt_jvm_test(
     name = "CompoundLiteralPropagationTransformationTest",
     srcs = ["CompoundLiteralPropagationTransformationTest.kt"],
     test_class = "org.perses.astra.cxx.CompoundLiteralPropagationTransformationTest",

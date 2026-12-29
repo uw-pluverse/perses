@@ -40,6 +40,7 @@ import org.perses.astra.cxx.InlineTagDefinitionTransformation
 import org.perses.astra.cxx.LiftAssignmentExprTransformation
 import org.perses.astra.cxx.LocalToGlobalTransformation
 import org.perses.astra.cxx.MergeDeclarationsAcrossTypesTransformation
+import org.perses.astra.cxx.MergeNestedIfsTransformation
 import org.perses.astra.cxx.MoveFunctionBodyTransformation
 import org.perses.astra.cxx.MoveGlobalVarTransformation
 import org.perses.astra.cxx.ParamToGlobalTransformation
@@ -52,6 +53,7 @@ import org.perses.astra.cxx.ReducePointerLevelTransformation
 import org.perses.astra.cxx.ReducePointerPairsTransformation
 import org.perses.astra.cxx.RemoveAddrTakenTransformation
 import org.perses.astra.cxx.RemoveArrayTransformation
+import org.perses.astra.cxx.RemoveEmptyThenBranchTransformation
 import org.perses.astra.cxx.RemoveEnumMemberValueTransformation
 import org.perses.astra.cxx.RemoveNestedFunctionTransformation
 import org.perses.astra.cxx.RemovePointerTransformation
@@ -184,6 +186,10 @@ class AstraCxxReducer(
       CountDownLoopTransformation(dialect),
       // Not a CReduce pass; a loop-header peephole beside count-down-loop.
       ForToWhileTransformation(dialect),
+      // Not a CReduce pass; before merge-nested-ifs, as `if (a) ; else if (b) s` turns into nested ones.
+      RemoveEmptyThenBranchTransformation(dialect),
+      // Not a CReduce pass; before condition-to-negation, which can shrink the new `&&` further.
+      MergeNestedIfsTransformation(dialect),
       // Not a CReduce pass; before condition-to-negation, which can shrink the `&&` or `||` further.
       ConditionalToLogicalTransformation(dialect),
       // Not a CReduce pass; after the loop passes, as count-down-loop needs the `i < n` of the loop.

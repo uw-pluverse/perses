@@ -17,10 +17,8 @@
 package org.perses.astra.cxx
 
 import com.google.common.collect.ImmutableList
-import org.eclipse.cdt.core.dom.ast.IASTBinaryExpression
 import org.eclipse.cdt.core.dom.ast.IASTConditionalExpression
 import org.eclipse.cdt.core.dom.ast.IASTExpression
-import org.eclipse.cdt.core.dom.ast.IASTExpressionList
 import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
 import org.perses.astra.Transformation
 
@@ -74,7 +72,7 @@ class ConditionalToLogicalTransformation(
     right: IASTExpression,
     dropped: IASTExpression? = null,
   ): String? {
-    val parenthesized = listOf(left, right).filter { needsParentheses(it, operator) }
+    val parenthesized = listOf(left, right).filter { needsParenthesesNextTo(operator, it) }
     // One of `?` and `:` goes away as well.
     val removedTokens = 1 + if (dropped == null) 0 else tokenCount(dropped) ?: 0
     if (removedTokens <= 2 * parenthesized.size) {
@@ -83,22 +81,5 @@ class ConditionalToLogicalTransformation(
     return listOf(left, right).joinToString(" $operator ") {
       if (it in parenthesized) "(${it.rawSignature})" else it.rawSignature
     }
-  }
-
-  private fun needsParentheses(
-    operand: IASTExpression,
-    operator: String,
-  ): Boolean =
-    when (operand) {
-      is IASTConditionalExpression, is IASTExpressionList -> true
-      is IASTBinaryExpression ->
-        operand.operator in ASSIGNMENT_OPERATORS ||
-          (operator == "&&" && operand.operator == IASTBinaryExpression.op_logicalOr)
-      else -> false
-    }
-
-  private companion object {
-    val ASSIGNMENT_OPERATORS =
-      IASTBinaryExpression.op_assign..IASTBinaryExpression.op_binaryOrAssign
   }
 }

@@ -20,9 +20,11 @@ import com.google.common.collect.ImmutableList
 import org.eclipse.cdt.core.dom.ast.ASTTypeUtil
 import org.eclipse.cdt.core.dom.ast.ASTVisitor
 import org.eclipse.cdt.core.dom.ast.ExpansionOverlapsBoundaryException
+import org.eclipse.cdt.core.dom.ast.IASTBinaryExpression
 import org.eclipse.cdt.core.dom.ast.IASTCastExpression
 import org.eclipse.cdt.core.dom.ast.IASTCompositeTypeSpecifier
 import org.eclipse.cdt.core.dom.ast.IASTCompoundStatement
+import org.eclipse.cdt.core.dom.ast.IASTConditionalExpression
 import org.eclipse.cdt.core.dom.ast.IASTDeclSpecifier
 import org.eclipse.cdt.core.dom.ast.IASTDeclaration
 import org.eclipse.cdt.core.dom.ast.IASTDeclarationStatement
@@ -30,6 +32,7 @@ import org.eclipse.cdt.core.dom.ast.IASTDeclarator
 import org.eclipse.cdt.core.dom.ast.IASTDoStatement
 import org.eclipse.cdt.core.dom.ast.IASTEnumerationSpecifier
 import org.eclipse.cdt.core.dom.ast.IASTExpression
+import org.eclipse.cdt.core.dom.ast.IASTExpressionList
 import org.eclipse.cdt.core.dom.ast.IASTFileLocation
 import org.eclipse.cdt.core.dom.ast.IASTForStatement
 import org.eclipse.cdt.core.dom.ast.IASTFunctionCallExpression
@@ -334,6 +337,22 @@ internal fun unwrapExpression(expression: IASTExpression): IASTExpression {
       }
   }
 }
+
+/** Whether [operand] needs parentheses as an operand of [operator], which is `&&` or `||`. */
+internal fun needsParenthesesNextTo(
+  operator: String,
+  operand: IASTExpression,
+): Boolean =
+  when (operand) {
+    is IASTConditionalExpression, is IASTExpressionList -> true
+    is IASTBinaryExpression ->
+      operand.operator in ASSIGNMENT_OPERATORS ||
+        (operator == "&&" && operand.operator == IASTBinaryExpression.op_logicalOr)
+    else -> false
+  }
+
+private val ASSIGNMENT_OPERATORS =
+  IASTBinaryExpression.op_assign..IASTBinaryExpression.op_binaryOrAssign
 
 /** Like [unwrapExpression], but keeps casts. */
 internal fun stripParentheses(expression: IASTExpression): IASTExpression {
