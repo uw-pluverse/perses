@@ -33,6 +33,7 @@ import org.eclipse.cdt.core.dom.ast.IASTDoStatement
 import org.eclipse.cdt.core.dom.ast.IASTEnumerationSpecifier
 import org.eclipse.cdt.core.dom.ast.IASTExpression
 import org.eclipse.cdt.core.dom.ast.IASTExpressionList
+import org.eclipse.cdt.core.dom.ast.IASTExpressionStatement
 import org.eclipse.cdt.core.dom.ast.IASTFileLocation
 import org.eclipse.cdt.core.dom.ast.IASTForStatement
 import org.eclipse.cdt.core.dom.ast.IASTFunctionCallExpression
@@ -122,6 +123,34 @@ internal inline fun IASTNode.forEachStatement(crossinline action: (IASTStatement
       }
     },
   )
+}
+
+/** The statement `x = e;` for a variable `x`, where [expression] is `x = e`. */
+internal class VariableAssignment(
+  val statement: IASTExpressionStatement,
+  val expression: IASTBinaryExpression,
+  val offset: Int,
+)
+
+/** All assignment statements in [node] whose target is a plain variable, in source order. */
+internal fun collectVariableAssignments(node: IASTNode): Map<IVariable, List<VariableAssignment>> {
+  val assignments = LinkedHashMap<IVariable, MutableList<VariableAssignment>>()
+  node.forEachStatement { statement ->
+    if (statement !is IASTExpressionStatement) {
+      return@forEachStatement
+    }
+    val expression = statement.expression as? IASTBinaryExpression ?: return@forEachStatement
+    if (expression.operator != IASTBinaryExpression.op_assign) {
+      return@forEachStatement
+    }
+    val target = expression.operand1 as? IASTIdExpression ?: return@forEachStatement
+    val variable = target.name.resolveBinding() as? IVariable ?: return@forEachStatement
+    val offset = statement.fileLocation?.nodeOffset ?: return@forEachStatement
+    assignments
+      .getOrPut(variable) { ArrayList() }
+      .add(VariableAssignment(statement, expression, offset))
+  }
+  return assignments
 }
 
 /** Visits every [IASTDeclSpecifier] in this subtree, invoking [action] on each. */

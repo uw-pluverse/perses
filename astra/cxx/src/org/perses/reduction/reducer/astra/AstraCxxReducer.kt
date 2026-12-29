@@ -135,6 +135,9 @@ class AstraCxxReducer(
   // FoldConstantExpressionTransformation is not scheduled here either: folding cannot be undone, and
   // doing it before the other passes have converged can end in a larger program. See
   // https://github.com/chengniansun/perses-private/issues/1061
+  //
+  // Neither is GlobalToLocalTransformation, for the same issue: scheduled here, it makes some programs
+  // smaller and others larger, and local-to-global can move its variables back out.
   override val transformations: ImmutableList<out FileBasedProgramTransformation> =
     ImmutableList.of(
       ReplaceFunctionDefWithDeclTransformation(dialect),

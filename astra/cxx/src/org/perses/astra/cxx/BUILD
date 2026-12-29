@@ -28,6 +28,7 @@ kt_jvm_library(
         "FoldBuiltinSizeofTransformation.kt",
         "FoldConstantExpressionTransformation.kt",
         "ForToWhileTransformation.kt",
+        "GlobalToLocalTransformation.kt",
         "InlineTagDefinitionTransformation.kt",
         "IntegerConstant.kt",
         "LiftAssignmentExprTransformation.kt",

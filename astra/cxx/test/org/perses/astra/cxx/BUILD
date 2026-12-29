@@ -677,6 +677,17 @@ kt_jvm_test(
 )
 
 kt_jvm_test(
+    name = "GlobalToLocalTransformationTest",
+    srcs = ["GlobalToLocalTransformationTest.kt"],
+    test_class = "org.perses.astra.cxx.GlobalToLocalTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//astra/cxx/src/org/perses/astra/cxx",
+    ],
+)
+
+kt_jvm_test(
     name = "LoopToLastIterationTransformationTest",
     srcs = ["LoopToLastIterationTransformationTest.kt"],
     test_class = "org.perses.astra.cxx.LoopToLastIterationTransformationTest",

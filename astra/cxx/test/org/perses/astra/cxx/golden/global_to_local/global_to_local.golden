@@ -1,0 +1,400 @@
+// number of variants: 14
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+int g(int);
+int alone;
+int first, second, *pointer;
+static int hidden;
+int static swapped;
+int with_value = 3;
+unsigned long only_long;
+struct S { int x; } s;
+struct S copy, other_copy;
+unsigned long long_with_value = 1, long_two;
+int counter;
+int in_block, twice;
+volatile int never_cached;
+int statement_before() {
+  g(1);
+  alone = 7;
+  return g(alone);
+}
+int shared_declaration() {
+  first = 1;
+  second = 2;
+  pointer = &first;
+  return second + *pointer;
+}
+int storage_and_value() {
+  hidden = 1;
+  swapped = 2;
+  with_value = 4;
+  only_long = 5;
+  never_cached = 6;
+  return hidden + swapped + with_value + only_long + never_cached;
+}
+int longer_types() {
+  copy = s;
+  long_with_value = 2;
+  return copy.x + long_with_value;
+}
+int loop() {
+  for (counter = 0; counter < 5; counter++) g(counter);
+  return 0;
+}
+int inner_block(int n) {
+  if (n) {
+    in_block = n;
+    twice = g(in_block);
+    twice = g(twice);
+  }
+  return 0;
+}
+
+
+// ============================================================
+// ==================  variant 1 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 14
+@@ -1,5 +1,5 @@
+ int g(int);
+-int alone;
++
+ int first, second, *pointer;
+ static int hidden;
+ int static swapped;
+@@ -13,7 +13,7 @@
+ volatile int never_cached;
+ int statement_before() {
+   g(1);
+-  alone = 7;
++  int alone = 7;
+   return g(alone);
+ }
+ int shared_declaration() {
+
+
+// ============================================================
+// ==================  variant 2 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 14
+@@ -1,6 +1,6 @@
+ int g(int);
+ int alone;
+-int first, second, *pointer;
++int second, *pointer;
+ static int hidden;
+ int static swapped;
+ int with_value = 3;
+@@ -17,7 +17,7 @@
+   return g(alone);
+ }
+ int shared_declaration() {
+-  first = 1;
++  int first = 1;
+   second = 2;
+   pointer = &first;
+   return second + *pointer;
+
+
+// ============================================================
+// ==================  variant 3 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 14
+@@ -1,6 +1,6 @@
+ int g(int);
+ int alone;
+-int first, second, *pointer;
++int first, *pointer;
+ static int hidden;
+ int static swapped;
+ int with_value = 3;
+@@ -18,7 +18,7 @@
+ }
+ int shared_declaration() {
+   first = 1;
+-  second = 2;
++  int second = 2;
+   pointer = &first;
+   return second + *pointer;
+ }
+
+
+// ============================================================
+// ==================  variant 4 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 14
+@@ -1,6 +1,6 @@
+ int g(int);
+ int alone;
+-int first, second, *pointer;
++int first, second;
+ static int hidden;
+ int static swapped;
+ int with_value = 3;
+@@ -19,7 +19,7 @@
+ int shared_declaration() {
+   first = 1;
+   second = 2;
+-  pointer = &first;
++  int *pointer = &first;
+   return second + *pointer;
+ }
+ int storage_and_value() {
+
+
+// ============================================================
+// ==================  variant 5 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 14
+@@ -1,7 +1,7 @@
+ int g(int);
+ int alone;
+ int first, second, *pointer;
+-static int hidden;
++
+ int static swapped;
+ int with_value = 3;
+ unsigned long only_long;
+@@ -23,7 +23,7 @@
+   return second + *pointer;
+ }
+ int storage_and_value() {
+-  hidden = 1;
++  int hidden = 1;
+   swapped = 2;
+   with_value = 4;
+   only_long = 5;
+
+
+// ============================================================
+// ==================  variant 6 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 6 / 14
+@@ -2,7 +2,7 @@
+ int alone;
+ int first, second, *pointer;
+ static int hidden;
+-int static swapped;
++
+ int with_value = 3;
+ unsigned long only_long;
+ struct S { int x; } s;
+@@ -24,7 +24,7 @@
+ }
+ int storage_and_value() {
+   hidden = 1;
+-  swapped = 2;
++  int swapped = 2;
+   with_value = 4;
+   only_long = 5;
+   never_cached = 6;
+
+
+// ============================================================
+// ==================  variant 7 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 7 / 14
+@@ -3,7 +3,7 @@
+ int first, second, *pointer;
+ static int hidden;
+ int static swapped;
+-int with_value = 3;
++
+ unsigned long only_long;
+ struct S { int x; } s;
+ struct S copy, other_copy;
+@@ -25,7 +25,7 @@
+ int storage_and_value() {
+   hidden = 1;
+   swapped = 2;
+-  with_value = 4;
++  int with_value = 4;
+   only_long = 5;
+   never_cached = 6;
+   return hidden + swapped + with_value + only_long + never_cached;
+
+
+// ============================================================
+// ==================  variant 8 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 8 / 14
+@@ -4,7 +4,7 @@
+ static int hidden;
+ int static swapped;
+ int with_value = 3;
+-unsigned long only_long;
++
+ struct S { int x; } s;
+ struct S copy, other_copy;
+ unsigned long long_with_value = 1, long_two;
+@@ -26,7 +26,7 @@
+   hidden = 1;
+   swapped = 2;
+   with_value = 4;
+-  only_long = 5;
++  unsigned long only_long = 5;
+   never_cached = 6;
+   return hidden + swapped + with_value + only_long + never_cached;
+ }
+
+
+// ============================================================
+// ==================  variant 9 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 9 / 14
+@@ -6,7 +6,7 @@
+ int with_value = 3;
+ unsigned long only_long;
+ struct S { int x; } s;
+-struct S copy, other_copy;
++struct S other_copy;
+ unsigned long long_with_value = 1, long_two;
+ int counter;
+ int in_block, twice;
+@@ -31,7 +31,7 @@
+   return hidden + swapped + with_value + only_long + never_cached;
+ }
+ int longer_types() {
+-  copy = s;
++  struct S copy = s;
+   long_with_value = 2;
+   return copy.x + long_with_value;
+ }
+
+
+// ============================================================
+// ==================  variant 10 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 10 / 14
+@@ -7,7 +7,7 @@
+ unsigned long only_long;
+ struct S { int x; } s;
+ struct S copy, other_copy;
+-unsigned long long_with_value = 1, long_two;
++unsigned long long_two;
+ int counter;
+ int in_block, twice;
+ volatile int never_cached;
+@@ -32,7 +32,7 @@
+ }
+ int longer_types() {
+   copy = s;
+-  long_with_value = 2;
++  unsigned long long_with_value = 2;
+   return copy.x + long_with_value;
+ }
+ int loop() {
+
+
+// ============================================================
+// ==================  variant 11 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 11 / 14
+@@ -8,7 +8,7 @@
+ struct S { int x; } s;
+ struct S copy, other_copy;
+ unsigned long long_with_value = 1, long_two;
+-int counter;
++
+ int in_block, twice;
+ volatile int never_cached;
+ int statement_before() {
+@@ -36,7 +36,7 @@
+   return copy.x + long_with_value;
+ }
+ int loop() {
+-  for (counter = 0; counter < 5; counter++) g(counter);
++  for (int counter = 0; counter < 5; counter++) g(counter);
+   return 0;
+ }
+ int inner_block(int n) {
+
+
+// ============================================================
+// ==================  variant 12 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 12 / 14
+@@ -9,7 +9,7 @@
+ struct S copy, other_copy;
+ unsigned long long_with_value = 1, long_two;
+ int counter;
+-int in_block, twice;
++int twice;
+ volatile int never_cached;
+ int statement_before() {
+   g(1);
+@@ -41,7 +41,7 @@
+ }
+ int inner_block(int n) {
+   if (n) {
+-    in_block = n;
++    int in_block = n;
+     twice = g(in_block);
+     twice = g(twice);
+   }
+
+
+// ============================================================
+// ==================  variant 13 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 13 / 14
+@@ -9,7 +9,7 @@
+ struct S copy, other_copy;
+ unsigned long long_with_value = 1, long_two;
+ int counter;
+-int in_block, twice;
++int in_block;
+ volatile int never_cached;
+ int statement_before() {
+   g(1);
+@@ -42,7 +42,7 @@
+ int inner_block(int n) {
+   if (n) {
+     in_block = n;
+-    twice = g(in_block);
++    int twice = g(in_block);
+     twice = g(twice);
+   }
+   return 0;
+
+
+// ============================================================
+// ==================  variant 14 / 14 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 14 / 14
+@@ -10,7 +10,7 @@
+ unsigned long long_with_value = 1, long_two;
+ int counter;
+ int in_block, twice;
+-volatile int never_cached;
++
+ int statement_before() {
+   g(1);
+   alone = 7;
+@@ -27,7 +27,7 @@
+   swapped = 2;
+   with_value = 4;
+   only_long = 5;
+-  never_cached = 6;
++  volatile int never_cached = 6;
+   return hidden + swapped + with_value + only_long + never_cached;
+ }
+ int longer_types() {

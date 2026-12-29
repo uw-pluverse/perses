@@ -17,13 +17,10 @@
 package org.perses.astra.cxx
 
 import com.google.common.collect.ImmutableList
-import org.eclipse.cdt.core.dom.ast.IASTBinaryExpression
 import org.eclipse.cdt.core.dom.ast.IASTCompoundStatement
 import org.eclipse.cdt.core.dom.ast.IASTDeclSpecifier
 import org.eclipse.cdt.core.dom.ast.IASTDeclarationStatement
 import org.eclipse.cdt.core.dom.ast.IASTDeclarator
-import org.eclipse.cdt.core.dom.ast.IASTExpressionStatement
-import org.eclipse.cdt.core.dom.ast.IASTIdExpression
 import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
 import org.eclipse.cdt.core.dom.ast.IVariable
 import org.perses.astra.SingleTextReplacement
@@ -44,32 +41,10 @@ import org.perses.astra.Transformation
 class FoldAssignmentIntoDeclarationTransformation(
   dialect: CdtDialect = CdtDialect.C,
 ) : AbstractCdtTransformation(dialect) {
-  private class Assignment(
-    val statement: IASTExpressionStatement,
-    val value: IASTBinaryExpression,
-    val offset: Int,
-  )
-
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {
-    val assignments = LinkedHashMap<IVariable, MutableList<Assignment>>()
-    translationUnit.forEachStatement { statement ->
-      if (statement !is IASTExpressionStatement) {
-        return@forEachStatement
-      }
-      val assignment = statement.expression as? IASTBinaryExpression ?: return@forEachStatement
-      if (assignment.operator != IASTBinaryExpression.op_assign) {
-        return@forEachStatement
-      }
-      val target = assignment.operand1 as? IASTIdExpression ?: return@forEachStatement
-      val variable = target.name.resolveBinding() as? IVariable ?: return@forEachStatement
-      val offset = statement.fileLocation?.nodeOffset ?: return@forEachStatement
-      assignments
-        .getOrPut(variable) { ArrayList() }
-        .add(Assignment(statement, assignment, offset))
-    }
-
+    val assignments = collectVariableAssignments(translationUnit)
     val transformations = ImmutableList.builder<Transformation>()
     translationUnit.forEachSimpleDeclaration { declaration ->
       val block =
@@ -92,18 +67,19 @@ class FoldAssignmentIntoDeclarationTransformation(
   private fun buildFold(
     declarator: IASTDeclarator,
     block: IASTCompoundStatement,
-    assignments: Map<IVariable, List<Assignment>>,
+    assignments: Map<IVariable, List<VariableAssignment>>,
   ): Transformation? {
     if (declarator.initializer != null) {
       return null
     }
     val variable = declarator.name.resolveBinding() as? IVariable ?: return null
     val declaratorEnd = declarator.fileLocation?.nodeEnd ?: return null
-    val first = assignments[variable]?.firstOrNull { it.offset >= declaratorEnd } ?: return null
+    val first =
+      assignments[variable]?.firstOrNull { it.offset >= declaratorEnd } ?: return null
     if (first.statement.parent !== block) {
       return null
     }
-    val valueText = first.value.operand2?.rawSignature ?: return null
+    val valueText = first.expression.operand2?.rawSignature ?: return null
     val initialize =
       SingleTextReplacement(offset = declaratorEnd, length = 0, replacement = " = $valueText")
     val removal = deleteNode(first.statement) ?: return null
