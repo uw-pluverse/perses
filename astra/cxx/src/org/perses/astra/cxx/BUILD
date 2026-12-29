@@ -32,6 +32,7 @@ kt_jvm_library(
         "IntegerConstant.kt",
         "LiftAssignmentExprTransformation.kt",
         "LocalToGlobalTransformation.kt",
+        "LoopToLastIterationTransformation.kt",
         "MergeDeclarationsAcrossTypesTransformation.kt",
         "MergeNestedIfsTransformation.kt",
         "MoveFunctionBodyTransformation.kt",

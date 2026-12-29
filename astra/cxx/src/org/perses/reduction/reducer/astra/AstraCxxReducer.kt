@@ -39,6 +39,7 @@ import org.perses.astra.cxx.ForToWhileTransformation
 import org.perses.astra.cxx.InlineTagDefinitionTransformation
 import org.perses.astra.cxx.LiftAssignmentExprTransformation
 import org.perses.astra.cxx.LocalToGlobalTransformation
+import org.perses.astra.cxx.LoopToLastIterationTransformation
 import org.perses.astra.cxx.MergeDeclarationsAcrossTypesTransformation
 import org.perses.astra.cxx.MergeNestedIfsTransformation
 import org.perses.astra.cxx.MoveFunctionBodyTransformation
@@ -182,6 +183,9 @@ class AstraCxxReducer(
       CompoundAssignmentToIncrementTransformation(dialect),
       // Not a CReduce pass; before the two loop-header passes, which matter only if the loop stays.
       UnwrapLoopTransformation(dialect),
+      // Not a CReduce pass; after compound-assignment-to-increment, whose `i++` its step must be, and
+      // before count-down-loop, as a counted-down loop has no bound to take the last value from.
+      LoopToLastIterationTransformation(dialect),
       // Not a CReduce pass; after compound-assignment-to-increment, whose `i++` its step must be.
       CountDownLoopTransformation(dialect),
       // Not a CReduce pass; a loop-header peephole beside count-down-loop.

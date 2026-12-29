@@ -6341,6 +6341,7 @@ FixPt[3][astra_cxx_reducer](23/68)  SimplifyCommaExprTransformation produced 0 c
 FixPt[3][astra_cxx_reducer](23/68)  AssignmentToCompoundAssignmentTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  CompoundAssignmentToIncrementTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  UnwrapLoopTransformation produced 0 candidate variant(s).
+FixPt[3][astra_cxx_reducer](23/68)  LoopToLastIterationTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  CountDownLoopTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  ForToWhileTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  RemoveEmptyThenBranchTransformation produced 0 candidate variant(s).
@@ -6462,6 +6463,7 @@ FixPt[3][astra_cxx_reducer](23/68)  SimplifyCommaExprTransformation produced 0 c
 FixPt[3][astra_cxx_reducer](23/68)  AssignmentToCompoundAssignmentTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  CompoundAssignmentToIncrementTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  UnwrapLoopTransformation produced 0 candidate variant(s).
+FixPt[3][astra_cxx_reducer](23/68)  LoopToLastIterationTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  CountDownLoopTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  ForToWhileTransformation produced 0 candidate variant(s).
 FixPt[3][astra_cxx_reducer](23/68)  RemoveEmptyThenBranchTransformation produced 0 candidate variant(s).
@@ -8290,6 +8292,7 @@ FixPt[5][astra_cxx_reducer](23/68)  SimplifyCommaExprTransformation produced 0 c
 FixPt[5][astra_cxx_reducer](23/68)  AssignmentToCompoundAssignmentTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  CompoundAssignmentToIncrementTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  UnwrapLoopTransformation produced 0 candidate variant(s).
+FixPt[5][astra_cxx_reducer](23/68)  LoopToLastIterationTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  CountDownLoopTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  ForToWhileTransformation produced 0 candidate variant(s).
 FixPt[5][astra_cxx_reducer](23/68)  RemoveEmptyThenBranchTransformation produced 0 candidate variant(s).
@@ -8685,6 +8688,7 @@ FixPt[8][astra_cxx_reducer](23/68)  SimplifyCommaExprTransformation produced 0 c
 FixPt[8][astra_cxx_reducer](23/68)  AssignmentToCompoundAssignmentTransformation produced 0 candidate variant(s).
 FixPt[8][astra_cxx_reducer](23/68)  CompoundAssignmentToIncrementTransformation produced 0 candidate variant(s).
 FixPt[8][astra_cxx_reducer](23/68)  UnwrapLoopTransformation produced 0 candidate variant(s).
+FixPt[8][astra_cxx_reducer](23/68)  LoopToLastIterationTransformation produced 0 candidate variant(s).
 FixPt[8][astra_cxx_reducer](23/68)  CountDownLoopTransformation produced 0 candidate variant(s).
 FixPt[8][astra_cxx_reducer](23/68)  ForToWhileTransformation produced 0 candidate variant(s).
 FixPt[8][astra_cxx_reducer](23/68)  RemoveEmptyThenBranchTransformation produced 0 candidate variant(s).

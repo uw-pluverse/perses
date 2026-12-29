@@ -47,6 +47,9 @@ internal class IntegerConstant private constructor(
     UNSIGNED_LONG(64, false, "UL"),
   }
 
+  /** Null if it does not fit, as for a large `unsigned long`. */
+  fun toLongOrNull(): Long? = value.takeIf { it.bitLength() < Long.SIZE_BITS }?.toLong()
+
   val isNegative: Boolean
     get() = value.signum() < 0
 

@@ -35,7 +35,8 @@ sanity_test(
 # replace-simple-typedef, runs first and rewrites every typedef use, so no typedef is left with the
 # exactly-one use this pass requires), inline-tag-definition (no struct is left with exactly one
 # use when it runs), assignment-to-return (no block of a non-void function ends in a store when it
-# runs), and return-value-to-zero (the seed only returns literals). All still appear in the progress
+# runs), return-value-to-zero (the seed only returns literals), and count-down-loop
+# (loop-to-last-iteration runs first and removes the only loop). All still appear in the progress
 # golden as running.
 #
 # The seed is shaped so the newly scheduled passes fire: `olds(helper())` -- a call through the
