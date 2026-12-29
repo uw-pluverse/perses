@@ -45,4 +45,10 @@ class PromoteFunctionToMainTransformationTest {
     val variants = transformation.transform("void f() {}\nint main() {}")
     assertThat(variants.any { it.contains("int main() {}") && !it.contains("f") }).isTrue()
   }
+
+  @Test
+  fun testStatementsOfMainAreKept() {
+    val variants = transformation.transform("void f() { g(); } int main() { h(); f(); return 0; }")
+    assertThat(variants.map { it.trim() }).contains("int main() { h();  g();  return 0; }")
+  }
 }

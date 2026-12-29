@@ -1,0 +1,438 @@
+// number of variants: 15
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+int a;
+void uncalled() {
+  a = 1;
+}
+void called_between(int x) {
+  a = x;
+}
+int recursive() {
+  if (a) return recursive();
+  a--;
+}
+int ends_in_return() {
+  return a;
+}
+void empty() {}
+int main() {
+  int local = 2;
+  called_between(local);
+  if (local) empty();
+  a++;
+  return 0;
+}
+
+
+// ============================================================
+// ==================  variant 1 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 15
+@@ -1,5 +1,5 @@
+ int a;
+-void uncalled() {
++void main() {
+   a = 1;
+ }
+ void called_between(int x) {
+@@ -13,11 +13,5 @@
+   return a;
+ }
+ void empty() {}
+-int main() {
+-  int local = 2;
+-  called_between(local);
+-  if (local) empty();
+-  a++;
+-  return 0;
+-}
+ 
++
+
+
+// ============================================================
+// ==================  variant 2 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 15
+@@ -1,7 +1,7 @@
+ int a;
+-void uncalled() {
++void main() {
+   a = 1;
+-}
++ int local = 2; called_between(local); if (local) empty(); a++; return 0; }
+ void called_between(int x) {
+   a = x;
+ }
+@@ -13,11 +13,5 @@
+   return a;
+ }
+ void empty() {}
+-int main() {
+-  int local = 2;
+-  called_between(local);
+-  if (local) empty();
+-  a++;
+-  return 0;
+-}
+ 
++
+
+
+// ============================================================
+// ==================  variant 3 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 15
+@@ -1,5 +1,5 @@
+ int a;
+-void uncalled() {
++int main() {
+   a = 1;
+ }
+ void called_between(int x) {
+@@ -13,11 +13,5 @@
+   return a;
+ }
+ void empty() {}
+-int main() {
+-  int local = 2;
+-  called_between(local);
+-  if (local) empty();
+-  a++;
+-  return 0;
+-}
+ 
++
+
+
+// ============================================================
+// ==================  variant 4 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 15
+@@ -1,7 +1,7 @@
+ int a;
+-void uncalled() {
++int main() {
+   a = 1;
+-}
++ int local = 2; called_between(local); if (local) empty(); a++; return 0; }
+ void called_between(int x) {
+   a = x;
+ }
+@@ -13,11 +13,5 @@
+   return a;
+ }
+ void empty() {}
+-int main() {
+-  int local = 2;
+-  called_between(local);
+-  if (local) empty();
+-  a++;
+-  return 0;
+-}
+ 
++
+
+
+// ============================================================
+// ==================  variant 5 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 15
+@@ -2,7 +2,7 @@
+ void uncalled() {
+   a = 1;
+ }
+-void called_between(int x) {
++void main(int x) {
+   a = x;
+ }
+ int recursive() {
+@@ -13,11 +13,5 @@
+   return a;
+ }
+ void empty() {}
+-int main() {
+-  int local = 2;
+-  called_between(local);
+-  if (local) empty();
+-  a++;
+-  return 0;
+-}
+ 
++
+
+
+// ============================================================
+// ==================  variant 6 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 6 / 15
+@@ -2,9 +2,9 @@
+ void uncalled() {
+   a = 1;
+ }
+-void called_between(int x) {
++void main(int x) { int local = 2; 
+   a = x;
+-}
++ if (local) empty(); a++; return 0; }
+ int recursive() {
+   if (a) return recursive();
+   a--;
+@@ -13,11 +13,5 @@
+   return a;
+ }
+ void empty() {}
+-int main() {
+-  int local = 2;
+-  called_between(local);
+-  if (local) empty();
+-  a++;
+-  return 0;
+-}
+ 
++
+
+
+// ============================================================
+// ==================  variant 7 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 7 / 15
+@@ -2,7 +2,7 @@
+ void uncalled() {
+   a = 1;
+ }
+-void called_between(int x) {
++int main(int x) {
+   a = x;
+ }
+ int recursive() {
+@@ -13,11 +13,5 @@
+   return a;
+ }
+ void empty() {}
+-int main() {
+-  int local = 2;
+-  called_between(local);
+-  if (local) empty();
+-  a++;
+-  return 0;
+-}
+ 
++
+
+
+// ============================================================
+// ==================  variant 8 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 8 / 15
+@@ -2,9 +2,9 @@
+ void uncalled() {
+   a = 1;
+ }
+-void called_between(int x) {
++int main(int x) { int local = 2; 
+   a = x;
+-}
++ if (local) empty(); a++; return 0; }
+ int recursive() {
+   if (a) return recursive();
+   a--;
+@@ -13,11 +13,5 @@
+   return a;
+ }
+ void empty() {}
+-int main() {
+-  int local = 2;
+-  called_between(local);
+-  if (local) empty();
+-  a++;
+-  return 0;
+-}
+ 
++
+
+
+// ============================================================
+// ==================  variant 9 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 9 / 15
+@@ -5,19 +5,13 @@
+ void called_between(int x) {
+   a = x;
+ }
+-int recursive() {
+-  if (a) return recursive();
++int main() {
++  if (a) return main();
+   a--;
+ }
+ int ends_in_return() {
+   return a;
+ }
+ void empty() {}
+-int main() {
+-  int local = 2;
+-  called_between(local);
+-  if (local) empty();
+-  a++;
+-  return 0;
+-}
+ 
++
+
+
+// ============================================================
+// ==================  variant 10 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 10 / 15
+@@ -5,19 +5,13 @@
+ void called_between(int x) {
+   a = x;
+ }
+-int recursive() {
+-  if (a) return recursive();
++int main() {
++  if (a) return main();
+   a--;
+-}
++ int local = 2; called_between(local); if (local) empty(); a++; return 0; }
+ int ends_in_return() {
+   return a;
+ }
+ void empty() {}
+-int main() {
+-  int local = 2;
+-  called_between(local);
+-  if (local) empty();
+-  a++;
+-  return 0;
+-}
+ 
++
+
+
+// ============================================================
+// ==================  variant 11 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 11 / 15
+@@ -9,15 +9,9 @@
+   if (a) return recursive();
+   a--;
+ }
+-int ends_in_return() {
++int main() {
+   return a;
+ }
+ void empty() {}
+-int main() {
+-  int local = 2;
+-  called_between(local);
+-  if (local) empty();
+-  a++;
+-  return 0;
+-}
+ 
++
+
+
+// ============================================================
+// ==================  variant 12 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 12 / 15
+@@ -12,12 +12,6 @@
+ int ends_in_return() {
+   return a;
+ }
+-void empty() {}
+-int main() {
+-  int local = 2;
+-  called_between(local);
+-  if (local) empty();
+-  a++;
+-  return 0;
+-}
++void main() {}
+ 
++
+
+
+// ============================================================
+// ==================  variant 13 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 13 / 15
+@@ -12,12 +12,6 @@
+ int ends_in_return() {
+   return a;
+ }
+-void empty() {}
+-int main() {
+-  int local = 2;
+-  called_between(local);
+-  if (local) empty();
+-  a++;
+-  return 0;
+-}
++void main() { int local = 2; called_between(local);  a++; return 0; }
+ 
++
+
+
+// ============================================================
+// ==================  variant 14 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 14 / 15
+@@ -12,12 +12,6 @@
+ int ends_in_return() {
+   return a;
+ }
+-void empty() {}
+-int main() {
+-  int local = 2;
+-  called_between(local);
+-  if (local) empty();
+-  a++;
+-  return 0;
+-}
++int main() {}
+ 
++
+
+
+// ============================================================
+// ==================  variant 15 / 15 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 15 / 15
+@@ -12,12 +12,6 @@
+ int ends_in_return() {
+   return a;
+ }
+-void empty() {}
+-int main() {
+-  int local = 2;
+-  called_between(local);
+-  if (local) empty();
+-  a++;
+-  return 0;
+-}
++int main() { int local = 2; called_between(local);  a++; return 0; }
+ 
++

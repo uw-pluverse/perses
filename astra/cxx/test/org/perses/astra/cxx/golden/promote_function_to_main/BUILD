@@ -20,6 +20,13 @@ astra_transformation_golden_test(
 )
 
 astra_transformation_golden_test(
+    name = "promote_function_to_main_keeps_statements",
+    golden_file = "promote_function_to_main_keeps_statements.golden",
+    input_files = ["promote_function_to_main_keeps_statements.c"],
+    transformation = "org.perses.astra.cxx.PromoteFunctionToMainTransformation",
+)
+
+astra_transformation_golden_test(
     name = "promote_function_to_main_none",
     golden_file = "promote_function_to_main_none.golden",
     input_files = ["promote_function_to_main_none.c"],

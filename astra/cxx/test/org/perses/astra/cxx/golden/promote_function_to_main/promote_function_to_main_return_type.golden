@@ -1,4 +1,4 @@
-// number of variants: 9
+// number of variants: 13
 
 
 // ============================================================
@@ -17,10 +17,10 @@ int main(void) { run(); return hidden(); }
 
 
 // ============================================================
-// ==================  variant 1 / 9 (unified diff against the original)  ==================
+// ==================  variant 1 / 13 (unified diff against the original)  ==================
 // ============================================================
 --- original
-+++ variant 1 / 9
++++ variant 1 / 13
 @@ -1,11 +1,11 @@
 -int main(void);
 -void run(void);
@@ -40,10 +40,33 @@ int main(void) { run(); return hidden(); }
 
 
 // ============================================================
-// ==================  variant 2 / 9 (unified diff against the original)  ==================
+// ==================  variant 2 / 13 (unified diff against the original)  ==================
 // ============================================================
 --- original
-+++ variant 2 / 9
++++ variant 2 / 13
+@@ -1,11 +1,11 @@
+-int main(void);
+-void run(void);
++
++void main(void);
+ int shared(void), other;
+-void run(void) { other = shared(); }
++void main(void) { other = shared();  return hidden(); }
+ static int hidden(void) { return 1; }
+ char *text(void) { return "a"; }
+ implicit() { return 2; }
+ int plain(void) { return 3; }
+ int shared(void) { return 4; }
+-int main(void) { run(); return hidden(); }
+ 
++
+
+
+// ============================================================
+// ==================  variant 3 / 13 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 13
 @@ -1,11 +1,11 @@
 +
  int main(void);
@@ -62,10 +85,32 @@ int main(void) { run(); return hidden(); }
 
 
 // ============================================================
-// ==================  variant 3 / 9 (unified diff against the original)  ==================
+// ==================  variant 4 / 13 (unified diff against the original)  ==================
 // ============================================================
 --- original
-+++ variant 3 / 9
++++ variant 4 / 13
+@@ -1,11 +1,11 @@
++
+ int main(void);
+-void run(void);
+ int shared(void), other;
+-void run(void) { other = shared(); }
++int main(void) { other = shared();  return hidden(); }
+ static int hidden(void) { return 1; }
+ char *text(void) { return "a"; }
+ implicit() { return 2; }
+ int plain(void) { return 3; }
+ int shared(void) { return 4; }
+-int main(void) { run(); return hidden(); }
+ 
++
+
+
+// ============================================================
+// ==================  variant 5 / 13 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 13
 @@ -1,11 +1,11 @@
 -int main(void);
 +
@@ -84,10 +129,32 @@ int main(void) { run(); return hidden(); }
 
 
 // ============================================================
-// ==================  variant 4 / 9 (unified diff against the original)  ==================
+// ==================  variant 6 / 13 (unified diff against the original)  ==================
 // ============================================================
 --- original
-+++ variant 4 / 9
++++ variant 6 / 13
+@@ -1,11 +1,11 @@
+-int main(void);
++
+ void run(void);
+ int shared(void), other;
+ void run(void) { other = shared(); }
+-static int hidden(void) { return 1; }
++static int main(void) { run();  return 1; }
+ char *text(void) { return "a"; }
+ implicit() { return 2; }
+ int plain(void) { return 3; }
+ int shared(void) { return 4; }
+-int main(void) { run(); return hidden(); }
+ 
++
+
+
+// ============================================================
+// ==================  variant 7 / 13 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 7 / 13
 @@ -1,11 +1,11 @@
 -int main(void);
 +
@@ -106,10 +173,32 @@ int main(void) { run(); return hidden(); }
 
 
 // ============================================================
-// ==================  variant 5 / 9 (unified diff against the original)  ==================
+// ==================  variant 8 / 13 (unified diff against the original)  ==================
 // ============================================================
 --- original
-+++ variant 5 / 9
++++ variant 8 / 13
+@@ -1,11 +1,11 @@
+-int main(void);
++
+ void run(void);
+ int shared(void), other;
+ void run(void) { other = shared(); }
+-static int hidden(void) { return 1; }
++int main(void) { run();  return 1; }
+ char *text(void) { return "a"; }
+ implicit() { return 2; }
+ int plain(void) { return 3; }
+ int shared(void) { return 4; }
+-int main(void) { run(); return hidden(); }
+ 
++
+
+
+// ============================================================
+// ==================  variant 9 / 13 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 9 / 13
 @@ -1,11 +1,11 @@
 -int main(void);
 +
@@ -128,10 +217,10 @@ int main(void) { run(); return hidden(); }
 
 
 // ============================================================
-// ==================  variant 6 / 9 (unified diff against the original)  ==================
+// ==================  variant 10 / 13 (unified diff against the original)  ==================
 // ============================================================
 --- original
-+++ variant 6 / 9
++++ variant 10 / 13
 @@ -1,11 +1,11 @@
 -int main(void);
 +
@@ -150,10 +239,10 @@ int main(void) { run(); return hidden(); }
 
 
 // ============================================================
-// ==================  variant 7 / 9 (unified diff against the original)  ==================
+// ==================  variant 11 / 13 (unified diff against the original)  ==================
 // ============================================================
 --- original
-+++ variant 7 / 9
++++ variant 11 / 13
 @@ -1,11 +1,11 @@
 -int main(void);
 +
@@ -172,10 +261,10 @@ int main(void) { run(); return hidden(); }
 
 
 // ============================================================
-// ==================  variant 8 / 9 (unified diff against the original)  ==================
+// ==================  variant 12 / 13 (unified diff against the original)  ==================
 // ============================================================
 --- original
-+++ variant 8 / 9
++++ variant 12 / 13
 @@ -1,11 +1,11 @@
 -int main(void);
 +
@@ -194,10 +283,10 @@ int main(void) { run(); return hidden(); }
 
 
 // ============================================================
-// ==================  variant 9 / 9 (unified diff against the original)  ==================
+// ==================  variant 13 / 13 (unified diff against the original)  ==================
 // ============================================================
 --- original
-+++ variant 9 / 9
++++ variant 13 / 13
 @@ -1,11 +1,11 @@
 -int main(void);
 +

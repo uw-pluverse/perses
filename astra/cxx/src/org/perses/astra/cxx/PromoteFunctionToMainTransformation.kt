@@ -17,11 +17,14 @@
 package org.perses.astra.cxx
 
 import com.google.common.collect.ImmutableList
+import org.eclipse.cdt.core.dom.ast.IASTCompoundStatement
 import org.eclipse.cdt.core.dom.ast.IASTDeclarator
 import org.eclipse.cdt.core.dom.ast.IASTFunctionDefinition
 import org.eclipse.cdt.core.dom.ast.IASTName
 import org.eclipse.cdt.core.dom.ast.IASTNode
+import org.eclipse.cdt.core.dom.ast.IASTReturnStatement
 import org.eclipse.cdt.core.dom.ast.IASTSimpleDeclaration
+import org.eclipse.cdt.core.dom.ast.IASTStatement
 import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
 import org.eclipse.cdt.core.dom.ast.IFunction
 import org.perses.astra.SingleTextReplacement
@@ -44,6 +47,12 @@ import org.perses.astra.Transformation
  * spelled differently. Both are needed: a program may depend on the type, as above, while many
  * property tests reject `void main`. Variants are emitted only when `main` is defined.
  *
+ * If `main` has statements, each of these gets a counterpart that keeps them:
+ * `void f() { s } int main() { return 0; }` becomes `int main() { s return 0; }`. A statement of `main`
+ * that uses `f` is dropped, and the ones before it go before the body of `f`, so
+ * `main() { a; f(); b; }` becomes `main() { a; s b; }`. They are left out if the body of `f` ends in a
+ * `return` and nothing goes before it, as they could not run.
+ *
  * Every declaration of `main` is removed; every declaration and reference of `f` is renamed.
  * Remaining references to the old `main` are left as they are and now name `f`. The result is often
  * not standard C (`main` may get parameters it does not allow); property testing decides. CReduce
@@ -55,21 +64,26 @@ class PromoteFunctionToMainTransformation(
   override fun collectTransformations(
     translationUnit: IASTTranslationUnit,
   ): ImmutableList<Transformation> {
-    val definedFunctions =
-      translationUnit.declarations.filterIsInstance<IASTFunctionDefinition>().mapNotNull {
-        innermostDeclarator(it.declarator).name.resolveBinding() as? IFunction
+    val definitions = LinkedHashMap<IFunction, IASTFunctionDefinition>()
+    for (declaration in translationUnit.declarations) {
+      if (declaration is IASTFunctionDefinition) {
+        (innermostDeclarator(declaration.declarator).name.resolveBinding() as? IFunction)
+          ?.let { definitions.putIfAbsent(it, declaration) }
       }
-    val main = definedFunctions.firstOrNull { it.name == MAIN } ?: return ImmutableList.of()
+    }
+    val main = definitions.keys.firstOrNull { it.name == MAIN } ?: return ImmutableList.of()
     val mainRemovals = mainRemovals(translationUnit, main) ?: return ImmutableList.of()
 
     val transformations = ImmutableList.builder<Transformation>()
-    for (function in definedFunctions) {
+    for ((function, definition) in definitions) {
       if (function == main || function.name.isEmpty()) {
         continue
       }
       val declarations = translationUnit.getDeclarationsInAST(function).asList()
-      val referenceRenames =
-        translationUnit.getReferences(function).mapNotNull { replaceNode(it, MAIN) }
+      val references = translationUnit.getReferences(function).asList()
+      val referenceRenames = references.mapNotNull { replaceNode(it, MAIN) }
+      val statementsOfMain =
+        moveStatementsOfMain(definitions.getValue(main), definition, references)
       val sameType = declarations.mapNotNull { replaceNode(it, MAIN) }
       val changesType = declarations.any { replaceTypeAndNameWithIntMain(it) != null }
       val intType =
@@ -87,12 +101,49 @@ class PromoteFunctionToMainTransformation(
           (declarationRewrites + referenceRenames).filter { rename ->
             mainRemovals.none { it.overlaps(rename) }
           }
-        multiReplacementOrNull(toDisjointReplacements(mainRemovals + outsideMain))?.let {
-          transformations.add(it)
+        for (kept in listOf(emptyList(), statementsOfMain).distinct()) {
+          multiReplacementOrNull(toDisjointReplacements(mainRemovals + outsideMain + kept))?.let {
+            transformations.add(it)
+          }
         }
       }
     }
     return transformations.build()
+  }
+
+  /** Copies the statements of [main] that do not use the function of [definition] into its body. */
+  private fun moveStatementsOfMain(
+    main: IASTFunctionDefinition,
+    definition: IASTFunctionDefinition,
+    references: List<IASTNode>,
+  ): List<SingleTextReplacement> {
+    val body = definition.body as? IASTCompoundStatement ?: return emptyList()
+    val bodyLocation = body.fileLocation ?: return emptyList()
+    val statements = (main.body as? IASTCompoundStatement)?.statements?.asList().orEmpty()
+    val usesFunction = { statement: IASTStatement ->
+      references.any { reference ->
+        generateSequence(reference) { it.parent }.any { it === statement }
+      }
+    }
+    val firstUse = statements.indexOfFirst(usesFunction).coerceAtLeast(0)
+    val before = statements.take(firstUse)
+    val after =
+      if (body.statements.lastOrNull() is IASTReturnStatement) {
+        emptyList()
+      } else {
+        statements.drop(firstUse).filterNot(usesFunction)
+      }
+    return listOf(
+      before to bodyLocation.nodeOffset + 1,
+      after to bodyLocation.nodeEnd - 1,
+    ).filter { it.first.isNotEmpty() }
+      .map { (moved, offset) ->
+        SingleTextReplacement(
+          offset = offset,
+          length = 0,
+          replacement = moved.joinToString(" ", prefix = " ", postfix = " ") { it.rawSignature },
+        )
+      }
   }
 
   /**

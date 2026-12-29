@@ -7,6 +7,7 @@
 #
 # `fp != 0` occurs only in the body of the original main. Without this check,
 # promote-function-to-main would replace that main with the tiny `kept`, and most transformations
-# would have nothing left to work on.
+# would have nothing left to work on. `static` occurs only on `kept`, and is lost if `kept` becomes
+# `main` and keeps the statements of the original one, which would leave no function to rename or move.
 set -o nounset
-grep -q "fp != 0" prog.c && gcc -w prog.c -o tmp 2>/dev/null
+grep -q "fp != 0" prog.c && grep -q "static" prog.c && gcc -w prog.c -o tmp 2>/dev/null
