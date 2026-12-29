@@ -1,8 +1,5 @@
 load("@io_bazel_rules_kotlin//kotlin:jvm.bzl", "kt_jvm_test")
-load(
-    "//test:test.bzl",
-    "cross_folder_golden_test",
-)
+load("//test:test.bzl", "progress_golden_test")
 
 kt_jvm_test(
     name = "PersesNodeReducerFunctionalTest",
@@ -115,50 +112,50 @@ kt_jvm_test(
     ],
 )
 
-cross_folder_golden_test(
+progress_golden_test(
     name = "golden_test_reduction_process__delta_1_with_cache",
     golden_file = "golden_reduction_log_of_delta_1_with_cache.txt",
-    test_file_in_other_folders = "//test_data/delta_1:progress_dump_t_with_cache.c",
+    test_file = "//test_data/delta_1:progress_dump_t_with_cache.c",
 )
 
-cross_folder_golden_test(
+progress_golden_test(
     name = "golden_test_reduction_process__delta_1_without_cache",
     golden_file = "golden_reduction_log_of_delta_1_without_cache.txt",
-    test_file_in_other_folders = "//test_data/delta_1:progress_dump_t_wo_cache.c",
+    test_file = "//test_data/delta_1:progress_dump_t_wo_cache.c",
 )
 
-cross_folder_golden_test(
+progress_golden_test(
     name = "golden_test_reduction_process__delta_3_with_cache",
     golden_file = "golden_test_reduction_process__delta_3_with_cache.txt",
-    test_file_in_other_folders = "//test_data/delta_3:progress_dump_t_with_cache.c",
+    test_file = "//test_data/delta_3:progress_dump_t_with_cache.c",
 )
 
-cross_folder_golden_test(
+progress_golden_test(
     name = "golden_test_reduction_process__delta_3_without_cache",
     golden_file = "golden_test_reduction_process__delta_3_without_cache.txt",
-    test_file_in_other_folders = "//test_data/delta_3:progress_dump_t_without_cache.c",
+    test_file = "//test_data/delta_3:progress_dump_t_without_cache.c",
 )
 
-cross_folder_golden_test(
+progress_golden_test(
     name = "golden_test_reduction_process__delta_3_hdd_with_cache",
     golden_file = "golden_test_reduction_process__detal_3_hdd_with_cache.txt",
-    test_file_in_other_folders = "//test_data/delta_3:progress_dump_t_hdd_with_cache.c",
+    test_file = "//test_data/delta_3:progress_dump_t_hdd_with_cache.c",
 )
 
-cross_folder_golden_test(
+progress_golden_test(
     name = "golden_test_reduction_process__delta_3_hdd_without_cache",
     golden_file = "golden_test_reduction_process__detal_3_hdd_without_cache.txt",
-    test_file_in_other_folders = "//test_data/delta_3:progress_dump_t_hdd_without_cache.c",
+    test_file = "//test_data/delta_3:progress_dump_t_hdd_without_cache.c",
 )
 
-cross_folder_golden_test(
+progress_golden_test(
     name = "golden_test_reduction_process__delta_3_pristine_hdd_without_cache",
     golden_file = "golden_test_reduction_process__detal_3_pristine_hdd_without_cache.txt",
-    test_file_in_other_folders = "//test_data/delta_3:progress_dump_t_pristine_hdd_without_cache.c",
+    test_file = "//test_data/delta_3:progress_dump_t_pristine_hdd_without_cache.c",
 )
 
-cross_folder_golden_test(
+progress_golden_test(
     name = "golden_test_reduction_process__delta_3_pristine_hdd_with_cache",
     golden_file = "golden_test_reduction_process__detal_3_pristine_hdd_with_cache.txt",
-    test_file_in_other_folders = "//test_data/delta_3:progress_dump_t_pristine_hdd_with_cache.c",
+    test_file = "//test_data/delta_3:progress_dump_t_pristine_hdd_with_cache.c",
 )

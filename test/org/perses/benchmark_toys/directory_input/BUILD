@@ -1,4 +1,4 @@
-load("//test:test.bzl", "golden_test")
+load("//test:test.bzl", "golden_test", "progress_golden_test")
 
 package(default_visibility = ["//test:__subpackages__"])
 
@@ -54,7 +54,7 @@ filegroup(
     srcs = ["reduced/input/b.c"],
 )
 
-golden_test(
+progress_golden_test(
     name = "reduction_progress_golden_test",
     golden_file = "golden_progress.txt",
     test_file = "progress.txt",

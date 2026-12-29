@@ -65,6 +65,16 @@ fi
 # be a no-op. Build failures of non-test targets therefore still fail presubmit.
 ./scripts/build-binaries.sh || exit 1
 
+# After the regeneration above, which could have added the options to a golden.
+readonly goldens_with_options=$(git grep --untracked --files-with-matches \
+  '^The command line options are:$' -- '*.txt')
+if [[ -n "${goldens_with_options}" ]]; then
+  echo "These goldens list all command line options, so every new flag would change them." \
+    "Use progress_golden_test in test/test.bzl for them:"
+  echo "${goldens_with_options}"
+  exit 1
+fi
+
 "$@"
 
 echo "============================================"

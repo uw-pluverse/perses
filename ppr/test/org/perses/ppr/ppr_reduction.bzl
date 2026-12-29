@@ -1,5 +1,5 @@
 load("//:perses.bzl", "reduce")
-load("//test:test.bzl", "golden_test")
+load("//test:test.bzl", "golden_test", "progress_golden_test")
 
 def ppr_reduction_golden_test(
         name,
@@ -72,7 +72,7 @@ def ppr_reduction_golden_test(
     if golden_progress_file:
         if not progress_dump_file:
             fail("The golden_progress_file and progress_file must be specified together.")
-        golden_test(
+        progress_golden_test(
             name = "%s_progress_test" % name,
             golden_file = golden_progress_file,
             test_file = progress_dump_file,

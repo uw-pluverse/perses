@@ -55,6 +55,25 @@ def golden_test(name, golden_file, test_file):
         ],
     )
 
+def progress_golden_test(name, golden_file, test_file):
+    """Golden-tests a progress dump without its printout of all command line options.
+
+    With the printout, every new flag would change every progress golden. The options are covered by
+    //test/org/perses/benchmark_toys/delta_1:grep_cmd_option_key_value_pairs_golden_test.
+    """
+    progress_without_options = "%s_progress_without_options.txt" % name
+    native.genrule(
+        name = "%s_remove_options" % name,
+        srcs = [test_file],
+        outs = [progress_without_options],
+        cmd = "sed '/^The command line options are:$$/,/^$$/d' $< > $@",
+    )
+    golden_test(
+        name = name,
+        golden_file = golden_file,
+        test_file = progress_without_options,
+    )
+
 def cross_folder_golden_test(
         name,
         test_file_in_other_folders,
@@ -200,7 +219,7 @@ def reduction_golden_test(
     )
 
     if golden_progress_file:
-        golden_test(
+        progress_golden_test(
             name = "%s_progress_test" % name,
             golden_file = golden_progress_file,
             test_file = progress_dump_file,
@@ -293,7 +312,7 @@ def multi_file_reduction_golden_test(
         )
 
     if golden_progress_file:
-        golden_test(
+        progress_golden_test(
             name = "%s_progress_test" % name,
             golden_file = golden_progress_file,
             test_file = progress_dump_file,
