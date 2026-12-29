@@ -688,6 +688,17 @@ kt_jvm_test(
 )
 
 kt_jvm_test(
+    name = "ReplaceGotoTransformationTest",
+    srcs = ["ReplaceGotoTransformationTest.kt"],
+    test_class = "org.perses.astra.cxx.ReplaceGotoTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//astra/cxx/src/org/perses/astra/cxx",
+    ],
+)
+
+kt_jvm_test(
     name = "LoopToLastIterationTransformationTest",
     srcs = ["LoopToLastIterationTransformationTest.kt"],
     test_class = "org.perses.astra.cxx.LoopToLastIterationTransformationTest",

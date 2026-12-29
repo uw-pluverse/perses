@@ -20,15 +20,12 @@ import com.google.common.collect.ImmutableList
 import org.eclipse.cdt.core.dom.ast.IASTBreakStatement
 import org.eclipse.cdt.core.dom.ast.IASTCompoundStatement
 import org.eclipse.cdt.core.dom.ast.IASTContinueStatement
-import org.eclipse.cdt.core.dom.ast.IASTDoStatement
 import org.eclipse.cdt.core.dom.ast.IASTForStatement
 import org.eclipse.cdt.core.dom.ast.IASTLabelStatement
 import org.eclipse.cdt.core.dom.ast.IASTNullStatement
 import org.eclipse.cdt.core.dom.ast.IASTStatement
 import org.eclipse.cdt.core.dom.ast.IASTSwitchStatement
 import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
-import org.eclipse.cdt.core.dom.ast.IASTWhileStatement
-import org.eclipse.cdt.core.dom.ast.cpp.ICPPASTRangeBasedForStatement
 import org.perses.astra.SingleTextReplacement
 import org.perses.astra.Transformation
 
@@ -121,15 +118,6 @@ class UnwrapLoopTransformation(
       }
     return (owner as IASTStatement?)?.takeIf { it !is IASTSwitchStatement }
   }
-
-  private fun getLoopBody(statement: IASTStatement): IASTStatement? =
-    when (statement) {
-      is IASTForStatement -> statement.body
-      is IASTWhileStatement -> statement.body
-      is IASTDoStatement -> statement.body
-      is ICPPASTRangeBasedForStatement -> statement.body
-      else -> null
-    }
 
   private fun getForInit(loop: IASTStatement): IASTStatement? =
     (loop as? IASTForStatement)?.initializerStatement?.takeIf { it !is IASTNullStatement }

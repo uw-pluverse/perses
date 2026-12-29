@@ -383,6 +383,55 @@ internal fun needsParenthesesNextTo(
 private val ASSIGNMENT_OPERATORS =
   IASTBinaryExpression.op_assign..IASTBinaryExpression.op_binaryOrAssign
 
+private val NEGATED_COMPARISONS =
+  mapOf(
+    IASTBinaryExpression.op_equals to "!=",
+    IASTBinaryExpression.op_notequals to "==",
+    IASTBinaryExpression.op_lessThan to ">=",
+    IASTBinaryExpression.op_lessEqual to ">",
+    IASTBinaryExpression.op_greaterThan to "<=",
+    IASTBinaryExpression.op_greaterEqual to "<",
+  )
+
+/**
+ * The text of the negated [condition]; a comparison is negated by its operator, `a < b` to `a >= b`.
+ * Null if it needs the parentheses of `!(a && b)` and the rest of the edit removes fewer tokens
+ * ([removedTokens]) than those add.
+ */
+internal fun negatedCondition(
+  condition: IASTExpression,
+  removedTokens: Int,
+): String? {
+  if (condition is IASTUnaryExpression && condition.operator == IASTUnaryExpression.op_not) {
+    return condition.operand.rawSignature
+  }
+  if (condition is IASTBinaryExpression) {
+    NEGATED_COMPARISONS[condition.operator]?.let {
+      return "${condition.operand1.rawSignature} $it ${condition.operand2.rawSignature}"
+    }
+  }
+  val needsParentheses =
+    condition is IASTBinaryExpression ||
+      condition is IASTConditionalExpression ||
+      condition is IASTExpressionList
+  val text = condition.rawSignature
+  return when {
+    !needsParentheses -> "!$text"
+    removedTokens >= 3 -> "!($text)"
+    else -> null
+  }
+}
+
+/** The body of the loop [statement], or null if it is not a loop. */
+internal fun getLoopBody(statement: IASTStatement): IASTStatement? =
+  when (statement) {
+    is IASTForStatement -> statement.body
+    is IASTWhileStatement -> statement.body
+    is IASTDoStatement -> statement.body
+    is ICPPASTRangeBasedForStatement -> statement.body
+    else -> null
+  }
+
 /** Like [unwrapExpression], but keeps casts. */
 internal fun stripParentheses(expression: IASTExpression): IASTExpression {
   var current = expression

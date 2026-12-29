@@ -14,9 +14,9 @@ void main() {
    { i = 7; } h = 7; 1; a = 2;
   !0; a = 9;
   {
-    1; goto end;
+    1; return;
     a = 5;
-  } end:;
+  }
   d; a = (1);
     { j = 0; } a = 2 + USED + (!0) + (fp != 0) + 0 + b + c;
   0;

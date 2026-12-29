@@ -69,6 +69,7 @@ import org.perses.astra.cxx.ReplaceArrayAccessWithIndexTransformation
 import org.perses.astra.cxx.ReplaceArrayIndexVarTransformation
 import org.perses.astra.cxx.ReplaceCallExprTransformation
 import org.perses.astra.cxx.ReplaceFunctionDefWithDeclTransformation
+import org.perses.astra.cxx.ReplaceGotoTransformation
 import org.perses.astra.cxx.ReplaceOneLevelTypedefTypeTransformation
 import org.perses.astra.cxx.ReplaceSimpleTypedefTransformation
 import org.perses.astra.cxx.ReplaceUndefinedFunctionTransformation
@@ -186,6 +187,8 @@ class AstraCxxReducer(
       CompoundAssignmentToIncrementTransformation(dialect),
       // Not a CReduce pass; before the two loop-header passes, which matter only if the loop stays.
       UnwrapLoopTransformation(dialect),
+      // Not a CReduce pass; after unwrap-loop, which creates `goto`s.
+      ReplaceGotoTransformation(dialect),
       // Not a CReduce pass; after compound-assignment-to-increment, whose `i++` its step must be, and
       // before count-down-loop, as a counted-down loop has no bound to take the last value from.
       LoopToLastIterationTransformation(dialect),

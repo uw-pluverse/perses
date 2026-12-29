@@ -63,6 +63,7 @@ kt_jvm_library(
         "ReplaceArrayIndexVarTransformation.kt",
         "ReplaceCallExprTransformation.kt",
         "ReplaceFunctionDefWithDeclTransformation.kt",
+        "ReplaceGotoTransformation.kt",
         "ReplaceOneLevelTypedefTypeTransformation.kt",
         "ReplaceSimpleTypedefTransformation.kt",
         "ReplaceUndefinedFunctionTransformation.kt",

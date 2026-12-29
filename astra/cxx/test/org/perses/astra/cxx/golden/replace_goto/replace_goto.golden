@@ -1,0 +1,506 @@
+// number of variants: 22
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+int a, b;
+void f(void);
+int shared_label() {
+  if (a) goto out;
+  f();
+  if (b < 1) goto out;
+  f();
+  a = 1;
+out:
+  return a;
+}
+void returns_nothing() {
+  if (a) { goto out; }
+  int local = 1;
+out:;
+}
+int backward() {
+again:
+  a--;
+  if (a) goto again;
+  return 0;
+}
+int leaves_loops() {
+  while (a) {
+    for (;;) {
+      f();
+      goto out;
+    }
+  }
+  switch (b) {
+    case 1:
+      goto done;
+  }
+out:
+  f();
+done:
+  return 1;
+}
+int needs_parentheses() {
+  if (a && b) goto first;
+  f();
+first:
+second:
+  if (a || b) goto third;
+  f();
+  f();
+third:
+  if (a) goto second;
+  return 0;
+}
+
+
+// ============================================================
+// ==================  variant 1 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 22
+@@ -1,7 +1,7 @@
+ int a, b;
+ void f(void);
+ int shared_label() {
+-  if (a) goto out;
++  if (a) return 0;
+   f();
+   if (b < 1) goto out;
+   f();
+
+
+// ============================================================
+// ==================  variant 2 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 22
+@@ -1,11 +1,11 @@
+ int a, b;
+ void f(void);
+ int shared_label() {
+-  if (a) goto out;
++  if (!a) {
+   f();
+   if (b < 1) goto out;
+   f();
+-  a = 1;
++  a = 1; }
+ out:
+   return a;
+ }
+
+
+// ============================================================
+// ==================  variant 3 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 22
+@@ -1,11 +1,11 @@
+ int a, b;
+ void f(void);
+ int shared_label() {
+-  if (a) goto out;
++  if (a) {
+   f();
+   if (b < 1) goto out;
+   f();
+-  a = 1;
++  a = 1; }
+ out:
+   return a;
+ }
+
+
+// ============================================================
+// ==================  variant 4 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 22
+@@ -3,7 +3,7 @@
+ int shared_label() {
+   if (a) goto out;
+   f();
+-  if (b < 1) goto out;
++  if (b < 1) return 0;
+   f();
+   a = 1;
+ out:
+
+
+// ============================================================
+// ==================  variant 5 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 22
+@@ -3,9 +3,9 @@
+ int shared_label() {
+   if (a) goto out;
+   f();
+-  if (b < 1) goto out;
++  if (b >= 1) {
+   f();
+-  a = 1;
++  a = 1; }
+ out:
+   return a;
+ }
+
+
+// ============================================================
+// ==================  variant 6 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 6 / 22
+@@ -3,9 +3,9 @@
+ int shared_label() {
+   if (a) goto out;
+   f();
+-  if (b < 1) goto out;
++  if (b < 1) {
+   f();
+-  a = 1;
++  a = 1; }
+ out:
+   return a;
+ }
+
+
+// ============================================================
+// ==================  variant 7 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 7 / 22
+@@ -10,9 +10,9 @@
+   return a;
+ }
+ void returns_nothing() {
+-  if (a) { goto out; }
++  if (a) { return; }
+   int local = 1;
+-out:;
++
+ }
+ int backward() {
+ again:
+
+
+// ============================================================
+// ==================  variant 8 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 8 / 22
+@@ -10,9 +10,9 @@
+   return a;
+ }
+ void returns_nothing() {
+-  if (a) { goto out; }
+-  int local = 1;
+-out:;
++  if (!a) {
++  int local = 1; }
++
+ }
+ int backward() {
+ again:
+
+
+// ============================================================
+// ==================  variant 9 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 9 / 22
+@@ -10,9 +10,9 @@
+   return a;
+ }
+ void returns_nothing() {
+-  if (a) { goto out; }
+-  int local = 1;
+-out:;
++  if (a) {
++  int local = 1; }
++
+ }
+ int backward() {
+ again:
+
+
+// ============================================================
+// ==================  variant 10 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 10 / 22
+@@ -15,9 +15,8 @@
+ out:;
+ }
+ int backward() {
+-again:
+-  a--;
+-  if (a) goto again;
++a--;
++  if (a) return 0;
+   return 0;
+ }
+ int leaves_loops() {
+
+
+// ============================================================
+// ==================  variant 11 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 11 / 22
+@@ -24,15 +24,14 @@
+   while (a) {
+     for (;;) {
+       f();
+-      goto out;
++      return 0;
+     }
+   }
+   switch (b) {
+     case 1:
+       goto done;
+   }
+-out:
+-  f();
++f();
+ done:
+   return 1;
+ }
+
+
+// ============================================================
+// ==================  variant 12 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 12 / 22
+@@ -24,15 +24,14 @@
+   while (a) {
+     for (;;) {
+       f();
+-      goto out;
++      break;
+     }
+   }
+   switch (b) {
+     case 1:
+       goto done;
+   }
+-out:
+-  f();
++f();
+ done:
+   return 1;
+ }
+
+
+// ============================================================
+// ==================  variant 13 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 13 / 22
+@@ -24,15 +24,14 @@
+   while (a) {
+     for (;;) {
+       f();
+-      goto out;
++      continue;
+     }
+   }
+   switch (b) {
+     case 1:
+       goto done;
+   }
+-out:
+-  f();
++f();
+ done:
+   return 1;
+ }
+
+
+// ============================================================
+// ==================  variant 14 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 14 / 22
+@@ -29,12 +29,11 @@
+   }
+   switch (b) {
+     case 1:
+-      goto done;
++      return 0;
+   }
+ out:
+   f();
+-done:
+-  return 1;
++return 1;
+ }
+ int needs_parentheses() {
+   if (a && b) goto first;
+
+
+// ============================================================
+// ==================  variant 15 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 15 / 22
+@@ -29,12 +29,11 @@
+   }
+   switch (b) {
+     case 1:
+-      goto done;
++      break;
+   }
+ out:
+   f();
+-done:
+-  return 1;
++return 1;
+ }
+ int needs_parentheses() {
+   if (a && b) goto first;
+
+
+// ============================================================
+// ==================  variant 16 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 16 / 22
+@@ -37,9 +37,8 @@
+   return 1;
+ }
+ int needs_parentheses() {
+-  if (a && b) goto first;
++  if (a && b) return 0;
+   f();
+-first:
+ second:
+   if (a || b) goto third;
+   f();
+
+
+// ============================================================
+// ==================  variant 17 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 17 / 22
+@@ -37,9 +37,8 @@
+   return 1;
+ }
+ int needs_parentheses() {
+-  if (a && b) goto first;
++  if (!(a && b)) 
+   f();
+-first:
+ second:
+   if (a || b) goto third;
+   f();
+
+
+// ============================================================
+// ==================  variant 18 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 18 / 22
+@@ -37,9 +37,8 @@
+   return 1;
+ }
+ int needs_parentheses() {
+-  if (a && b) goto first;
++  if (a && b) 
+   f();
+-first:
+ second:
+   if (a || b) goto third;
+   f();
+
+
+// ============================================================
+// ==================  variant 19 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 19 / 22
+@@ -41,11 +41,10 @@
+   f();
+ first:
+ second:
+-  if (a || b) goto third;
++  if (a || b) return 0;
+   f();
+   f();
+-third:
+-  if (a) goto second;
++if (a) goto second;
+   return 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 20 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 20 / 22
+@@ -41,11 +41,10 @@
+   f();
+ first:
+ second:
+-  if (a || b) goto third;
++  if (!(a || b)) {
+   f();
+-  f();
+-third:
+-  if (a) goto second;
++  f(); }
++if (a) goto second;
+   return 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 21 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 21 / 22
+@@ -41,11 +41,10 @@
+   f();
+ first:
+ second:
+-  if (a || b) goto third;
++  if (a || b) {
+   f();
+-  f();
+-third:
+-  if (a) goto second;
++  f(); }
++if (a) goto second;
+   return 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 22 / 22 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 22 / 22
+@@ -40,12 +40,11 @@
+   if (a && b) goto first;
+   f();
+ first:
+-second:
+-  if (a || b) goto third;
++if (a || b) goto third;
+   f();
+   f();
+ third:
+-  if (a) goto second;
++  if (a) return 0;
+   return 0;
+ }
+ 

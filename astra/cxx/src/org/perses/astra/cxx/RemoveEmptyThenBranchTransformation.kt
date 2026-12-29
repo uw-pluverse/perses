@@ -17,17 +17,11 @@
 package org.perses.astra.cxx
 
 import com.google.common.collect.ImmutableList
-import org.eclipse.cdt.core.dom.ast.IASTBinaryExpression
 import org.eclipse.cdt.core.dom.ast.IASTCompoundStatement
-import org.eclipse.cdt.core.dom.ast.IASTConditionalExpression
-import org.eclipse.cdt.core.dom.ast.IASTExpression
-import org.eclipse.cdt.core.dom.ast.IASTExpressionList
 import org.eclipse.cdt.core.dom.ast.IASTIfStatement
 import org.eclipse.cdt.core.dom.ast.IASTNullStatement
 import org.eclipse.cdt.core.dom.ast.IASTStatement
 import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
-import org.eclipse.cdt.core.dom.ast.IASTUnaryExpression
-import org.perses.astra.SingleTextReplacement
 import org.perses.astra.Transformation
 
 /**
@@ -64,7 +58,8 @@ class RemoveEmptyThenBranchTransformation(
     val removal = deletion(thenOffset, elseOffset - thenOffset) ?: return emptyList()
     return listOfNotNull(
       removal,
-      negate(condition, removedTokens = tokensOfEmpty(thenClause) + 1)
+      negatedCondition(condition, removedTokens = tokensOfEmpty(thenClause) + 1)
+        ?.let { replaceNode(condition, it) }
         ?.let { multiReplacementOrNull(listOf(it, removal)) },
     )
   }
@@ -79,41 +74,4 @@ class RemoveEmptyThenBranchTransformation(
     } else {
       1
     }
-
-  private fun negate(
-    condition: IASTExpression,
-    removedTokens: Int,
-  ): SingleTextReplacement? {
-    if (condition is IASTUnaryExpression && condition.operator == IASTUnaryExpression.op_not) {
-      return replaceNode(condition, condition.operand.rawSignature)
-    }
-    if (condition is IASTBinaryExpression) {
-      NEGATED_COMPARISONS[condition.operator]?.let {
-        val left = condition.operand1.rawSignature
-        return replaceNode(condition, "$left $it ${condition.operand2.rawSignature}")
-      }
-    }
-    val needsParentheses =
-      condition is IASTBinaryExpression ||
-        condition is IASTConditionalExpression ||
-        condition is IASTExpressionList
-    val text = condition.rawSignature
-    return when {
-      !needsParentheses -> replaceNode(condition, "!$text")
-      removedTokens >= 3 -> replaceNode(condition, "!($text)")
-      else -> null
-    }
-  }
-
-  private companion object {
-    val NEGATED_COMPARISONS =
-      mapOf(
-        IASTBinaryExpression.op_equals to "!=",
-        IASTBinaryExpression.op_notequals to "==",
-        IASTBinaryExpression.op_lessThan to ">=",
-        IASTBinaryExpression.op_lessEqual to ">",
-        IASTBinaryExpression.op_greaterThan to "<=",
-        IASTBinaryExpression.op_greaterEqual to "<",
-      )
-  }
 }
