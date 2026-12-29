@@ -335,6 +335,17 @@ internal fun unwrapExpression(expression: IASTExpression): IASTExpression {
   }
 }
 
+/** Like [unwrapExpression], but keeps casts. */
+internal fun stripParentheses(expression: IASTExpression): IASTExpression {
+  var current = expression
+  while (current is IASTUnaryExpression &&
+    current.operator == IASTUnaryExpression.op_bracketedPrimary
+  ) {
+    current = current.operand
+  }
+  return current
+}
+
 /** Strips typedef and cv-qualifier layers from [type], returning the underlying type (or null). */
 internal fun unwrapType(type: IType?): IType? {
   var current = type

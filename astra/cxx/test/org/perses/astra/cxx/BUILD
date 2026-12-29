@@ -545,6 +545,17 @@ kt_jvm_test(
 )
 
 kt_jvm_test(
+    name = "FoldConstantExpressionTransformationTest",
+    srcs = ["FoldConstantExpressionTransformationTest.kt"],
+    test_class = "org.perses.astra.cxx.FoldConstantExpressionTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//astra/cxx/src/org/perses/astra/cxx",
+    ],
+)
+
+kt_jvm_test(
     name = "CompoundLiteralPropagationTransformationTest",
     srcs = ["CompoundLiteralPropagationTransformationTest.kt"],
     test_class = "org.perses.astra.cxx.CompoundLiteralPropagationTransformationTest",

@@ -224,16 +224,6 @@ class ExpressionPropagationTransformation(
     return "(${shortTypeName(variableType)})" + if (needsParentheses) "($text)" else text
   }
 
-  private fun stripParentheses(expression: IASTExpression): IASTExpression {
-    var current = expression
-    while (current is IASTUnaryExpression &&
-      current.operator == IASTUnaryExpression.op_bracketedPrimary
-    ) {
-      current = current.operand
-    }
-    return current
-  }
-
   private fun isPrimaryOrUnary(value: IASTExpression): Boolean =
     isCopyPropagationValue(value) || value is IASTUnaryExpression
 

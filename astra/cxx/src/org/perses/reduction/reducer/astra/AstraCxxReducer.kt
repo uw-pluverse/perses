@@ -128,6 +128,10 @@ class AstraCxxReducer(
   // BinOpSimplificationTransformation is implemented and tested but intentionally not scheduled here:
   // it grows the program (it introduces a temporary), and CReduce likewise disables binop-simplification
   // by default (its descriptor is commented out in creduce.in).
+  //
+  // FoldConstantExpressionTransformation is not scheduled here either: folding cannot be undone, and
+  // doing it before the other passes have converged can end in a larger program. See
+  // https://github.com/chengniansun/perses-private/issues/1061
   override val transformations: ImmutableList<out FileBasedProgramTransformation> =
     ImmutableList.of(
       ReplaceFunctionDefWithDeclTransformation(dialect),
