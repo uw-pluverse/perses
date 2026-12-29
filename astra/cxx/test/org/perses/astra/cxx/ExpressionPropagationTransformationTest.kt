@@ -34,4 +34,11 @@ class ExpressionPropagationTransformationTest {
     val variants = transformation.transform(source)
     assertThat(variants).contains("static int c = -5; int main() { return ~ -5; }")
   }
+
+  @Test
+  fun testValueIsNotCopiedNextToAWrite() {
+    val source = "int a; int main() { int c = a + 1; return c * a++; }"
+
+    assertThat(transformation.transform(source)).isEmpty()
+  }
 }

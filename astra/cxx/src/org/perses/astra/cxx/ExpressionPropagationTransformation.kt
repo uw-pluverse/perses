@@ -21,6 +21,8 @@ import org.eclipse.cdt.core.dom.ast.ASTTypeUtil
 import org.eclipse.cdt.core.dom.ast.IASTArraySubscriptExpression
 import org.eclipse.cdt.core.dom.ast.IASTBinaryExpression
 import org.eclipse.cdt.core.dom.ast.IASTCastExpression
+import org.eclipse.cdt.core.dom.ast.IASTDeclaration
+import org.eclipse.cdt.core.dom.ast.IASTDeclarator
 import org.eclipse.cdt.core.dom.ast.IASTEqualsInitializer
 import org.eclipse.cdt.core.dom.ast.IASTExpression
 import org.eclipse.cdt.core.dom.ast.IASTExpressionStatement
@@ -29,10 +31,16 @@ import org.eclipse.cdt.core.dom.ast.IASTFunctionCallExpression
 import org.eclipse.cdt.core.dom.ast.IASTIdExpression
 import org.eclipse.cdt.core.dom.ast.IASTInitializerList
 import org.eclipse.cdt.core.dom.ast.IASTLiteralExpression
+import org.eclipse.cdt.core.dom.ast.IASTNode
 import org.eclipse.cdt.core.dom.ast.IASTReturnStatement
+import org.eclipse.cdt.core.dom.ast.IASTStatement
 import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
 import org.eclipse.cdt.core.dom.ast.IASTUnaryExpression
+import org.eclipse.cdt.core.dom.ast.IArrayType
 import org.eclipse.cdt.core.dom.ast.IBasicType
+import org.eclipse.cdt.core.dom.ast.IQualifierType
+import org.eclipse.cdt.core.dom.ast.IType
+import org.eclipse.cdt.core.dom.ast.ITypedef
 import org.eclipse.cdt.core.dom.ast.IVariable
 import org.perses.astra.Transformation
 
@@ -45,6 +53,7 @@ import org.perses.astra.Transformation
  * member accesses, subscripts and literals, so it misses even `-5`. This pass covers the rest, limited
  * to values without side effects: calls, assignments, `++` and `--` are skipped, since copying them
  * repeats the effect. Like the CReduce port it ignores intervening writes; property testing decides.
+ * Reads next to a write or a call are left alone, see [isEvaluationOrderIrrelevant].
  *
  * Both passes drop the conversion that storing the value in `d` applies: after `unsigned d = 1 - a;`,
  * a read of `d` is never negative but a read of `1 - a` can be. When the types differ, or the value
@@ -103,12 +112,15 @@ class ExpressionPropagationTransformation(
         }
       if (!isCopyPropagationValue(copy.value)) {
         val replacements =
-          laterReads.mapNotNull { replaceNode(it, replacementText(it, copy.value)) }
+          laterReads
+            .filter { isEvaluationOrderIrrelevant(it, copy.value) }
+            .mapNotNull { replaceNode(it, replacementText(it, copy.value)) }
         multiReplacementOrNull(toDisjointReplacements(replacements))
           ?.let { transformations.add(it) }
       }
       laterReads
         .singleOrNull()
+        ?.takeIf { isEvaluationOrderIrrelevant(it, copy.value) }
         ?.let { read ->
           convertedValueText(copy)?.let { text ->
             replaceNode(read, if (isPostfixBase(read)) "($text)" else text)
@@ -116,6 +128,71 @@ class ExpressionPropagationTransformation(
         }?.let { transformations.add(it) }
     }
     return transformations.build()
+  }
+
+  /**
+   * Whether the program stays independent of the order in which the operands around [read] are
+   * evaluated. With `d = a + 1`, `d * a++` would become undefined, and in `d * f()` compilers disagree
+   * on whether `f` can still change `a`. Property tests do not reliably notice either.
+   *
+   * Any write and any call counts, whatever it writes, as telling that apart needs alias analysis.
+   */
+  private fun isEvaluationOrderIrrelevant(
+    read: IASTIdExpression,
+    value: IASTExpression,
+  ): Boolean {
+    if (!readsMemory(value)) {
+      return true
+    }
+    if (readsVolatile(value)) {
+      return false
+    }
+    val enclosing =
+      generateSequence<IASTNode>(read) { it.parent }
+        .takeWhile { it !is IASTStatement && it !is IASTDeclaration && it !is IASTDeclarator }
+        .toList()
+    val fullExpression = enclosing.last()
+    var isIrrelevant = true
+    fullExpression.forEachExpression { expression ->
+      // Both of these happen after the value has been computed.
+      val isLater =
+        expression === fullExpression ||
+          (expression is IASTFunctionCallExpression && enclosing.any { it === expression })
+      isIrrelevant = isIrrelevant && (isLater || !isWriteOrCall(expression))
+    }
+    return isIrrelevant
+  }
+
+  private fun readsMemory(value: IASTExpression): Boolean {
+    var found = false
+    value.forEachExpression { expression ->
+      found =
+        found ||
+        expression is IASTIdExpression ||
+        expression is IASTArraySubscriptExpression ||
+        expression is IASTFieldReference ||
+        (expression is IASTUnaryExpression && expression.operator == IASTUnaryExpression.op_star)
+    }
+    return found
+  }
+
+  private fun readsVolatile(value: IASTExpression): Boolean {
+    var found = false
+    value.forEachExpression { found = found || isVolatile(it.expressionType) }
+    return found
+  }
+
+  private fun isVolatile(type: IType?): Boolean {
+    var current = type
+    while (true) {
+      current =
+        when (current) {
+          is IQualifierType -> if (current.isVolatile) return true else current.type
+          is ITypedef -> current.type
+          is IArrayType -> current.type
+          else -> return false
+        }
+    }
   }
 
   private fun addCopy(
@@ -178,15 +255,14 @@ class ExpressionPropagationTransformation(
 
   private fun hasSideEffect(value: IASTExpression): Boolean {
     var found = false
-    value.forEachExpression { expression ->
-      found =
-        found ||
-        expression is IASTFunctionCallExpression ||
-        (expression is IASTBinaryExpression && isAssignment(expression.operator)) ||
-        (expression is IASTUnaryExpression && isIncrementOrDecrement(expression.operator))
-    }
+    value.forEachExpression { found = found || isWriteOrCall(it) }
     return found
   }
+
+  private fun isWriteOrCall(expression: IASTExpression): Boolean =
+    expression is IASTFunctionCallExpression ||
+      (expression is IASTBinaryExpression && isAssignment(expression.operator)) ||
+      (expression is IASTUnaryExpression && isIncrementOrDecrement(expression.operator))
 
   private fun readsVariable(
     value: IASTExpression,
