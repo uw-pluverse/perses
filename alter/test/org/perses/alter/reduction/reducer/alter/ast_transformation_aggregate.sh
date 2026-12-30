@@ -2,7 +2,7 @@
 
 set -o nounset
 
-gcc -o tmp agentic_coded_transformation_aggregate.c
+gcc -o tmp ast_transformation_aggregate.c
 
 output=$(./tmp; echo $?)
 

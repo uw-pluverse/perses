@@ -11,7 +11,7 @@ kt_jvm_test(
         "//alter/cxx/src/org/perses/reduction/reducer/alter",
     ],
     data = [
-        "//alter/test/org/perses/alter/reduction/reducer/alter:agentic_coded_transformation_fixtures",
+        "//alter/test/org/perses/alter/reduction/reducer/alter:ast_transformation_fixtures",
     ],
     deps = [
         "//:truth",

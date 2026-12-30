@@ -67,7 +67,7 @@ abstract class AbstractTransformationBasedReducer(
           tree.createRootReplacementEdit(
             newRoot = treeNode,
             contextDescription =
-              "Agentic coded transformation: ${transformation::class.simpleName}",
+              "AST transformation: ${transformation::class.simpleName}",
             // Bare transformation name for per-transformation statistics; the reducer name is added
             // by the statistics listener to form the "<reducer>.<transformation>" key.
             transformationName =

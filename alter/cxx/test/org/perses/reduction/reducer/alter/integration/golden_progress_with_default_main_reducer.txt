@@ -5943,7 +5943,7 @@ The current best program is the following
 FixPt[3][alter_cxx_reducer](33/68)  ReplaceFunctionDefWithDeclTransformation produced 1 candidate variant(s).
 =========Testing the following program (107): fail==========
 
-// edit action set type: Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation
+// edit action set type: AST transformation: ReplaceFunctionDefWithDeclTransformation
     --file: default_main_prog.c--
     int printf(const char *, ...);
     int main(    ) ;
@@ -5958,7 +5958,7 @@ FixPt[3][alter_cxx_reducer](33/68)  UnionToStructTransformation produced 0 candi
 FixPt[3][alter_cxx_reducer](33/68)  ReturnVoidTransformation produced 2 candidate variant(s).
 =========Testing the following program (108): fail==========
 
-// edit action set type: Agentic coded transformation: ReturnVoidTransformation
+// edit action set type: AST transformation: ReturnVoidTransformation
     --file: default_main_prog.c--
     void printf(const char *, ...);
     int main(    ) {
@@ -5971,7 +5971,7 @@ FixPt[3][alter_cxx_reducer](33/68)  ReturnVoidTransformation produced 2 candidat
 
 =========Testing the following program (109): fail==========
 
-// edit action set type: Agentic coded transformation: ReturnVoidTransformation
+// edit action set type: AST transformation: ReturnVoidTransformation
     --file: default_main_prog.c--
     int printf(const char *, ...);
     void main(    ) {
@@ -5991,7 +5991,7 @@ FixPt[3][alter_cxx_reducer](33/68)  FoldAssignmentIntoDeclarationTransformation 
 FixPt[3][alter_cxx_reducer](33/68)  CopyPropagationTransformation produced 2 candidate variant(s).
 =========Testing the following program (110): pass==========
 
-// edit action set type: Agentic coded transformation: CopyPropagationTransformation
+// edit action set type: AST transformation: CopyPropagationTransformation
     --file: default_main_prog.c--
     int printf(const char *, ...);
     int main(    ) {
@@ -6031,7 +6031,7 @@ Edit: AnyNodeReplace:[replace_1_with_1212]
 FixPt[3][alter_cxx_reducer](33/68)  CopyPropagationTransformation produced 1 candidate variant(s).
 =========Testing the following program (111): pass==========
 
-// edit action set type: Agentic coded transformation: CopyPropagationTransformation
+// edit action set type: AST transformation: CopyPropagationTransformation
     --file: default_main_prog.c--
     int printf(const char *, ...);
     int main(    ) {
@@ -6067,7 +6067,7 @@ FixPt[3][alter_cxx_reducer](33/68)  CompoundLiteralPropagationTransformation pro
 FixPt[3][alter_cxx_reducer](33/68)  CallExprToValueTransformation produced 1 candidate variant(s).
 =========Testing the following program (112): fail==========
 
-// edit action set type: Agentic coded transformation: CallExprToValueTransformation
+// edit action set type: AST transformation: CallExprToValueTransformation
     --file: default_main_prog.c--
     int printf(const char *, ...);
     int main(    ) {
@@ -6082,7 +6082,7 @@ FixPt[3][alter_cxx_reducer](33/68)  ReplaceCallExprTransformation produced 0 can
 FixPt[3][alter_cxx_reducer](33/68)  SimplifyCallExprTransformation produced 1 candidate variant(s).
 =========Testing the following program (113): fail==========
 
-// edit action set type: Agentic coded transformation: SimplifyCallExprTransformation
+// edit action set type: AST transformation: SimplifyCallExprTransformation
     --file: default_main_prog.c--
     int printf(const char *, ...);
     int main(    ) {
@@ -6096,7 +6096,7 @@ FixPt[3][alter_cxx_reducer](33/68)  SimplifyCallExprTransformation produced 1 ca
 FixPt[3][alter_cxx_reducer](33/68)  RemoveUnusedVarTransformation produced 2 candidate variant(s).
 =========Testing the following program (114): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: default_main_prog.c--
     int printf(const char *, ...);
     int main(    ) {
@@ -6135,7 +6135,7 @@ Edit: AnyNodeReplace:[replace_1656_with_2292]
 FixPt[3][alter_cxx_reducer](28/68)  RemoveUnusedVarTransformation produced 1 candidate variant(s).
 =========Testing the following program (115): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: default_main_prog.c--
     int printf(const char *, ...);
     int main(    ) {
@@ -6167,7 +6167,7 @@ FixPt[3][alter_cxx_reducer](23/68)  RemoveUnusedVarTransformation produced 0 can
 FixPt[3][alter_cxx_reducer](23/68)  RedirectFunctionReferenceTransformation produced 1 candidate variant(s).
 =========Testing the following program (116): fail==========
 
-// edit action set type: Agentic coded transformation: RedirectFunctionReferenceTransformation
+// edit action set type: AST transformation: RedirectFunctionReferenceTransformation
     --file: default_main_prog.c--
     int printf(const char *, ...);
     int main(    ) {
@@ -6214,7 +6214,7 @@ FixPt[3][alter_cxx_reducer](23/68)  LocalToGlobalTransformation produced 0 candi
 FixPt[3][alter_cxx_reducer](23/68)  RenameFunTransformation produced 1 candidate variant(s).
 =========Testing the following program (117): fail==========
 
-// edit action set type: Agentic coded transformation: RenameFunTransformation
+// edit action set type: AST transformation: RenameFunTransformation
     --file: default_main_prog.c--
     int fn1(const char *, ...);
     int main(    ) {
@@ -6233,7 +6233,7 @@ FixPt[3][alter_cxx_reducer](23/68)  SimplifyStructUnionDeclTransformation produc
 FixPt[3][alter_cxx_reducer](23/68)  MoveGlobalVarTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  UnifyFunctionDeclTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  ReplaceFunctionDefWithDeclTransformation produced 1 candidate variant(s).
-FixPt[3][alter_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[3][alter_cxx_reducer](23/68)  An edit (description=AST transformation: ReplaceFunctionDefWithDeclTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[3][alter_cxx_reducer](23/68)  AggregateToScalarTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  ParamToGlobalTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  ParamToLocalTransformation produced 0 candidate variant(s).
@@ -6242,7 +6242,7 @@ FixPt[3][alter_cxx_reducer](23/68)  UnionToStructTransformation produced 0 candi
 FixPt[3][alter_cxx_reducer](23/68)  ReturnVoidTransformation produced 2 candidate variant(s).
 =========Testing the following program (118): fail==========
 
-// edit action set type: Agentic coded transformation: ReturnVoidTransformation
+// edit action set type: AST transformation: ReturnVoidTransformation
     --file: default_main_prog.c--
     void printf(const char *, ...);
     int main(    ) {
@@ -6253,7 +6253,7 @@ FixPt[3][alter_cxx_reducer](23/68)  ReturnVoidTransformation produced 2 candidat
 
 =========Testing the following program (119): fail==========
 
-// edit action set type: Agentic coded transformation: ReturnVoidTransformation
+// edit action set type: AST transformation: ReturnVoidTransformation
     --file: default_main_prog.c--
     int printf(const char *, ...);
     void main(    ) {
@@ -6274,7 +6274,7 @@ FixPt[3][alter_cxx_reducer](23/68)  CompoundLiteralPropagationTransformation pro
 FixPt[3][alter_cxx_reducer](23/68)  CallExprToValueTransformation produced 1 candidate variant(s).
 =========Testing the following program (120): fail==========
 
-// edit action set type: Agentic coded transformation: CallExprToValueTransformation
+// edit action set type: AST transformation: CallExprToValueTransformation
     --file: default_main_prog.c--
     int printf(const char *, ...);
     int main(    ) {
@@ -6287,7 +6287,7 @@ FixPt[3][alter_cxx_reducer](23/68)  ReplaceCallExprTransformation produced 0 can
 FixPt[3][alter_cxx_reducer](23/68)  SimplifyCallExprTransformation produced 1 candidate variant(s).
 =========Testing the following program (121): fail==========
 
-// edit action set type: Agentic coded transformation: SimplifyCallExprTransformation
+// edit action set type: AST transformation: SimplifyCallExprTransformation
     --file: default_main_prog.c--
     int printf(const char *, ...);
     int main(    ) {
@@ -6298,7 +6298,7 @@ FixPt[3][alter_cxx_reducer](23/68)  SimplifyCallExprTransformation produced 1 ca
 
 FixPt[3][alter_cxx_reducer](23/68)  RemoveUnusedVarTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  RedirectFunctionReferenceTransformation produced 1 candidate variant(s).
-FixPt[3][alter_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: RedirectFunctionReferenceTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[3][alter_cxx_reducer](23/68)  An edit (description=AST transformation: RedirectFunctionReferenceTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[3][alter_cxx_reducer](23/68)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  PromoteFunctionToMainTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  RemoveUnusedEnumMemberTransformation produced 0 candidate variant(s).
@@ -6335,7 +6335,7 @@ FixPt[3][alter_cxx_reducer](23/68)  ReplaceArrayIndexVarTransformation produced 
 FixPt[3][alter_cxx_reducer](23/68)  ReplaceArrayAccessWithIndexTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  LocalToGlobalTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  RenameFunTransformation produced 1 candidate variant(s).
-FixPt[3][alter_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: RenameFunTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[3][alter_cxx_reducer](23/68)  An edit (description=AST transformation: RenameFunTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[3][alter_cxx_reducer](23/68)  RenameParamTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  RenameVarTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  CombineGlobalVarDeclTransformation produced 0 candidate variant(s).
@@ -8103,15 +8103,15 @@ The current best program is the following
 
 
 FixPt[5][alter_cxx_reducer](23/68)  ReplaceFunctionDefWithDeclTransformation produced 1 candidate variant(s).
-FixPt[5][alter_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[5][alter_cxx_reducer](23/68)  An edit (description=AST transformation: ReplaceFunctionDefWithDeclTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[5][alter_cxx_reducer](23/68)  AggregateToScalarTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  ParamToGlobalTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  ParamToLocalTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  RemoveNestedFunctionTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  UnionToStructTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  ReturnVoidTransformation produced 2 candidate variant(s).
-FixPt[5][alter_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: ReturnVoidTransformation) is skipped in AlterCxxReducer because it was visited before.
-FixPt[5][alter_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: ReturnVoidTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[5][alter_cxx_reducer](23/68)  An edit (description=AST transformation: ReturnVoidTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[5][alter_cxx_reducer](23/68)  An edit (description=AST transformation: ReturnVoidTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[5][alter_cxx_reducer](23/68)  SimpleInlinerTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  ReducePointerLevelTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  LiftAssignmentExprTransformation produced 0 candidate variant(s).
@@ -8122,13 +8122,13 @@ FixPt[5][alter_cxx_reducer](23/68)  CopyPropagationTransformation produced 0 can
 FixPt[5][alter_cxx_reducer](23/68)  ExpressionPropagationTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  CompoundLiteralPropagationTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  CallExprToValueTransformation produced 1 candidate variant(s).
-FixPt[5][alter_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: CallExprToValueTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[5][alter_cxx_reducer](23/68)  An edit (description=AST transformation: CallExprToValueTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[5][alter_cxx_reducer](23/68)  ReplaceCallExprTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  SimplifyCallExprTransformation produced 1 candidate variant(s).
-FixPt[5][alter_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: SimplifyCallExprTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[5][alter_cxx_reducer](23/68)  An edit (description=AST transformation: SimplifyCallExprTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[5][alter_cxx_reducer](23/68)  RemoveUnusedVarTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  RedirectFunctionReferenceTransformation produced 1 candidate variant(s).
-FixPt[5][alter_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: RedirectFunctionReferenceTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[5][alter_cxx_reducer](23/68)  An edit (description=AST transformation: RedirectFunctionReferenceTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[5][alter_cxx_reducer](23/68)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  PromoteFunctionToMainTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  RemoveUnusedEnumMemberTransformation produced 0 candidate variant(s).
@@ -8165,7 +8165,7 @@ FixPt[5][alter_cxx_reducer](23/68)  ReplaceArrayIndexVarTransformation produced 
 FixPt[5][alter_cxx_reducer](23/68)  ReplaceArrayAccessWithIndexTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  LocalToGlobalTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  RenameFunTransformation produced 1 candidate variant(s).
-FixPt[5][alter_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: RenameFunTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[5][alter_cxx_reducer](23/68)  An edit (description=AST transformation: RenameFunTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[5][alter_cxx_reducer](23/68)  RenameParamTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  RenameVarTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  CombineGlobalVarDeclTransformation produced 0 candidate variant(s).
@@ -8500,15 +8500,15 @@ The current best program is the following
 
 
 FixPt[8][alter_cxx_reducer](23/68)  ReplaceFunctionDefWithDeclTransformation produced 1 candidate variant(s).
-FixPt[8][alter_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[8][alter_cxx_reducer](23/68)  An edit (description=AST transformation: ReplaceFunctionDefWithDeclTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[8][alter_cxx_reducer](23/68)  AggregateToScalarTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  ParamToGlobalTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  ParamToLocalTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  RemoveNestedFunctionTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  UnionToStructTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  ReturnVoidTransformation produced 2 candidate variant(s).
-FixPt[8][alter_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: ReturnVoidTransformation) is skipped in AlterCxxReducer because it was visited before.
-FixPt[8][alter_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: ReturnVoidTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[8][alter_cxx_reducer](23/68)  An edit (description=AST transformation: ReturnVoidTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[8][alter_cxx_reducer](23/68)  An edit (description=AST transformation: ReturnVoidTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[8][alter_cxx_reducer](23/68)  SimpleInlinerTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  ReducePointerLevelTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  LiftAssignmentExprTransformation produced 0 candidate variant(s).
@@ -8519,13 +8519,13 @@ FixPt[8][alter_cxx_reducer](23/68)  CopyPropagationTransformation produced 0 can
 FixPt[8][alter_cxx_reducer](23/68)  ExpressionPropagationTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  CompoundLiteralPropagationTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  CallExprToValueTransformation produced 1 candidate variant(s).
-FixPt[8][alter_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: CallExprToValueTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[8][alter_cxx_reducer](23/68)  An edit (description=AST transformation: CallExprToValueTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[8][alter_cxx_reducer](23/68)  ReplaceCallExprTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  SimplifyCallExprTransformation produced 1 candidate variant(s).
-FixPt[8][alter_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: SimplifyCallExprTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[8][alter_cxx_reducer](23/68)  An edit (description=AST transformation: SimplifyCallExprTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[8][alter_cxx_reducer](23/68)  RemoveUnusedVarTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  RedirectFunctionReferenceTransformation produced 1 candidate variant(s).
-FixPt[8][alter_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: RedirectFunctionReferenceTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[8][alter_cxx_reducer](23/68)  An edit (description=AST transformation: RedirectFunctionReferenceTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[8][alter_cxx_reducer](23/68)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  PromoteFunctionToMainTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  RemoveUnusedEnumMemberTransformation produced 0 candidate variant(s).
@@ -8562,7 +8562,7 @@ FixPt[8][alter_cxx_reducer](23/68)  ReplaceArrayIndexVarTransformation produced 
 FixPt[8][alter_cxx_reducer](23/68)  ReplaceArrayAccessWithIndexTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  LocalToGlobalTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  RenameFunTransformation produced 1 candidate variant(s).
-FixPt[8][alter_cxx_reducer](23/68)  An edit (description=Agentic coded transformation: RenameFunTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[8][alter_cxx_reducer](23/68)  An edit (description=AST transformation: RenameFunTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[8][alter_cxx_reducer](23/68)  RenameParamTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  RenameVarTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  CombineGlobalVarDeclTransformation produced 0 candidate variant(s).

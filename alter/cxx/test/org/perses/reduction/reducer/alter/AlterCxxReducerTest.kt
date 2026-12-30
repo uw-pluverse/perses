@@ -28,8 +28,8 @@ class AlterCxxReducerTest {
   private fun createUtility() =
     ReducerFunctionalTestUtility(
       reductionFolder = "alter/test/org/perses/alter/reduction/reducer/alter",
-      testScript = "agentic_coded_transformation.sh",
-      sourceFile = "agentic_coded_transformation.c",
+      testScript = "ast_transformation.sh",
+      sourceFile = "ast_transformation.c",
       reducerAnnotation = AlterCxxReducerAnnotation,
       cmdCustomizer = { cmd ->
         // AlterCxxReducer is not registered in the core ReducerFactory (it lives
@@ -47,8 +47,8 @@ class AlterCxxReducerTest {
   private fun createAggregateUtility() =
     ReducerFunctionalTestUtility(
       reductionFolder = "alter/test/org/perses/alter/reduction/reducer/alter",
-      testScript = "agentic_coded_transformation_aggregate.sh",
-      sourceFile = "agentic_coded_transformation_aggregate.c",
+      testScript = "ast_transformation_aggregate.sh",
+      sourceFile = "ast_transformation_aggregate.c",
       reducerAnnotation = AlterCxxReducerAnnotation,
       cmdCustomizer = { cmd ->
         cmd.algorithmControlFlags.mainReductionAlgorithm =

@@ -80,7 +80,7 @@ The current best program is the following
 FixPt[1][alter_cxx_reducer](337/337)  ReplaceFunctionDefWithDeclTransformation produced 5 candidate variant(s).
 ==========Testing the following program (0): fail===========
 
-// edit action set type: Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation
+// edit action set type: AST transformation: ReplaceFunctionDefWithDeclTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -106,7 +106,7 @@ FixPt[1][alter_cxx_reducer](337/337)  ReplaceFunctionDefWithDeclTransformation p
 
 ==========Testing the following program (1): fail===========
 
-// edit action set type: Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation
+// edit action set type: AST transformation: ReplaceFunctionDefWithDeclTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -161,7 +161,7 @@ FixPt[1][alter_cxx_reducer](337/337)  ReplaceFunctionDefWithDeclTransformation p
 
 ==========Testing the following program (2): fail===========
 
-// edit action set type: Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation
+// edit action set type: AST transformation: ReplaceFunctionDefWithDeclTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -216,7 +216,7 @@ FixPt[1][alter_cxx_reducer](337/337)  ReplaceFunctionDefWithDeclTransformation p
 
 ==========Testing the following program (3): fail===========
 
-// edit action set type: Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation
+// edit action set type: AST transformation: ReplaceFunctionDefWithDeclTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -271,7 +271,7 @@ FixPt[1][alter_cxx_reducer](337/337)  ReplaceFunctionDefWithDeclTransformation p
 
 ==========Testing the following program (4): fail===========
 
-// edit action set type: Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation
+// edit action set type: AST transformation: ReplaceFunctionDefWithDeclTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -327,7 +327,7 @@ FixPt[1][alter_cxx_reducer](337/337)  ReplaceFunctionDefWithDeclTransformation p
 FixPt[1][alter_cxx_reducer](337/337)  AggregateToScalarTransformation produced 5 candidate variant(s).
 ==========Testing the following program (5): pass===========
 
-// edit action set type: Agentic coded transformation: AggregateToScalarTransformation
+// edit action set type: AST transformation: AggregateToScalarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -430,7 +430,7 @@ Edit: AnyNodeReplace:[replace_1_with_13434]
 FixPt[1][alter_cxx_reducer](333/337)  AggregateToScalarTransformation produced 4 candidate variant(s).
 ==========Testing the following program (6): pass===========
 
-// edit action set type: Agentic coded transformation: AggregateToScalarTransformation
+// edit action set type: AST transformation: AggregateToScalarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -526,7 +526,7 @@ Edit: AnyNodeReplace:[replace_13434_with_24026]
 FixPt[1][alter_cxx_reducer](332/337)  AggregateToScalarTransformation produced 3 candidate variant(s).
 ==========Testing the following program (7): pass===========
 
-// edit action set type: Agentic coded transformation: AggregateToScalarTransformation
+// edit action set type: AST transformation: AggregateToScalarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -615,7 +615,7 @@ Edit: AnyNodeReplace:[replace_24026_with_34528]
 FixPt[1][alter_cxx_reducer](331/337)  AggregateToScalarTransformation produced 2 candidate variant(s).
 ==========Testing the following program (8): pass===========
 
-// edit action set type: Agentic coded transformation: AggregateToScalarTransformation
+// edit action set type: AST transformation: AggregateToScalarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -697,7 +697,7 @@ Edit: AnyNodeReplace:[replace_34528_with_36598]
 FixPt[1][alter_cxx_reducer](334/337)  AggregateToScalarTransformation produced 1 candidate variant(s).
 ==========Testing the following program (9): pass===========
 
-// edit action set type: Agentic coded transformation: AggregateToScalarTransformation
+// edit action set type: AST transformation: AggregateToScalarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -773,7 +773,7 @@ FixPt[1][alter_cxx_reducer](337/337)  AggregateToScalarTransformation produced 0
 FixPt[1][alter_cxx_reducer](337/337)  ParamToGlobalTransformation produced 2 candidate variant(s).
 ==========Testing the following program (10): pass==========
 
-// edit action set type: Agentic coded transformation: ParamToGlobalTransformation
+// edit action set type: AST transformation: ParamToGlobalTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -856,7 +856,7 @@ Edit: AnyNodeReplace:[replace_40802_with_42936]
 FixPt[1][alter_cxx_reducer](336/337)  ParamToGlobalTransformation produced 1 candidate variant(s).
 ==========Testing the following program (11): pass==========
 
-// edit action set type: Agentic coded transformation: ParamToGlobalTransformation
+// edit action set type: AST transformation: ParamToGlobalTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -934,7 +934,7 @@ FixPt[1][alter_cxx_reducer](335/337)  ParamToLocalTransformation produced 0 cand
 FixPt[1][alter_cxx_reducer](335/337)  RemoveNestedFunctionTransformation produced 1 candidate variant(s).
 ==========Testing the following program (12): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveNestedFunctionTransformation
+// edit action set type: AST transformation: RemoveNestedFunctionTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -1011,7 +1011,7 @@ FixPt[1][alter_cxx_reducer](340/337)  RemoveNestedFunctionTransformation produce
 FixPt[1][alter_cxx_reducer](340/337)  UnionToStructTransformation produced 1 candidate variant(s).
 ==========Testing the following program (13): pass==========
 
-// edit action set type: Agentic coded transformation: UnionToStructTransformation
+// edit action set type: AST transformation: UnionToStructTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -1088,7 +1088,7 @@ FixPt[1][alter_cxx_reducer](340/337)  UnionToStructTransformation produced 0 can
 FixPt[1][alter_cxx_reducer](340/337)  ReturnVoidTransformation produced 4 candidate variant(s).
 ==========Testing the following program (14): fail==========
 
-// edit action set type: Agentic coded transformation: ReturnVoidTransformation
+// edit action set type: AST transformation: ReturnVoidTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -1144,7 +1144,7 @@ FixPt[1][alter_cxx_reducer](340/337)  ReturnVoidTransformation produced 4 candid
 
 ==========Testing the following program (15): fail==========
 
-// edit action set type: Agentic coded transformation: ReturnVoidTransformation
+// edit action set type: AST transformation: ReturnVoidTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -1200,7 +1200,7 @@ FixPt[1][alter_cxx_reducer](340/337)  ReturnVoidTransformation produced 4 candid
 
 ==========Testing the following program (16): fail==========
 
-// edit action set type: Agentic coded transformation: ReturnVoidTransformation
+// edit action set type: AST transformation: ReturnVoidTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -1256,7 +1256,7 @@ FixPt[1][alter_cxx_reducer](340/337)  ReturnVoidTransformation produced 4 candid
 
 ==========Testing the following program (17): pass==========
 
-// edit action set type: Agentic coded transformation: ReturnVoidTransformation
+// edit action set type: AST transformation: ReturnVoidTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -1332,7 +1332,7 @@ Edit: AnyNodeReplace:[replace_51441_with_60028]
 FixPt[1][alter_cxx_reducer](339/337)  ReturnVoidTransformation produced 3 candidate variant(s).
 ==========Testing the following program (18): fail==========
 
-// edit action set type: Agentic coded transformation: ReturnVoidTransformation
+// edit action set type: AST transformation: ReturnVoidTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -1388,7 +1388,7 @@ FixPt[1][alter_cxx_reducer](339/337)  ReturnVoidTransformation produced 3 candid
 
 ==========Testing the following program (19): fail==========
 
-// edit action set type: Agentic coded transformation: ReturnVoidTransformation
+// edit action set type: AST transformation: ReturnVoidTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -1444,7 +1444,7 @@ FixPt[1][alter_cxx_reducer](339/337)  ReturnVoidTransformation produced 3 candid
 
 ==========Testing the following program (20): fail==========
 
-// edit action set type: Agentic coded transformation: ReturnVoidTransformation
+// edit action set type: AST transformation: ReturnVoidTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -1501,7 +1501,7 @@ FixPt[1][alter_cxx_reducer](339/337)  ReturnVoidTransformation produced 3 candid
 FixPt[1][alter_cxx_reducer](339/337)  SimpleInlinerTransformation produced 3 candidate variant(s).
 ==========Testing the following program (21): pass==========
 
-// edit action set type: Agentic coded transformation: SimpleInlinerTransformation
+// edit action set type: AST transformation: SimpleInlinerTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -1591,7 +1591,7 @@ Edit: AnyNodeReplace:[replace_60028_with_72999]
 FixPt[1][alter_cxx_reducer](345/337)  SimpleInlinerTransformation produced 2 candidate variant(s).
 ==========Testing the following program (22): pass==========
 
-// edit action set type: Agentic coded transformation: SimpleInlinerTransformation
+// edit action set type: AST transformation: SimpleInlinerTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -1674,7 +1674,7 @@ Edit: AnyNodeReplace:[replace_72999_with_75177]
 FixPt[1][alter_cxx_reducer](352/337)  SimpleInlinerTransformation produced 1 candidate variant(s).
 ==========Testing the following program (23): fail==========
 
-// edit action set type: Agentic coded transformation: SimpleInlinerTransformation
+// edit action set type: AST transformation: SimpleInlinerTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -1731,7 +1731,7 @@ FixPt[1][alter_cxx_reducer](352/337)  SimpleInlinerTransformation produced 1 can
 FixPt[1][alter_cxx_reducer](352/337)  ReducePointerLevelTransformation produced 3 candidate variant(s).
 ==========Testing the following program (24): fail==========
 
-// edit action set type: Agentic coded transformation: ReducePointerLevelTransformation
+// edit action set type: AST transformation: ReducePointerLevelTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -1787,7 +1787,7 @@ FixPt[1][alter_cxx_reducer](352/337)  ReducePointerLevelTransformation produced 
 
 ==========Testing the following program (25): pass==========
 
-// edit action set type: Agentic coded transformation: ReducePointerLevelTransformation
+// edit action set type: AST transformation: ReducePointerLevelTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -1870,7 +1870,7 @@ Edit: AnyNodeReplace:[replace_75177_with_81919]
 FixPt[1][alter_cxx_reducer](352/337)  ReducePointerLevelTransformation produced 2 candidate variant(s).
 ==========Testing the following program (26): fail==========
 
-// edit action set type: Agentic coded transformation: ReducePointerLevelTransformation
+// edit action set type: AST transformation: ReducePointerLevelTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -1926,7 +1926,7 @@ FixPt[1][alter_cxx_reducer](352/337)  ReducePointerLevelTransformation produced 
 
 ==========Testing the following program (27): pass==========
 
-// edit action set type: Agentic coded transformation: ReducePointerLevelTransformation
+// edit action set type: AST transformation: ReducePointerLevelTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -2002,7 +2002,7 @@ Edit: AnyNodeReplace:[replace_81919_with_90814]
 FixPt[1][alter_cxx_reducer](352/337)  ReducePointerLevelTransformation produced 2 candidate variant(s).
 ==========Testing the following program (28): fail==========
 
-// edit action set type: Agentic coded transformation: ReducePointerLevelTransformation
+// edit action set type: AST transformation: ReducePointerLevelTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -2058,7 +2058,7 @@ FixPt[1][alter_cxx_reducer](352/337)  ReducePointerLevelTransformation produced 
 
 ==========Testing the following program (29): fail==========
 
-// edit action set type: Agentic coded transformation: ReducePointerLevelTransformation
+// edit action set type: AST transformation: ReducePointerLevelTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -2115,7 +2115,7 @@ FixPt[1][alter_cxx_reducer](352/337)  ReducePointerLevelTransformation produced 
 FixPt[1][alter_cxx_reducer](352/337)  LiftAssignmentExprTransformation produced 2 candidate variant(s).
 ==========Testing the following program (30): pass==========
 
-// edit action set type: Agentic coded transformation: LiftAssignmentExprTransformation
+// edit action set type: AST transformation: LiftAssignmentExprTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -2198,7 +2198,7 @@ Edit: AnyNodeReplace:[replace_90814_with_97483]
 FixPt[1][alter_cxx_reducer](354/337)  LiftAssignmentExprTransformation produced 1 candidate variant(s).
 ==========Testing the following program (31): pass==========
 
-// edit action set type: Agentic coded transformation: LiftAssignmentExprTransformation
+// edit action set type: AST transformation: LiftAssignmentExprTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -2277,7 +2277,7 @@ FixPt[1][alter_cxx_reducer](356/337)  ReturnValueToZeroTransformation produced 0
 FixPt[1][alter_cxx_reducer](356/337)  FoldAssignmentIntoDeclarationTransformation produced 1 candidate variant(s).
 ==========Testing the following program (32): pass==========
 
-// edit action set type: Agentic coded transformation: FoldAssignmentIntoDeclarationTransformation
+// edit action set type: AST transformation: FoldAssignmentIntoDeclarationTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -2354,7 +2354,7 @@ FixPt[1][alter_cxx_reducer](354/337)  FoldAssignmentIntoDeclarationTransformatio
 FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 17 candidate variant(s).
 ==========Testing the following program (33): pass==========
 
-// edit action set type: Agentic coded transformation: CopyPropagationTransformation
+// edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -2542,7 +2542,7 @@ Edit: AnyNodeReplace:[replace_104276_with_115631]
 FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 15 candidate variant(s).
 ==========Testing the following program (34): pass==========
 
-// edit action set type: Agentic coded transformation: CopyPropagationTransformation
+// edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -2716,7 +2716,7 @@ Edit: AnyNodeReplace:[replace_115631_with_165593]
 FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 14 candidate variant(s).
 ==========Testing the following program (35): pass==========
 
-// edit action set type: Agentic coded transformation: CopyPropagationTransformation
+// edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -2883,7 +2883,7 @@ Edit: AnyNodeReplace:[replace_165593_with_208742]
 FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 13 candidate variant(s).
 ==========Testing the following program (36): pass==========
 
-// edit action set type: Agentic coded transformation: CopyPropagationTransformation
+// edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -3043,7 +3043,7 @@ Edit: AnyNodeReplace:[replace_208742_with_211013]
 FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 12 candidate variant(s).
 ==========Testing the following program (37): pass==========
 
-// edit action set type: Agentic coded transformation: CopyPropagationTransformation
+// edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -3194,10 +3194,10 @@ Edit: AnyNodeReplace:[replace_211013_with_245078]
 
 
 FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 10 candidate variant(s).
-FixPt[1][alter_cxx_reducer](354/337)  An edit (description=Agentic coded transformation: CopyPropagationTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[1][alter_cxx_reducer](354/337)  An edit (description=AST transformation: CopyPropagationTransformation) is skipped in AlterCxxReducer because it was visited before.
 ==========Testing the following program (38): pass==========
 
-// edit action set type: Agentic coded transformation: CopyPropagationTransformation
+// edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -3329,7 +3329,7 @@ Edit: AnyNodeReplace:[replace_245078_with_279143]
 FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 6 candidate variant(s).
 ==========Testing the following program (39): pass==========
 
-// edit action set type: Agentic coded transformation: CopyPropagationTransformation
+// edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -3440,7 +3440,7 @@ Edit: AnyNodeReplace:[replace_279143_with_290498]
 FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 5 candidate variant(s).
 ==========Testing the following program (40): pass==========
 
-// edit action set type: Agentic coded transformation: CopyPropagationTransformation
+// edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -3544,7 +3544,7 @@ Edit: AnyNodeReplace:[replace_290498_with_304124]
 FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 4 candidate variant(s).
 ==========Testing the following program (41): fail==========
 
-// edit action set type: Agentic coded transformation: CopyPropagationTransformation
+// edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -3600,7 +3600,7 @@ FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 4 c
 
 ==========Testing the following program (42): pass==========
 
-// edit action set type: Agentic coded transformation: CopyPropagationTransformation
+// edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -3690,7 +3690,7 @@ Edit: AnyNodeReplace:[replace_304124_with_317750]
 FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 2 candidate variant(s).
 ==========Testing the following program (43): fail==========
 
-// edit action set type: Agentic coded transformation: CopyPropagationTransformation
+// edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -3746,7 +3746,7 @@ FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 2 c
 
 ==========Testing the following program (44): pass==========
 
-// edit action set type: Agentic coded transformation: CopyPropagationTransformation
+// edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -3822,7 +3822,7 @@ Edit: AnyNodeReplace:[replace_317750_with_326834]
 FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 1 candidate variant(s).
 ==========Testing the following program (45): fail==========
 
-// edit action set type: Agentic coded transformation: CopyPropagationTransformation
+// edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -3881,7 +3881,7 @@ FixPt[1][alter_cxx_reducer](354/337)  CompoundLiteralPropagationTransformation p
 FixPt[1][alter_cxx_reducer](354/337)  CallExprToValueTransformation produced 1 candidate variant(s).
 ==========Testing the following program (46): pass==========
 
-// edit action set type: Agentic coded transformation: CallExprToValueTransformation
+// edit action set type: AST transformation: CallExprToValueTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -3960,7 +3960,7 @@ FixPt[1][alter_cxx_reducer](352/337)  SimplifyCallExprTransformation produced 0 
 FixPt[1][alter_cxx_reducer](352/337)  RemoveUnusedVarTransformation produced 11 candidate variant(s).
 ==========Testing the following program (47): fail==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -4015,7 +4015,7 @@ FixPt[1][alter_cxx_reducer](352/337)  RemoveUnusedVarTransformation produced 11 
 
 ==========Testing the following program (48): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -4154,7 +4154,7 @@ Edit: AnyNodeReplace:[replace_331376_with_333642]
 FixPt[1][alter_cxx_reducer](343/337)  RemoveUnusedVarTransformation produced 10 candidate variant(s).
 ==========Testing the following program (49): fail==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -4209,7 +4209,7 @@ FixPt[1][alter_cxx_reducer](343/337)  RemoveUnusedVarTransformation produced 10 
 
 ==========Testing the following program (50): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -4341,7 +4341,7 @@ Edit: AnyNodeReplace:[replace_333642_with_360254]
 FixPt[1][alter_cxx_reducer](335/337)  RemoveUnusedVarTransformation produced 9 candidate variant(s).
 ==========Testing the following program (51): fail==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -4396,7 +4396,7 @@ FixPt[1][alter_cxx_reducer](335/337)  RemoveUnusedVarTransformation produced 9 c
 
 ==========Testing the following program (52): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -4521,7 +4521,7 @@ Edit: AnyNodeReplace:[replace_360254_with_383885]
 FixPt[1][alter_cxx_reducer](327/337)  RemoveUnusedVarTransformation produced 8 candidate variant(s).
 ==========Testing the following program (53): fail==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -4576,7 +4576,7 @@ FixPt[1][alter_cxx_reducer](327/337)  RemoveUnusedVarTransformation produced 8 c
 
 ==========Testing the following program (54): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -4694,7 +4694,7 @@ Edit: AnyNodeReplace:[replace_383885_with_406896]
 FixPt[1][alter_cxx_reducer](321/337)  RemoveUnusedVarTransformation produced 7 candidate variant(s).
 ==========Testing the following program (55): fail==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -4749,7 +4749,7 @@ FixPt[1][alter_cxx_reducer](321/337)  RemoveUnusedVarTransformation produced 7 c
 
 ==========Testing the following program (56): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -4859,7 +4859,7 @@ Edit: AnyNodeReplace:[replace_406896_with_425280]
 FixPt[1][alter_cxx_reducer](315/337)  RemoveUnusedVarTransformation produced 6 candidate variant(s).
 ==========Testing the following program (57): fail==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -4913,7 +4913,7 @@ FixPt[1][alter_cxx_reducer](315/337)  RemoveUnusedVarTransformation produced 6 c
 
 ==========Testing the following program (58): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -5016,7 +5016,7 @@ Edit: AnyNodeReplace:[replace_425280_with_439228]
 FixPt[1][alter_cxx_reducer](310/337)  RemoveUnusedVarTransformation produced 5 candidate variant(s).
 ==========Testing the following program (59): fail==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -5070,7 +5070,7 @@ FixPt[1][alter_cxx_reducer](310/337)  RemoveUnusedVarTransformation produced 5 c
 
 ==========Testing the following program (60): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -5165,7 +5165,7 @@ Edit: AnyNodeReplace:[replace_439228_with_441209]
 FixPt[1][alter_cxx_reducer](305/337)  RemoveUnusedVarTransformation produced 4 candidate variant(s).
 ==========Testing the following program (61): fail==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -5218,7 +5218,7 @@ FixPt[1][alter_cxx_reducer](305/337)  RemoveUnusedVarTransformation produced 4 c
 
 ==========Testing the following program (62): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -5305,7 +5305,7 @@ Edit: AnyNodeReplace:[replace_441209_with_450926]
 FixPt[1][alter_cxx_reducer](300/337)  RemoveUnusedVarTransformation produced 3 candidate variant(s).
 ==========Testing the following program (63): fail==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -5357,7 +5357,7 @@ FixPt[1][alter_cxx_reducer](300/337)  RemoveUnusedVarTransformation produced 3 c
 
 ==========Testing the following program (64): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -5436,7 +5436,7 @@ Edit: AnyNodeReplace:[replace_450926_with_458548]
 FixPt[1][alter_cxx_reducer](295/337)  RemoveUnusedVarTransformation produced 2 candidate variant(s).
 ==========Testing the following program (65): fail==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -5487,7 +5487,7 @@ FixPt[1][alter_cxx_reducer](295/337)  RemoveUnusedVarTransformation produced 2 c
 
 ==========Testing the following program (66): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -5558,7 +5558,7 @@ Edit: AnyNodeReplace:[replace_458548_with_465962]
 FixPt[1][alter_cxx_reducer](291/337)  RemoveUnusedVarTransformation produced 1 candidate variant(s).
 ==========Testing the following program (67): fail==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -5610,7 +5610,7 @@ FixPt[1][alter_cxx_reducer](291/337)  RedirectFunctionReferenceTransformation pr
 FixPt[1][alter_cxx_reducer](291/337)  RemoveUnusedFunctionTransformation produced 3 candidate variant(s).
 ==========Testing the following program (68): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedFunctionTransformation
+// edit action set type: AST transformation: RemoveUnusedFunctionTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -5694,7 +5694,7 @@ Edit: AnyNodeReplace:[replace_465962_with_469604]
 FixPt[1][alter_cxx_reducer](281/337)  RemoveUnusedFunctionTransformation produced 2 candidate variant(s).
 ==========Testing the following program (69): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedFunctionTransformation
+// edit action set type: AST transformation: RemoveUnusedFunctionTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -5770,7 +5770,7 @@ Edit: AnyNodeReplace:[replace_469604_with_474977]
 FixPt[1][alter_cxx_reducer](271/337)  RemoveUnusedFunctionTransformation produced 1 candidate variant(s).
 ==========Testing the following program (70): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedFunctionTransformation
+// edit action set type: AST transformation: RemoveUnusedFunctionTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -5839,7 +5839,7 @@ FixPt[1][alter_cxx_reducer](262/337)  RemoveUnusedFunctionTransformation produce
 FixPt[1][alter_cxx_reducer](262/337)  PromoteFunctionToMainTransformation produced 4 candidate variant(s).
 ==========Testing the following program (71): fail==========
 
-// edit action set type: Agentic coded transformation: PromoteFunctionToMainTransformation
+// edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -5859,7 +5859,7 @@ FixPt[1][alter_cxx_reducer](262/337)  PromoteFunctionToMainTransformation produc
 
 ==========Testing the following program (72): fail==========
 
-// edit action set type: Agentic coded transformation: PromoteFunctionToMainTransformation
+// edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -5879,7 +5879,7 @@ FixPt[1][alter_cxx_reducer](262/337)  PromoteFunctionToMainTransformation produc
 
 ==========Testing the following program (73): fail==========
 
-// edit action set type: Agentic coded transformation: PromoteFunctionToMainTransformation
+// edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -5907,7 +5907,7 @@ FixPt[1][alter_cxx_reducer](262/337)  PromoteFunctionToMainTransformation produc
 
 ==========Testing the following program (74): fail==========
 
-// edit action set type: Agentic coded transformation: PromoteFunctionToMainTransformation
+// edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -5936,7 +5936,7 @@ FixPt[1][alter_cxx_reducer](262/337)  PromoteFunctionToMainTransformation produc
 FixPt[1][alter_cxx_reducer](262/337)  RemoveUnusedEnumMemberTransformation produced 1 candidate variant(s).
 ==========Testing the following program (75): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedEnumMemberTransformation
+// edit action set type: AST transformation: RemoveUnusedEnumMemberTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -6005,7 +6005,7 @@ FixPt[1][alter_cxx_reducer](260/337)  RemoveUnusedEnumMemberTransformation produ
 FixPt[1][alter_cxx_reducer](260/337)  RemoveEnumMemberValueTransformation produced 1 candidate variant(s).
 ==========Testing the following program (76): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveEnumMemberValueTransformation
+// edit action set type: AST transformation: RemoveEnumMemberValueTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -6074,7 +6074,7 @@ FixPt[1][alter_cxx_reducer](258/337)  RemoveEnumMemberValueTransformation produc
 FixPt[1][alter_cxx_reducer](258/337)  SimplifyIfTransformation produced 4 candidate variant(s).
 ==========Testing the following program (77): pass==========
 
-// edit action set type: Agentic coded transformation: SimplifyIfTransformation
+// edit action set type: AST transformation: SimplifyIfTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -6162,7 +6162,7 @@ Edit: AnyNodeReplace:[replace_485848_with_487496]
 FixPt[1][alter_cxx_reducer](256/337)  SimplifyIfTransformation produced 3 candidate variant(s).
 ==========Testing the following program (78): pass==========
 
-// edit action set type: Agentic coded transformation: SimplifyIfTransformation
+// edit action set type: AST transformation: SimplifyIfTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -6242,7 +6242,7 @@ Edit: AnyNodeReplace:[replace_487496_with_494088]
 FixPt[1][alter_cxx_reducer](254/337)  SimplifyIfTransformation produced 2 candidate variant(s).
 ==========Testing the following program (79): pass==========
 
-// edit action set type: Agentic coded transformation: SimplifyIfTransformation
+// edit action set type: AST transformation: SimplifyIfTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -6314,7 +6314,7 @@ Edit: AnyNodeReplace:[replace_494088_with_499032]
 FixPt[1][alter_cxx_reducer](252/337)  SimplifyIfTransformation produced 1 candidate variant(s).
 ==========Testing the following program (80): pass==========
 
-// edit action set type: Agentic coded transformation: SimplifyIfTransformation
+// edit action set type: AST transformation: SimplifyIfTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -6381,7 +6381,7 @@ FixPt[1][alter_cxx_reducer](250/337)  ReduceArraySizeTransformation produced 0 c
 FixPt[1][alter_cxx_reducer](250/337)  MoveFunctionBodyTransformation produced 1 candidate variant(s).
 ==========Testing the following program (81): fail==========
 
-// edit action set type: Agentic coded transformation: MoveFunctionBodyTransformation
+// edit action set type: AST transformation: MoveFunctionBodyTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -6426,7 +6426,7 @@ FixPt[1][alter_cxx_reducer](250/337)  MoveFunctionBodyTransformation produced 1 
 FixPt[1][alter_cxx_reducer](250/337)  SimplifyCommaExprTransformation produced 1 candidate variant(s).
 ==========Testing the following program (82): pass==========
 
-// edit action set type: Agentic coded transformation: SimplifyCommaExprTransformation
+// edit action set type: AST transformation: SimplifyCommaExprTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -6491,7 +6491,7 @@ FixPt[1][alter_cxx_reducer](250/337)  SimplifyCommaExprTransformation produced 0
 FixPt[1][alter_cxx_reducer](250/337)  AssignmentToCompoundAssignmentTransformation produced 2 candidate variant(s).
 ==========Testing the following program (83): pass==========
 
-// edit action set type: Agentic coded transformation: AssignmentToCompoundAssignmentTransformation
+// edit action set type: AST transformation: AssignmentToCompoundAssignmentTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -6562,7 +6562,7 @@ Edit: AnyNodeReplace:[replace_505624_with_507261]
 FixPt[1][alter_cxx_reducer](248/337)  AssignmentToCompoundAssignmentTransformation produced 1 candidate variant(s).
 ==========Testing the following program (84): pass==========
 
-// edit action set type: Agentic coded transformation: AssignmentToCompoundAssignmentTransformation
+// edit action set type: AST transformation: AssignmentToCompoundAssignmentTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -6627,7 +6627,7 @@ FixPt[1][alter_cxx_reducer](246/337)  AssignmentToCompoundAssignmentTransformati
 FixPt[1][alter_cxx_reducer](246/337)  CompoundAssignmentToIncrementTransformation produced 2 candidate variant(s).
 ==========Testing the following program (85): pass==========
 
-// edit action set type: Agentic coded transformation: CompoundAssignmentToIncrementTransformation
+// edit action set type: AST transformation: CompoundAssignmentToIncrementTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -6698,7 +6698,7 @@ Edit: AnyNodeReplace:[replace_510513_with_512128]
 FixPt[1][alter_cxx_reducer](245/337)  CompoundAssignmentToIncrementTransformation produced 1 candidate variant(s).
 ==========Testing the following program (86): pass==========
 
-// edit action set type: Agentic coded transformation: CompoundAssignmentToIncrementTransformation
+// edit action set type: AST transformation: CompoundAssignmentToIncrementTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -6763,7 +6763,7 @@ FixPt[1][alter_cxx_reducer](244/337)  CompoundAssignmentToIncrementTransformatio
 FixPt[1][alter_cxx_reducer](244/337)  UnwrapLoopTransformation produced 1 candidate variant(s).
 ==========Testing the following program (87): pass==========
 
-// edit action set type: Agentic coded transformation: UnwrapLoopTransformation
+// edit action set type: AST transformation: UnwrapLoopTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -6828,7 +6828,7 @@ FixPt[1][alter_cxx_reducer](244/337)  UnwrapLoopTransformation produced 0 candid
 FixPt[1][alter_cxx_reducer](244/337)  ReplaceGotoTransformation produced 1 candidate variant(s).
 ==========Testing the following program (88): pass==========
 
-// edit action set type: Agentic coded transformation: ReplaceGotoTransformation
+// edit action set type: AST transformation: ReplaceGotoTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -6893,7 +6893,7 @@ FixPt[1][alter_cxx_reducer](240/337)  ReplaceGotoTransformation produced 0 candi
 FixPt[1][alter_cxx_reducer](240/337)  LoopToLastIterationTransformation produced 1 candidate variant(s).
 ==========Testing the following program (89): pass==========
 
-// edit action set type: Agentic coded transformation: LoopToLastIterationTransformation
+// edit action set type: AST transformation: LoopToLastIterationTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -6960,10 +6960,10 @@ FixPt[1][alter_cxx_reducer](233/337)  RemoveEmptyThenBranchTransformation produc
 FixPt[1][alter_cxx_reducer](233/337)  MergeNestedIfsTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](233/337)  ConditionalToLogicalTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](233/337)  ConditionToNegationTransformation produced 8 candidate variant(s).
-FixPt[1][alter_cxx_reducer](233/337)  An edit (description=Agentic coded transformation: ConditionToNegationTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[1][alter_cxx_reducer](233/337)  An edit (description=AST transformation: ConditionToNegationTransformation) is skipped in AlterCxxReducer because it was visited before.
 ==========Testing the following program (90): pass==========
 
-// edit action set type: Agentic coded transformation: ConditionToNegationTransformation
+// edit action set type: AST transformation: ConditionToNegationTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -7066,10 +7066,10 @@ Edit: AnyNodeReplace:[replace_520114_with_526174]
 
 
 FixPt[1][alter_cxx_reducer](231/337)  ConditionToNegationTransformation produced 6 candidate variant(s).
-FixPt[1][alter_cxx_reducer](231/337)  An edit (description=Agentic coded transformation: ConditionToNegationTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[1][alter_cxx_reducer](231/337)  An edit (description=AST transformation: ConditionToNegationTransformation) is skipped in AlterCxxReducer because it was visited before.
 ==========Testing the following program (91): pass==========
 
-// edit action set type: Agentic coded transformation: ConditionToNegationTransformation
+// edit action set type: AST transformation: ConditionToNegationTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -7158,10 +7158,10 @@ Edit: AnyNodeReplace:[replace_526174_with_538224]
 
 
 FixPt[1][alter_cxx_reducer](229/337)  ConditionToNegationTransformation produced 4 candidate variant(s).
-FixPt[1][alter_cxx_reducer](229/337)  An edit (description=Agentic coded transformation: ConditionToNegationTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[1][alter_cxx_reducer](229/337)  An edit (description=AST transformation: ConditionToNegationTransformation) is skipped in AlterCxxReducer because it was visited before.
 ==========Testing the following program (92): pass==========
 
-// edit action set type: Agentic coded transformation: ConditionToNegationTransformation
+// edit action set type: AST transformation: ConditionToNegationTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -7238,7 +7238,7 @@ Edit: AnyNodeReplace:[replace_538224_with_542715]
 FixPt[1][alter_cxx_reducer](228/337)  ConditionToNegationTransformation produced 2 candidate variant(s).
 ==========Testing the following program (93): fail==========
 
-// edit action set type: Agentic coded transformation: ConditionToNegationTransformation
+// edit action set type: AST transformation: ConditionToNegationTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -7281,7 +7281,7 @@ FixPt[1][alter_cxx_reducer](228/337)  ConditionToNegationTransformation produced
 
 ==========Testing the following program (94): fail==========
 
-// edit action set type: Agentic coded transformation: ConditionToNegationTransformation
+// edit action set type: AST transformation: ConditionToNegationTransformation
     --file: prog.c--
     typedef int myint;
     typedef int ti1, ti2;
@@ -7325,7 +7325,7 @@ FixPt[1][alter_cxx_reducer](228/337)  ConditionToNegationTransformation produced
 FixPt[1][alter_cxx_reducer](228/337)  TypedefToTypeTransformation produced 3 candidate variant(s).
 ==========Testing the following program (95): pass==========
 
-// edit action set type: Agentic coded transformation: TypedefToTypeTransformation
+// edit action set type: AST transformation: TypedefToTypeTransformation
     --file: prog.c--
     typedef int ti1, ti2;
     enum E { USED };
@@ -7401,7 +7401,7 @@ Edit: AnyNodeReplace:[replace_542715_with_551609]
 FixPt[1][alter_cxx_reducer](224/337)  TypedefToTypeTransformation produced 2 candidate variant(s).
 ==========Testing the following program (96): pass==========
 
-// edit action set type: Agentic coded transformation: TypedefToTypeTransformation
+// edit action set type: AST transformation: TypedefToTypeTransformation
     --file: prog.c--
     typedef int ti1, ti2;
     enum E { USED };
@@ -7470,7 +7470,7 @@ Edit: AnyNodeReplace:[replace_551609_with_556045]
 FixPt[1][alter_cxx_reducer](224/337)  TypedefToTypeTransformation produced 1 candidate variant(s).
 ==========Testing the following program (97): pass==========
 
-// edit action set type: Agentic coded transformation: TypedefToTypeTransformation
+// edit action set type: AST transformation: TypedefToTypeTransformation
     --file: prog.c--
     typedef int ti1, ti2;
     enum E { USED };
@@ -7533,7 +7533,7 @@ FixPt[1][alter_cxx_reducer](224/337)  TypedefToTypeTransformation produced 0 can
 FixPt[1][alter_cxx_reducer](224/337)  ReplaceSimpleTypedefTransformation produced 2 candidate variant(s).
 ==========Testing the following program (98): pass==========
 
-// edit action set type: Agentic coded transformation: ReplaceSimpleTypedefTransformation
+// edit action set type: AST transformation: ReplaceSimpleTypedefTransformation
     --file: prog.c--
     typedef int ti2;
     enum E { USED };
@@ -7602,7 +7602,7 @@ Edit: AnyNodeReplace:[replace_558979_with_560445]
 FixPt[1][alter_cxx_reducer](222/337)  ReplaceSimpleTypedefTransformation produced 1 candidate variant(s).
 ==========Testing the following program (99): pass==========
 
-// edit action set type: Agentic coded transformation: ReplaceSimpleTypedefTransformation
+// edit action set type: AST transformation: ReplaceSimpleTypedefTransformation
     --file: prog.c--
     enum E { USED };
     struct S { int x; int gone; };
@@ -7666,7 +7666,7 @@ FixPt[1][alter_cxx_reducer](218/337)  FoldBuiltinSizeofTransformation produced 0
 FixPt[1][alter_cxx_reducer](218/337)  RemoveUnusedStructFieldTransformation produced 4 candidate variant(s).
 =========Testing the following program (100): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedStructFieldTransformation
+// edit action set type: AST transformation: RemoveUnusedStructFieldTransformation
     --file: prog.c--
     enum E { USED };
     struct S { int x;  };
@@ -7748,7 +7748,7 @@ Edit: AnyNodeReplace:[replace_563357_with_566222]
 FixPt[1][alter_cxx_reducer](215/337)  RemoveUnusedStructFieldTransformation produced 3 candidate variant(s).
 =========Testing the following program (101): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedStructFieldTransformation
+// edit action set type: AST transformation: RemoveUnusedStructFieldTransformation
     --file: prog.c--
     enum E { USED };
     struct S {   };
@@ -7823,7 +7823,7 @@ Edit: AnyNodeReplace:[replace_566222_with_570497]
 FixPt[1][alter_cxx_reducer](212/337)  RemoveUnusedStructFieldTransformation produced 2 candidate variant(s).
 =========Testing the following program (102): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedStructFieldTransformation
+// edit action set type: AST transformation: RemoveUnusedStructFieldTransformation
     --file: prog.c--
     enum E { USED };
     struct S {   };
@@ -7891,7 +7891,7 @@ Edit: AnyNodeReplace:[replace_570497_with_574726]
 FixPt[1][alter_cxx_reducer](209/337)  RemoveUnusedStructFieldTransformation produced 1 candidate variant(s).
 =========Testing the following program (103): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedStructFieldTransformation
+// edit action set type: AST transformation: RemoveUnusedStructFieldTransformation
     --file: prog.c--
     enum E { USED };
     struct S {   };
@@ -7953,7 +7953,7 @@ FixPt[1][alter_cxx_reducer](206/337)  RemoveUnusedStructFieldTransformation prod
 FixPt[1][alter_cxx_reducer](206/337)  EmptyStructToIntTransformation produced 3 candidate variant(s).
 =========Testing the following program (104): pass==========
 
-// edit action set type: Agentic coded transformation: EmptyStructToIntTransformation
+// edit action set type: AST transformation: EmptyStructToIntTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -8028,7 +8028,7 @@ Edit: AnyNodeReplace:[replace_577514_with_578892]
 FixPt[1][alter_cxx_reducer](203/337)  EmptyStructToIntTransformation produced 2 candidate variant(s).
 =========Testing the following program (105): pass==========
 
-// edit action set type: Agentic coded transformation: EmptyStructToIntTransformation
+// edit action set type: AST transformation: EmptyStructToIntTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -8096,7 +8096,7 @@ Edit: AnyNodeReplace:[replace_578892_with_582999]
 FixPt[1][alter_cxx_reducer](200/337)  EmptyStructToIntTransformation produced 1 candidate variant(s).
 =========Testing the following program (106): pass==========
 
-// edit action set type: Agentic coded transformation: EmptyStructToIntTransformation
+// edit action set type: AST transformation: EmptyStructToIntTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -8159,7 +8159,7 @@ FixPt[1][alter_cxx_reducer](197/337)  RemovePointerTransformation produced 0 can
 FixPt[1][alter_cxx_reducer](197/337)  ReducePointerPairsTransformation produced 1 candidate variant(s).
 =========Testing the following program (107): pass==========
 
-// edit action set type: Agentic coded transformation: ReducePointerPairsTransformation
+// edit action set type: AST transformation: ReducePointerPairsTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -8227,7 +8227,7 @@ FixPt[1][alter_cxx_reducer](195/337)  ReplaceArrayAccessWithIndexTransformation 
 FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 10 candidate variant(s).
 =========Testing the following program (108): pass==========
 
-// edit action set type: Agentic coded transformation: LocalToGlobalTransformation
+// edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -8351,7 +8351,7 @@ Edit: AnyNodeReplace:[replace_587070_with_592426]
 FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 9 candidate variant(s).
 =========Testing the following program (109): fail==========
 
-// edit action set type: Agentic coded transformation: LocalToGlobalTransformation
+// edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -8392,7 +8392,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 9 can
 
 =========Testing the following program (110): pass==========
 
-// edit action set type: Agentic coded transformation: LocalToGlobalTransformation
+// edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -8502,7 +8502,7 @@ Edit: AnyNodeReplace:[replace_592426_with_601799]
 FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 8 candidate variant(s).
 =========Testing the following program (111): fail==========
 
-// edit action set type: Agentic coded transformation: LocalToGlobalTransformation
+// edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -8543,7 +8543,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 8 can
 
 =========Testing the following program (112): pass==========
 
-// edit action set type: Agentic coded transformation: LocalToGlobalTransformation
+// edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -8647,7 +8647,7 @@ Edit: AnyNodeReplace:[replace_601799_with_613850]
 FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 7 candidate variant(s).
 =========Testing the following program (113): fail==========
 
-// edit action set type: Agentic coded transformation: LocalToGlobalTransformation
+// edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -8689,7 +8689,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 7 can
 
 =========Testing the following program (114): pass==========
 
-// edit action set type: Agentic coded transformation: LocalToGlobalTransformation
+// edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -8786,7 +8786,7 @@ Edit: AnyNodeReplace:[replace_613850_with_624562]
 FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 6 candidate variant(s).
 =========Testing the following program (115): fail==========
 
-// edit action set type: Agentic coded transformation: LocalToGlobalTransformation
+// edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -8828,7 +8828,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 6 can
 
 =========Testing the following program (116): pass==========
 
-// edit action set type: Agentic coded transformation: LocalToGlobalTransformation
+// edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -8918,7 +8918,7 @@ Edit: AnyNodeReplace:[replace_624562_with_633935]
 FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 5 candidate variant(s).
 =========Testing the following program (117): fail==========
 
-// edit action set type: Agentic coded transformation: LocalToGlobalTransformation
+// edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -8960,7 +8960,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 5 can
 
 =========Testing the following program (118): pass==========
 
-// edit action set type: Agentic coded transformation: LocalToGlobalTransformation
+// edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -9043,7 +9043,7 @@ Edit: AnyNodeReplace:[replace_633935_with_641969]
 FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 4 candidate variant(s).
 =========Testing the following program (119): fail==========
 
-// edit action set type: Agentic coded transformation: LocalToGlobalTransformation
+// edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -9085,7 +9085,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 4 can
 
 =========Testing the following program (120): fail==========
 
-// edit action set type: Agentic coded transformation: LocalToGlobalTransformation
+// edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -9127,7 +9127,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 4 can
 
 =========Testing the following program (121): pass==========
 
-// edit action set type: Agentic coded transformation: LocalToGlobalTransformation
+// edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -9197,7 +9197,7 @@ Edit: AnyNodeReplace:[replace_641969_with_651342]
 FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 3 candidate variant(s).
 =========Testing the following program (122): fail==========
 
-// edit action set type: Agentic coded transformation: LocalToGlobalTransformation
+// edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -9240,7 +9240,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 3 can
 
 =========Testing the following program (123): fail==========
 
-// edit action set type: Agentic coded transformation: LocalToGlobalTransformation
+// edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -9283,7 +9283,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 3 can
 
 =========Testing the following program (124): pass==========
 
-// edit action set type: Agentic coded transformation: LocalToGlobalTransformation
+// edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -9347,7 +9347,7 @@ Edit: AnyNodeReplace:[replace_651342_with_656698]
 FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 2 candidate variant(s).
 =========Testing the following program (125): fail==========
 
-// edit action set type: Agentic coded transformation: LocalToGlobalTransformation
+// edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -9391,7 +9391,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 2 can
 
 =========Testing the following program (126): fail==========
 
-// edit action set type: Agentic coded transformation: LocalToGlobalTransformation
+// edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -9436,7 +9436,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 2 can
 FixPt[1][alter_cxx_reducer](195/337)  RenameFunTransformation produced 1 candidate variant(s).
 =========Testing the following program (127): pass==========
 
-// edit action set type: Agentic coded transformation: RenameFunTransformation
+// edit action set type: AST transformation: RenameFunTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -9502,7 +9502,7 @@ FixPt[1][alter_cxx_reducer](195/337)  RenameParamTransformation produced 0 candi
 FixPt[1][alter_cxx_reducer](195/337)  RenameVarTransformation produced 1 candidate variant(s).
 =========Testing the following program (128): pass==========
 
-// edit action set type: Agentic coded transformation: RenameVarTransformation
+// edit action set type: AST transformation: RenameVarTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -9567,7 +9567,7 @@ FixPt[1][alter_cxx_reducer](195/337)  RenameVarTransformation produced 0 candida
 FixPt[1][alter_cxx_reducer](195/337)  CombineGlobalVarDeclTransformation produced 11 candidate variant(s).
 =========Testing the following program (129): pass==========
 
-// edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
+// edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -9700,7 +9700,7 @@ Edit: AnyNodeReplace:[replace_662054_with_663393]
 FixPt[1][alter_cxx_reducer](194/337)  CombineGlobalVarDeclTransformation produced 10 candidate variant(s).
 =========Testing the following program (130): pass==========
 
-// edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
+// edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -9825,7 +9825,7 @@ Edit: AnyNodeReplace:[replace_663393_with_678070]
 FixPt[1][alter_cxx_reducer](193/337)  CombineGlobalVarDeclTransformation produced 9 candidate variant(s).
 =========Testing the following program (131): pass==========
 
-// edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
+// edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -9942,7 +9942,7 @@ Edit: AnyNodeReplace:[replace_678070_with_691342]
 FixPt[1][alter_cxx_reducer](192/337)  CombineGlobalVarDeclTransformation produced 8 candidate variant(s).
 =========Testing the following program (132): pass==========
 
-// edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
+// edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -10051,7 +10051,7 @@ Edit: AnyNodeReplace:[replace_691342_with_703223]
 FixPt[1][alter_cxx_reducer](191/337)  CombineGlobalVarDeclTransformation produced 7 candidate variant(s).
 =========Testing the following program (133): pass==========
 
-// edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
+// edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -10152,7 +10152,7 @@ Edit: AnyNodeReplace:[replace_703223_with_713727]
 FixPt[1][alter_cxx_reducer](190/337)  CombineGlobalVarDeclTransformation produced 6 candidate variant(s).
 =========Testing the following program (134): pass==========
 
-// edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
+// edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -10245,7 +10245,7 @@ Edit: AnyNodeReplace:[replace_713727_with_722868]
 FixPt[1][alter_cxx_reducer](189/337)  CombineGlobalVarDeclTransformation produced 5 candidate variant(s).
 =========Testing the following program (135): pass==========
 
-// edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
+// edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -10330,7 +10330,7 @@ Edit: AnyNodeReplace:[replace_722868_with_730650]
 FixPt[1][alter_cxx_reducer](188/337)  CombineGlobalVarDeclTransformation produced 4 candidate variant(s).
 =========Testing the following program (136): pass==========
 
-// edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
+// edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -10407,7 +10407,7 @@ Edit: AnyNodeReplace:[replace_730650_with_737091]
 FixPt[1][alter_cxx_reducer](187/337)  CombineGlobalVarDeclTransformation produced 3 candidate variant(s).
 =========Testing the following program (137): pass==========
 
-// edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
+// edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -10476,7 +10476,7 @@ Edit: AnyNodeReplace:[replace_737091_with_742209]
 FixPt[1][alter_cxx_reducer](186/337)  CombineGlobalVarDeclTransformation produced 2 candidate variant(s).
 =========Testing the following program (138): pass==========
 
-// edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
+// edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -10537,7 +10537,7 @@ Edit: AnyNodeReplace:[replace_742209_with_746022]
 FixPt[1][alter_cxx_reducer](185/337)  CombineGlobalVarDeclTransformation produced 1 candidate variant(s).
 =========Testing the following program (139): pass==========
 
-// edit action set type: Agentic coded transformation: CombineGlobalVarDeclTransformation
+// edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -10591,7 +10591,7 @@ FixPt[1][alter_cxx_reducer](184/337)  CombineGlobalVarDeclTransformation produce
 FixPt[1][alter_cxx_reducer](184/337)  CombineLocalVarDeclTransformation produced 1 candidate variant(s).
 =========Testing the following program (140): pass==========
 
-// edit action set type: Agentic coded transformation: CombineLocalVarDeclTransformation
+// edit action set type: AST transformation: CombineLocalVarDeclTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -10644,7 +10644,7 @@ FixPt[1][alter_cxx_reducer](183/337)  CombineLocalVarDeclTransformation produced
 FixPt[1][alter_cxx_reducer](183/337)  MergeDeclarationsAcrossTypesTransformation produced 2 candidate variant(s).
 =========Testing the following program (141): fail==========
 
-// edit action set type: Agentic coded transformation: MergeDeclarationsAcrossTypesTransformation
+// edit action set type: AST transformation: MergeDeclarationsAcrossTypesTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -10675,7 +10675,7 @@ FixPt[1][alter_cxx_reducer](183/337)  MergeDeclarationsAcrossTypesTransformation
 
 =========Testing the following program (142): fail==========
 
-// edit action set type: Agentic coded transformation: MergeDeclarationsAcrossTypesTransformation
+// edit action set type: AST transformation: MergeDeclarationsAcrossTypesTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -10709,7 +10709,7 @@ FixPt[1][alter_cxx_reducer](183/337)  SimplifyStructUnionDeclTransformation prod
 FixPt[1][alter_cxx_reducer](183/337)  MoveGlobalVarTransformation produced 1 candidate variant(s).
 =========Testing the following program (143): fail==========
 
-// edit action set type: Agentic coded transformation: MoveGlobalVarTransformation
+// edit action set type: AST transformation: MoveGlobalVarTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -10742,7 +10742,7 @@ FixPt[1][alter_cxx_reducer](183/337)  MoveGlobalVarTransformation produced 1 can
 FixPt[1][alter_cxx_reducer](183/337)  UnifyFunctionDeclTransformation produced 1 candidate variant(s).
 =========Testing the following program (144): fail==========
 
-// edit action set type: Agentic coded transformation: UnifyFunctionDeclTransformation
+// edit action set type: AST transformation: UnifyFunctionDeclTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -10774,7 +10774,7 @@ FixPt[1][alter_cxx_reducer](183/337)  UnifyFunctionDeclTransformation produced 1
 FixPt[1][alter_cxx_reducer](183/337)  ReplaceFunctionDefWithDeclTransformation produced 2 candidate variant(s).
 =========Testing the following program (145): fail==========
 
-// edit action set type: Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation
+// edit action set type: AST transformation: ReplaceFunctionDefWithDeclTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -10790,7 +10790,7 @@ FixPt[1][alter_cxx_reducer](183/337)  ReplaceFunctionDefWithDeclTransformation p
 
 =========Testing the following program (146): fail==========
 
-// edit action set type: Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation
+// edit action set type: AST transformation: ReplaceFunctionDefWithDeclTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -10841,7 +10841,7 @@ FixPt[1][alter_cxx_reducer](183/337)  SimplifyCallExprTransformation produced 0 
 FixPt[1][alter_cxx_reducer](183/337)  RemoveUnusedVarTransformation produced 3 candidate variant(s).
 =========Testing the following program (147): fail==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -10872,7 +10872,7 @@ FixPt[1][alter_cxx_reducer](183/337)  RemoveUnusedVarTransformation produced 3 c
 
 =========Testing the following program (148): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -10931,7 +10931,7 @@ Edit: AnyNodeReplace:[replace_749807_with_760055]
 FixPt[1][alter_cxx_reducer](178/337)  RemoveUnusedVarTransformation produced 3 candidate variant(s).
 =========Testing the following program (149): fail==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -10962,7 +10962,7 @@ FixPt[1][alter_cxx_reducer](178/337)  RemoveUnusedVarTransformation produced 3 c
 
 =========Testing the following program (150): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11020,7 +11020,7 @@ Edit: AnyNodeReplace:[replace_760055_with_763631]
 FixPt[1][alter_cxx_reducer](172/337)  RemoveUnusedVarTransformation produced 2 candidate variant(s).
 =========Testing the following program (151): fail==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11050,7 +11050,7 @@ FixPt[1][alter_cxx_reducer](172/337)  RemoveUnusedVarTransformation produced 2 c
 
 =========Testing the following program (152): pass==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11101,7 +11101,7 @@ Edit: AnyNodeReplace:[replace_763631_with_764800]
 FixPt[1][alter_cxx_reducer](170/337)  RemoveUnusedVarTransformation produced 1 candidate variant(s).
 =========Testing the following program (153): fail==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11134,7 +11134,7 @@ FixPt[1][alter_cxx_reducer](170/337)  RemoveUnusedFunctionTransformation produce
 FixPt[1][alter_cxx_reducer](170/337)  PromoteFunctionToMainTransformation produced 4 candidate variant(s).
 =========Testing the following program (154): fail==========
 
-// edit action set type: Agentic coded transformation: PromoteFunctionToMainTransformation
+// edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11149,7 +11149,7 @@ FixPt[1][alter_cxx_reducer](170/337)  PromoteFunctionToMainTransformation produc
 
 =========Testing the following program (155): fail==========
 
-// edit action set type: Agentic coded transformation: PromoteFunctionToMainTransformation
+// edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11164,7 +11164,7 @@ FixPt[1][alter_cxx_reducer](170/337)  PromoteFunctionToMainTransformation produc
 
 =========Testing the following program (156): fail==========
 
-// edit action set type: Agentic coded transformation: PromoteFunctionToMainTransformation
+// edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11182,7 +11182,7 @@ FixPt[1][alter_cxx_reducer](170/337)  PromoteFunctionToMainTransformation produc
 
 =========Testing the following program (157): fail==========
 
-// edit action set type: Agentic coded transformation: PromoteFunctionToMainTransformation
+// edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11206,7 +11206,7 @@ FixPt[1][alter_cxx_reducer](170/337)  ReduceArraySizeTransformation produced 0 c
 FixPt[1][alter_cxx_reducer](170/337)  MoveFunctionBodyTransformation produced 1 candidate variant(s).
 =========Testing the following program (158): pass==========
 
-// edit action set type: Agentic coded transformation: MoveFunctionBodyTransformation
+// edit action set type: AST transformation: MoveFunctionBodyTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11269,7 +11269,7 @@ FixPt[1][alter_cxx_reducer](170/337)  ConditionalToLogicalTransformation produce
 FixPt[1][alter_cxx_reducer](170/337)  ConditionToNegationTransformation produced 2 candidate variant(s).
 =========Testing the following program (159): fail==========
 
-// edit action set type: Agentic coded transformation: ConditionToNegationTransformation
+// edit action set type: AST transformation: ConditionToNegationTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11300,7 +11300,7 @@ FixPt[1][alter_cxx_reducer](170/337)  ConditionToNegationTransformation produced
 
 =========Testing the following program (160): fail==========
 
-// edit action set type: Agentic coded transformation: ConditionToNegationTransformation
+// edit action set type: AST transformation: ConditionToNegationTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11349,7 +11349,7 @@ FixPt[1][alter_cxx_reducer](170/337)  RenameParamTransformation produced 0 candi
 FixPt[1][alter_cxx_reducer](170/337)  RenameVarTransformation produced 1 candidate variant(s).
 =========Testing the following program (161): pass==========
 
-// edit action set type: Agentic coded transformation: RenameVarTransformation
+// edit action set type: AST transformation: RenameVarTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11403,7 +11403,7 @@ FixPt[1][alter_cxx_reducer](170/337)  CombineLocalVarDeclTransformation produced
 FixPt[1][alter_cxx_reducer](170/337)  MergeDeclarationsAcrossTypesTransformation produced 2 candidate variant(s).
 =========Testing the following program (162): fail==========
 
-// edit action set type: Agentic coded transformation: MergeDeclarationsAcrossTypesTransformation
+// edit action set type: AST transformation: MergeDeclarationsAcrossTypesTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11433,7 +11433,7 @@ FixPt[1][alter_cxx_reducer](170/337)  MergeDeclarationsAcrossTypesTransformation
 
 =========Testing the following program (163): fail==========
 
-// edit action set type: Agentic coded transformation: MergeDeclarationsAcrossTypesTransformation
+// edit action set type: AST transformation: MergeDeclarationsAcrossTypesTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11466,7 +11466,7 @@ FixPt[1][alter_cxx_reducer](170/337)  SimplifyStructUnionDeclTransformation prod
 FixPt[1][alter_cxx_reducer](170/337)  MoveGlobalVarTransformation produced 1 candidate variant(s).
 =========Testing the following program (164): fail==========
 
-// edit action set type: Agentic coded transformation: MoveGlobalVarTransformation
+// edit action set type: AST transformation: MoveGlobalVarTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11498,7 +11498,7 @@ FixPt[1][alter_cxx_reducer](170/337)  MoveGlobalVarTransformation produced 1 can
 FixPt[1][alter_cxx_reducer](170/337)  UnifyFunctionDeclTransformation produced 1 candidate variant(s).
 =========Testing the following program (165): pass==========
 
-// edit action set type: Agentic coded transformation: UnifyFunctionDeclTransformation
+// edit action set type: AST transformation: UnifyFunctionDeclTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11549,7 +11549,7 @@ FixPt[1][alter_cxx_reducer](165/337)  UnifyFunctionDeclTransformation produced 0
 FixPt[1][alter_cxx_reducer](165/337)  ReplaceFunctionDefWithDeclTransformation produced 2 candidate variant(s).
 =========Testing the following program (166): fail==========
 
-// edit action set type: Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation
+// edit action set type: AST transformation: ReplaceFunctionDefWithDeclTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11564,7 +11564,7 @@ FixPt[1][alter_cxx_reducer](165/337)  ReplaceFunctionDefWithDeclTransformation p
 
 =========Testing the following program (167): fail==========
 
-// edit action set type: Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation
+// edit action set type: AST transformation: ReplaceFunctionDefWithDeclTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11613,7 +11613,7 @@ FixPt[1][alter_cxx_reducer](165/337)  SimplifyCallExprTransformation produced 0 
 FixPt[1][alter_cxx_reducer](165/337)  RemoveUnusedVarTransformation produced 1 candidate variant(s).
 =========Testing the following program (168): fail==========
 
-// edit action set type: Agentic coded transformation: RemoveUnusedVarTransformation
+// edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11645,7 +11645,7 @@ FixPt[1][alter_cxx_reducer](165/337)  RemoveUnusedFunctionTransformation produce
 FixPt[1][alter_cxx_reducer](165/337)  PromoteFunctionToMainTransformation produced 4 candidate variant(s).
 =========Testing the following program (169): fail==========
 
-// edit action set type: Agentic coded transformation: PromoteFunctionToMainTransformation
+// edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11659,7 +11659,7 @@ FixPt[1][alter_cxx_reducer](165/337)  PromoteFunctionToMainTransformation produc
 
 =========Testing the following program (170): fail==========
 
-// edit action set type: Agentic coded transformation: PromoteFunctionToMainTransformation
+// edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11673,7 +11673,7 @@ FixPt[1][alter_cxx_reducer](165/337)  PromoteFunctionToMainTransformation produc
 
 =========Testing the following program (171): fail==========
 
-// edit action set type: Agentic coded transformation: PromoteFunctionToMainTransformation
+// edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11690,7 +11690,7 @@ FixPt[1][alter_cxx_reducer](165/337)  PromoteFunctionToMainTransformation produc
 
 =========Testing the following program (172): fail==========
 
-// edit action set type: Agentic coded transformation: PromoteFunctionToMainTransformation
+// edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11725,7 +11725,7 @@ FixPt[1][alter_cxx_reducer](165/337)  ConditionalToLogicalTransformation produce
 FixPt[1][alter_cxx_reducer](165/337)  ConditionToNegationTransformation produced 2 candidate variant(s).
 =========Testing the following program (173): fail==========
 
-// edit action set type: Agentic coded transformation: ConditionToNegationTransformation
+// edit action set type: AST transformation: ConditionToNegationTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11755,7 +11755,7 @@ FixPt[1][alter_cxx_reducer](165/337)  ConditionToNegationTransformation produced
 
 =========Testing the following program (174): fail==========
 
-// edit action set type: Agentic coded transformation: ConditionToNegationTransformation
+// edit action set type: AST transformation: ConditionToNegationTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11806,7 +11806,7 @@ FixPt[1][alter_cxx_reducer](165/337)  CombineLocalVarDeclTransformation produced
 FixPt[1][alter_cxx_reducer](165/337)  MergeDeclarationsAcrossTypesTransformation produced 2 candidate variant(s).
 =========Testing the following program (175): fail==========
 
-// edit action set type: Agentic coded transformation: MergeDeclarationsAcrossTypesTransformation
+// edit action set type: AST transformation: MergeDeclarationsAcrossTypesTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11835,7 +11835,7 @@ FixPt[1][alter_cxx_reducer](165/337)  MergeDeclarationsAcrossTypesTransformation
 
 =========Testing the following program (176): fail==========
 
-// edit action set type: Agentic coded transformation: MergeDeclarationsAcrossTypesTransformation
+// edit action set type: AST transformation: MergeDeclarationsAcrossTypesTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11867,7 +11867,7 @@ FixPt[1][alter_cxx_reducer](165/337)  SimplifyStructUnionDeclTransformation prod
 FixPt[1][alter_cxx_reducer](165/337)  MoveGlobalVarTransformation produced 1 candidate variant(s).
 =========Testing the following program (177): fail==========
 
-// edit action set type: Agentic coded transformation: MoveGlobalVarTransformation
+// edit action set type: AST transformation: MoveGlobalVarTransformation
     --file: prog.c--
     enum E { USED };
     int;
@@ -11944,8 +11944,8 @@ The current best program is the following
 
 
 FixPt[2][alter_cxx_reducer](165/337)  ReplaceFunctionDefWithDeclTransformation produced 2 candidate variant(s).
-FixPt[2][alter_cxx_reducer](165/337)  An edit (description=Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation) is skipped in AlterCxxReducer because it was visited before.
-FixPt[2][alter_cxx_reducer](165/337)  An edit (description=Agentic coded transformation: ReplaceFunctionDefWithDeclTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[2][alter_cxx_reducer](165/337)  An edit (description=AST transformation: ReplaceFunctionDefWithDeclTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[2][alter_cxx_reducer](165/337)  An edit (description=AST transformation: ReplaceFunctionDefWithDeclTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[2][alter_cxx_reducer](165/337)  AggregateToScalarTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  ParamToGlobalTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  ParamToLocalTransformation produced 0 candidate variant(s).
@@ -11965,14 +11965,14 @@ FixPt[2][alter_cxx_reducer](165/337)  CallExprToValueTransformation produced 0 c
 FixPt[2][alter_cxx_reducer](165/337)  ReplaceCallExprTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  SimplifyCallExprTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  RemoveUnusedVarTransformation produced 1 candidate variant(s).
-FixPt[2][alter_cxx_reducer](165/337)  An edit (description=Agentic coded transformation: RemoveUnusedVarTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[2][alter_cxx_reducer](165/337)  An edit (description=AST transformation: RemoveUnusedVarTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[2][alter_cxx_reducer](165/337)  RedirectFunctionReferenceTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  PromoteFunctionToMainTransformation produced 4 candidate variant(s).
-FixPt[2][alter_cxx_reducer](165/337)  An edit (description=Agentic coded transformation: PromoteFunctionToMainTransformation) is skipped in AlterCxxReducer because it was visited before.
-FixPt[2][alter_cxx_reducer](165/337)  An edit (description=Agentic coded transformation: PromoteFunctionToMainTransformation) is skipped in AlterCxxReducer because it was visited before.
-FixPt[2][alter_cxx_reducer](165/337)  An edit (description=Agentic coded transformation: PromoteFunctionToMainTransformation) is skipped in AlterCxxReducer because it was visited before.
-FixPt[2][alter_cxx_reducer](165/337)  An edit (description=Agentic coded transformation: PromoteFunctionToMainTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[2][alter_cxx_reducer](165/337)  An edit (description=AST transformation: PromoteFunctionToMainTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[2][alter_cxx_reducer](165/337)  An edit (description=AST transformation: PromoteFunctionToMainTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[2][alter_cxx_reducer](165/337)  An edit (description=AST transformation: PromoteFunctionToMainTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[2][alter_cxx_reducer](165/337)  An edit (description=AST transformation: PromoteFunctionToMainTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[2][alter_cxx_reducer](165/337)  RemoveUnusedEnumMemberTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  RemoveEnumMemberValueTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  SimplifyIfTransformation produced 0 candidate variant(s).
@@ -11991,8 +11991,8 @@ FixPt[2][alter_cxx_reducer](165/337)  RemoveEmptyThenBranchTransformation produc
 FixPt[2][alter_cxx_reducer](165/337)  MergeNestedIfsTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  ConditionalToLogicalTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  ConditionToNegationTransformation produced 2 candidate variant(s).
-FixPt[2][alter_cxx_reducer](165/337)  An edit (description=Agentic coded transformation: ConditionToNegationTransformation) is skipped in AlterCxxReducer because it was visited before.
-FixPt[2][alter_cxx_reducer](165/337)  An edit (description=Agentic coded transformation: ConditionToNegationTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[2][alter_cxx_reducer](165/337)  An edit (description=AST transformation: ConditionToNegationTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[2][alter_cxx_reducer](165/337)  An edit (description=AST transformation: ConditionToNegationTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[2][alter_cxx_reducer](165/337)  TypedefToTypeTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  ReplaceSimpleTypedefTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  ReplaceOneLevelTypedefTypeTransformation produced 0 candidate variant(s).
@@ -12014,12 +12014,12 @@ FixPt[2][alter_cxx_reducer](165/337)  RenameVarTransformation produced 0 candida
 FixPt[2][alter_cxx_reducer](165/337)  CombineGlobalVarDeclTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  CombineLocalVarDeclTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  MergeDeclarationsAcrossTypesTransformation produced 2 candidate variant(s).
-FixPt[2][alter_cxx_reducer](165/337)  An edit (description=Agentic coded transformation: MergeDeclarationsAcrossTypesTransformation) is skipped in AlterCxxReducer because it was visited before.
-FixPt[2][alter_cxx_reducer](165/337)  An edit (description=Agentic coded transformation: MergeDeclarationsAcrossTypesTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[2][alter_cxx_reducer](165/337)  An edit (description=AST transformation: MergeDeclarationsAcrossTypesTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[2][alter_cxx_reducer](165/337)  An edit (description=AST transformation: MergeDeclarationsAcrossTypesTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[2][alter_cxx_reducer](165/337)  InlineTagDefinitionTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  SimplifyStructUnionDeclTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  MoveGlobalVarTransformation produced 1 candidate variant(s).
-FixPt[2][alter_cxx_reducer](165/337)  An edit (description=Agentic coded transformation: MoveGlobalVarTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[2][alter_cxx_reducer](165/337)  An edit (description=AST transformation: MoveGlobalVarTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[2][alter_cxx_reducer](165/337)  UnifyFunctionDeclTransformation produced 0 candidate variant(s).
 ===================Node reduction is done===================
 
