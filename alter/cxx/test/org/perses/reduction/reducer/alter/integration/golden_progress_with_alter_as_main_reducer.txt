@@ -6872,6 +6872,7 @@ Edit: AnyNodeReplace:[replace_510081_with_511637]
 
 FixPt[1][alter_cxx_reducer](233/337)  LoopToLastIterationTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](233/337)  CountDownLoopTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](233/337)  MoveStepToLoopConditionTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](233/337)  ForToWhileTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](233/337)  MoveBreakToLoopConditionTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](233/337)  RemoveEmptyThenBranchTransformation produced 0 candidate variant(s).
@@ -11181,6 +11182,7 @@ FixPt[1][alter_cxx_reducer](170/337)  UnwrapLoopTransformation produced 0 candid
 FixPt[1][alter_cxx_reducer](170/337)  ReplaceGotoTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  LoopToLastIterationTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  CountDownLoopTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](170/337)  MoveStepToLoopConditionTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  ForToWhileTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  MoveBreakToLoopConditionTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  RemoveEmptyThenBranchTransformation produced 0 candidate variant(s).
@@ -11639,6 +11641,7 @@ FixPt[1][alter_cxx_reducer](165/337)  UnwrapLoopTransformation produced 0 candid
 FixPt[1][alter_cxx_reducer](165/337)  ReplaceGotoTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  LoopToLastIterationTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  CountDownLoopTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](165/337)  MoveStepToLoopConditionTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  ForToWhileTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  MoveBreakToLoopConditionTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  RemoveEmptyThenBranchTransformation produced 0 candidate variant(s).
@@ -11909,6 +11912,7 @@ FixPt[2][alter_cxx_reducer](165/337)  UnwrapLoopTransformation produced 0 candid
 FixPt[2][alter_cxx_reducer](165/337)  ReplaceGotoTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  LoopToLastIterationTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  CountDownLoopTransformation produced 0 candidate variant(s).
+FixPt[2][alter_cxx_reducer](165/337)  MoveStepToLoopConditionTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  ForToWhileTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  MoveBreakToLoopConditionTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  RemoveEmptyThenBranchTransformation produced 0 candidate variant(s).

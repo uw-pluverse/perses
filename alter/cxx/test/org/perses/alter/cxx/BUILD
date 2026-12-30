@@ -743,6 +743,17 @@ kt_jvm_test(
 )
 
 kt_jvm_test(
+    name = "MoveStepToLoopConditionTransformationTest",
+    srcs = ["MoveStepToLoopConditionTransformationTest.kt"],
+    test_class = "org.perses.alter.cxx.MoveStepToLoopConditionTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//alter/cxx/src/org/perses/alter/cxx",
+    ],
+)
+
+kt_jvm_test(
     name = "MoveBreakToLoopConditionTransformationTest",
     srcs = ["MoveBreakToLoopConditionTransformationTest.kt"],
     test_class = "org.perses.alter.cxx.MoveBreakToLoopConditionTransformationTest",

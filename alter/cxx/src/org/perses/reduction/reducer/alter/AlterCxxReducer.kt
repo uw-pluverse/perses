@@ -45,6 +45,7 @@ import org.perses.alter.cxx.MergeNestedIfsTransformation
 import org.perses.alter.cxx.MoveBreakToLoopConditionTransformation
 import org.perses.alter.cxx.MoveFunctionBodyTransformation
 import org.perses.alter.cxx.MoveGlobalVarTransformation
+import org.perses.alter.cxx.MoveStepToLoopConditionTransformation
 import org.perses.alter.cxx.ParamToGlobalTransformation
 import org.perses.alter.cxx.ParamToLocalTransformation
 import org.perses.alter.cxx.PromoteFunctionToMainTransformation
@@ -191,6 +192,8 @@ class AlterCxxReducer(
       LoopToLastIterationTransformation(dialect),
       // Not a CReduce pass; after compound-assignment-to-increment, whose `i++` its step must be.
       CountDownLoopTransformation(dialect),
+      // Not a CReduce pass; before for-to-while, which needs a loop without a step.
+      MoveStepToLoopConditionTransformation(dialect),
       // Not a CReduce pass; a loop-header peephole beside count-down-loop.
       ForToWhileTransformation(dialect),
       // Not a CReduce pass; after unwrap-loop, which can remove a loop with a `break` altogether.

@@ -39,6 +39,7 @@ kt_jvm_library(
         "MoveBreakToLoopConditionTransformation.kt",
         "MoveFunctionBodyTransformation.kt",
         "MoveGlobalVarTransformation.kt",
+        "MoveStepToLoopConditionTransformation.kt",
         "ParamToGlobalTransformation.kt",
         "ParamToLocalTransformation.kt",
         "PromoteFunctionToMainTransformation.kt",
