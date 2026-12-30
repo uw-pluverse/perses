@@ -2112,7 +2112,7 @@ FixPt[1][alter_cxx_reducer](352/337)  ReducePointerLevelTransformation produced 
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](352/337)  LiftAssignmentExprTransformation produced 2 candidate variant(s).
+FixPt[1][alter_cxx_reducer](352/337)  LiftAssignmentExprTransformation produced 1 candidate variant(s).
 ==========Testing the following program (30): pass==========
 
 // edit action set type: AST transformation: LiftAssignmentExprTransformation
@@ -2146,90 +2146,7 @@ FixPt[1][alter_cxx_reducer](352/337)  LiftAssignmentExprTransformation produced 
       int *pq = &p;
       local_0 = a;
       local_1 = u_0;
-      i = 0; for (i; i < 2; i++)
-        sink = sink + local_0;
-      sink = sink + grid_1_2;
-      if (e == USED)
-        sink = local_0;
-      int __inl_tmp_1; { __inl_tmp_1 = 7; } if (a = __inl_tmp_1)
-        sink = local_1;
-      if (&ptr == 0)
-        sink = 9;
-      while (sink) {
-        if (a)
-          break;
-        sink = 5;
-      }
-      sink = (dead, a);
-      int __rnf_tmp_1 = helper(); int __inl_tmp_3; { __inl_tmp_3 = 0; } sink = sink + e + (&pq != 0) + (fp != 0) + __inl_tmp_3 + t1g + t2g;
-      0;
-    }
-    int pp;
-    void kept() { pp; }
-------------------------------------------------------------
-
-
-============Test script execution is cancelled.=============
-
-It took less than 1 second to cancel the task.
-
-------------------------------------------------------------
-
-
-===========TestScriptExecutionCacheEntryEviction============
-
-0 entries are removed: 10 --> 10.
-------------------------------------------------------------
-
-
-===========Node edit action set cache is cleared.===========
-
-    size before clearance = 0
-------------------------------------------------------------
-
-
-================The best program is updated.================
-
-token count change 352 -> 354
-Edit: AnyNodeReplace:[replace_90814_with_97483]
-------------------------------------------------------------
-
-
-FixPt[1][alter_cxx_reducer](354/337)  LiftAssignmentExprTransformation produced 1 candidate variant(s).
-==========Testing the following program (31): pass==========
-
-// edit action set type: AST transformation: LiftAssignmentExprTransformation
-    --file: prog.c--
-    typedef int myint;
-    typedef int ti1, ti2;
-    enum E { USED = 1, UNUSED };
-    struct S { int x; int gone; };
-    struct U { int a; int b; };
-    struct Z { };
-    int grid[2][3]; int grid_1_2 = 3;
-    struct S s = { 42 }; int s_0 = 1;
-    struct U u = { 7 }; int u_0 = 1;
-    int sink;
-    ti1 t1g;
-    ti2 t2g;
-    static void kept();
-    void (*fp)() = kept;
-    int compute(void) { return 7; }
-    int helper(void) { return 3; }
-    int olds() { return 0; }
-    void main() {
-      int dead;
-      int local[2]; int local_1 = 2; int local_0 = 2;
-      int ptr;
-      int i;
-      struct Z z;
-      myint a = s_0;
-      enum E e = USED;
-      int *p = &sink;
-      int *pq = &p;
-      local_0 = a;
-      local_1 = u_0;
-      i = 0; for (i; i < 2; i++)
+      for (i = 0; i < 2; i++)
         sink = sink + local_0;
       sink = sink + grid_1_2;
       if (e == USED)
@@ -2266,16 +2183,16 @@ FixPt[1][alter_cxx_reducer](354/337)  LiftAssignmentExprTransformation produced 
 
 ================The best program is updated.================
 
-token count change 354 -> 356
-Edit: AnyNodeReplace:[replace_97483_with_101995]
+token count change 352 -> 354
+Edit: AnyNodeReplace:[replace_90814_with_97483]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](356/337)  LiftAssignmentExprTransformation produced 0 candidate variant(s).
-FixPt[1][alter_cxx_reducer](356/337)  AssignmentToReturnTransformation produced 0 candidate variant(s).
-FixPt[1][alter_cxx_reducer](356/337)  ReturnValueToZeroTransformation produced 0 candidate variant(s).
-FixPt[1][alter_cxx_reducer](356/337)  FoldAssignmentIntoDeclarationTransformation produced 1 candidate variant(s).
-==========Testing the following program (32): pass==========
+FixPt[1][alter_cxx_reducer](354/337)  LiftAssignmentExprTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](354/337)  AssignmentToReturnTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](354/337)  ReturnValueToZeroTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](354/337)  FoldAssignmentIntoDeclarationTransformation produced 1 candidate variant(s).
+==========Testing the following program (31): pass==========
 
 // edit action set type: AST transformation: FoldAssignmentIntoDeclarationTransformation
     --file: prog.c--
@@ -2308,7 +2225,7 @@ FixPt[1][alter_cxx_reducer](356/337)  FoldAssignmentIntoDeclarationTransformatio
       int *pq = &p;
       local_0 = a;
       local_1 = u_0;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + local_0;
       sink = sink + grid_1_2;
       if (e == USED)
@@ -2345,14 +2262,14 @@ FixPt[1][alter_cxx_reducer](356/337)  FoldAssignmentIntoDeclarationTransformatio
 
 ================The best program is updated.================
 
-token count change 356 -> 354
-Edit: AnyNodeReplace:[replace_101995_with_104276]
+token count change 354 -> 353
+Edit: AnyNodeReplace:[replace_97483_with_99739]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](354/337)  FoldAssignmentIntoDeclarationTransformation produced 0 candidate variant(s).
-FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 17 candidate variant(s).
-==========Testing the following program (33): pass==========
+FixPt[1][alter_cxx_reducer](353/337)  FoldAssignmentIntoDeclarationTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](353/337)  CopyPropagationTransformation produced 17 candidate variant(s).
+==========Testing the following program (32): pass==========
 
 // edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -2385,7 +2302,7 @@ FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 17 
       int *pq = &p;
       local_0 = a;
       local_1 = u_0;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + grid_1_2;
       if (e == USED)
@@ -2534,13 +2451,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 354 -> 354
-Edit: AnyNodeReplace:[replace_104276_with_115631]
+token count change 353 -> 353
+Edit: AnyNodeReplace:[replace_99739_with_110994]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 15 candidate variant(s).
-==========Testing the following program (34): pass==========
+FixPt[1][alter_cxx_reducer](353/337)  CopyPropagationTransformation produced 15 candidate variant(s).
+==========Testing the following program (33): pass==========
 
 // edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -2573,7 +2490,7 @@ FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 15 
       int *pq = &p;
       local_0 = a;
       local_1 = u_0;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + grid_1_2;
       if (e == USED)
@@ -2708,13 +2625,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 354 -> 354
-Edit: AnyNodeReplace:[replace_115631_with_165593]
+token count change 353 -> 353
+Edit: AnyNodeReplace:[replace_110994_with_160516]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 14 candidate variant(s).
-==========Testing the following program (35): pass==========
+FixPt[1][alter_cxx_reducer](353/337)  CopyPropagationTransformation produced 14 candidate variant(s).
+==========Testing the following program (34): pass==========
 
 // edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -2747,7 +2664,7 @@ FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 14 
       int *pq = &p;
       local_0 = a;
       local_1 = u_0;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + grid_1_2;
       if (e == USED)
@@ -2875,13 +2792,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 354 -> 354
-Edit: AnyNodeReplace:[replace_165593_with_208742]
+token count change 353 -> 353
+Edit: AnyNodeReplace:[replace_160516_with_203285]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 13 candidate variant(s).
-==========Testing the following program (36): pass==========
+FixPt[1][alter_cxx_reducer](353/337)  CopyPropagationTransformation produced 13 candidate variant(s).
+==========Testing the following program (35): pass==========
 
 // edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -2914,7 +2831,7 @@ FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 13 
       int *pq = &p;
       local_0 = a;
       local_1 = u_0;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (e == USED)
@@ -3035,13 +2952,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 354 -> 354
-Edit: AnyNodeReplace:[replace_208742_with_211013]
+token count change 353 -> 353
+Edit: AnyNodeReplace:[replace_203285_with_205536]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 12 candidate variant(s).
-==========Testing the following program (37): pass==========
+FixPt[1][alter_cxx_reducer](353/337)  CopyPropagationTransformation produced 12 candidate variant(s).
+==========Testing the following program (36): pass==========
 
 // edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -3074,7 +2991,7 @@ FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 12 
       int *pq = &p;
       local_0 = a;
       local_1 = u_0;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (e == USED)
@@ -3188,14 +3105,14 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 354 -> 354
-Edit: AnyNodeReplace:[replace_211013_with_245078]
+token count change 353 -> 353
+Edit: AnyNodeReplace:[replace_205536_with_239301]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 10 candidate variant(s).
-FixPt[1][alter_cxx_reducer](354/337)  An edit (description=AST transformation: CopyPropagationTransformation) is skipped in AlterCxxReducer because it was visited before.
-==========Testing the following program (38): pass==========
+FixPt[1][alter_cxx_reducer](353/337)  CopyPropagationTransformation produced 10 candidate variant(s).
+FixPt[1][alter_cxx_reducer](353/337)  An edit (description=AST transformation: CopyPropagationTransformation) is skipped in AlterCxxReducer because it was visited before.
+==========Testing the following program (37): pass==========
 
 // edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -3228,7 +3145,7 @@ FixPt[1][alter_cxx_reducer](354/337)  An edit (description=AST transformation: C
       int *pq = &p;
       local_0 = a;
       local_1 = u_0;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (e == USED)
@@ -3321,13 +3238,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 354 -> 354
-Edit: AnyNodeReplace:[replace_245078_with_279143]
+token count change 353 -> 353
+Edit: AnyNodeReplace:[replace_239301_with_273066]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 6 candidate variant(s).
-==========Testing the following program (39): pass==========
+FixPt[1][alter_cxx_reducer](353/337)  CopyPropagationTransformation produced 6 candidate variant(s).
+==========Testing the following program (38): pass==========
 
 // edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -3360,7 +3277,7 @@ FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 6 c
       int *pq = &p;
       local_0 = a;
       local_1 = u_0;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (e == USED)
@@ -3432,13 +3349,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 354 -> 354
-Edit: AnyNodeReplace:[replace_279143_with_290498]
+token count change 353 -> 353
+Edit: AnyNodeReplace:[replace_273066_with_284321]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 5 candidate variant(s).
-==========Testing the following program (40): pass==========
+FixPt[1][alter_cxx_reducer](353/337)  CopyPropagationTransformation produced 5 candidate variant(s).
+==========Testing the following program (39): pass==========
 
 // edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -3471,7 +3388,7 @@ FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 5 c
       int *pq = &p;
       local_0 = a;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (e == USED)
@@ -3536,13 +3453,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 354 -> 354
-Edit: AnyNodeReplace:[replace_290498_with_304124]
+token count change 353 -> 353
+Edit: AnyNodeReplace:[replace_284321_with_297827]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 4 candidate variant(s).
-==========Testing the following program (41): fail==========
+FixPt[1][alter_cxx_reducer](353/337)  CopyPropagationTransformation produced 4 candidate variant(s).
+==========Testing the following program (40): fail==========
 
 // edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -3575,7 +3492,7 @@ FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 4 c
       int *pq = &p;
       local_0 = a;
       local_1 = 1;
-       for (0; 0 < 2; 0++)
+      for (; 0 < 2; 0++)
         sink = sink + 2;
       sink = sink + 3;
       if (e == USED)
@@ -3598,7 +3515,7 @@ FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 4 c
 ------------------------------------------------------------
 
 
-==========Testing the following program (42): pass==========
+==========Testing the following program (41): pass==========
 
 // edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -3631,7 +3548,7 @@ FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 4 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (e == USED)
@@ -3682,13 +3599,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 354 -> 354
-Edit: AnyNodeReplace:[replace_304124_with_317750]
+token count change 353 -> 353
+Edit: AnyNodeReplace:[replace_297827_with_311333]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 2 candidate variant(s).
-==========Testing the following program (43): fail==========
+FixPt[1][alter_cxx_reducer](353/337)  CopyPropagationTransformation produced 2 candidate variant(s).
+==========Testing the following program (42): fail==========
 
 // edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -3721,7 +3638,7 @@ FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 2 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (0; 0 < 2; 0++)
+      for (; 0 < 2; 0++)
         sink = sink + 2;
       sink = sink + 3;
       if (e == USED)
@@ -3744,7 +3661,7 @@ FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 2 c
 ------------------------------------------------------------
 
 
-==========Testing the following program (44): pass==========
+==========Testing the following program (43): pass==========
 
 // edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -3777,7 +3694,7 @@ FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 2 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -3814,13 +3731,13 @@ FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 2 c
 
 ================The best program is updated.================
 
-token count change 354 -> 354
-Edit: AnyNodeReplace:[replace_317750_with_326834]
+token count change 353 -> 353
+Edit: AnyNodeReplace:[replace_311333_with_320337]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 1 candidate variant(s).
-==========Testing the following program (45): fail==========
+FixPt[1][alter_cxx_reducer](353/337)  CopyPropagationTransformation produced 1 candidate variant(s).
+==========Testing the following program (44): fail==========
 
 // edit action set type: AST transformation: CopyPropagationTransformation
     --file: prog.c--
@@ -3853,7 +3770,7 @@ FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 1 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (0; 0 < 2; 0++)
+      for (; 0 < 2; 0++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -3876,10 +3793,10 @@ FixPt[1][alter_cxx_reducer](354/337)  CopyPropagationTransformation produced 1 c
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](354/337)  ExpressionPropagationTransformation produced 0 candidate variant(s).
-FixPt[1][alter_cxx_reducer](354/337)  CompoundLiteralPropagationTransformation produced 0 candidate variant(s).
-FixPt[1][alter_cxx_reducer](354/337)  CallExprToValueTransformation produced 1 candidate variant(s).
-==========Testing the following program (46): pass==========
+FixPt[1][alter_cxx_reducer](353/337)  ExpressionPropagationTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](353/337)  CompoundLiteralPropagationTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](353/337)  CallExprToValueTransformation produced 1 candidate variant(s).
+==========Testing the following program (45): pass==========
 
 // edit action set type: AST transformation: CallExprToValueTransformation
     --file: prog.c--
@@ -3912,7 +3829,7 @@ FixPt[1][alter_cxx_reducer](354/337)  CallExprToValueTransformation produced 1 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -3949,16 +3866,16 @@ FixPt[1][alter_cxx_reducer](354/337)  CallExprToValueTransformation produced 1 c
 
 ================The best program is updated.================
 
-token count change 354 -> 352
-Edit: AnyNodeReplace:[replace_326834_with_331376]
+token count change 353 -> 351
+Edit: AnyNodeReplace:[replace_320337_with_324839]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](352/337)  CallExprToValueTransformation produced 0 candidate variant(s).
-FixPt[1][alter_cxx_reducer](352/337)  ReplaceCallExprTransformation produced 0 candidate variant(s).
-FixPt[1][alter_cxx_reducer](352/337)  SimplifyCallExprTransformation produced 0 candidate variant(s).
-FixPt[1][alter_cxx_reducer](352/337)  RemoveUnusedVarTransformation produced 11 candidate variant(s).
-==========Testing the following program (47): fail==========
+FixPt[1][alter_cxx_reducer](351/337)  CallExprToValueTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](351/337)  ReplaceCallExprTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](351/337)  SimplifyCallExprTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](351/337)  RemoveUnusedVarTransformation produced 11 candidate variant(s).
+==========Testing the following program (46): fail==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -3990,7 +3907,7 @@ FixPt[1][alter_cxx_reducer](352/337)  RemoveUnusedVarTransformation produced 11 
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -4013,7 +3930,7 @@ FixPt[1][alter_cxx_reducer](352/337)  RemoveUnusedVarTransformation produced 11 
 ------------------------------------------------------------
 
 
-==========Testing the following program (48): pass==========
+==========Testing the following program (47): pass==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -4046,7 +3963,7 @@ FixPt[1][alter_cxx_reducer](352/337)  RemoveUnusedVarTransformation produced 11 
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -4146,13 +4063,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 352 -> 343
-Edit: AnyNodeReplace:[replace_331376_with_333642]
+token count change 351 -> 342
+Edit: AnyNodeReplace:[replace_324839_with_327085]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](343/337)  RemoveUnusedVarTransformation produced 10 candidate variant(s).
-==========Testing the following program (49): fail==========
+FixPt[1][alter_cxx_reducer](342/337)  RemoveUnusedVarTransformation produced 10 candidate variant(s).
+==========Testing the following program (48): fail==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -4184,7 +4101,7 @@ FixPt[1][alter_cxx_reducer](343/337)  RemoveUnusedVarTransformation produced 10 
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -4207,7 +4124,7 @@ FixPt[1][alter_cxx_reducer](343/337)  RemoveUnusedVarTransformation produced 10 
 ------------------------------------------------------------
 
 
-==========Testing the following program (50): pass==========
+==========Testing the following program (49): pass==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -4240,7 +4157,7 @@ FixPt[1][alter_cxx_reducer](343/337)  RemoveUnusedVarTransformation produced 10 
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -4333,13 +4250,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 343 -> 335
-Edit: AnyNodeReplace:[replace_333642_with_360254]
+token count change 342 -> 334
+Edit: AnyNodeReplace:[replace_327085_with_353457]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](335/337)  RemoveUnusedVarTransformation produced 9 candidate variant(s).
-==========Testing the following program (51): fail==========
+FixPt[1][alter_cxx_reducer](334/337)  RemoveUnusedVarTransformation produced 9 candidate variant(s).
+==========Testing the following program (50): fail==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -4371,7 +4288,7 @@ FixPt[1][alter_cxx_reducer](335/337)  RemoveUnusedVarTransformation produced 9 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -4394,7 +4311,7 @@ FixPt[1][alter_cxx_reducer](335/337)  RemoveUnusedVarTransformation produced 9 c
 ------------------------------------------------------------
 
 
-==========Testing the following program (52): pass==========
+==========Testing the following program (51): pass==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -4427,7 +4344,7 @@ FixPt[1][alter_cxx_reducer](335/337)  RemoveUnusedVarTransformation produced 9 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -4513,13 +4430,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 335 -> 327
-Edit: AnyNodeReplace:[replace_360254_with_383885]
+token count change 334 -> 326
+Edit: AnyNodeReplace:[replace_353457_with_376868]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](327/337)  RemoveUnusedVarTransformation produced 8 candidate variant(s).
-==========Testing the following program (53): fail==========
+FixPt[1][alter_cxx_reducer](326/337)  RemoveUnusedVarTransformation produced 8 candidate variant(s).
+==========Testing the following program (52): fail==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -4551,7 +4468,7 @@ FixPt[1][alter_cxx_reducer](327/337)  RemoveUnusedVarTransformation produced 8 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -4574,7 +4491,7 @@ FixPt[1][alter_cxx_reducer](327/337)  RemoveUnusedVarTransformation produced 8 c
 ------------------------------------------------------------
 
 
-==========Testing the following program (54): pass==========
+==========Testing the following program (53): pass==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -4607,7 +4524,7 @@ FixPt[1][alter_cxx_reducer](327/337)  RemoveUnusedVarTransformation produced 8 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -4686,13 +4603,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 327 -> 321
-Edit: AnyNodeReplace:[replace_383885_with_406896]
+token count change 326 -> 320
+Edit: AnyNodeReplace:[replace_376868_with_399659]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](321/337)  RemoveUnusedVarTransformation produced 7 candidate variant(s).
-==========Testing the following program (55): fail==========
+FixPt[1][alter_cxx_reducer](320/337)  RemoveUnusedVarTransformation produced 7 candidate variant(s).
+==========Testing the following program (54): fail==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -4724,7 +4641,7 @@ FixPt[1][alter_cxx_reducer](321/337)  RemoveUnusedVarTransformation produced 7 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -4747,7 +4664,7 @@ FixPt[1][alter_cxx_reducer](321/337)  RemoveUnusedVarTransformation produced 7 c
 ------------------------------------------------------------
 
 
-==========Testing the following program (56): pass==========
+==========Testing the following program (55): pass==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -4779,7 +4696,7 @@ FixPt[1][alter_cxx_reducer](321/337)  RemoveUnusedVarTransformation produced 7 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -4851,13 +4768,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 321 -> 315
-Edit: AnyNodeReplace:[replace_406896_with_425280]
+token count change 320 -> 314
+Edit: AnyNodeReplace:[replace_399659_with_417863]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](315/337)  RemoveUnusedVarTransformation produced 6 candidate variant(s).
-==========Testing the following program (57): fail==========
+FixPt[1][alter_cxx_reducer](314/337)  RemoveUnusedVarTransformation produced 6 candidate variant(s).
+==========Testing the following program (56): fail==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -4888,7 +4805,7 @@ FixPt[1][alter_cxx_reducer](315/337)  RemoveUnusedVarTransformation produced 6 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -4911,7 +4828,7 @@ FixPt[1][alter_cxx_reducer](315/337)  RemoveUnusedVarTransformation produced 6 c
 ------------------------------------------------------------
 
 
-==========Testing the following program (58): pass==========
+==========Testing the following program (57): pass==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -4943,7 +4860,7 @@ FixPt[1][alter_cxx_reducer](315/337)  RemoveUnusedVarTransformation produced 6 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -5008,13 +4925,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 315 -> 310
-Edit: AnyNodeReplace:[replace_425280_with_439228]
+token count change 314 -> 309
+Edit: AnyNodeReplace:[replace_417863_with_431671]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](310/337)  RemoveUnusedVarTransformation produced 5 candidate variant(s).
-==========Testing the following program (59): fail==========
+FixPt[1][alter_cxx_reducer](309/337)  RemoveUnusedVarTransformation produced 5 candidate variant(s).
+==========Testing the following program (58): fail==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -5045,7 +4962,7 @@ FixPt[1][alter_cxx_reducer](310/337)  RemoveUnusedVarTransformation produced 5 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -5068,7 +4985,7 @@ FixPt[1][alter_cxx_reducer](310/337)  RemoveUnusedVarTransformation produced 5 c
 ------------------------------------------------------------
 
 
-==========Testing the following program (60): pass==========
+==========Testing the following program (59): pass==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -5099,7 +5016,7 @@ FixPt[1][alter_cxx_reducer](310/337)  RemoveUnusedVarTransformation produced 5 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -5157,13 +5074,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 310 -> 305
-Edit: AnyNodeReplace:[replace_439228_with_441209]
+token count change 309 -> 304
+Edit: AnyNodeReplace:[replace_431671_with_433632]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](305/337)  RemoveUnusedVarTransformation produced 4 candidate variant(s).
-==========Testing the following program (61): fail==========
+FixPt[1][alter_cxx_reducer](304/337)  RemoveUnusedVarTransformation produced 4 candidate variant(s).
+==========Testing the following program (60): fail==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -5193,7 +5110,7 @@ FixPt[1][alter_cxx_reducer](305/337)  RemoveUnusedVarTransformation produced 4 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -5216,7 +5133,7 @@ FixPt[1][alter_cxx_reducer](305/337)  RemoveUnusedVarTransformation produced 4 c
 ------------------------------------------------------------
 
 
-==========Testing the following program (62): pass==========
+==========Testing the following program (61): pass==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -5246,7 +5163,7 @@ FixPt[1][alter_cxx_reducer](305/337)  RemoveUnusedVarTransformation produced 4 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -5297,13 +5214,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 305 -> 300
-Edit: AnyNodeReplace:[replace_441209_with_450926]
+token count change 304 -> 299
+Edit: AnyNodeReplace:[replace_433632_with_443249]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](300/337)  RemoveUnusedVarTransformation produced 3 candidate variant(s).
-==========Testing the following program (63): fail==========
+FixPt[1][alter_cxx_reducer](299/337)  RemoveUnusedVarTransformation produced 3 candidate variant(s).
+==========Testing the following program (62): fail==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -5332,7 +5249,7 @@ FixPt[1][alter_cxx_reducer](300/337)  RemoveUnusedVarTransformation produced 3 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -5355,7 +5272,7 @@ FixPt[1][alter_cxx_reducer](300/337)  RemoveUnusedVarTransformation produced 3 c
 ------------------------------------------------------------
 
 
-==========Testing the following program (64): pass==========
+==========Testing the following program (63): pass==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -5384,7 +5301,7 @@ FixPt[1][alter_cxx_reducer](300/337)  RemoveUnusedVarTransformation produced 3 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -5428,13 +5345,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 300 -> 295
-Edit: AnyNodeReplace:[replace_450926_with_458548]
+token count change 299 -> 294
+Edit: AnyNodeReplace:[replace_443249_with_450791]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](295/337)  RemoveUnusedVarTransformation produced 2 candidate variant(s).
-==========Testing the following program (65): fail==========
+FixPt[1][alter_cxx_reducer](294/337)  RemoveUnusedVarTransformation produced 2 candidate variant(s).
+==========Testing the following program (64): fail==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -5462,7 +5379,7 @@ FixPt[1][alter_cxx_reducer](295/337)  RemoveUnusedVarTransformation produced 2 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -5485,7 +5402,7 @@ FixPt[1][alter_cxx_reducer](295/337)  RemoveUnusedVarTransformation produced 2 c
 ------------------------------------------------------------
 
 
-==========Testing the following program (66): pass==========
+==========Testing the following program (65): pass==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -5513,7 +5430,7 @@ FixPt[1][alter_cxx_reducer](295/337)  RemoveUnusedVarTransformation produced 2 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -5550,13 +5467,13 @@ FixPt[1][alter_cxx_reducer](295/337)  RemoveUnusedVarTransformation produced 2 c
 
 ================The best program is updated.================
 
-token count change 295 -> 291
-Edit: AnyNodeReplace:[replace_458548_with_465962]
+token count change 294 -> 290
+Edit: AnyNodeReplace:[replace_450791_with_458125]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](291/337)  RemoveUnusedVarTransformation produced 1 candidate variant(s).
-==========Testing the following program (67): fail==========
+FixPt[1][alter_cxx_reducer](290/337)  RemoveUnusedVarTransformation produced 1 candidate variant(s).
+==========Testing the following program (66): fail==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -5583,7 +5500,7 @@ FixPt[1][alter_cxx_reducer](291/337)  RemoveUnusedVarTransformation produced 1 c
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -5606,9 +5523,9 @@ FixPt[1][alter_cxx_reducer](291/337)  RemoveUnusedVarTransformation produced 1 c
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](291/337)  RedirectFunctionReferenceTransformation produced 0 candidate variant(s).
-FixPt[1][alter_cxx_reducer](291/337)  RemoveUnusedFunctionTransformation produced 3 candidate variant(s).
-==========Testing the following program (68): pass==========
+FixPt[1][alter_cxx_reducer](290/337)  RedirectFunctionReferenceTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](290/337)  RemoveUnusedFunctionTransformation produced 3 candidate variant(s).
+==========Testing the following program (67): pass==========
 
 // edit action set type: AST transformation: RemoveUnusedFunctionTransformation
     --file: prog.c--
@@ -5635,7 +5552,7 @@ FixPt[1][alter_cxx_reducer](291/337)  RemoveUnusedFunctionTransformation produce
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -5686,13 +5603,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 291 -> 281
-Edit: AnyNodeReplace:[replace_465962_with_469604]
+token count change 290 -> 280
+Edit: AnyNodeReplace:[replace_458125_with_461727]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](281/337)  RemoveUnusedFunctionTransformation produced 2 candidate variant(s).
-==========Testing the following program (69): pass==========
+FixPt[1][alter_cxx_reducer](280/337)  RemoveUnusedFunctionTransformation produced 2 candidate variant(s).
+==========Testing the following program (68): pass==========
 
 // edit action set type: AST transformation: RemoveUnusedFunctionTransformation
     --file: prog.c--
@@ -5718,7 +5635,7 @@ FixPt[1][alter_cxx_reducer](281/337)  RemoveUnusedFunctionTransformation produce
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -5762,13 +5679,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 281 -> 271
-Edit: AnyNodeReplace:[replace_469604_with_474977]
+token count change 280 -> 270
+Edit: AnyNodeReplace:[replace_461727_with_467040]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](271/337)  RemoveUnusedFunctionTransformation produced 1 candidate variant(s).
-==========Testing the following program (70): pass==========
+FixPt[1][alter_cxx_reducer](270/337)  RemoveUnusedFunctionTransformation produced 1 candidate variant(s).
+==========Testing the following program (69): pass==========
 
 // edit action set type: AST transformation: RemoveUnusedFunctionTransformation
     --file: prog.c--
@@ -5793,7 +5710,7 @@ FixPt[1][alter_cxx_reducer](271/337)  RemoveUnusedFunctionTransformation produce
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -5830,14 +5747,14 @@ FixPt[1][alter_cxx_reducer](271/337)  RemoveUnusedFunctionTransformation produce
 
 ================The best program is updated.================
 
-token count change 271 -> 262
-Edit: AnyNodeReplace:[replace_474977_with_478440]
+token count change 270 -> 261
+Edit: AnyNodeReplace:[replace_467040_with_470463]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](262/337)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
-FixPt[1][alter_cxx_reducer](262/337)  PromoteFunctionToMainTransformation produced 4 candidate variant(s).
-==========Testing the following program (71): fail==========
+FixPt[1][alter_cxx_reducer](261/337)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](261/337)  PromoteFunctionToMainTransformation produced 4 candidate variant(s).
+==========Testing the following program (70): fail==========
 
 // edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
@@ -5857,7 +5774,7 @@ FixPt[1][alter_cxx_reducer](262/337)  PromoteFunctionToMainTransformation produc
 ------------------------------------------------------------
 
 
-==========Testing the following program (72): fail==========
+==========Testing the following program (71): fail==========
 
 // edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
@@ -5877,7 +5794,7 @@ FixPt[1][alter_cxx_reducer](262/337)  PromoteFunctionToMainTransformation produc
 ------------------------------------------------------------
 
 
-==========Testing the following program (73): fail==========
+==========Testing the following program (72): fail==========
 
 // edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
@@ -5893,7 +5810,7 @@ FixPt[1][alter_cxx_reducer](262/337)  PromoteFunctionToMainTransformation produc
     int main();
     void (*fp)() = main;
     int pp;
-    int main() { pp;  int dead; int local_1 = 2; int local_0 = 2; int ptr; int i = 0; myint a = 1; int *p = &sink; int *pq = &p; local_0 = 1; local_1 = 1; for (i; i < 2; i++)
+    int main() { pp;  int dead; int local_1 = 2; int local_0 = 2; int ptr; int i = 0; myint a = 1; int *p = &sink; int *pq = &p; local_0 = 1; local_1 = 1; for (; i < 2; i++)
         sink = sink + 2; sink = sink + 3; if (USED == USED)
         sink = 2; int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; if (1)
         sink = 2; if (&ptr == 0)
@@ -5905,7 +5822,7 @@ FixPt[1][alter_cxx_reducer](262/337)  PromoteFunctionToMainTransformation produc
 ------------------------------------------------------------
 
 
-==========Testing the following program (74): fail==========
+==========Testing the following program (73): fail==========
 
 // edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
@@ -5921,7 +5838,7 @@ FixPt[1][alter_cxx_reducer](262/337)  PromoteFunctionToMainTransformation produc
     static void main();
     void (*fp)() = main;
     int pp;
-    void main() { pp;  int dead; int local_1 = 2; int local_0 = 2; int ptr; int i = 0; myint a = 1; int *p = &sink; int *pq = &p; local_0 = 1; local_1 = 1; for (i; i < 2; i++)
+    void main() { pp;  int dead; int local_1 = 2; int local_0 = 2; int ptr; int i = 0; myint a = 1; int *p = &sink; int *pq = &p; local_0 = 1; local_1 = 1; for (; i < 2; i++)
         sink = sink + 2; sink = sink + 3; if (USED == USED)
         sink = 2; int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; if (1)
         sink = 2; if (&ptr == 0)
@@ -5933,8 +5850,8 @@ FixPt[1][alter_cxx_reducer](262/337)  PromoteFunctionToMainTransformation produc
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](262/337)  RemoveUnusedEnumMemberTransformation produced 1 candidate variant(s).
-==========Testing the following program (75): pass==========
+FixPt[1][alter_cxx_reducer](261/337)  RemoveUnusedEnumMemberTransformation produced 1 candidate variant(s).
+==========Testing the following program (74): pass==========
 
 // edit action set type: AST transformation: RemoveUnusedEnumMemberTransformation
     --file: prog.c--
@@ -5959,7 +5876,7 @@ FixPt[1][alter_cxx_reducer](262/337)  RemoveUnusedEnumMemberTransformation produ
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -5996,14 +5913,14 @@ FixPt[1][alter_cxx_reducer](262/337)  RemoveUnusedEnumMemberTransformation produ
 
 ================The best program is updated.================
 
-token count change 262 -> 260
-Edit: AnyNodeReplace:[replace_478440_with_484179]
+token count change 261 -> 259
+Edit: AnyNodeReplace:[replace_470463_with_476142]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](260/337)  RemoveUnusedEnumMemberTransformation produced 0 candidate variant(s).
-FixPt[1][alter_cxx_reducer](260/337)  RemoveEnumMemberValueTransformation produced 1 candidate variant(s).
-==========Testing the following program (76): pass==========
+FixPt[1][alter_cxx_reducer](259/337)  RemoveUnusedEnumMemberTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](259/337)  RemoveEnumMemberValueTransformation produced 1 candidate variant(s).
+==========Testing the following program (75): pass==========
 
 // edit action set type: AST transformation: RemoveEnumMemberValueTransformation
     --file: prog.c--
@@ -6028,7 +5945,7 @@ FixPt[1][alter_cxx_reducer](260/337)  RemoveEnumMemberValueTransformation produc
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       if (USED == USED)
@@ -6065,14 +5982,14 @@ FixPt[1][alter_cxx_reducer](260/337)  RemoveEnumMemberValueTransformation produc
 
 ================The best program is updated.================
 
-token count change 260 -> 258
-Edit: AnyNodeReplace:[replace_484179_with_485848]
+token count change 259 -> 257
+Edit: AnyNodeReplace:[replace_476142_with_477791]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](258/337)  RemoveEnumMemberValueTransformation produced 0 candidate variant(s).
-FixPt[1][alter_cxx_reducer](258/337)  SimplifyIfTransformation produced 4 candidate variant(s).
-==========Testing the following program (77): pass==========
+FixPt[1][alter_cxx_reducer](257/337)  RemoveEnumMemberValueTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](257/337)  SimplifyIfTransformation produced 4 candidate variant(s).
+==========Testing the following program (76): pass==========
 
 // edit action set type: AST transformation: SimplifyIfTransformation
     --file: prog.c--
@@ -6097,7 +6014,7 @@ FixPt[1][alter_cxx_reducer](258/337)  SimplifyIfTransformation produced 4 candid
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       USED == USED; sink = 2;
@@ -6154,13 +6071,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 258 -> 256
-Edit: AnyNodeReplace:[replace_485848_with_487496]
+token count change 257 -> 255
+Edit: AnyNodeReplace:[replace_477791_with_479419]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](256/337)  SimplifyIfTransformation produced 3 candidate variant(s).
-==========Testing the following program (78): pass==========
+FixPt[1][alter_cxx_reducer](255/337)  SimplifyIfTransformation produced 3 candidate variant(s).
+==========Testing the following program (77): pass==========
 
 // edit action set type: AST transformation: SimplifyIfTransformation
     --file: prog.c--
@@ -6185,7 +6102,7 @@ FixPt[1][alter_cxx_reducer](256/337)  SimplifyIfTransformation produced 3 candid
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       USED == USED; sink = 2;
@@ -6234,13 +6151,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 256 -> 254
-Edit: AnyNodeReplace:[replace_487496_with_494088]
+token count change 255 -> 253
+Edit: AnyNodeReplace:[replace_479419_with_485931]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](254/337)  SimplifyIfTransformation produced 2 candidate variant(s).
-==========Testing the following program (79): pass==========
+FixPt[1][alter_cxx_reducer](253/337)  SimplifyIfTransformation produced 2 candidate variant(s).
+==========Testing the following program (78): pass==========
 
 // edit action set type: AST transformation: SimplifyIfTransformation
     --file: prog.c--
@@ -6265,7 +6182,7 @@ FixPt[1][alter_cxx_reducer](254/337)  SimplifyIfTransformation produced 2 candid
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       USED == USED; sink = 2;
@@ -6306,13 +6223,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 254 -> 252
-Edit: AnyNodeReplace:[replace_494088_with_499032]
+token count change 253 -> 251
+Edit: AnyNodeReplace:[replace_485931_with_490815]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](252/337)  SimplifyIfTransformation produced 1 candidate variant(s).
-==========Testing the following program (80): pass==========
+FixPt[1][alter_cxx_reducer](251/337)  SimplifyIfTransformation produced 1 candidate variant(s).
+==========Testing the following program (79): pass==========
 
 // edit action set type: AST transformation: SimplifyIfTransformation
     --file: prog.c--
@@ -6337,7 +6254,7 @@ FixPt[1][alter_cxx_reducer](252/337)  SimplifyIfTransformation produced 1 candid
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       USED == USED; sink = 2;
@@ -6370,16 +6287,16 @@ FixPt[1][alter_cxx_reducer](252/337)  SimplifyIfTransformation produced 1 candid
 
 ================The best program is updated.================
 
-token count change 252 -> 250
-Edit: AnyNodeReplace:[replace_499032_with_502328]
+token count change 251 -> 249
+Edit: AnyNodeReplace:[replace_490815_with_494071]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](250/337)  SimplifyIfTransformation produced 0 candidate variant(s).
-FixPt[1][alter_cxx_reducer](250/337)  ReduceArrayDimTransformation produced 0 candidate variant(s).
-FixPt[1][alter_cxx_reducer](250/337)  ReduceArraySizeTransformation produced 0 candidate variant(s).
-FixPt[1][alter_cxx_reducer](250/337)  MoveFunctionBodyTransformation produced 1 candidate variant(s).
-==========Testing the following program (81): fail==========
+FixPt[1][alter_cxx_reducer](249/337)  SimplifyIfTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](249/337)  ReduceArrayDimTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](249/337)  ReduceArraySizeTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](249/337)  MoveFunctionBodyTransformation produced 1 candidate variant(s).
+==========Testing the following program (80): fail==========
 
 // edit action set type: AST transformation: MoveFunctionBodyTransformation
     --file: prog.c--
@@ -6405,7 +6322,7 @@ FixPt[1][alter_cxx_reducer](250/337)  MoveFunctionBodyTransformation produced 1 
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       USED == USED; sink = 2;
@@ -6423,8 +6340,8 @@ FixPt[1][alter_cxx_reducer](250/337)  MoveFunctionBodyTransformation produced 1 
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](250/337)  SimplifyCommaExprTransformation produced 1 candidate variant(s).
-==========Testing the following program (82): pass==========
+FixPt[1][alter_cxx_reducer](249/337)  SimplifyCommaExprTransformation produced 1 candidate variant(s).
+==========Testing the following program (81): pass==========
 
 // edit action set type: AST transformation: SimplifyCommaExprTransformation
     --file: prog.c--
@@ -6449,7 +6366,7 @@ FixPt[1][alter_cxx_reducer](250/337)  SimplifyCommaExprTransformation produced 1
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink = sink + 2;
       sink = sink + 3;
       USED == USED; sink = 2;
@@ -6482,14 +6399,14 @@ FixPt[1][alter_cxx_reducer](250/337)  SimplifyCommaExprTransformation produced 1
 
 ================The best program is updated.================
 
-token count change 250 -> 250
-Edit: AnyNodeReplace:[replace_502328_with_505624]
+token count change 249 -> 249
+Edit: AnyNodeReplace:[replace_494071_with_497327]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](250/337)  SimplifyCommaExprTransformation produced 0 candidate variant(s).
-FixPt[1][alter_cxx_reducer](250/337)  AssignmentToCompoundAssignmentTransformation produced 2 candidate variant(s).
-==========Testing the following program (83): pass==========
+FixPt[1][alter_cxx_reducer](249/337)  SimplifyCommaExprTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](249/337)  AssignmentToCompoundAssignmentTransformation produced 2 candidate variant(s).
+==========Testing the following program (82): pass==========
 
 // edit action set type: AST transformation: AssignmentToCompoundAssignmentTransformation
     --file: prog.c--
@@ -6514,7 +6431,7 @@ FixPt[1][alter_cxx_reducer](250/337)  AssignmentToCompoundAssignmentTransformati
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink += 2;
       sink = sink + 3;
       USED == USED; sink = 2;
@@ -6554,13 +6471,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 250 -> 248
-Edit: AnyNodeReplace:[replace_505624_with_507261]
+token count change 249 -> 247
+Edit: AnyNodeReplace:[replace_497327_with_498944]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](248/337)  AssignmentToCompoundAssignmentTransformation produced 1 candidate variant(s).
-==========Testing the following program (84): pass==========
+FixPt[1][alter_cxx_reducer](247/337)  AssignmentToCompoundAssignmentTransformation produced 1 candidate variant(s).
+==========Testing the following program (83): pass==========
 
 // edit action set type: AST transformation: AssignmentToCompoundAssignmentTransformation
     --file: prog.c--
@@ -6585,7 +6502,7 @@ FixPt[1][alter_cxx_reducer](248/337)  AssignmentToCompoundAssignmentTransformati
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink += 2;
       sink += 3;
       USED == USED; sink = 2;
@@ -6618,14 +6535,14 @@ FixPt[1][alter_cxx_reducer](248/337)  AssignmentToCompoundAssignmentTransformati
 
 ================The best program is updated.================
 
-token count change 248 -> 246
-Edit: AnyNodeReplace:[replace_507261_with_510513]
+token count change 247 -> 245
+Edit: AnyNodeReplace:[replace_498944_with_502156]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](246/337)  AssignmentToCompoundAssignmentTransformation produced 0 candidate variant(s).
-FixPt[1][alter_cxx_reducer](246/337)  CompoundAssignmentToIncrementTransformation produced 2 candidate variant(s).
-==========Testing the following program (85): pass==========
+FixPt[1][alter_cxx_reducer](245/337)  AssignmentToCompoundAssignmentTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](245/337)  CompoundAssignmentToIncrementTransformation produced 2 candidate variant(s).
+==========Testing the following program (84): pass==========
 
 // edit action set type: AST transformation: CompoundAssignmentToIncrementTransformation
     --file: prog.c--
@@ -6650,7 +6567,7 @@ FixPt[1][alter_cxx_reducer](246/337)  CompoundAssignmentToIncrementTransformatio
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink++;
       sink += 3;
       USED == USED; sink = 2;
@@ -6690,13 +6607,13 @@ It took less than 1 second to cancel the task.
 
 ================The best program is updated.================
 
-token count change 246 -> 245
-Edit: AnyNodeReplace:[replace_510513_with_512128]
+token count change 245 -> 244
+Edit: AnyNodeReplace:[replace_502156_with_503751]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](245/337)  CompoundAssignmentToIncrementTransformation produced 1 candidate variant(s).
-==========Testing the following program (86): pass==========
+FixPt[1][alter_cxx_reducer](244/337)  CompoundAssignmentToIncrementTransformation produced 1 candidate variant(s).
+==========Testing the following program (85): pass==========
 
 // edit action set type: AST transformation: CompoundAssignmentToIncrementTransformation
     --file: prog.c--
@@ -6721,7 +6638,7 @@ FixPt[1][alter_cxx_reducer](245/337)  CompoundAssignmentToIncrementTransformatio
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink++;
       sink++;
       USED == USED; sink = 2;
@@ -6754,14 +6671,14 @@ FixPt[1][alter_cxx_reducer](245/337)  CompoundAssignmentToIncrementTransformatio
 
 ================The best program is updated.================
 
-token count change 245 -> 244
-Edit: AnyNodeReplace:[replace_512128_with_515346]
+token count change 244 -> 243
+Edit: AnyNodeReplace:[replace_503751_with_506929]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](244/337)  CompoundAssignmentToIncrementTransformation produced 0 candidate variant(s).
-FixPt[1][alter_cxx_reducer](244/337)  UnwrapLoopTransformation produced 1 candidate variant(s).
-==========Testing the following program (87): pass==========
+FixPt[1][alter_cxx_reducer](243/337)  CompoundAssignmentToIncrementTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](243/337)  UnwrapLoopTransformation produced 1 candidate variant(s).
+==========Testing the following program (86): pass==========
 
 // edit action set type: AST transformation: UnwrapLoopTransformation
     --file: prog.c--
@@ -6786,7 +6703,7 @@ FixPt[1][alter_cxx_reducer](244/337)  UnwrapLoopTransformation produced 1 candid
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink++;
       sink++;
       USED == USED; sink = 2;
@@ -6819,14 +6736,14 @@ FixPt[1][alter_cxx_reducer](244/337)  UnwrapLoopTransformation produced 1 candid
 
 ================The best program is updated.================
 
-token count change 244 -> 244
-Edit: AnyNodeReplace:[replace_515346_with_516949]
+token count change 243 -> 243
+Edit: AnyNodeReplace:[replace_506929_with_508512]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](244/337)  UnwrapLoopTransformation produced 0 candidate variant(s).
-FixPt[1][alter_cxx_reducer](244/337)  ReplaceGotoTransformation produced 1 candidate variant(s).
-==========Testing the following program (88): pass==========
+FixPt[1][alter_cxx_reducer](243/337)  UnwrapLoopTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](243/337)  ReplaceGotoTransformation produced 1 candidate variant(s).
+==========Testing the following program (87): pass==========
 
 // edit action set type: AST transformation: ReplaceGotoTransformation
     --file: prog.c--
@@ -6851,7 +6768,7 @@ FixPt[1][alter_cxx_reducer](244/337)  ReplaceGotoTransformation produced 1 candi
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       for (i; i < 2; i++)
+      for (; i < 2; i++)
         sink++;
       sink++;
       USED == USED; sink = 2;
@@ -6884,14 +6801,14 @@ FixPt[1][alter_cxx_reducer](244/337)  ReplaceGotoTransformation produced 1 candi
 
 ================The best program is updated.================
 
-token count change 244 -> 240
-Edit: AnyNodeReplace:[replace_516949_with_518538]
+token count change 243 -> 239
+Edit: AnyNodeReplace:[replace_508512_with_510081]
 ------------------------------------------------------------
 
 
-FixPt[1][alter_cxx_reducer](240/337)  ReplaceGotoTransformation produced 0 candidate variant(s).
-FixPt[1][alter_cxx_reducer](240/337)  LoopToLastIterationTransformation produced 1 candidate variant(s).
-==========Testing the following program (89): pass==========
+FixPt[1][alter_cxx_reducer](239/337)  ReplaceGotoTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](239/337)  LoopToLastIterationTransformation produced 1 candidate variant(s).
+==========Testing the following program (88): pass==========
 
 // edit action set type: AST transformation: LoopToLastIterationTransformation
     --file: prog.c--
@@ -6916,7 +6833,7 @@ FixPt[1][alter_cxx_reducer](240/337)  LoopToLastIterationTransformation produced
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       USED == USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -6948,8 +6865,8 @@ FixPt[1][alter_cxx_reducer](240/337)  LoopToLastIterationTransformation produced
 
 ================The best program is updated.================
 
-token count change 240 -> 233
-Edit: AnyNodeReplace:[replace_518538_with_520114]
+token count change 239 -> 233
+Edit: AnyNodeReplace:[replace_510081_with_511637]
 ------------------------------------------------------------
 
 
@@ -6961,7 +6878,7 @@ FixPt[1][alter_cxx_reducer](233/337)  MergeNestedIfsTransformation produced 0 ca
 FixPt[1][alter_cxx_reducer](233/337)  ConditionalToLogicalTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](233/337)  ConditionToNegationTransformation produced 8 candidate variant(s).
 FixPt[1][alter_cxx_reducer](233/337)  An edit (description=AST transformation: ConditionToNegationTransformation) is skipped in AlterCxxReducer because it was visited before.
-==========Testing the following program (90): pass==========
+==========Testing the following program (89): pass==========
 
 // edit action set type: AST transformation: ConditionToNegationTransformation
     --file: prog.c--
@@ -6986,7 +6903,7 @@ FixPt[1][alter_cxx_reducer](233/337)  An edit (description=AST transformation: C
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       USED == USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -7061,13 +6978,13 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 233 -> 231
-Edit: AnyNodeReplace:[replace_520114_with_526174]
+Edit: AnyNodeReplace:[replace_511637_with_517697]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](231/337)  ConditionToNegationTransformation produced 6 candidate variant(s).
 FixPt[1][alter_cxx_reducer](231/337)  An edit (description=AST transformation: ConditionToNegationTransformation) is skipped in AlterCxxReducer because it was visited before.
-==========Testing the following program (91): pass==========
+==========Testing the following program (90): pass==========
 
 // edit action set type: AST transformation: ConditionToNegationTransformation
     --file: prog.c--
@@ -7092,7 +7009,7 @@ FixPt[1][alter_cxx_reducer](231/337)  An edit (description=AST transformation: C
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       USED == USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -7153,13 +7070,13 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 231 -> 229
-Edit: AnyNodeReplace:[replace_526174_with_538224]
+Edit: AnyNodeReplace:[replace_517697_with_529747]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](229/337)  ConditionToNegationTransformation produced 4 candidate variant(s).
 FixPt[1][alter_cxx_reducer](229/337)  An edit (description=AST transformation: ConditionToNegationTransformation) is skipped in AlterCxxReducer because it was visited before.
-==========Testing the following program (92): pass==========
+==========Testing the following program (91): pass==========
 
 // edit action set type: AST transformation: ConditionToNegationTransformation
     --file: prog.c--
@@ -7184,7 +7101,7 @@ FixPt[1][alter_cxx_reducer](229/337)  An edit (description=AST transformation: C
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -7231,11 +7148,54 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 229 -> 228
-Edit: AnyNodeReplace:[replace_538224_with_542715]
+Edit: AnyNodeReplace:[replace_529747_with_534238]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](228/337)  ConditionToNegationTransformation produced 2 candidate variant(s).
+==========Testing the following program (92): fail==========
+
+// edit action set type: AST transformation: ConditionToNegationTransformation
+    --file: prog.c--
+    typedef int myint;
+    typedef int ti1, ti2;
+    enum E { USED };
+    struct S { int x; int gone; };
+    struct U { int a; int b; };
+    struct Z { };
+    int sink;
+    ti1 t1g;
+    ti2 t2g;
+    static void kept();
+    void (*fp)() = kept;
+    void main() {
+      int dead;
+       int local_1 = 2; int local_0 = 2;
+      int ptr;
+      int i = 0;
+      myint a = 1;
+      int *p = &sink;
+      int *pq = &p;
+      local_0 = 1;
+      local_1 = 1;
+      i = 1; sink++;
+      sink++;
+      !USED; sink = 2;
+      int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
+      !0; sink = 9;
+      {
+        1; return;
+        sink = 5;
+      }
+      dead; sink = (1);
+       int __inl_tmp_3; { __inl_tmp_3 = 0; } sink = 2 + USED + (!0) + (!0) + 0 + t1g + t2g;
+      0;
+    }
+    int pp;
+    void kept() { pp; }
+------------------------------------------------------------
+
+
 ==========Testing the following program (93): fail==========
 
 // edit action set type: AST transformation: ConditionToNegationTransformation
@@ -7261,50 +7221,7 @@ FixPt[1][alter_cxx_reducer](228/337)  ConditionToNegationTransformation produced
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
-      sink++;
-      !USED; sink = 2;
-      int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
-      !0; sink = 9;
-      {
-        1; return;
-        sink = 5;
-      }
-      dead; sink = (1);
-       int __inl_tmp_3; { __inl_tmp_3 = 0; } sink = 2 + USED + (!0) + (!0) + 0 + t1g + t2g;
-      0;
-    }
-    int pp;
-    void kept() { pp; }
-------------------------------------------------------------
-
-
-==========Testing the following program (94): fail==========
-
-// edit action set type: AST transformation: ConditionToNegationTransformation
-    --file: prog.c--
-    typedef int myint;
-    typedef int ti1, ti2;
-    enum E { USED };
-    struct S { int x; int gone; };
-    struct U { int a; int b; };
-    struct Z { };
-    int sink;
-    ti1 t1g;
-    ti2 t2g;
-    static void kept();
-    void (*fp)() = kept;
-    void main() {
-      int dead;
-       int local_1 = 2; int local_0 = 2;
-      int ptr;
-      int i = 0;
-      myint a = 1;
-      int *p = &sink;
-      int *pq = &p;
-      local_0 = 1;
-      local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -7323,7 +7240,7 @@ FixPt[1][alter_cxx_reducer](228/337)  ConditionToNegationTransformation produced
 
 
 FixPt[1][alter_cxx_reducer](228/337)  TypedefToTypeTransformation produced 3 candidate variant(s).
-==========Testing the following program (95): pass==========
+==========Testing the following program (94): pass==========
 
 // edit action set type: AST transformation: TypedefToTypeTransformation
     --file: prog.c--
@@ -7347,7 +7264,7 @@ FixPt[1][alter_cxx_reducer](228/337)  TypedefToTypeTransformation produced 3 can
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -7394,12 +7311,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 228 -> 224
-Edit: AnyNodeReplace:[replace_542715_with_551609]
+Edit: AnyNodeReplace:[replace_534238_with_543132]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](224/337)  TypedefToTypeTransformation produced 2 candidate variant(s).
-==========Testing the following program (96): pass==========
+==========Testing the following program (95): pass==========
 
 // edit action set type: AST transformation: TypedefToTypeTransformation
     --file: prog.c--
@@ -7423,7 +7340,7 @@ FixPt[1][alter_cxx_reducer](224/337)  TypedefToTypeTransformation produced 2 can
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -7463,12 +7380,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 224 -> 224
-Edit: AnyNodeReplace:[replace_551609_with_556045]
+Edit: AnyNodeReplace:[replace_543132_with_547568]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](224/337)  TypedefToTypeTransformation produced 1 candidate variant(s).
-==========Testing the following program (97): pass==========
+==========Testing the following program (96): pass==========
 
 // edit action set type: AST transformation: TypedefToTypeTransformation
     --file: prog.c--
@@ -7492,7 +7409,7 @@ FixPt[1][alter_cxx_reducer](224/337)  TypedefToTypeTransformation produced 1 can
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -7525,13 +7442,13 @@ FixPt[1][alter_cxx_reducer](224/337)  TypedefToTypeTransformation produced 1 can
 ================The best program is updated.================
 
 token count change 224 -> 224
-Edit: AnyNodeReplace:[replace_556045_with_558979]
+Edit: AnyNodeReplace:[replace_547568_with_550502]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](224/337)  TypedefToTypeTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](224/337)  ReplaceSimpleTypedefTransformation produced 2 candidate variant(s).
-==========Testing the following program (98): pass==========
+==========Testing the following program (97): pass==========
 
 // edit action set type: AST transformation: ReplaceSimpleTypedefTransformation
     --file: prog.c--
@@ -7555,7 +7472,7 @@ FixPt[1][alter_cxx_reducer](224/337)  ReplaceSimpleTypedefTransformation produce
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -7595,12 +7512,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 224 -> 222
-Edit: AnyNodeReplace:[replace_558979_with_560445]
+Edit: AnyNodeReplace:[replace_550502_with_551968]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](222/337)  ReplaceSimpleTypedefTransformation produced 1 candidate variant(s).
-==========Testing the following program (99): pass==========
+==========Testing the following program (98): pass==========
 
 // edit action set type: AST transformation: ReplaceSimpleTypedefTransformation
     --file: prog.c--
@@ -7623,7 +7540,7 @@ FixPt[1][alter_cxx_reducer](222/337)  ReplaceSimpleTypedefTransformation produce
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -7656,7 +7573,7 @@ FixPt[1][alter_cxx_reducer](222/337)  ReplaceSimpleTypedefTransformation produce
 ================The best program is updated.================
 
 token count change 222 -> 218
-Edit: AnyNodeReplace:[replace_560445_with_563357]
+Edit: AnyNodeReplace:[replace_551968_with_554880]
 ------------------------------------------------------------
 
 
@@ -7664,7 +7581,7 @@ FixPt[1][alter_cxx_reducer](218/337)  ReplaceSimpleTypedefTransformation produce
 FixPt[1][alter_cxx_reducer](218/337)  ReplaceOneLevelTypedefTypeTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](218/337)  FoldBuiltinSizeofTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](218/337)  RemoveUnusedStructFieldTransformation produced 4 candidate variant(s).
-=========Testing the following program (100): pass==========
+==========Testing the following program (99): pass==========
 
 // edit action set type: AST transformation: RemoveUnusedStructFieldTransformation
     --file: prog.c--
@@ -7687,7 +7604,7 @@ FixPt[1][alter_cxx_reducer](218/337)  RemoveUnusedStructFieldTransformation prod
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -7741,12 +7658,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 218 -> 215
-Edit: AnyNodeReplace:[replace_563357_with_566222]
+Edit: AnyNodeReplace:[replace_554880_with_557745]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](215/337)  RemoveUnusedStructFieldTransformation produced 3 candidate variant(s).
-=========Testing the following program (101): pass==========
+=========Testing the following program (100): pass==========
 
 // edit action set type: AST transformation: RemoveUnusedStructFieldTransformation
     --file: prog.c--
@@ -7769,7 +7686,7 @@ FixPt[1][alter_cxx_reducer](215/337)  RemoveUnusedStructFieldTransformation prod
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -7816,12 +7733,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 215 -> 212
-Edit: AnyNodeReplace:[replace_566222_with_570497]
+Edit: AnyNodeReplace:[replace_557745_with_562020]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](212/337)  RemoveUnusedStructFieldTransformation produced 2 candidate variant(s).
-=========Testing the following program (102): pass==========
+=========Testing the following program (101): pass==========
 
 // edit action set type: AST transformation: RemoveUnusedStructFieldTransformation
     --file: prog.c--
@@ -7844,7 +7761,7 @@ FixPt[1][alter_cxx_reducer](212/337)  RemoveUnusedStructFieldTransformation prod
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -7884,12 +7801,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 212 -> 209
-Edit: AnyNodeReplace:[replace_570497_with_574726]
+Edit: AnyNodeReplace:[replace_562020_with_566249]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](209/337)  RemoveUnusedStructFieldTransformation produced 1 candidate variant(s).
-=========Testing the following program (103): pass==========
+=========Testing the following program (102): pass==========
 
 // edit action set type: AST transformation: RemoveUnusedStructFieldTransformation
     --file: prog.c--
@@ -7912,7 +7829,7 @@ FixPt[1][alter_cxx_reducer](209/337)  RemoveUnusedStructFieldTransformation prod
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -7945,13 +7862,13 @@ FixPt[1][alter_cxx_reducer](209/337)  RemoveUnusedStructFieldTransformation prod
 ================The best program is updated.================
 
 token count change 209 -> 206
-Edit: AnyNodeReplace:[replace_574726_with_577514]
+Edit: AnyNodeReplace:[replace_566249_with_569037]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](206/337)  RemoveUnusedStructFieldTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](206/337)  EmptyStructToIntTransformation produced 3 candidate variant(s).
-=========Testing the following program (104): pass==========
+=========Testing the following program (103): pass==========
 
 // edit action set type: AST transformation: EmptyStructToIntTransformation
     --file: prog.c--
@@ -7974,7 +7891,7 @@ FixPt[1][alter_cxx_reducer](206/337)  EmptyStructToIntTransformation produced 3 
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -8021,12 +7938,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 206 -> 203
-Edit: AnyNodeReplace:[replace_577514_with_578892]
+Edit: AnyNodeReplace:[replace_569037_with_570415]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](203/337)  EmptyStructToIntTransformation produced 2 candidate variant(s).
-=========Testing the following program (105): pass==========
+=========Testing the following program (104): pass==========
 
 // edit action set type: AST transformation: EmptyStructToIntTransformation
     --file: prog.c--
@@ -8049,7 +7966,7 @@ FixPt[1][alter_cxx_reducer](203/337)  EmptyStructToIntTransformation produced 2 
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -8089,12 +8006,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 203 -> 200
-Edit: AnyNodeReplace:[replace_578892_with_582999]
+Edit: AnyNodeReplace:[replace_570415_with_574522]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](200/337)  EmptyStructToIntTransformation produced 1 candidate variant(s).
-=========Testing the following program (106): pass==========
+=========Testing the following program (105): pass==========
 
 // edit action set type: AST transformation: EmptyStructToIntTransformation
     --file: prog.c--
@@ -8117,7 +8034,7 @@ FixPt[1][alter_cxx_reducer](200/337)  EmptyStructToIntTransformation produced 1 
       int *pq = &p;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -8150,14 +8067,14 @@ FixPt[1][alter_cxx_reducer](200/337)  EmptyStructToIntTransformation produced 1 
 ================The best program is updated.================
 
 token count change 200 -> 197
-Edit: AnyNodeReplace:[replace_582999_with_585719]
+Edit: AnyNodeReplace:[replace_574522_with_577242]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](197/337)  EmptyStructToIntTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](197/337)  RemovePointerTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](197/337)  ReducePointerPairsTransformation produced 1 candidate variant(s).
-=========Testing the following program (107): pass==========
+=========Testing the following program (106): pass==========
 
 // edit action set type: AST transformation: ReducePointerPairsTransformation
     --file: prog.c--
@@ -8180,7 +8097,7 @@ FixPt[1][alter_cxx_reducer](197/337)  ReducePointerPairsTransformation produced 
       int pq = &p;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -8213,7 +8130,7 @@ FixPt[1][alter_cxx_reducer](197/337)  ReducePointerPairsTransformation produced 
 ================The best program is updated.================
 
 token count change 197 -> 195
-Edit: AnyNodeReplace:[replace_585719_with_587070]
+Edit: AnyNodeReplace:[replace_577242_with_578593]
 ------------------------------------------------------------
 
 
@@ -8225,7 +8142,7 @@ FixPt[1][alter_cxx_reducer](195/337)  ReplaceUndefinedFunctionTransformation pro
 FixPt[1][alter_cxx_reducer](195/337)  ReplaceArrayIndexVarTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](195/337)  ReplaceArrayAccessWithIndexTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 10 candidate variant(s).
-=========Testing the following program (108): pass==========
+=========Testing the following program (107): pass==========
 
 // edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -8248,7 +8165,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 10 ca
       int pq = &p;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -8344,12 +8261,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 195 -> 195
-Edit: AnyNodeReplace:[replace_587070_with_592426]
+Edit: AnyNodeReplace:[replace_578593_with_583949]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 9 candidate variant(s).
-=========Testing the following program (109): fail==========
+=========Testing the following program (108): fail==========
 
 // edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -8372,7 +8289,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 9 can
       int p = &sink;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -8390,7 +8307,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 9 can
 ------------------------------------------------------------
 
 
-=========Testing the following program (110): pass==========
+=========Testing the following program (109): pass==========
 
 // edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -8413,7 +8330,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 9 can
       int pq = &p;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -8495,12 +8412,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 195 -> 195
-Edit: AnyNodeReplace:[replace_592426_with_601799]
+Edit: AnyNodeReplace:[replace_583949_with_593322]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 8 candidate variant(s).
-=========Testing the following program (111): fail==========
+=========Testing the following program (110): fail==========
 
 // edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -8523,7 +8440,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 8 can
       int p = &sink;
       local_0 = 1;
       local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -8541,7 +8458,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 8 can
 ------------------------------------------------------------
 
 
-=========Testing the following program (112): pass==========
+=========Testing the following program (111): pass==========
 
 // edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -8565,7 +8482,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 8 can
       int pq = &p;
       local_0 = 1;
       main_local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -8640,12 +8557,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 195 -> 195
-Edit: AnyNodeReplace:[replace_601799_with_613850]
+Edit: AnyNodeReplace:[replace_593322_with_605373]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 7 candidate variant(s).
-=========Testing the following program (113): fail==========
+=========Testing the following program (112): fail==========
 
 // edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -8669,7 +8586,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 7 can
       int p = &sink;
       local_0 = 1;
       main_local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -8687,7 +8604,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 7 can
 ------------------------------------------------------------
 
 
-=========Testing the following program (114): pass==========
+=========Testing the following program (113): pass==========
 
 // edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -8711,7 +8628,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 7 can
       int pq = &p;
       main_local_0 = 1;
       main_local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -8779,12 +8696,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 195 -> 195
-Edit: AnyNodeReplace:[replace_613850_with_624562]
+Edit: AnyNodeReplace:[replace_605373_with_616085]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 6 candidate variant(s).
-=========Testing the following program (115): fail==========
+=========Testing the following program (114): fail==========
 
 // edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -8808,7 +8725,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 6 can
       int p = &sink;
       main_local_0 = 1;
       main_local_1 = 1;
-       i = 1; sink++;
+      i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -8826,7 +8743,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 6 can
 ------------------------------------------------------------
 
 
-=========Testing the following program (116): pass==========
+=========Testing the following program (115): pass==========
 
 // edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -8850,7 +8767,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 6 can
       int pq = &p;
       main_local_0 = 1;
       main_local_1 = 1;
-       main_i = 1; sink++;
+      main_i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -8911,12 +8828,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 195 -> 195
-Edit: AnyNodeReplace:[replace_624562_with_633935]
+Edit: AnyNodeReplace:[replace_616085_with_625458]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 5 candidate variant(s).
-=========Testing the following program (117): fail==========
+=========Testing the following program (116): fail==========
 
 // edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -8940,7 +8857,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 5 can
       int p = &sink;
       main_local_0 = 1;
       main_local_1 = 1;
-       main_i = 1; sink++;
+      main_i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } a = 7; 1; sink = 2;
@@ -8958,7 +8875,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 5 can
 ------------------------------------------------------------
 
 
-=========Testing the following program (118): pass==========
+=========Testing the following program (117): pass==========
 
 // edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -8982,7 +8899,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 5 can
       int pq = &p;
       main_local_0 = 1;
       main_local_1 = 1;
-       main_i = 1; sink++;
+      main_i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } main_a = 7; 1; sink = 2;
@@ -9036,12 +8953,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 195 -> 195
-Edit: AnyNodeReplace:[replace_633935_with_641969]
+Edit: AnyNodeReplace:[replace_625458_with_633492]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 4 candidate variant(s).
-=========Testing the following program (119): fail==========
+=========Testing the following program (118): fail==========
 
 // edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -9065,7 +8982,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 4 can
       int p = &sink;
       main_local_0 = 1;
       main_local_1 = 1;
-       main_i = 1; sink++;
+      main_i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } main_a = 7; 1; sink = 2;
@@ -9083,7 +9000,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 4 can
 ------------------------------------------------------------
 
 
-=========Testing the following program (120): fail==========
+=========Testing the following program (119): fail==========
 
 // edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -9107,7 +9024,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 4 can
       int pq = &main_p;
       main_local_0 = 1;
       main_local_1 = 1;
-       main_i = 1; sink++;
+      main_i = 1; sink++;
       sink++;
       !USED; sink = 2;
       int __inl_tmp_1; { __inl_tmp_1 = 7; } main_a = 7; 1; sink = 2;
@@ -9125,7 +9042,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 4 can
 ------------------------------------------------------------
 
 
-=========Testing the following program (121): pass==========
+=========Testing the following program (120): pass==========
 
 // edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -9150,7 +9067,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 4 can
       int pq = &p;
       main_local_0 = 1;
       main_local_1 = 1;
-       main_i = 1; sink++;
+      main_i = 1; sink++;
       sink++;
       !USED; sink = 2;
        { main___inl_tmp_1 = 7; } main_a = 7; 1; sink = 2;
@@ -9190,12 +9107,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 195 -> 195
-Edit: AnyNodeReplace:[replace_641969_with_651342]
+Edit: AnyNodeReplace:[replace_633492_with_642865]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 3 candidate variant(s).
-=========Testing the following program (122): fail==========
+=========Testing the following program (121): fail==========
 
 // edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -9220,7 +9137,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 3 can
       int p = &sink;
       main_local_0 = 1;
       main_local_1 = 1;
-       main_i = 1; sink++;
+      main_i = 1; sink++;
       sink++;
       !USED; sink = 2;
        { main___inl_tmp_1 = 7; } main_a = 7; 1; sink = 2;
@@ -9238,7 +9155,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 3 can
 ------------------------------------------------------------
 
 
-=========Testing the following program (123): fail==========
+=========Testing the following program (122): fail==========
 
 // edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -9263,7 +9180,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 3 can
       int pq = &main_p;
       main_local_0 = 1;
       main_local_1 = 1;
-       main_i = 1; sink++;
+      main_i = 1; sink++;
       sink++;
       !USED; sink = 2;
        { main___inl_tmp_1 = 7; } main_a = 7; 1; sink = 2;
@@ -9281,7 +9198,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 3 can
 ------------------------------------------------------------
 
 
-=========Testing the following program (124): pass==========
+=========Testing the following program (123): pass==========
 
 // edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -9307,7 +9224,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 3 can
       int pq = &p;
       main_local_0 = 1;
       main_local_1 = 1;
-       main_i = 1; sink++;
+      main_i = 1; sink++;
       sink++;
       !USED; sink = 2;
        { main___inl_tmp_1 = 7; } main_a = 7; 1; sink = 2;
@@ -9340,12 +9257,12 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 3 can
 ================The best program is updated.================
 
 token count change 195 -> 195
-Edit: AnyNodeReplace:[replace_651342_with_656698]
+Edit: AnyNodeReplace:[replace_642865_with_648221]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 2 candidate variant(s).
-=========Testing the following program (125): fail==========
+=========Testing the following program (124): fail==========
 
 // edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -9371,7 +9288,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 2 can
       int p = &sink;
       main_local_0 = 1;
       main_local_1 = 1;
-       main_i = 1; sink++;
+      main_i = 1; sink++;
       sink++;
       !USED; sink = 2;
        { main___inl_tmp_1 = 7; } main_a = 7; 1; sink = 2;
@@ -9389,7 +9306,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 2 can
 ------------------------------------------------------------
 
 
-=========Testing the following program (126): fail==========
+=========Testing the following program (125): fail==========
 
 // edit action set type: AST transformation: LocalToGlobalTransformation
     --file: prog.c--
@@ -9415,7 +9332,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 2 can
       int pq = &main_p;
       main_local_0 = 1;
       main_local_1 = 1;
-       main_i = 1; sink++;
+      main_i = 1; sink++;
       sink++;
       !USED; sink = 2;
        { main___inl_tmp_1 = 7; } main_a = 7; 1; sink = 2;
@@ -9434,7 +9351,7 @@ FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 2 can
 
 
 FixPt[1][alter_cxx_reducer](195/337)  RenameFunTransformation produced 1 candidate variant(s).
-=========Testing the following program (127): pass==========
+=========Testing the following program (126): pass==========
 
 // edit action set type: AST transformation: RenameFunTransformation
     --file: prog.c--
@@ -9460,7 +9377,7 @@ FixPt[1][alter_cxx_reducer](195/337)  RenameFunTransformation produced 1 candida
       int pq = &p;
       main_local_0 = 1;
       main_local_1 = 1;
-       main_i = 1; sink++;
+      main_i = 1; sink++;
       sink++;
       !USED; sink = 2;
        { main___inl_tmp_1 = 7; } main_a = 7; 1; sink = 2;
@@ -9493,14 +9410,14 @@ FixPt[1][alter_cxx_reducer](195/337)  RenameFunTransformation produced 1 candida
 ================The best program is updated.================
 
 token count change 195 -> 195
-Edit: AnyNodeReplace:[replace_656698_with_660715]
+Edit: AnyNodeReplace:[replace_648221_with_652238]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](195/337)  RenameFunTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](195/337)  RenameParamTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](195/337)  RenameVarTransformation produced 1 candidate variant(s).
-=========Testing the following program (128): pass==========
+=========Testing the following program (127): pass==========
 
 // edit action set type: AST transformation: RenameVarTransformation
     --file: prog.c--
@@ -9526,7 +9443,7 @@ FixPt[1][alter_cxx_reducer](195/337)  RenameVarTransformation produced 1 candida
       int n = &m;
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -9559,13 +9476,13 @@ FixPt[1][alter_cxx_reducer](195/337)  RenameVarTransformation produced 1 candida
 ================The best program is updated.================
 
 token count change 195 -> 195
-Edit: AnyNodeReplace:[replace_660715_with_662054]
+Edit: AnyNodeReplace:[replace_652238_with_653577]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](195/337)  RenameVarTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](195/337)  CombineGlobalVarDeclTransformation produced 11 candidate variant(s).
-=========Testing the following program (129): pass==========
+=========Testing the following program (128): pass==========
 
 // edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -9590,7 +9507,7 @@ FixPt[1][alter_cxx_reducer](195/337)  CombineGlobalVarDeclTransformation produce
       int n = &m;
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -9693,12 +9610,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 195 -> 194
-Edit: AnyNodeReplace:[replace_662054_with_663393]
+Edit: AnyNodeReplace:[replace_653577_with_654916]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](194/337)  CombineGlobalVarDeclTransformation produced 10 candidate variant(s).
-=========Testing the following program (130): pass==========
+=========Testing the following program (129): pass==========
 
 // edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -9722,7 +9639,7 @@ FixPt[1][alter_cxx_reducer](194/337)  CombineGlobalVarDeclTransformation produce
       int n = &m;
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -9818,12 +9735,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 194 -> 193
-Edit: AnyNodeReplace:[replace_663393_with_678070]
+Edit: AnyNodeReplace:[replace_654916_with_669593]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](193/337)  CombineGlobalVarDeclTransformation produced 9 candidate variant(s).
-=========Testing the following program (131): pass==========
+=========Testing the following program (130): pass==========
 
 // edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -9846,7 +9763,7 @@ FixPt[1][alter_cxx_reducer](193/337)  CombineGlobalVarDeclTransformation produce
       int n = &m;
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -9935,12 +9852,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 193 -> 192
-Edit: AnyNodeReplace:[replace_678070_with_691342]
+Edit: AnyNodeReplace:[replace_669593_with_682865]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](192/337)  CombineGlobalVarDeclTransformation produced 8 candidate variant(s).
-=========Testing the following program (132): pass==========
+=========Testing the following program (131): pass==========
 
 // edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -9962,7 +9879,7 @@ FixPt[1][alter_cxx_reducer](192/337)  CombineGlobalVarDeclTransformation produce
       int n = &m;
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -10044,12 +9961,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 192 -> 191
-Edit: AnyNodeReplace:[replace_691342_with_703223]
+Edit: AnyNodeReplace:[replace_682865_with_694746]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](191/337)  CombineGlobalVarDeclTransformation produced 7 candidate variant(s).
-=========Testing the following program (133): pass==========
+=========Testing the following program (132): pass==========
 
 // edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -10070,7 +9987,7 @@ FixPt[1][alter_cxx_reducer](191/337)  CombineGlobalVarDeclTransformation produce
       int n = &m;
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -10145,12 +10062,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 191 -> 190
-Edit: AnyNodeReplace:[replace_703223_with_713727]
+Edit: AnyNodeReplace:[replace_694746_with_705250]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](190/337)  CombineGlobalVarDeclTransformation produced 6 candidate variant(s).
-=========Testing the following program (134): pass==========
+=========Testing the following program (133): pass==========
 
 // edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -10170,7 +10087,7 @@ FixPt[1][alter_cxx_reducer](190/337)  CombineGlobalVarDeclTransformation produce
       int n = &m;
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -10238,12 +10155,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 190 -> 189
-Edit: AnyNodeReplace:[replace_713727_with_722868]
+Edit: AnyNodeReplace:[replace_705250_with_714391]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](189/337)  CombineGlobalVarDeclTransformation produced 5 candidate variant(s).
-=========Testing the following program (135): pass==========
+=========Testing the following program (134): pass==========
 
 // edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -10262,7 +10179,7 @@ FixPt[1][alter_cxx_reducer](189/337)  CombineGlobalVarDeclTransformation produce
       int n = &m;
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -10323,12 +10240,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 189 -> 188
-Edit: AnyNodeReplace:[replace_722868_with_730650]
+Edit: AnyNodeReplace:[replace_714391_with_722173]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](188/337)  CombineGlobalVarDeclTransformation produced 4 candidate variant(s).
-=========Testing the following program (136): pass==========
+=========Testing the following program (135): pass==========
 
 // edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -10346,7 +10263,7 @@ FixPt[1][alter_cxx_reducer](188/337)  CombineGlobalVarDeclTransformation produce
       int n = &m;
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -10400,12 +10317,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 188 -> 187
-Edit: AnyNodeReplace:[replace_730650_with_737091]
+Edit: AnyNodeReplace:[replace_722173_with_728614]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](187/337)  CombineGlobalVarDeclTransformation produced 3 candidate variant(s).
-=========Testing the following program (137): pass==========
+=========Testing the following program (136): pass==========
 
 // edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -10422,7 +10339,7 @@ FixPt[1][alter_cxx_reducer](187/337)  CombineGlobalVarDeclTransformation produce
       int n = &m;
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -10469,12 +10386,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 187 -> 186
-Edit: AnyNodeReplace:[replace_737091_with_742209]
+Edit: AnyNodeReplace:[replace_728614_with_733732]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](186/337)  CombineGlobalVarDeclTransformation produced 2 candidate variant(s).
-=========Testing the following program (138): pass==========
+=========Testing the following program (137): pass==========
 
 // edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -10490,7 +10407,7 @@ FixPt[1][alter_cxx_reducer](186/337)  CombineGlobalVarDeclTransformation produce
       int n = &m;
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -10530,12 +10447,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 186 -> 185
-Edit: AnyNodeReplace:[replace_742209_with_746022]
+Edit: AnyNodeReplace:[replace_733732_with_737545]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](185/337)  CombineGlobalVarDeclTransformation produced 1 candidate variant(s).
-=========Testing the following program (139): pass==========
+=========Testing the following program (138): pass==========
 
 // edit action set type: AST transformation: CombineGlobalVarDeclTransformation
     --file: prog.c--
@@ -10551,7 +10468,7 @@ FixPt[1][alter_cxx_reducer](185/337)  CombineGlobalVarDeclTransformation produce
       int n = &m;
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -10583,13 +10500,13 @@ FixPt[1][alter_cxx_reducer](185/337)  CombineGlobalVarDeclTransformation produce
 ================The best program is updated.================
 
 token count change 185 -> 184
-Edit: AnyNodeReplace:[replace_746022_with_748550]
+Edit: AnyNodeReplace:[replace_737545_with_740073]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](184/337)  CombineGlobalVarDeclTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](184/337)  CombineLocalVarDeclTransformation produced 1 candidate variant(s).
-=========Testing the following program (140): pass==========
+=========Testing the following program (139): pass==========
 
 // edit action set type: AST transformation: CombineLocalVarDeclTransformation
     --file: prog.c--
@@ -10604,7 +10521,7 @@ FixPt[1][alter_cxx_reducer](184/337)  CombineLocalVarDeclTransformation produced
       int m = &a, n = &m;
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -10636,13 +10553,13 @@ FixPt[1][alter_cxx_reducer](184/337)  CombineLocalVarDeclTransformation produced
 ================The best program is updated.================
 
 token count change 184 -> 183
-Edit: AnyNodeReplace:[replace_748550_with_749807]
+Edit: AnyNodeReplace:[replace_740073_with_741330]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](183/337)  CombineLocalVarDeclTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](183/337)  MergeDeclarationsAcrossTypesTransformation produced 2 candidate variant(s).
-=========Testing the following program (141): fail==========
+=========Testing the following program (140): fail==========
 
 // edit action set type: AST transformation: MergeDeclarationsAcrossTypesTransformation
     --file: prog.c--
@@ -10656,7 +10573,7 @@ FixPt[1][alter_cxx_reducer](183/337)  MergeDeclarationsAcrossTypesTransformation
       int m = &a, n = &m;
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -10673,7 +10590,7 @@ FixPt[1][alter_cxx_reducer](183/337)  MergeDeclarationsAcrossTypesTransformation
 ------------------------------------------------------------
 
 
-=========Testing the following program (142): fail==========
+=========Testing the following program (141): fail==========
 
 // edit action set type: AST transformation: MergeDeclarationsAcrossTypesTransformation
     --file: prog.c--
@@ -10687,7 +10604,7 @@ FixPt[1][alter_cxx_reducer](183/337)  MergeDeclarationsAcrossTypesTransformation
       int m = &a, n = &m;
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -10707,7 +10624,7 @@ FixPt[1][alter_cxx_reducer](183/337)  MergeDeclarationsAcrossTypesTransformation
 FixPt[1][alter_cxx_reducer](183/337)  InlineTagDefinitionTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](183/337)  SimplifyStructUnionDeclTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](183/337)  MoveGlobalVarTransformation produced 1 candidate variant(s).
-=========Testing the following program (143): fail==========
+=========Testing the following program (142): fail==========
 
 // edit action set type: AST transformation: MoveGlobalVarTransformation
     --file: prog.c--
@@ -10722,7 +10639,7 @@ FixPt[1][alter_cxx_reducer](183/337)  MoveGlobalVarTransformation produced 1 can
       int m = &a, n = &m;
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -10740,7 +10657,7 @@ FixPt[1][alter_cxx_reducer](183/337)  MoveGlobalVarTransformation produced 1 can
 
 
 FixPt[1][alter_cxx_reducer](183/337)  UnifyFunctionDeclTransformation produced 1 candidate variant(s).
-=========Testing the following program (144): fail==========
+=========Testing the following program (143): fail==========
 
 // edit action set type: AST transformation: UnifyFunctionDeclTransformation
     --file: prog.c--
@@ -10754,7 +10671,7 @@ FixPt[1][alter_cxx_reducer](183/337)  UnifyFunctionDeclTransformation produced 1
       int m = &a, n = &m;
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -10772,7 +10689,7 @@ FixPt[1][alter_cxx_reducer](183/337)  UnifyFunctionDeclTransformation produced 1
 
 
 FixPt[1][alter_cxx_reducer](183/337)  ReplaceFunctionDefWithDeclTransformation produced 2 candidate variant(s).
-=========Testing the following program (145): fail==========
+=========Testing the following program (144): fail==========
 
 // edit action set type: AST transformation: ReplaceFunctionDefWithDeclTransformation
     --file: prog.c--
@@ -10788,7 +10705,7 @@ FixPt[1][alter_cxx_reducer](183/337)  ReplaceFunctionDefWithDeclTransformation p
 ------------------------------------------------------------
 
 
-=========Testing the following program (146): fail==========
+=========Testing the following program (145): fail==========
 
 // edit action set type: AST transformation: ReplaceFunctionDefWithDeclTransformation
     --file: prog.c--
@@ -10803,7 +10720,7 @@ FixPt[1][alter_cxx_reducer](183/337)  ReplaceFunctionDefWithDeclTransformation p
       int m = &a, n = &m;
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -10839,7 +10756,7 @@ FixPt[1][alter_cxx_reducer](183/337)  CallExprToValueTransformation produced 0 c
 FixPt[1][alter_cxx_reducer](183/337)  ReplaceCallExprTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](183/337)  SimplifyCallExprTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](183/337)  RemoveUnusedVarTransformation produced 3 candidate variant(s).
-=========Testing the following program (147): fail==========
+=========Testing the following program (146): fail==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -10853,7 +10770,7 @@ FixPt[1][alter_cxx_reducer](183/337)  RemoveUnusedVarTransformation produced 3 c
       int m = &a, n = &m;
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -10870,7 +10787,7 @@ FixPt[1][alter_cxx_reducer](183/337)  RemoveUnusedVarTransformation produced 3 c
 ------------------------------------------------------------
 
 
-=========Testing the following program (148): pass==========
+=========Testing the following program (147): pass==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -10885,7 +10802,7 @@ FixPt[1][alter_cxx_reducer](183/337)  RemoveUnusedVarTransformation produced 3 c
       int m = &a;
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -10924,12 +10841,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 183 -> 178
-Edit: AnyNodeReplace:[replace_749807_with_760055]
+Edit: AnyNodeReplace:[replace_741330_with_751578]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](178/337)  RemoveUnusedVarTransformation produced 3 candidate variant(s).
-=========Testing the following program (149): fail==========
+=========Testing the following program (148): fail==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -10943,7 +10860,7 @@ FixPt[1][alter_cxx_reducer](178/337)  RemoveUnusedVarTransformation produced 3 c
       int m = &a;
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -10960,7 +10877,7 @@ FixPt[1][alter_cxx_reducer](178/337)  RemoveUnusedVarTransformation produced 3 c
 ------------------------------------------------------------
 
 
-=========Testing the following program (150): pass==========
+=========Testing the following program (149): pass==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -10974,7 +10891,7 @@ FixPt[1][alter_cxx_reducer](178/337)  RemoveUnusedVarTransformation produced 3 c
     void main() {
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -11013,12 +10930,12 @@ It took less than 1 second to cancel the task.
 ================The best program is updated.================
 
 token count change 178 -> 172
-Edit: AnyNodeReplace:[replace_760055_with_763631]
+Edit: AnyNodeReplace:[replace_751578_with_755154]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](172/337)  RemoveUnusedVarTransformation produced 2 candidate variant(s).
-=========Testing the following program (151): fail==========
+=========Testing the following program (150): fail==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -11031,7 +10948,7 @@ FixPt[1][alter_cxx_reducer](172/337)  RemoveUnusedVarTransformation produced 2 c
     void main() {
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -11048,7 +10965,7 @@ FixPt[1][alter_cxx_reducer](172/337)  RemoveUnusedVarTransformation produced 2 c
 ------------------------------------------------------------
 
 
-=========Testing the following program (152): pass==========
+=========Testing the following program (151): pass==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -11062,7 +10979,7 @@ FixPt[1][alter_cxx_reducer](172/337)  RemoveUnusedVarTransformation produced 2 c
     void main() {
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -11094,12 +11011,12 @@ FixPt[1][alter_cxx_reducer](172/337)  RemoveUnusedVarTransformation produced 2 c
 ================The best program is updated.================
 
 token count change 172 -> 170
-Edit: AnyNodeReplace:[replace_763631_with_764800]
+Edit: AnyNodeReplace:[replace_755154_with_756323]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](170/337)  RemoveUnusedVarTransformation produced 1 candidate variant(s).
-=========Testing the following program (153): fail==========
+=========Testing the following program (152): fail==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -11112,7 +11029,7 @@ FixPt[1][alter_cxx_reducer](170/337)  RemoveUnusedVarTransformation produced 1 c
     void main() {
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -11132,7 +11049,7 @@ FixPt[1][alter_cxx_reducer](170/337)  RemoveUnusedVarTransformation produced 1 c
 FixPt[1][alter_cxx_reducer](170/337)  RedirectFunctionReferenceTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  PromoteFunctionToMainTransformation produced 4 candidate variant(s).
-=========Testing the following program (154): fail==========
+=========Testing the following program (153): fail==========
 
 // edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
@@ -11147,7 +11064,7 @@ FixPt[1][alter_cxx_reducer](170/337)  PromoteFunctionToMainTransformation produc
 ------------------------------------------------------------
 
 
-=========Testing the following program (155): fail==========
+=========Testing the following program (154): fail==========
 
 // edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
@@ -11162,7 +11079,7 @@ FixPt[1][alter_cxx_reducer](170/337)  PromoteFunctionToMainTransformation produc
 ------------------------------------------------------------
 
 
-=========Testing the following program (156): fail==========
+=========Testing the following program (155): fail==========
 
 // edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
@@ -11180,7 +11097,7 @@ FixPt[1][alter_cxx_reducer](170/337)  PromoteFunctionToMainTransformation produc
 ------------------------------------------------------------
 
 
-=========Testing the following program (157): fail==========
+=========Testing the following program (156): fail==========
 
 // edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
@@ -11204,7 +11121,7 @@ FixPt[1][alter_cxx_reducer](170/337)  SimplifyIfTransformation produced 0 candid
 FixPt[1][alter_cxx_reducer](170/337)  ReduceArrayDimTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  ReduceArraySizeTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  MoveFunctionBodyTransformation produced 1 candidate variant(s).
-=========Testing the following program (158): pass==========
+=========Testing the following program (157): pass==========
 
 // edit action set type: AST transformation: MoveFunctionBodyTransformation
     --file: prog.c--
@@ -11219,7 +11136,7 @@ FixPt[1][alter_cxx_reducer](170/337)  MoveFunctionBodyTransformation produced 1 
     void main() {
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -11250,7 +11167,7 @@ FixPt[1][alter_cxx_reducer](170/337)  MoveFunctionBodyTransformation produced 1 
 ================The best program is updated.================
 
 token count change 170 -> 170
-Edit: AnyNodeReplace:[replace_764800_with_771137]
+Edit: AnyNodeReplace:[replace_756323_with_762660]
 ------------------------------------------------------------
 
 
@@ -11267,7 +11184,7 @@ FixPt[1][alter_cxx_reducer](170/337)  RemoveEmptyThenBranchTransformation produc
 FixPt[1][alter_cxx_reducer](170/337)  MergeNestedIfsTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  ConditionalToLogicalTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  ConditionToNegationTransformation produced 2 candidate variant(s).
-=========Testing the following program (159): fail==========
+=========Testing the following program (158): fail==========
 
 // edit action set type: AST transformation: ConditionToNegationTransformation
     --file: prog.c--
@@ -11282,7 +11199,7 @@ FixPt[1][alter_cxx_reducer](170/337)  ConditionToNegationTransformation produced
     void main() {
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -11298,7 +11215,7 @@ FixPt[1][alter_cxx_reducer](170/337)  ConditionToNegationTransformation produced
 ------------------------------------------------------------
 
 
-=========Testing the following program (160): fail==========
+=========Testing the following program (159): fail==========
 
 // edit action set type: AST transformation: ConditionToNegationTransformation
     --file: prog.c--
@@ -11313,7 +11230,7 @@ FixPt[1][alter_cxx_reducer](170/337)  ConditionToNegationTransformation produced
     void main() {
       h = 1;
       g = 1;
-       i = 1; a++;
+      i = 1; a++;
       a++;
       !USED; a = 2;
        { k = 7; } j = 7; 1; a = 2;
@@ -11347,7 +11264,7 @@ FixPt[1][alter_cxx_reducer](170/337)  LocalToGlobalTransformation produced 0 can
 FixPt[1][alter_cxx_reducer](170/337)  RenameFunTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  RenameParamTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  RenameVarTransformation produced 1 candidate variant(s).
-=========Testing the following program (161): pass==========
+=========Testing the following program (160): pass==========
 
 // edit action set type: AST transformation: RenameVarTransformation
     --file: prog.c--
@@ -11362,7 +11279,7 @@ FixPt[1][alter_cxx_reducer](170/337)  RenameVarTransformation produced 1 candida
     void main() {
       f = 1;
       e = 1;
-       g = 1; a++;
+      g = 1; a++;
       a++;
       !USED; a = 2;
        { i = 7; } h = 7; 1; a = 2;
@@ -11393,7 +11310,7 @@ FixPt[1][alter_cxx_reducer](170/337)  RenameVarTransformation produced 1 candida
 ================The best program is updated.================
 
 token count change 170 -> 170
-Edit: AnyNodeReplace:[replace_771137_with_774607]
+Edit: AnyNodeReplace:[replace_762660_with_766130]
 ------------------------------------------------------------
 
 
@@ -11401,7 +11318,7 @@ FixPt[1][alter_cxx_reducer](170/337)  RenameVarTransformation produced 0 candida
 FixPt[1][alter_cxx_reducer](170/337)  CombineGlobalVarDeclTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  CombineLocalVarDeclTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  MergeDeclarationsAcrossTypesTransformation produced 2 candidate variant(s).
-=========Testing the following program (162): fail==========
+=========Testing the following program (161): fail==========
 
 // edit action set type: AST transformation: MergeDeclarationsAcrossTypesTransformation
     --file: prog.c--
@@ -11415,7 +11332,7 @@ FixPt[1][alter_cxx_reducer](170/337)  MergeDeclarationsAcrossTypesTransformation
     void main() {
       f = 1;
       e = 1;
-       g = 1; a++;
+      g = 1; a++;
       a++;
       !USED; a = 2;
        { i = 7; } h = 7; 1; a = 2;
@@ -11431,7 +11348,7 @@ FixPt[1][alter_cxx_reducer](170/337)  MergeDeclarationsAcrossTypesTransformation
 ------------------------------------------------------------
 
 
-=========Testing the following program (163): fail==========
+=========Testing the following program (162): fail==========
 
 // edit action set type: AST transformation: MergeDeclarationsAcrossTypesTransformation
     --file: prog.c--
@@ -11445,7 +11362,7 @@ FixPt[1][alter_cxx_reducer](170/337)  MergeDeclarationsAcrossTypesTransformation
     void main() {
       f = 1;
       e = 1;
-       g = 1; a++;
+      g = 1; a++;
       a++;
       !USED; a = 2;
        { i = 7; } h = 7; 1; a = 2;
@@ -11464,7 +11381,7 @@ FixPt[1][alter_cxx_reducer](170/337)  MergeDeclarationsAcrossTypesTransformation
 FixPt[1][alter_cxx_reducer](170/337)  InlineTagDefinitionTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  SimplifyStructUnionDeclTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  MoveGlobalVarTransformation produced 1 candidate variant(s).
-=========Testing the following program (164): fail==========
+=========Testing the following program (163): fail==========
 
 // edit action set type: AST transformation: MoveGlobalVarTransformation
     --file: prog.c--
@@ -11479,7 +11396,7 @@ FixPt[1][alter_cxx_reducer](170/337)  MoveGlobalVarTransformation produced 1 can
     void main() {
       f = 1;
       e = 1;
-       g = 1; a++;
+      g = 1; a++;
       a++;
       !USED; a = 2;
        { i = 7; } h = 7; 1; a = 2;
@@ -11496,7 +11413,7 @@ FixPt[1][alter_cxx_reducer](170/337)  MoveGlobalVarTransformation produced 1 can
 
 
 FixPt[1][alter_cxx_reducer](170/337)  UnifyFunctionDeclTransformation produced 1 candidate variant(s).
-=========Testing the following program (165): pass==========
+=========Testing the following program (164): pass==========
 
 // edit action set type: AST transformation: UnifyFunctionDeclTransformation
     --file: prog.c--
@@ -11510,7 +11427,7 @@ FixPt[1][alter_cxx_reducer](170/337)  UnifyFunctionDeclTransformation produced 1
     void main() {
       f = 1;
       e = 1;
-       g = 1; a++;
+      g = 1; a++;
       a++;
       !USED; a = 2;
        { i = 7; } h = 7; 1; a = 2;
@@ -11541,13 +11458,13 @@ FixPt[1][alter_cxx_reducer](170/337)  UnifyFunctionDeclTransformation produced 1
 ================The best program is updated.================
 
 token count change 170 -> 165
-Edit: AnyNodeReplace:[replace_774607_with_779237]
+Edit: AnyNodeReplace:[replace_766130_with_770760]
 ------------------------------------------------------------
 
 
 FixPt[1][alter_cxx_reducer](165/337)  UnifyFunctionDeclTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  ReplaceFunctionDefWithDeclTransformation produced 2 candidate variant(s).
-=========Testing the following program (166): fail==========
+=========Testing the following program (165): fail==========
 
 // edit action set type: AST transformation: ReplaceFunctionDefWithDeclTransformation
     --file: prog.c--
@@ -11562,7 +11479,7 @@ FixPt[1][alter_cxx_reducer](165/337)  ReplaceFunctionDefWithDeclTransformation p
 ------------------------------------------------------------
 
 
-=========Testing the following program (167): fail==========
+=========Testing the following program (166): fail==========
 
 // edit action set type: AST transformation: ReplaceFunctionDefWithDeclTransformation
     --file: prog.c--
@@ -11576,7 +11493,7 @@ FixPt[1][alter_cxx_reducer](165/337)  ReplaceFunctionDefWithDeclTransformation p
     void main() {
       f = 1;
       e = 1;
-       g = 1; a++;
+      g = 1; a++;
       a++;
       !USED; a = 2;
        { i = 7; } h = 7; 1; a = 2;
@@ -11611,7 +11528,7 @@ FixPt[1][alter_cxx_reducer](165/337)  CallExprToValueTransformation produced 0 c
 FixPt[1][alter_cxx_reducer](165/337)  ReplaceCallExprTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  SimplifyCallExprTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  RemoveUnusedVarTransformation produced 1 candidate variant(s).
-=========Testing the following program (168): fail==========
+=========Testing the following program (167): fail==========
 
 // edit action set type: AST transformation: RemoveUnusedVarTransformation
     --file: prog.c--
@@ -11624,7 +11541,7 @@ FixPt[1][alter_cxx_reducer](165/337)  RemoveUnusedVarTransformation produced 1 c
     void main() {
       f = 1;
       e = 1;
-       g = 1; a++;
+      g = 1; a++;
       a++;
       !USED; a = 2;
        { i = 7; } h = 7; 1; a = 2;
@@ -11643,7 +11560,7 @@ FixPt[1][alter_cxx_reducer](165/337)  RemoveUnusedVarTransformation produced 1 c
 FixPt[1][alter_cxx_reducer](165/337)  RedirectFunctionReferenceTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  RemoveUnusedFunctionTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  PromoteFunctionToMainTransformation produced 4 candidate variant(s).
-=========Testing the following program (169): fail==========
+=========Testing the following program (168): fail==========
 
 // edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
@@ -11657,7 +11574,7 @@ FixPt[1][alter_cxx_reducer](165/337)  PromoteFunctionToMainTransformation produc
 ------------------------------------------------------------
 
 
-=========Testing the following program (170): fail==========
+=========Testing the following program (169): fail==========
 
 // edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
@@ -11671,7 +11588,7 @@ FixPt[1][alter_cxx_reducer](165/337)  PromoteFunctionToMainTransformation produc
 ------------------------------------------------------------
 
 
-=========Testing the following program (171): fail==========
+=========Testing the following program (170): fail==========
 
 // edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
@@ -11688,7 +11605,7 @@ FixPt[1][alter_cxx_reducer](165/337)  PromoteFunctionToMainTransformation produc
 ------------------------------------------------------------
 
 
-=========Testing the following program (172): fail==========
+=========Testing the following program (171): fail==========
 
 // edit action set type: AST transformation: PromoteFunctionToMainTransformation
     --file: prog.c--
@@ -11723,7 +11640,7 @@ FixPt[1][alter_cxx_reducer](165/337)  RemoveEmptyThenBranchTransformation produc
 FixPt[1][alter_cxx_reducer](165/337)  MergeNestedIfsTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  ConditionalToLogicalTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  ConditionToNegationTransformation produced 2 candidate variant(s).
-=========Testing the following program (173): fail==========
+=========Testing the following program (172): fail==========
 
 // edit action set type: AST transformation: ConditionToNegationTransformation
     --file: prog.c--
@@ -11737,7 +11654,7 @@ FixPt[1][alter_cxx_reducer](165/337)  ConditionToNegationTransformation produced
     void main() {
       f = 1;
       e = 1;
-       g = 1; a++;
+      g = 1; a++;
       a++;
       !USED; a = 2;
        { i = 7; } h = 7; 1; a = 2;
@@ -11753,7 +11670,7 @@ FixPt[1][alter_cxx_reducer](165/337)  ConditionToNegationTransformation produced
 ------------------------------------------------------------
 
 
-=========Testing the following program (174): fail==========
+=========Testing the following program (173): fail==========
 
 // edit action set type: AST transformation: ConditionToNegationTransformation
     --file: prog.c--
@@ -11767,7 +11684,7 @@ FixPt[1][alter_cxx_reducer](165/337)  ConditionToNegationTransformation produced
     void main() {
       f = 1;
       e = 1;
-       g = 1; a++;
+      g = 1; a++;
       a++;
       !USED; a = 2;
        { i = 7; } h = 7; 1; a = 2;
@@ -11804,7 +11721,7 @@ FixPt[1][alter_cxx_reducer](165/337)  RenameVarTransformation produced 0 candida
 FixPt[1][alter_cxx_reducer](165/337)  CombineGlobalVarDeclTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  CombineLocalVarDeclTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  MergeDeclarationsAcrossTypesTransformation produced 2 candidate variant(s).
-=========Testing the following program (175): fail==========
+=========Testing the following program (174): fail==========
 
 // edit action set type: AST transformation: MergeDeclarationsAcrossTypesTransformation
     --file: prog.c--
@@ -11817,7 +11734,7 @@ FixPt[1][alter_cxx_reducer](165/337)  MergeDeclarationsAcrossTypesTransformation
     void main() {
       f = 1;
       e = 1;
-       g = 1; a++;
+      g = 1; a++;
       a++;
       !USED; a = 2;
        { i = 7; } h = 7; 1; a = 2;
@@ -11833,7 +11750,7 @@ FixPt[1][alter_cxx_reducer](165/337)  MergeDeclarationsAcrossTypesTransformation
 ------------------------------------------------------------
 
 
-=========Testing the following program (176): fail==========
+=========Testing the following program (175): fail==========
 
 // edit action set type: AST transformation: MergeDeclarationsAcrossTypesTransformation
     --file: prog.c--
@@ -11846,7 +11763,7 @@ FixPt[1][alter_cxx_reducer](165/337)  MergeDeclarationsAcrossTypesTransformation
     void main() {
       f = 1;
       e = 1;
-       g = 1; a++;
+      g = 1; a++;
       a++;
       !USED; a = 2;
        { i = 7; } h = 7; 1; a = 2;
@@ -11865,7 +11782,7 @@ FixPt[1][alter_cxx_reducer](165/337)  MergeDeclarationsAcrossTypesTransformation
 FixPt[1][alter_cxx_reducer](165/337)  InlineTagDefinitionTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  SimplifyStructUnionDeclTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  MoveGlobalVarTransformation produced 1 candidate variant(s).
-=========Testing the following program (177): fail==========
+=========Testing the following program (176): fail==========
 
 // edit action set type: AST transformation: MoveGlobalVarTransformation
     --file: prog.c--
@@ -11879,7 +11796,7 @@ FixPt[1][alter_cxx_reducer](165/337)  MoveGlobalVarTransformation produced 1 can
     void main() {
       f = 1;
       e = 1;
-       g = 1; a++;
+      g = 1; a++;
       a++;
       !USED; a = 2;
        { i = 7; } h = 7; 1; a = 2;
@@ -11908,7 +11825,7 @@ Succeeded to reduce node 1 from 337 to 165
 Parser Facade: class org.perses.grammar.onetoken.OneTokenParserFacade
 The spar-tree is the following.
 wholeFile{id=4,slot_type=wholeFile}
-|___Token:enum E { USED };\nint;\nint;\nint;\nint a, b, c, d, e = 2, f = 2, g = 0, h = 1, i, j, k;\nstatic void fn1() { k; }\nvoid (*fp)() = fn1;\nvoid main() {\n  f = 1;\n  e = 1;\n   g = 1; a++;\n  a++;\n  !USED; a = 2;\n   { i = 7; } h = 7; 1; a = 2;\n  !0; a = 9;\n  {\n    1; return;\n    a = 5;\n  }\n  d; a = (1);\n    { j = 0; } a = 2 + USED + (!0) + (fp != 0) + 0 + b + c;\n  0;\n}\n{id=5,slot_type=TOKEN}
+|___Token:enum E { USED };\nint;\nint;\nint;\nint a, b, c, d, e = 2, f = 2, g = 0, h = 1, i, j, k;\nstatic void fn1() { k; }\nvoid (*fp)() = fn1;\nvoid main() {\n  f = 1;\n  e = 1;\n  g = 1; a++;\n  a++;\n  !USED; a = 2;\n   { i = 7; } h = 7; 1; a = 2;\n  !0; a = 9;\n  {\n    1; return;\n    a = 5;\n  }\n  d; a = (1);\n    { j = 0; } a = 2 + USED + (!0) + (fp != 0) + 0 + b + c;\n  0;\n}\n{id=5,slot_type=TOKEN}
 ------------------------------------------------------------
 
 
@@ -11927,7 +11844,7 @@ The current best program is the following
     void main() {
       f = 1;
       e = 1;
-       g = 1; a++;
+      g = 1; a++;
       a++;
       !USED; a = 2;
        { i = 7; } h = 7; 1; a = 2;
@@ -12399,20 +12316,20 @@ compilationUnit{id=1,slot_type=compilationUnit}
 ================The best program is updated.================
 
 token count change 165 -> 165
-Edit: AnyNodeReplace:[replace_1_with_802553]
+Edit: AnyNodeReplace:[replace_1_with_794076]
 ------------------------------------------------------------
 
 
 ----------------------- Reduction History and Statistics -----------------------
 ----------------------------------- History ------------------------------------
 ID                           Reducer Worked #NonDeletions #Tokens #NonBlankChars Queries Duration(sec)
- 0                 alter_cxx_reducer     99            36    -172           -439     178   time-hidden
+ 0                 alter_cxx_reducer     98            35    -172           -439     177   time-hidden
  1                 alter_cxx_reducer      0             0       0              0       0   time-hidden
  2 spartree_root_replacement_reducer      1             1       0              0       0   time-hidden
 
 ----------------------------------- Summary ------------------------------------
                           Reducer Times Worked #NonDeletions #Tokens #NonBlankChars Queries Duration(sec)
-                alter_cxx_reducer     2     99            36    -172           -439     178   time-hidden
+                alter_cxx_reducer     2     98            35    -172           -439     177   time-hidden
 spartree_root_replacement_reducer     1      1             1       0              0       0   time-hidden
 
 ------------------------------- Transformations --------------------------------
@@ -12423,7 +12340,7 @@ spartree_root_replacement_reducer     1      1             1       0            
            alter_cxx_reducer.CombineGlobalVarDecl     11             0     -11            -33
                alter_cxx_reducer.EmptyStructToInt      3             0      -9            -18
                      alter_cxx_reducer.SimplifyIf      4             0      -8            -12
-            alter_cxx_reducer.LoopToLastIteration      1             0      -7            -10
+            alter_cxx_reducer.LoopToLastIteration      1             0      -6             -9
            alter_cxx_reducer.ReplaceSimpleTypedef      2             0      -6            -18
             alter_cxx_reducer.ConditionToNegation      3             0      -5            -14
               alter_cxx_reducer.UnifyFunctionDecl      1             0      -5            -10
@@ -12432,12 +12349,12 @@ spartree_root_replacement_reducer     1      1             1       0            
                   alter_cxx_reducer.TypedefToType      3             2      -4            -18
                 alter_cxx_reducer.CallExprToValue      1             0      -2             -7
   alter_cxx_reducer.CompoundAssignmentToIncrement      2             0      -2             -2
-  alter_cxx_reducer.FoldAssignmentIntoDeclaration      1             0      -2             -2
                   alter_cxx_reducer.ParamToGlobal      2             0      -2             -7
              alter_cxx_reducer.ReducePointerPairs      1             0      -2             -2
           alter_cxx_reducer.RemoveEnumMemberValue      1             0      -2             -2
          alter_cxx_reducer.RemoveUnusedEnumMember      1             0      -2             -7
             alter_cxx_reducer.CombineLocalVarDecl      1             0      -1             -3
+  alter_cxx_reducer.FoldAssignmentIntoDeclaration      1             0      -1             -1
                      alter_cxx_reducer.ReturnVoid      1             0      -1             -5
               alter_cxx_reducer.AggregateToScalar      5             2       0             51
                 alter_cxx_reducer.CopyPropagation     10            10       0            -49
@@ -12450,13 +12367,13 @@ spartree_root_replacement_reducer     1      1             1       0            
                   alter_cxx_reducer.UnionToStruct      1             1       0              2
                      alter_cxx_reducer.UnwrapLoop      1             1       0             -1
 spartree_root_replacement_reducer.RootReplacement      1             1       0              0
-             alter_cxx_reducer.LiftAssignmentExpr      2             2       4              4
+             alter_cxx_reducer.LiftAssignmentExpr      1             1       2              2
            alter_cxx_reducer.RemoveNestedFunction      1             1       5             27
                   alter_cxx_reducer.SimpleInliner      2             2      13             58
 ------------------------------------- End --------------------------------------
-#test success = 99
+#test success = 98
 #test failure = 79
 #test result cache hits = 0
-#test execution cancelled = 274
+#test execution cancelled = 273
 #node edit action set cache hits = 0
 #external test execution cache hits = 0

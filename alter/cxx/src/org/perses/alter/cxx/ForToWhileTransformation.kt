@@ -17,17 +17,22 @@
 package org.perses.alter.cxx
 
 import com.google.common.collect.ImmutableList
+import org.eclipse.cdt.core.dom.ast.IASTCompoundStatement
 import org.eclipse.cdt.core.dom.ast.IASTForStatement
+import org.eclipse.cdt.core.dom.ast.IASTLabelStatement
 import org.eclipse.cdt.core.dom.ast.IASTNullStatement
 import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
 import org.perses.alter.SingleTextReplacement
 import org.perses.alter.Transformation
 
 /**
- * Rewrites `for (; c;) S` to `while (c) S` and `for (;;) S` to `while (1) S`, one variant per `for`
- * loop with neither an init nor a step. The meaning is kept and the header is one or two tokens
- * shorter. A loop with an init or a step is left alone: moving them out does not shorten it.
- * CReduce has no counterpart, and no deletion turns `for` into `while`.
+ * Rewrites `for (; c;) S` to `while (c) S`, and `for (x = 0; c;) S` to `x = 0; while (c) S`, one
+ * variant per `for` loop without a step. An empty condition becomes `1`. The result is up to two
+ * tokens shorter.
+ *
+ * A loop with an init is left alone when it is the body of another statement, as in `if (p) for ...`:
+ * the braces needed around the two statements would make the program longer. CReduce has no
+ * counterpart, and no deletion turns `for` into `while`.
  */
 class ForToWhileTransformation(
   dialect: CdtDialect = CdtDialect.C,
@@ -45,17 +50,32 @@ class ForToWhileTransformation(
   }
 
   private fun buildRewrite(loop: IASTForStatement): Transformation? {
-    val init = loop.initializerStatement
-    if ((init != null && init !is IASTNullStatement) || loop.iterationExpression != null) {
+    if (loop.iterationExpression != null) {
       return null
     }
+    val init = loop.initializerStatement
+    val movedInit =
+      when {
+        init == null || init is IASTNullStatement -> ""
+        isInBlock(loop) -> "${init.rawSignature.trimEnd().removeSuffix(";")}; "
+        else -> return null
+      }
     val condition = loop.conditionExpression?.rawSignature ?: "1"
     val loopOffset = loop.fileLocation?.nodeOffset ?: return null
     val bodyOffset = loop.body?.fileLocation?.nodeOffset ?: return null
     return SingleTextReplacement(
       offset = loopOffset,
       length = bodyOffset - loopOffset,
-      replacement = "while ($condition) ",
+      replacement = "${movedInit}while ($condition) ",
     )
+  }
+
+  /** Whether another statement can be put in front of [loop], possibly after its labels. */
+  private fun isInBlock(loop: IASTForStatement): Boolean {
+    var parent = loop.parent
+    while (parent is IASTLabelStatement) {
+      parent = parent.parent
+    }
+    return parent is IASTCompoundStatement
   }
 }

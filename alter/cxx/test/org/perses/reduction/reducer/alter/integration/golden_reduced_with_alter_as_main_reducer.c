@@ -8,7 +8,7 @@ void (*fp)() = fn1;
 void main() {
   f = 1;
   e = 1;
-   g = 1; a++;
+  g = 1; a++;
   a++;
   !USED; a = 2;
    { i = 7; } h = 7; 1; a = 2;

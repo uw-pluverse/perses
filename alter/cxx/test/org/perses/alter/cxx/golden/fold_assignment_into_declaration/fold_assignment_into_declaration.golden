@@ -1,4 +1,4 @@
-// number of variants: 2
+// number of variants: 3
 
 
 // ============================================================
@@ -8,47 +8,74 @@ int g;
 int main(void) {
   short a, c;
   int unused;
+  int i;
   c = g;
   a = c;
   if (g)
     a = 2;
+  for (i = 0; i < 3; i++)
+    g++;
   g = 0;
   return a + c;
 }
 
 
 // ============================================================
-// ==================  variant 1 / 2 (unified diff against the original)  ==================
+// ==================  variant 1 / 3 (unified diff against the original)  ==================
 // ============================================================
 --- original
-+++ variant 1 / 2
-@@ -1,9 +1,9 @@
++++ variant 1 / 3
+@@ -1,10 +1,10 @@
  int g;
  int main(void) {
 -  short a, c;
 +  short a = c, c;
    int unused;
+   int i;
    c = g;
 -  a = c;
 +  
    if (g)
      a = 2;
-   g = 0;
+   for (i = 0; i < 3; i++)
 
 
 // ============================================================
-// ==================  variant 2 / 2 (unified diff against the original)  ==================
+// ==================  variant 2 / 3 (unified diff against the original)  ==================
 // ============================================================
 --- original
-+++ variant 2 / 2
-@@ -1,8 +1,8 @@
++++ variant 2 / 3
+@@ -1,9 +1,9 @@
  int g;
  int main(void) {
 -  short a, c;
 +  short a, c = g;
    int unused;
+   int i;
 -  c = g;
 +  
    a = c;
    if (g)
      a = 2;
+
+
+// ============================================================
+// ==================  variant 3 / 3 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 3
+@@ -2,12 +2,12 @@
+ int main(void) {
+   short a, c;
+   int unused;
+-  int i;
++  int i = 0;
+   c = g;
+   a = c;
+   if (g)
+     a = 2;
+-  for (i = 0; i < 3; i++)
++  for (; i < 3; i++)
+     g++;
+   g = 0;
+   return a + c;

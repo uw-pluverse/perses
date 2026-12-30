@@ -21,6 +21,7 @@ import org.eclipse.cdt.core.dom.ast.IASTCompoundStatement
 import org.eclipse.cdt.core.dom.ast.IASTDeclSpecifier
 import org.eclipse.cdt.core.dom.ast.IASTDeclarationStatement
 import org.eclipse.cdt.core.dom.ast.IASTDeclarator
+import org.eclipse.cdt.core.dom.ast.IASTForStatement
 import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
 import org.eclipse.cdt.core.dom.ast.IVariable
 import org.perses.alter.SingleTextReplacement
@@ -29,7 +30,8 @@ import org.perses.alter.Transformation
 /**
  * Folds the first assignment to a local variable into its declaration: `T x; ... x = e;` becomes
  * `T x = e; ...`. One variant per local declarator that has no initializer and whose first later
- * assignment statement `x = e;` sits directly in the same block as the declaration.
+ * assignment statement `x = e;` sits directly in the same block as the declaration, or is the init of
+ * a `for` that does: `T x; for (x = e; ...)` becomes `T x = e; for (; ...)`.
  *
  * Global and static declarations, and assignments nested in a loop, a branch or an inner block, are
  * left alone: folding them moves `e` out of the code that runs it, e.g. from a loop body into a
@@ -76,13 +78,20 @@ class FoldAssignmentIntoDeclarationTransformation(
     val declaratorEnd = declarator.fileLocation?.nodeEnd ?: return null
     val first =
       assignments[variable]?.firstOrNull { it.offset >= declaratorEnd } ?: return null
-    if (first.statement.parent !== block) {
+    val parent = first.statement.parent
+    val isForInit =
+      parent is IASTForStatement &&
+        parent.initializerStatement === first.statement &&
+        parent.parent === block
+    if (parent !== block && !isForInit) {
       return null
     }
     val valueText = first.expression.operand2?.rawSignature ?: return null
     val initialize =
       SingleTextReplacement(offset = declaratorEnd, length = 0, replacement = " = $valueText")
-    val removal = deleteNode(first.statement) ?: return null
+    val removal =
+      (if (isForInit) replaceNode(first.statement, ";") else deleteNode(first.statement))
+        ?: return null
     return multiReplacementOrNull(listOf(initialize, removal))
   }
 }

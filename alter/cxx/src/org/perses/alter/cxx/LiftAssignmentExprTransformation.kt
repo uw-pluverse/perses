@@ -19,7 +19,6 @@ package org.perses.alter.cxx
 import com.google.common.collect.ImmutableList
 import org.eclipse.cdt.core.dom.ast.IASTBinaryExpression
 import org.eclipse.cdt.core.dom.ast.IASTExpressionStatement
-import org.eclipse.cdt.core.dom.ast.IASTForStatement
 import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
 import org.perses.alter.MultiTextReplacement
 import org.perses.alter.Transformation
@@ -32,10 +31,13 @@ import org.perses.alter.Transformation
  * `x = y; if (x) { ... }`, and `foo(a += b)` becomes `a += b; foo(a)`. One variant is produced per
  * such assignment.
  *
- * CReduce targets specific positions (if/while/do guards, for headers, call arguments); this port is
- * broader -- it lifts any assignment that is not already a top-level statement in a block -- which is
- * a conceptual superset. Produced variants need not be valid, since they are filtered downstream by
- * property testing.
+ * CReduce targets specific positions (if/while/do guards, for headers, call arguments); this port
+ * lifts any assignment that is part of a larger expression or a condition. Produced variants need not
+ * be valid, since they are filtered downstream by property testing.
+ *
+ * The one position left out on purpose is the init of a `for`. CReduce turns `for (x = 0; ...)` into
+ * `x = 0; for (x; ...)`, which ends up as `x = 0; for (; ...)`: one token more, and no other
+ * transformation moves the assignment back.
  */
 class LiftAssignmentExprTransformation(
   dialect: CdtDialect = CdtDialect.C,
@@ -47,26 +49,12 @@ class LiftAssignmentExprTransformation(
     translationUnit.forEachExpression { expression ->
       if (expression is IASTBinaryExpression &&
         isAssignmentOperator(expression.operator) &&
-        isLiftable(expression)
+        expression.parent !is IASTExpressionStatement
       ) {
         buildReplacement(expression)?.let { transformations.add(it) }
       }
     }
     return transformations.build()
-  }
-
-  /**
-   * True when [assignment] is a sub-expression worth lifting. An assignment that already is the whole
-   * expression of a statement is not lifted (it is already a statement) -- except a `for` initializer,
-   * which CReduce does lift out (`for (x = 0; ...)` -> `x = 0; for (x; ...)`).
-   */
-  private fun isLiftable(assignment: IASTBinaryExpression): Boolean {
-    val parent = assignment.parent
-    if (parent !is IASTExpressionStatement) {
-      return true
-    }
-    val forStatement = parent.parent as? IASTForStatement ?: return false
-    return forStatement.initializerStatement === parent
   }
 
   private fun buildReplacement(assignment: IASTBinaryExpression): Transformation? {
