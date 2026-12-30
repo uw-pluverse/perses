@@ -42,6 +42,7 @@ import org.perses.alter.cxx.LocalToGlobalTransformation
 import org.perses.alter.cxx.LoopToLastIterationTransformation
 import org.perses.alter.cxx.MergeDeclarationsAcrossTypesTransformation
 import org.perses.alter.cxx.MergeNestedIfsTransformation
+import org.perses.alter.cxx.MoveBreakToLoopConditionTransformation
 import org.perses.alter.cxx.MoveFunctionBodyTransformation
 import org.perses.alter.cxx.MoveGlobalVarTransformation
 import org.perses.alter.cxx.ParamToGlobalTransformation
@@ -192,6 +193,8 @@ class AlterCxxReducer(
       CountDownLoopTransformation(dialect),
       // Not a CReduce pass; a loop-header peephole beside count-down-loop.
       ForToWhileTransformation(dialect),
+      // Not a CReduce pass; after unwrap-loop, which can remove a loop with a `break` altogether.
+      MoveBreakToLoopConditionTransformation(dialect),
       // Not a CReduce pass; before merge-nested-ifs, as `if (a) ; else if (b) s` turns into nested ones.
       RemoveEmptyThenBranchTransformation(dialect),
       // Not a CReduce pass; before condition-to-negation, which can shrink the new `&&` further.

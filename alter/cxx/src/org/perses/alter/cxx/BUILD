@@ -36,6 +36,7 @@ kt_jvm_library(
         "LoopToLastIterationTransformation.kt",
         "MergeDeclarationsAcrossTypesTransformation.kt",
         "MergeNestedIfsTransformation.kt",
+        "MoveBreakToLoopConditionTransformation.kt",
         "MoveFunctionBodyTransformation.kt",
         "MoveGlobalVarTransformation.kt",
         "ParamToGlobalTransformation.kt",
