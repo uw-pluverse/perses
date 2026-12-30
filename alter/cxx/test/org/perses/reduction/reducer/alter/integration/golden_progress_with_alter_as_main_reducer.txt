@@ -8141,6 +8141,7 @@ FixPt[1][alter_cxx_reducer](195/337)  SimplifyStructTransformation produced 0 ca
 FixPt[1][alter_cxx_reducer](195/337)  ReplaceUndefinedFunctionTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](195/337)  ReplaceArrayIndexVarTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](195/337)  ReplaceArrayAccessWithIndexTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](195/337)  SubscriptToDereferenceTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](195/337)  LocalToGlobalTransformation produced 10 candidate variant(s).
 =========Testing the following program (107): pass==========
 
@@ -11260,6 +11261,7 @@ FixPt[1][alter_cxx_reducer](170/337)  SimplifyStructTransformation produced 0 ca
 FixPt[1][alter_cxx_reducer](170/337)  ReplaceUndefinedFunctionTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  ReplaceArrayIndexVarTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  ReplaceArrayAccessWithIndexTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](170/337)  SubscriptToDereferenceTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  LocalToGlobalTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  RenameFunTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  RenameParamTransformation produced 0 candidate variant(s).
@@ -11714,6 +11716,7 @@ FixPt[1][alter_cxx_reducer](165/337)  SimplifyStructTransformation produced 0 ca
 FixPt[1][alter_cxx_reducer](165/337)  ReplaceUndefinedFunctionTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  ReplaceArrayIndexVarTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  ReplaceArrayAccessWithIndexTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](165/337)  SubscriptToDereferenceTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  LocalToGlobalTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  RenameFunTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  RenameParamTransformation produced 0 candidate variant(s).
@@ -11924,6 +11927,7 @@ FixPt[2][alter_cxx_reducer](165/337)  SimplifyStructTransformation produced 0 ca
 FixPt[2][alter_cxx_reducer](165/337)  ReplaceUndefinedFunctionTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  ReplaceArrayIndexVarTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  ReplaceArrayAccessWithIndexTransformation produced 0 candidate variant(s).
+FixPt[2][alter_cxx_reducer](165/337)  SubscriptToDereferenceTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  LocalToGlobalTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  RenameFunTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  RenameParamTransformation produced 0 candidate variant(s).

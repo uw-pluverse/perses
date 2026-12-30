@@ -6,6 +6,13 @@ load(
 package(default_visibility = ["//visibility:public"])
 
 alter_transformation_golden_test(
+    name = "aggregate_to_scalar_dereference",
+    golden_file = "aggregate_to_scalar_dereference.golden",
+    input_files = ["aggregate_to_scalar_dereference.c"],
+    transformation = "org.perses.alter.cxx.AggregateToScalarTransformation",
+)
+
+alter_transformation_golden_test(
     name = "aggregate_to_scalar_global_array",
     golden_file = "aggregate_to_scalar_global_array.golden",
     input_files = ["aggregate_to_scalar_global_array.c"],

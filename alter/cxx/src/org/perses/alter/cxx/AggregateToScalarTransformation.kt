@@ -26,6 +26,7 @@ import org.eclipse.cdt.core.dom.ast.IASTIdExpression
 import org.eclipse.cdt.core.dom.ast.IASTInitializerClause
 import org.eclipse.cdt.core.dom.ast.IASTSimpleDeclaration
 import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
+import org.eclipse.cdt.core.dom.ast.IASTUnaryExpression
 import org.eclipse.cdt.core.dom.ast.IArrayType
 import org.eclipse.cdt.core.dom.ast.IBasicType
 import org.eclipse.cdt.core.dom.ast.ICompositeType
@@ -45,8 +46,9 @@ import org.perses.alter.Transformation
  *
  * It replaces accesses to an aggregate member with a corresponding scalar variable. For a given
  * aggregate access (e.g. `s.x`, `a[1]`, or `p->y`) it creates a fresh scalar variable, initializes
- * it with the corresponding member of the aggregate's initializer (when one can be recovered), and
- * substitutes every access to that same aggregate member with a reference to the new scalar.
+ * it with a made-up constant, and substitutes every access to that same aggregate member with a
+ * reference to the new scalar. `*a` and `a->f` are other ways to write `a[0]` and `a[0].f`, so they
+ * count as the same member.
  *
  * Design note: the goal of this port is to produce a *conceptual superset* of the variants CReduce
  * produces, never to miss a transformation opportunity. Validity of the produced programs does not
@@ -92,7 +94,10 @@ class AggregateToScalarTransformation(
     // Preserve discovery order so the generated variants are deterministic.
     val groups = LinkedHashMap<AccessKey, AccessGroup>()
     translationUnit.forEachExpression { expression ->
-      if (expression is IASTFieldReference || expression is IASTArraySubscriptExpression) {
+      if (expression is IASTFieldReference ||
+        expression is IASTArraySubscriptExpression ||
+        isDereference(expression)
+      ) {
         collectAccess(expression, groups)
       }
     }
@@ -165,7 +170,7 @@ class AggregateToScalarTransformation(
 
   /**
    * Walks an access expression from the outside in, recording a [PathComponent] for each
-   * field/subscript level, and returns the innermost base expression. Mirrors CReduce's
+   * field/subscript/dereference level, and returns the innermost base expression. Mirrors CReduce's
    * `getBaseExprAndIdxs`, but never bails out on a resolution failure: an unresolved field falls
    * back to its source name.
    */
@@ -175,20 +180,33 @@ class AggregateToScalarTransformation(
   ): IASTExpression {
     var current: IASTExpression = start
     while (true) {
-      when (val node = unwrapExpression(current)) {
-        is IASTFieldReference -> {
+      val node = unwrapExpression(current)
+      when {
+        node is IASTFieldReference -> {
           components.add(fieldComponent(node))
+          if (node.isPointerDereference) {
+            components.add(indexComponent(0))
+          }
           current = node.fieldOwner
         }
-        is IASTArraySubscriptExpression -> {
-          val index = evaluateSubscript(node.argument)
-          components.add(PathComponent(key = "i$index", display = index.toString()))
+        node is IASTArraySubscriptExpression -> {
+          components.add(indexComponent(evaluateSubscript(node.argument)))
           current = node.arrayExpression
+        }
+        node is IASTUnaryExpression && isDereference(node) -> {
+          components.add(indexComponent(0))
+          current = node.operand
         }
         else -> return node
       }
     }
   }
+
+  private fun isDereference(expression: IASTExpression): Boolean =
+    expression is IASTUnaryExpression && expression.operator == IASTUnaryExpression.op_star
+
+  private fun indexComponent(index: Int): PathComponent =
+    PathComponent(key = "i$index", display = index.toString())
 
   private fun fieldComponent(fieldReference: IASTFieldReference): PathComponent {
     val fieldName = fieldReference.fieldName.toString()

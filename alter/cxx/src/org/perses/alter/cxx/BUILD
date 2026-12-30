@@ -76,6 +76,7 @@ kt_jvm_library(
         "SimplifyIfTransformation.kt",
         "SimplifyStructTransformation.kt",
         "SimplifyStructUnionDeclTransformation.kt",
+        "SubscriptToDereferenceTransformation.kt",
         "TypedefToTypeTransformation.kt",
         "UnifyFunctionDeclTransformation.kt",
         "UnionToStructTransformation.kt",

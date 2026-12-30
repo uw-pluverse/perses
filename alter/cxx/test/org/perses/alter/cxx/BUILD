@@ -743,6 +743,17 @@ kt_jvm_test(
 )
 
 kt_jvm_test(
+    name = "SubscriptToDereferenceTransformationTest",
+    srcs = ["SubscriptToDereferenceTransformationTest.kt"],
+    test_class = "org.perses.alter.cxx.SubscriptToDereferenceTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//alter/cxx/src/org/perses/alter/cxx",
+    ],
+)
+
+kt_jvm_test(
     name = "UnwrapLoopTransformationTest",
     srcs = ["UnwrapLoopTransformationTest.kt"],
     test_class = "org.perses.alter.cxx.UnwrapLoopTransformationTest",

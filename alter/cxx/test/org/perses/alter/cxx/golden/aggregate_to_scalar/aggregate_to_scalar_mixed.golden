@@ -62,7 +62,7 @@ int f() {
    int arr[2] = {7, 8};
 -  struct Inner *p = 0;
 -  return arr[0] + o.inner.b + p->a;
-+  struct Inner *p = 0; int p_0 = 3;
-+  return arr[0] + o.inner.b + p_0;
++  struct Inner *p = 0; int p_0_0 = 3;
++  return arr[0] + o.inner.b + p_0_0;
  }
  

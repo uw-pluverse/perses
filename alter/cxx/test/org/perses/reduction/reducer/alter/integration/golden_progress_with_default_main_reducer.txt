@@ -6210,6 +6210,7 @@ FixPt[3][alter_cxx_reducer](23/68)  SimplifyStructTransformation produced 0 cand
 FixPt[3][alter_cxx_reducer](23/68)  ReplaceUndefinedFunctionTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  ReplaceArrayIndexVarTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  ReplaceArrayAccessWithIndexTransformation produced 0 candidate variant(s).
+FixPt[3][alter_cxx_reducer](23/68)  SubscriptToDereferenceTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  LocalToGlobalTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  RenameFunTransformation produced 1 candidate variant(s).
 =========Testing the following program (117): fail==========
@@ -6333,6 +6334,7 @@ FixPt[3][alter_cxx_reducer](23/68)  SimplifyStructTransformation produced 0 cand
 FixPt[3][alter_cxx_reducer](23/68)  ReplaceUndefinedFunctionTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  ReplaceArrayIndexVarTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  ReplaceArrayAccessWithIndexTransformation produced 0 candidate variant(s).
+FixPt[3][alter_cxx_reducer](23/68)  SubscriptToDereferenceTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  LocalToGlobalTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  RenameFunTransformation produced 1 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  An edit (description=AST transformation: RenameFunTransformation) is skipped in AlterCxxReducer because it was visited before.
@@ -8163,6 +8165,7 @@ FixPt[5][alter_cxx_reducer](23/68)  SimplifyStructTransformation produced 0 cand
 FixPt[5][alter_cxx_reducer](23/68)  ReplaceUndefinedFunctionTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  ReplaceArrayIndexVarTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  ReplaceArrayAccessWithIndexTransformation produced 0 candidate variant(s).
+FixPt[5][alter_cxx_reducer](23/68)  SubscriptToDereferenceTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  LocalToGlobalTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  RenameFunTransformation produced 1 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  An edit (description=AST transformation: RenameFunTransformation) is skipped in AlterCxxReducer because it was visited before.
@@ -8560,6 +8563,7 @@ FixPt[8][alter_cxx_reducer](23/68)  SimplifyStructTransformation produced 0 cand
 FixPt[8][alter_cxx_reducer](23/68)  ReplaceUndefinedFunctionTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  ReplaceArrayIndexVarTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  ReplaceArrayAccessWithIndexTransformation produced 0 candidate variant(s).
+FixPt[8][alter_cxx_reducer](23/68)  SubscriptToDereferenceTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  LocalToGlobalTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  RenameFunTransformation produced 1 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  An edit (description=AST transformation: RenameFunTransformation) is skipped in AlterCxxReducer because it was visited before.

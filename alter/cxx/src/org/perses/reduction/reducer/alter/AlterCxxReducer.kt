@@ -81,6 +81,7 @@ import org.perses.alter.cxx.SimplifyCommaExprTransformation
 import org.perses.alter.cxx.SimplifyIfTransformation
 import org.perses.alter.cxx.SimplifyStructTransformation
 import org.perses.alter.cxx.SimplifyStructUnionDeclTransformation
+import org.perses.alter.cxx.SubscriptToDereferenceTransformation
 import org.perses.alter.cxx.TypedefToTypeTransformation
 import org.perses.alter.cxx.UnifyFunctionDeclTransformation
 import org.perses.alter.cxx.UnionToStructTransformation
@@ -214,6 +215,8 @@ class AlterCxxReducer(
       ReplaceUndefinedFunctionTransformation(dialect),
       ReplaceArrayIndexVarTransformation(dialect),
       ReplaceArrayAccessWithIndexTransformation(dialect),
+      // Not a CReduce pass; after the array passes above, which look for `a[i]`.
+      SubscriptToDereferenceTransformation(dialect),
       // local-to-global is deliberately late in CReduce (pri 9500, expensive).
       LocalToGlobalTransformation(dialect),
       // Cleanup-only passes, run last.
