@@ -100,7 +100,7 @@ class ReducerStatisticsSummaryListenerTest {
 
   // The Queries column counts onTestScriptExecution events, which require a real tree/edit to
   // construct, so this test fires none (Queries is 0 everywhere here); the deterministic query
-  // counting is covered by the astra/latra/node-reducer integration goldens.
+  // counting is covered by the alter/latra/node-reducer integration goldens.
   private val emptyStatistics =
     TestScriptExecutorServiceStatisticsSnapshot(
       scriptExecutionNumber = 0,

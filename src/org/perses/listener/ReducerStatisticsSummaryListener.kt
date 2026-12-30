@@ -41,7 +41,7 @@ import java.util.IdentityHashMap
  * unbroken history and the aggregate.
  *
  * The History and Summary are per reducer. Every committed edit also carries a transformation name --
- * a named sub-transformation for reducers that have them (astra: the transformation class; latra: the
+ * a named sub-transformation for reducers that have them (alter: the transformation class; latra: the
  * definition name) or the edit's operation kind otherwise (e.g. "Deletion", "Replacement") -- so all
  * commits are additionally rolled up into a Transformations table keyed "<reducer>.<transformation>",
  * the c-reduce/c-vise per-pass view. Only commit-derived columns are reported per transformation
@@ -121,7 +121,7 @@ class ReducerStatisticsSummaryListener(
   }
 
   // Per-transformation statistics, keyed "<reducer>.<transformation>". Every committed edit carries a
-  // transformation name (a named sub-transformation for astra/latra, else its operation kind), so all
+  // transformation name (a named sub-transformation for alter/latra, else its operation kind), so all
   // reducers appear here. Insertion order is stable; the printed table is sorted explicitly.
   private val transformationStatisticsByKey = LinkedHashMap<String, TransformationStatistics>()
 
@@ -200,7 +200,7 @@ class ReducerStatisticsSummaryListener(
       appendLine()
       appendLine(" Summary ".padBothEnds(desiredLength = width, padChar = '-'))
       appendLine(TableForTextPrinting(buildSummaryTable()).print())
-      // Only reducers that run named sub-transformations (astra/latra today) populate this, so the
+      // Only reducers that run named sub-transformations (alter/latra today) populate this, so the
       // section is omitted entirely when no commit carried a transformation name.
       if (transformationStatisticsByKey.isNotEmpty()) {
         appendLine()

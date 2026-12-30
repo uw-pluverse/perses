@@ -409,7 +409,7 @@ class ReducerSchedulerTest {
   )
 
   /**
-   * Runs `fixpoint { if (growing) { fixpoint { fake } } }`, the shape of the Astra stage, on a
+   * Runs `fixpoint { if (growing) { fixpoint { fake } } }`, the shape of the Alter stage, on a
    * 100-token program, with [script] as what the reducers do.
    */
   private fun runGrowingLoop(vararg script: Call): List<String> {

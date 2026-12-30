@@ -338,8 +338,8 @@ class PerFileReductionDriverTest {
    * neighbours, which takes the token pattern reducer. Returns the reduced first file.
    */
   private fun reduceSeparatedPairInFileA(enableTokenPatternReducer: EnumAutoBoolean): String {
-    // Astra can delete the two declarations too.
-    cmd.astraFlags.enableAstra = false
+    // Alter can delete the two declarations too.
+    cmd.alterFlags.enableAlter = false
     cmd.algorithmControlFlags.enableTokenPatternReducer = enableTokenPatternReducer
     fileA.writeText("int p;\nint keep1;\nint q;\nint keep2;\n")
     fileB.writeText("int ccc;")

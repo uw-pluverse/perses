@@ -61,7 +61,7 @@ import org.perses.reduction.reducer.FormatReducer
 import org.perses.reduction.reducer.NonSyntacticSingleTreeNodeReducer
 import org.perses.reduction.reducer.PersesNodeReducerAnnotations
 import org.perses.reduction.reducer.SparTreeRootReplacementReducer
-import org.perses.reduction.reducer.astra.AstraRegistry
+import org.perses.reduction.reducer.alter.AlterRegistry
 import org.perses.reduction.reducer.hdd.HDDReducerAnnotations
 import org.perses.reduction.reducer.latra.CoarseGritLatraReducerAnnotation
 import org.perses.reduction.reducer.latra.FineGritLatraReducerAnnotation
@@ -333,15 +333,15 @@ abstract class AbstractProgramReductionDriver(
           atomicMainReducerStep
         }
 
-      EnumPipelineStage.ASTRA ->
+      EnumPipelineStage.ALTER ->
         createExecutionPlanForLanguageSpecificTransformativeReducers(
           cleanupReducerStep = cleanupReducerStep,
           reducerAnnotations =
             listOfNotNull(
-              AstraRegistry
+              AlterRegistry
                 .reducerFor(languageKind())
                 // Already chosen as the main algorithm with --alg, so it must not run twice.
-                ?.takeIf { cmd.astraFlags.enableAstra && it != atomicMainReducerStep.reducer },
+                ?.takeIf { cmd.alterFlags.enableAlter && it != atomicMainReducerStep.reducer },
             ),
           overallFixpoint = true,
         )
@@ -377,11 +377,11 @@ abstract class AbstractProgramReductionDriver(
         )
 
       EnumPipelineStage.FINE_GRIT_IDENTIFIER_REPLACEMENT ->
-        AstraRegistry
+        AlterRegistry
           .identifierReplacerFor(languageKind())
           // --alg may choose it as the main algorithm; it must not run twice.
           ?.takeIf {
-            cmd.astraFlags.enableIdentifierReplacer && it != atomicMainReducerStep.reducer
+            cmd.alterFlags.enableIdentifierReplacer && it != atomicMainReducerStep.reducer
           }?.let { repeatWithCleanup(it, cleanupReducerStep) }
 
       EnumPipelineStage.FINE_GRIT_TOKEN_PATTERN ->
@@ -1177,7 +1177,7 @@ abstract class AbstractProgramReductionDriver(
       check(others.isEmpty()) {
         "RECORD mode records the main reduction algorithm alone, but the plan also runs " +
           "${others.toList()}. Turn the other stages off -- --enable-latra false " +
-          "--enable-astra false --enable-trec false --enable-token-pattern-reducer false " +
+          "--enable-alter false --enable-trec false --enable-token-pattern-reducer false " +
           "--enable-delimiter-pair-reducer false --dyck-node-reducer OFF --line-slicer OFF, " +
           "and --enable-token-slicer, " +
           "--enable-tree-slicer, --enable-vulcan, --enable-sfc, --enable-lpr and " +

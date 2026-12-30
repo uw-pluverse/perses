@@ -115,7 +115,7 @@ Usage: org.perses.Main [options]
 
 | Flag | Description | Default |
 | --- | --- | --- |
-| `--list-minimizer-microbenchmarking-mode` | RECORD captures each list minimization problem the main reduction algorithm encounters, and refuses to run while any other stage is on (--enable-latra false --enable-astra false --enable-trec false --enable-token-pattern-reducer false --enable-delimiter-pair-reducer false --dyck-node-reducer OFF --line-slicer OFF turn off the ones on by default). EVALUATE runs one minimizer against one recorded problem and reports its cost and result. Unset (the default) runs a normal reduction.<br>Possible values: `RECORD`, `EVALUATE` |  |
+| `--list-minimizer-microbenchmarking-mode` | RECORD captures each list minimization problem the main reduction algorithm encounters, and refuses to run while any other stage is on (--enable-latra false --enable-alter false --enable-trec false --enable-token-pattern-reducer false --enable-delimiter-pair-reducer false --dyck-node-reducer OFF --line-slicer OFF turn off the ones on by default). EVALUATE runs one minimizer against one recorded problem and reports its cost and result. Unset (the default) runs a normal reduction.<br>Possible values: `RECORD`, `EVALUATE` |  |
 | `--list-minimizer-microbenchmark-output` | RECORD: the directory to write recorded microbenchmarks to, one folder each. |  |
 | `--min-list-size-to-record` | RECORD: skip problems whose list is shorter than this. Lists of one or two elements leave a minimizer no room to differ, so they say nothing about which one to prefer. | `6` |
 | `--max-microbenchmarks-to-record` | RECORD: stop recording after this many microbenchmarks. Unset means no bound. |  |
@@ -156,12 +156,12 @@ Usage: org.perses.Main [options]
 | `--sfc-subtree-token-count-limit` | Skip a subtree whose token count exceeds this limit: the number of structures of a subtree grows with the number of its reusable pieces. | `64` |
 | `--sfc-candidate-limit` | The maximum number of candidate structures to test for a single subtree. | `64` |
 
-## Astra Reducer Control
+## Alter Reducer Control
 
 | Flag | Description | Default |
 | --- | --- | --- |
-| `--enable-astra` | Enable the astra reducers (program transformations on the AST of the language, to produce smaller reduction output at the cost of more property tests). It has no effect on a language that has no astra reducers. | `true` |
-| `--enable-identifier-replacer` | Near the end of the pipeline, replace uses of a variable, function or field with another one of the same kind, so that more declarations can be deleted. Available for C and C++; other languages ignore it. It reduces some programs further but can double the time on a program that is already small. Requires --enable-astra true. | `false` |
+| `--enable-alter` | Enable the alter reducers (program transformations on the AST of the language, to produce smaller reduction output at the cost of more property tests). It has no effect on a language that has no alter reducers. | `true` |
+| `--enable-identifier-replacer` | Near the end of the pipeline, replace uses of a variable, function or field with another one of the same kind, so that more declarations can be deleted. Available for C and C++; other languages ignore it. It reduces some programs further but can double the time on a program that is already small. Requires --enable-alter true. | `false` |
 
 ## Verbosity
 

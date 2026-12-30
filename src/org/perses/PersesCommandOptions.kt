@@ -17,7 +17,7 @@
 package org.perses
 
 import com.google.common.flogger.FluentLogger
-import org.perses.cmd.AstraFlagGroup
+import org.perses.cmd.AlterFlagGroup
 import org.perses.cmd.CacheControlFlagGroup
 import org.perses.cmd.EnumAutoBoolean
 import org.perses.cmd.EnumListMinimizerMicrobenchmarkingMode
@@ -76,7 +76,7 @@ open class PersesCommandOptions : AbstractPersesCommandOptions() {
 
   open val mimirFlags = registerFlags(MimirFlagGroup())
 
-  val astraFlags = registerFlags(AstraFlagGroup())
+  val alterFlags = registerFlags(AlterFlagGroup())
 
   open fun createInputFlags() = InputFlagGroup()
 

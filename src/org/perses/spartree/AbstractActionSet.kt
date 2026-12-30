@@ -30,7 +30,7 @@ sealed class AbstractActionSet<ACTION : AbstractTreeEditAction>(
   val contextDescription: String,
   canBeSorted: Boolean,
   // The bare name of the transformation that produced this edit, so every edit is attributable in the
-  // statistics. For reducers with named sub-transformations it is that name (astra: the transformation
+  // statistics. For reducers with named sub-transformations it is that name (alter: the transformation
   // class; latra: the definition name); otherwise it is the edit's operation kind (e.g. "Deletion",
   // "Replacement"), supplied as the factory default of each action-set type. It is required (never
   // null) so no edit can be left untracked. The owning reducer's name is added by the statistics

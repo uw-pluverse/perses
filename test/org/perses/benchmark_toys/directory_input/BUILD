@@ -30,7 +30,7 @@ genrule(
         "--threads 1",
         "--hide-timestamps true",
         "--fully-deterministic-mode true",
-        "--enable-astra false",
+        "--enable-alter false",
         "--enable-delimiter-pair-reducer false",
         "--enable-trec false",
         "--enable-vulcan false",

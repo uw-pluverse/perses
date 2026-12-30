@@ -7,7 +7,7 @@ kt_jvm_library(
     name = "AbstractReductionTestData",
     srcs = ["AbstractReductionTestData.kt"],
     visibility = [
-        "//astra:__subpackages__",
+        "//alter:__subpackages__",
         "//test:__subpackages__",
     ],
     deps = [

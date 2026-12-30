@@ -28,7 +28,7 @@ import org.perses.reduction.io.AbstractOutputManagerFactory
  * transformation is asked for whole-set variants of the current best, the smallest
  * property-preserving improvement is committed, and the process repeats.
  *
- * The schedule mirrors the astra MAIN phase: every transformation is run to its own local fixpoint,
+ * The schedule mirrors the alter MAIN phase: every transformation is run to its own local fixpoint,
  * and the whole sweep is repeated to a global fixpoint, so transformations that re-enable one
  * another are driven to completion within a single reducer invocation.
  *
@@ -93,7 +93,6 @@ class CrossFileTransformationReducer(
       .firstOrNull { testProgram(it) }
   }
 
-  private fun nonBlankCharacterCount(
-    fileContents: Map<AbstractReductionFile<*, *>, String>,
-  ): Int = fileContents.values.sumOf { content -> content.count { !Character.isWhitespace(it) } }
+  private fun nonBlankCharacterCount(fileContents: Map<AbstractReductionFile<*, *>, String>): Int =
+    fileContents.values.sumOf { content -> content.count { !Character.isWhitespace(it) } }
 }

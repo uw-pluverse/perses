@@ -13,7 +13,7 @@ fi
 cd "${WORKSPACE_ROOT}"
 
 BAZEL_DIRS=(
-  "astra"
+  "alter"
   "antlropt"
   "copyright"
   "mimir/test"

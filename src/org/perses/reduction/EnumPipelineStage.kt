@@ -30,8 +30,8 @@ enum class EnumPipelineStage(
   /** The main tree reducer (and cleanup), the core of the reduction. */
   MAIN,
 
-  /** The astra reducer of the input's language, unless --enable-astra is false. */
-  ASTRA,
+  /** The alter reducer of the input's language, unless --enable-alter is false. */
+  ALTER,
 
   /** Coarse-grit token/line/tree slicers and t-rec canonicalization. */
   COARSE_GRIT,

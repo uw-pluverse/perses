@@ -1,0 +1,54 @@
+// number of variants: 2
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+struct S { int a; };
+int scalar(int x, int *p) { return x; }
+struct S mk(struct S in);
+void run(void) {
+  int a = 0;
+  int *q = 0;
+  struct S s = { 0 };
+  scalar(a, q);
+  s = mk(s);
+}
+
+
+// ============================================================
+// ==================  variant 1 / 2 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 2
+@@ -5,7 +5,7 @@
+   int a = 0;
+   int *q = 0;
+   struct S s = { 0 };
+-  scalar(a, q);
++  (0,0,0);
+   s = mk(s);
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 2 / 2 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 2
+@@ -1,11 +1,13 @@
+ struct S { int a; };
+ int scalar(int x, int *p) { return x; }
+ struct S mk(struct S in);
++struct S __alter_simplify_call_value_0;
++struct S __alter_simplify_call_value_1;
+ void run(void) {
+   int a = 0;
+   int *q = 0;
+   struct S s = { 0 };
+   scalar(a, q);
+-  s = mk(s);
++  s = (__alter_simplify_call_value_0,__alter_simplify_call_value_1);
+ }
+ 

@@ -7,17 +7,17 @@ All available reduction algorithms:
     desc : Perform fine-grit language-specific program transformations.
     class: org.perses.reduction.reducer.latra.FineGritLatraReducerAnnotation
 
- 3: astra_cxx_identifier_replacer
+ 3: alter_cxx_identifier_replacer
     desc : Replace the uses of a C/C++ variable, function or field with another one of the same kind.
-    class: org.perses.reduction.reducer.astra.CxxIdentifierReplacementReducerAnnotation
+    class: org.perses.reduction.reducer.alter.CxxIdentifierReplacementReducerAnnotation
 
- 4: astra_cxx_reducer
+ 4: alter_cxx_reducer
     desc : Apply C/C++ AST transformations as a reduction step.
-    class: org.perses.reduction.reducer.astra.AstraCxxReducerAnnotation
+    class: org.perses.reduction.reducer.alter.AlterCxxReducerAnnotation
 
- 5: astra_java_reducer
+ 5: alter_java_reducer
     desc : Apply Java AST transformations as a reduction step.
-    class: org.perses.reduction.reducer.astra.AstraJavaReducerAnnotation
+    class: org.perses.reduction.reducer.alter.AlterJavaReducerAnnotation
 
  6: canonical_concurrent_state_line_slicer
     desc : A canonical-facade concurrent state based line slicer

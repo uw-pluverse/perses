@@ -37,7 +37,7 @@ import org.perses.reduction.crossfile.CrossFileReductionIOManager
 import org.perses.reduction.event.ReductionStartEvent
 import org.perses.reduction.io.AbstractOutputManager
 import org.perses.reduction.io.DefaultLanguageOriginalReductionInputs
-import org.perses.reduction.reducer.astra.AstraRegistry
+import org.perses.reduction.reducer.alter.AlterRegistry
 import org.perses.util.IoUtil
 import org.perses.util.cmd.CommandLineProcessor
 import org.perses.util.cmd.CommandLineProcessor.HelpRequestProcessingDecision
@@ -154,14 +154,14 @@ class Main(
   ): PerFileReductionDriver =
     PerFileReductionDriver(createReductionDriverParams(reductionStartEvent))
 
-  // After per-file reduction completes, run the astra cross-file transformations of the inputs'
+  // After per-file reduction completes, run the alter cross-file transformations of the inputs'
   // languages (if any) over the already-reduced result folder as a whole-set pass.
   override fun runCrossFileReductionToFixpoint(reductionStartEvent: ReductionStartEvent) {
-    if (!cmd.astraFlags.enableAstra) {
+    if (!cmd.alterFlags.enableAlter) {
       return
     }
     val transformations =
-      AstraRegistry.crossFileTransformationsFor(
+      AlterRegistry.crossFileTransformationsFor(
         originalReductionInputs.mutableFiles.mapNotNull { it.dataKind as? LanguageKind },
       )
     if (transformations.isEmpty()) {

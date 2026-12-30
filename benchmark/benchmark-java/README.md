@@ -4,7 +4,7 @@ A suite of real-world Java program-reduction subjects. Each subject is a
 multi-file Java program that triggers a known bug in a Java compiler or a
 type-based static analyzer, together with an *interestingness test* that
 detects whether the bug still reproduces. They are used to evaluate program
-reducers (e.g. Perses, HDD, and the cross-file `//astra` transformations) on
+reducers (e.g. Perses, HDD, and the cross-file `//alter` transformations) on
 realistic, type-rich Java input.
 
 The benchmarks are adapted from the paper:

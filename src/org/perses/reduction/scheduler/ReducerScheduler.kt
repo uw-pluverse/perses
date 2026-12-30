@@ -125,7 +125,7 @@ class ReducerScheduler<ReducerType : Any>(
   /**
    * A reducer may grow the program to give the others new opportunities. An iteration is the time the
    * growth has to pay off. A loop over a single reducer is part of such an iteration, e.g. the cleanup
-   * after Astra, so it is too early to tell there.
+   * after Alter, so it is too early to tell there.
    */
   private fun goBackToSmallestProgram(
     fixpointLoop: ReducerExecutionPlan.FixpointLoopStep,

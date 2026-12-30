@@ -152,14 +152,14 @@ class CommandOptionsTest {
   }
 
   @Test
-  fun testIdentifierReplacerWithoutAstraIsRejected() {
+  fun testIdentifierReplacerWithoutAlterIsRejected() {
     val flags =
-      PersesCommandOptions().astraFlags.apply {
-        enableAstra = false
+      PersesCommandOptions().alterFlags.apply {
+        enableAlter = false
         enableIdentifierReplacer = true
       }
     val e = assertThrows(IllegalArgumentException::class.java) { flags.validate() }
-    assertThat(e).hasMessageThat().contains("--enable-astra false")
+    assertThat(e).hasMessageThat().contains("--enable-alter false")
   }
 
   @Test

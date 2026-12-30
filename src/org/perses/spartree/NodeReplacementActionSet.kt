@@ -70,7 +70,7 @@ class NodeReplacementActionSet private constructor(
 
   companion object {
     // The operation kind reported as the transformation name when the caller does not override it
-    // (astra supplies its own transformation name through this same parameter).
+    // (alter supplies its own transformation name through this same parameter).
     const val REPLACEMENT = "Replacement"
 
     @JvmStatic

@@ -37,7 +37,7 @@ class ListMinimizerMicrobenchmarkingFlagGroup :
     description =
       "RECORD captures each list minimization problem the main reduction algorithm encounters, " +
         "and refuses to run while any other stage is on (--enable-latra false " +
-        "--enable-astra false --enable-trec false --enable-token-pattern-reducer false " +
+        "--enable-alter false --enable-trec false --enable-token-pattern-reducer false " +
         "--enable-delimiter-pair-reducer false --dyck-node-reducer OFF --line-slicer OFF " +
         "turn off the ones on by default). " +
         "EVALUATE runs one minimizer " +

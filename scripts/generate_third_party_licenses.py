@@ -190,9 +190,9 @@ class PortedCode:
 PORTED_CODE: List[PortedCode] = [
     PortedCode(
         'C-Reduce (clang_delta)', 'NCSA',
-        'The C/C++ transformations in astra/cxx that are translations of '
+        'The C/C++ transformations in alter/cxx that are translations of '
         'clang_delta passes, from https://github.com/csmith-project/creduce.',
-        'astra/cxx/LICENSE-CREDUCE'),
+        'alter/cxx/LICENSE-CREDUCE'),
 ]
 
 

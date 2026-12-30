@@ -134,7 +134,7 @@ def reduce_multiple_files(
 
     # On by default in Perses (--global-fixpoint for C and C++); off here so that the tests of the
     # other reducers are not affected.
-    for flag in ["--enable-astra", "--enable-delimiter-pair-reducer", "--global-fixpoint"]:
+    for flag in ["--enable-alter", "--enable-delimiter-pair-reducer", "--global-fixpoint"]:
         if flag not in (other_flags or {}):
             args.append(flag + " false")
 

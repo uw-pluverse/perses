@@ -370,7 +370,7 @@ PORTED CODE
 
 C-Reduce (clang_delta)
     License: NCSA
-    Note:    The C/C++ transformations in astra/cxx that are translations of clang_delta passes, from https://github.com/csmith-project/creduce.
+    Note:    The C/C++ transformations in alter/cxx that are translations of clang_delta passes, from https://github.com/csmith-project/creduce.
     Texts:   [58]
 
 
@@ -5292,11 +5292,11 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
 ===============================================================================
-[58] astra/cxx/LICENSE-CREDUCE
+[58] alter/cxx/LICENSE-CREDUCE
     Applies to: C-Reduce (clang_delta)
 ===============================================================================
 
-The classes under astra/cxx/src/org/perses/astra/cxx/ whose class comment says
+The classes under alter/cxx/src/org/perses/alter/cxx/ whose class comment says
 "A translation of CReduce's ...", and the helpers in CdtRewrites.kt that they share,
 are ported from the clang_delta passes of C-Reduce
 (https://github.com/csmith-project/creduce). C-Reduce's license follows, verbatim.

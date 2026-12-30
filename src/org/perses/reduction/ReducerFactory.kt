@@ -22,7 +22,7 @@ import com.google.common.collect.ImmutableSet
 import com.google.common.flogger.FluentLogger
 import org.perses.reduction.reducer.NonSyntacticSingleTreeNodeReducer
 import org.perses.reduction.reducer.PersesNodeReducerAnnotations
-import org.perses.reduction.reducer.astra.AstraRegistry
+import org.perses.reduction.reducer.alter.AlterRegistry
 import org.perses.reduction.reducer.hdd.HDDReducerAnnotations
 import org.perses.reduction.reducer.hdd.PristineHDDReducer
 import org.perses.reduction.reducer.latra.CoarseGritLatraReducerAnnotation
@@ -172,7 +172,7 @@ class ReducerFactory private constructor(
         .add(DEFAULT_REDUCTION_ALG)
         .add(FineGritLatraReducerAnnotation)
         .add(CoarseGritLatraReducerAnnotation)
-        .addAll(AstraRegistry.allReducers)
+        .addAll(AlterRegistry.allReducers)
         .add(LlmBasedFunctionInliningReducer.META)
         .add(LlmBasedLoopUnrollingReducer.META)
         .add(LlmBasedDataTypeEliminationReducer.META)

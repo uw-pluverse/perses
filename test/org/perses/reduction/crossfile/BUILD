@@ -7,7 +7,7 @@ kt_jvm_library(
     testonly = True,
     srcs = ["CrossFileReductionTestData.kt"],
     visibility = [
-        "//astra:__subpackages__",
+        "//alter:__subpackages__",
         "//test:__subpackages__",
     ],
     deps = [
