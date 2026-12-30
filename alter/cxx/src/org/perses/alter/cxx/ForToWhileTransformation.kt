@@ -21,18 +21,20 @@ import org.eclipse.cdt.core.dom.ast.IASTCompoundStatement
 import org.eclipse.cdt.core.dom.ast.IASTForStatement
 import org.eclipse.cdt.core.dom.ast.IASTLabelStatement
 import org.eclipse.cdt.core.dom.ast.IASTNullStatement
+import org.eclipse.cdt.core.dom.ast.IASTStatement
 import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
-import org.perses.alter.SingleTextReplacement
 import org.perses.alter.Transformation
 
 /**
- * Rewrites `for (; c;) S` to `while (c) S`, and `for (x = 0; c;) S` to `x = 0; while (c) S`, one
- * variant per `for` loop without a step. An empty condition becomes `1`. The result is up to two
- * tokens shorter.
+ * Rewrites a `for` loop to a `while` loop, one variant per loop:
+ * - `for (; c;) S` becomes `while (c) S`.
+ * - `for (x = 0; c;) S` becomes `x = 0; while (c) S`.
+ * - `for (; c; x++) ;` becomes `while (c) x++;`. A loop with a step is rewritten only if its body is
+ *   empty, as the step would otherwise need braces around the new body.
  *
- * A loop with an init is left alone when it is the body of another statement, as in `if (p) for ...`:
- * the braces needed around the two statements would make the program longer. CReduce has no
- * counterpart, and no deletion turns `for` into `while`.
+ * An empty condition becomes `1`. A loop with an init is left alone when it is the body of another
+ * statement, as in `if (p) for ...`: the braces needed around the two statements would make the
+ * program longer. CReduce has no counterpart, and no deletion turns `for` into `while`.
  */
 class ForToWhileTransformation(
   dialect: CdtDialect = CdtDialect.C,
@@ -50,7 +52,8 @@ class ForToWhileTransformation(
   }
 
   private fun buildRewrite(loop: IASTForStatement): Transformation? {
-    if (loop.iterationExpression != null) {
+    val step = loop.iterationExpression
+    if (step != null && !isEmpty(loop.body)) {
       return null
     }
     val init = loop.initializerStatement
@@ -60,15 +63,14 @@ class ForToWhileTransformation(
         isInBlock(loop) -> "${init.rawSignature.trimEnd().removeSuffix(";")}; "
         else -> return null
       }
+    val body = (if (step == null) loop.body else step)?.rawSignature ?: return null
     val condition = loop.conditionExpression?.rawSignature ?: "1"
-    val loopOffset = loop.fileLocation?.nodeOffset ?: return null
-    val bodyOffset = loop.body?.fileLocation?.nodeOffset ?: return null
-    return SingleTextReplacement(
-      offset = loopOffset,
-      length = bodyOffset - loopOffset,
-      replacement = "${movedInit}while ($condition) ",
-    )
+    val end = if (step == null) "" else ";"
+    return replaceNode(loop, "${movedInit}while ($condition) $body$end")
   }
+
+  private fun isEmpty(body: IASTStatement?): Boolean =
+    body is IASTNullStatement || (body is IASTCompoundStatement && body.statements.isEmpty())
 
   /** Whether another statement can be put in front of [loop], possibly after its labels. */
   private fun isInBlock(loop: IASTForStatement): Boolean {

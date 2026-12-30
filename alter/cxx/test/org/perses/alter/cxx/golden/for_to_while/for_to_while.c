@@ -17,5 +17,12 @@ int main(int n) {
 again:
   for (n = 1; g(n);)
     g(2);
+  for (; n < 5; n++)
+    ;
+  for (n = 0; g(n); n += 2) {
+  }
+  if (n)
+    for (;; g(3))
+      ;
   return 0;
 }

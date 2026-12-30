@@ -7,6 +7,9 @@ int main(int n) {
   if (n)
     for (n = 0; g(n);)
       g(1);
+  if (n)
+    for (n = 0; g(n); n++)
+      ;
   while (n)
     n--;
   return 0;
