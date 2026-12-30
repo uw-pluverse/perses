@@ -64,6 +64,7 @@ kt_jvm_library(
         "ReplaceCallExprTransformation.kt",
         "ReplaceFunctionDefWithDeclTransformation.kt",
         "ReplaceGotoTransformation.kt",
+        "ReplaceIdentifierTransformation.kt",
         "ReplaceOneLevelTypedefTypeTransformation.kt",
         "ReplaceSimpleTypedefTransformation.kt",
         "ReplaceUndefinedFunctionTransformation.kt",

@@ -182,6 +182,15 @@ internal fun deletion(
   return SingleTextReplacement(offset = offset, length = length, replacement = "")
 }
 
+/** The declarator that holds the name: `*f` in `int (*f)(void)`. */
+internal fun innermostDeclarator(declarator: IASTDeclarator): IASTDeclarator {
+  var current = declarator
+  while (current.nestedDeclarator != null) {
+    current = current.nestedDeclarator
+  }
+  return current
+}
+
 /** The exclusive end offset of this source range (`nodeOffset + nodeLength`). */
 internal val IASTFileLocation.nodeEnd: Int
   get() = nodeOffset + nodeLength
@@ -380,7 +389,7 @@ internal fun needsParenthesesNextTo(
     else -> false
   }
 
-private val ASSIGNMENT_OPERATORS =
+internal val ASSIGNMENT_OPERATORS =
   IASTBinaryExpression.op_assign..IASTBinaryExpression.op_binaryOrAssign
 
 private val NEGATED_COMPARISONS =

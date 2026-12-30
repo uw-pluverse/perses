@@ -17,7 +17,6 @@
 package org.perses.astra.cxx
 
 import com.google.common.collect.ImmutableList
-import org.eclipse.cdt.core.dom.ast.IASTDeclarator
 import org.eclipse.cdt.core.dom.ast.IASTFunctionDefinition
 import org.eclipse.cdt.core.dom.ast.IASTIdExpression
 import org.eclipse.cdt.core.dom.ast.IASTNode
@@ -85,14 +84,5 @@ class RedirectFunctionReferenceTransformation(
       current = current.parent
     }
     return current as? IASTFunctionDefinition
-  }
-
-  /** The declarator that holds the name, e.g. `f` in `int (*f(void))(int)`. */
-  private fun innermostDeclarator(declarator: IASTDeclarator): IASTDeclarator {
-    var current = declarator
-    while (current.nestedDeclarator != null) {
-      current = current.nestedDeclarator
-    }
-    return current
   }
 }

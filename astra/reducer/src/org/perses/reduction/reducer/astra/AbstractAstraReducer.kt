@@ -18,9 +18,7 @@ package org.perses.reduction.reducer.astra
 
 import com.google.common.collect.ImmutableList
 import org.perses.astra.FileBasedProgramTransformation
-import org.perses.grammar.AbstractParserFacade
 import org.perses.grammar.onetoken.OneTokenParserFacade
-import org.perses.reduction.AbstractNonDeletionBasedReducer
 import org.perses.reduction.FixpointReductionState
 import org.perses.reduction.ReducerAnnotation
 import org.perses.reduction.ReducerContext
@@ -46,14 +44,11 @@ import org.perses.reduction.ReducerContext
 abstract class AbstractAstraReducer(
   reducerAnnotation: ReducerAnnotation,
   reducerContext: ReducerContext,
-) : AbstractNonDeletionBasedReducer(reducerAnnotation, reducerContext) {
+) : AbstractTransformationBasedReducer(reducerAnnotation, reducerContext) {
   /** The ordered list of transformations to apply (typically by CReduce MAIN-phase priority). */
   protected abstract val transformations: ImmutableList<out FileBasedProgramTransformation>
 
-  private val canonicalParserFacade = reducerContext.configuration.canonicalParserFacade
   private val listenerManager = reducerContext.listenerManager
-
-  override fun getPreferredParserFacade(): AbstractParserFacade = OneTokenParserFacade()
 
   override fun internalReduce(fixpointReductionState: FixpointReductionState) {
     val tree = fixpointReductionState.inputRepresentation.tree
@@ -120,55 +115,14 @@ abstract class AbstractAstraReducer(
     startSourceCode: String,
     fixpointReductionState: FixpointReductionState,
   ): LocalFixpointResult {
-    val tree = fixpointReductionState.inputRepresentation.tree
     var sourceCode = startSourceCode
     var changed = false
     while (true) {
-      val variants =
-        try {
-          transformation.transform(sourceCode)
-        } catch (e: Exception) {
-          listenerManager.onCriticalException(e)
-          break
-        }
-      listenerManager.onAdHocMessageEvent(
-        fixpointReductionState.createAdHocMessageEvent {
-          "${transformation::class.simpleName} produced ${variants.size} candidate variant(s)."
-        },
-      )
-      if (variants.isEmpty()) break
-
-      val edits =
-        variants
-          .filter { canonicalParserFacade.isSourceCodeParsable(it) }
-          .map { program ->
-            val treeNode = createSparTreeNodeFromString(program)
-            tree.createRootReplacementEdit(
-              newRoot = treeNode,
-              contextDescription =
-                "Agentic coded transformation: ${transformation::class.simpleName}",
-              // Bare transformation name for per-transformation statistics; the reducer name is added
-              // by the statistics listener to form the "<reducer>.<transformation>" key.
-              transformationName =
-                (transformation::class.simpleName ?: "AstraTransformation")
-                  .removeSuffix("Transformation"),
-            )
-          }
-
-      // Test all valid edits and apply the best one (i.e. the smallest variant that still passes
-      // the property test) to the tree. If none passes (or all were already visited), we are done.
-      val bestCandidateEdit =
-        ignoreCachedEditsThenFindBestWrtProperty(
-          edits,
-          fixpointReductionState,
-        ) ?: break
-      tree.applyEdit(
-        bestCandidateEdit.edit,
-        canonicalTokenCount = computeCanonicalTokenCount(bestCandidateEdit.outputManager),
-      )
+      val appliedEdit =
+        applyBestVariant(transformation, sourceCode, fixpointReductionState) ?: break
       // Refresh the source from the applied edit's own output manager rather than re-rendering the
       // whole tree.
-      sourceCode = fileUnderReductionContent(bestCandidateEdit.outputManager).text
+      sourceCode = fileUnderReductionContent(appliedEdit.outputManager).text
       changed = true
     }
     return LocalFixpointResult(sourceCode, changed)

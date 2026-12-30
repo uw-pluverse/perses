@@ -31,7 +31,7 @@ import org.perses.program.LanguageKind
 import org.perses.reduction.crossfile.CrossFileProgramTransformation
 
 /**
- * The astra reducer of each language, and the cross-file transformations that run on a set of its
+ * The astra reducers of each language, and the cross-file transformations that run on a set of its
  * files. Supporting a new language means adding its entries here.
  */
 object AstraRegistry {
@@ -43,6 +43,14 @@ object AstraRegistry {
       AstraCxxReducerAnnotation,
       LanguageJava,
       AstraJavaReducerAnnotation,
+    )
+
+  private val identifierReplacers: ImmutableMap<LanguageKind, AbstractAstraReducerAnnotation> =
+    ImmutableMap.of(
+      LanguageC,
+      CxxIdentifierReplacementReducerAnnotation,
+      LanguageCpp,
+      CxxIdentifierReplacementReducerAnnotation,
     )
 
   private val crossFileTransformations:
@@ -60,9 +68,13 @@ object AstraRegistry {
     )
 
   val allReducers: ImmutableList<AbstractAstraReducerAnnotation> =
-    ImmutableList.copyOf(reducers.values.distinct())
+    ImmutableList.copyOf((reducers.values + identifierReplacers.values).distinct())
 
   fun reducerFor(language: LanguageKind): AbstractAstraReducerAnnotation? = reducers[language]
+
+  /** Runs apart from [reducerFor], as every single replacement needs a cleanup to pay off. */
+  fun identifierReplacerFor(language: LanguageKind): AbstractAstraReducerAnnotation? =
+    identifierReplacers[language]
 
   fun crossFileTransformationsFor(
     languages: Collection<LanguageKind>,

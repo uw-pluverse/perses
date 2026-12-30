@@ -42,6 +42,13 @@ enum class EnumPipelineStage(
   /** Medium-grit fine latra transformative reducer. */
   MEDIUM_GRIT_LATRA,
 
+  /**
+   * The AST-based identifier replacement of the input's language, with --enable-identifier-replacer.
+   * Before the token pattern reducer, as in the Vulcan paper identifier replacement did better on
+   * some programs without the token enumeration before it.
+   */
+  FINE_GRIT_IDENTIFIER_REPLACEMENT(excludedFromGlobalFixpoint = true),
+
   /** The token pattern reducer on its own, when vulcan, which includes it, is off. */
   FINE_GRIT_TOKEN_PATTERN(excludedFromGlobalFixpoint = true),
 

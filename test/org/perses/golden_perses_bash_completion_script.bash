@@ -117,6 +117,7 @@ PERSES_COMPLETION_FLAGS="
 --enable-astra={true,false}
 --enable-delimiter-pair-reducer={true,false}
 --enable-error-tolerant-grammar={true,false}
+--enable-identifier-replacer={true,false}
 --enable-latra={true,false}
 --enable-lpr={true,false}
 --enable-sfc={true,false}

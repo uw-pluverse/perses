@@ -96,12 +96,7 @@ import org.perses.reduction.ReducerContext
 class AstraCxxReducer(
   reducerContext: ReducerContext,
 ) : AbstractAstraReducer(AstraCxxReducerAnnotation, reducerContext) {
-  private val dialect =
-    if (reducerContext.configuration.canonicalParserFacade.language == LanguageCpp) {
-      CdtDialect.CPP
-    } else {
-      CdtDialect.C
-    }
+  private val dialect = cdtDialectOf(reducerContext)
 
   // Ordered roughly by CReduce priority (see creduce/creduce/creduce.in):
   //   replace-function-def-with-decl is an initial-phase pass (first_pass_pri 3), run early as a
@@ -236,3 +231,10 @@ class AstraCxxReducer(
       UnifyFunctionDeclTransformation(dialect),
     )
 }
+
+internal fun cdtDialectOf(reducerContext: ReducerContext): CdtDialect =
+  if (reducerContext.configuration.canonicalParserFacade.language == LanguageCpp) {
+    CdtDialect.CPP
+  } else {
+    CdtDialect.C
+  }

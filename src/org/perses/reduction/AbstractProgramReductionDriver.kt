@@ -376,6 +376,14 @@ abstract class AbstractProgramReductionDriver(
           overallFixpoint = cmd.latraFlags.enableFixpoint,
         )
 
+      EnumPipelineStage.FINE_GRIT_IDENTIFIER_REPLACEMENT ->
+        AstraRegistry
+          .identifierReplacerFor(languageKind())
+          // --alg may choose it as the main algorithm; it must not run twice.
+          ?.takeIf {
+            cmd.astraFlags.enableIdentifierReplacer && it != atomicMainReducerStep.reducer
+          }?.let { repeatWithCleanup(it, cleanupReducerStep) }
+
       EnumPipelineStage.FINE_GRIT_TOKEN_PATTERN ->
         LocalExhaustivePatternReducer.META
           .takeIf {

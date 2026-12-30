@@ -22,6 +22,10 @@ Astra runs in the main `perses` binary. By default, the astra reducer of the inp
 runs in the pipeline right after the main reducer, and the cross-file transformations of the inputs'
 languages run after the per-file reduction. `--enable-astra false` turns both off.
 
+`--enable-identifier-replacer true` adds a reducer for C and C++ near the end of the pipeline, which
+replaces uses of an identifier with another one of the same kind. It is off by default because of
+its cost.
+
 ```
 bazelisk run //src/org/perses:perses -- \
     --test-script r.sh --input-file t.c

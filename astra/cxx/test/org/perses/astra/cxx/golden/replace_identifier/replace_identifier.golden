@@ -1,0 +1,1312 @@
+// number of variants: 77
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+int x, y = 1, *pointer;
+struct S { int first, second; } s, t;
+int one(int parameter) { return x + parameter; }
+int two(int hides) {
+  int y = 2;
+  x = hides;
+  x++;
+  return x + y + one(x);
+}
+int old_style(m, n) short m; { return m; }
+int fields() {
+  s.first = 1;
+  t = s;
+  return s.first + *pointer;
+}
+int later() {
+  int before = 1;
+  { int inner = before; g(inner); }
+  int after;
+  return before;
+}
+int ordered(int m, int n) {
+  if (m && n++) n = m;
+  return n ? m++ : 0;
+}
+
+
+// ============================================================
+// ==================  variant 1 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 77
+@@ -3,9 +3,9 @@
+ int one(int parameter) { return x + parameter; }
+ int two(int hides) {
+   int y = 2;
+-  x = hides;
+-  x++;
+-  return x + y + one(x);
++  hides = hides;
++  hides++;
++  return hides + y + one(hides);
+ }
+ int old_style(m, n) short m; { return m; }
+ int fields() {
+
+
+// ============================================================
+// ==================  variant 2 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 77
+@@ -5,7 +5,7 @@
+   int y = 2;
+   x = hides;
+   x++;
+-  return x + y + one(x);
++  return hides + y + one(hides);
+ }
+ int old_style(m, n) short m; { return m; }
+ int fields() {
+
+
+// ============================================================
+// ==================  variant 3 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 77
+@@ -3,9 +3,9 @@
+ int one(int parameter) { return x + parameter; }
+ int two(int hides) {
+   int y = 2;
+-  x = hides;
+-  x++;
+-  return x + y + one(x);
++  y = hides;
++  y++;
++  return y + y + one(y);
+ }
+ int old_style(m, n) short m; { return m; }
+ int fields() {
+
+
+// ============================================================
+// ==================  variant 4 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 77
+@@ -5,7 +5,7 @@
+   int y = 2;
+   x = hides;
+   x++;
+-  return x + y + one(x);
++  return y + y + one(y);
+ }
+ int old_style(m, n) short m; { return m; }
+ int fields() {
+
+
+// ============================================================
+// ==================  variant 5 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 77
+@@ -1,5 +1,5 @@
+ int x, y = 1, *pointer;
+-struct S { int first, second; } s, t;
++struct S { int first, second; } t;
+ int one(int parameter) { return x + parameter; }
+ int two(int hides) {
+   int y = 2;
+@@ -9,9 +9,9 @@
+ }
+ int old_style(m, n) short m; { return m; }
+ int fields() {
+-  s.first = 1;
+-  t = s;
+-  return s.first + *pointer;
++  t.first = 1;
++  t = t;
++  return t.first + *pointer;
+ }
+ int later() {
+   int before = 1;
+
+
+// ============================================================
+// ==================  variant 6 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 6 / 77
+@@ -9,9 +9,9 @@
+ }
+ int old_style(m, n) short m; { return m; }
+ int fields() {
+-  s.first = 1;
+-  t = s;
+-  return s.first + *pointer;
++  t.first = 1;
++  t = t;
++  return t.first + *pointer;
+ }
+ int later() {
+   int before = 1;
+
+
+// ============================================================
+// ==================  variant 7 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 7 / 77
+@@ -1,5 +1,5 @@
+ int x, y = 1, *pointer;
+-struct S { int first, second; } s, t;
++struct S { int first, second; } s;
+ int one(int parameter) { return x + parameter; }
+ int two(int hides) {
+   int y = 2;
+@@ -10,7 +10,7 @@
+ int old_style(m, n) short m; { return m; }
+ int fields() {
+   s.first = 1;
+-  t = s;
++  s = s;
+   return s.first + *pointer;
+ }
+ int later() {
+
+
+// ============================================================
+// ==================  variant 8 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 8 / 77
+@@ -9,9 +9,9 @@
+ }
+ int old_style(m, n) short m; { return m; }
+ int fields() {
+-  s.first = 1;
++  s.second = 1;
+   t = s;
+-  return s.first + *pointer;
++  return s.second + *pointer;
+ }
+ int later() {
+   int before = 1;
+
+
+// ============================================================
+// ==================  variant 9 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 9 / 77
+@@ -2,10 +2,10 @@
+ struct S { int first, second; } s, t;
+ int one(int parameter) { return x + parameter; }
+ int two(int hides) {
+-  int y = 2;
++  
+   x = hides;
+   x++;
+-  return x + y + one(x);
++  return x + hides + one(x);
+ }
+ int old_style(m, n) short m; { return m; }
+ int fields() {
+
+
+// ============================================================
+// ==================  variant 10 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 10 / 77
+@@ -14,10 +14,10 @@
+   return s.first + *pointer;
+ }
+ int later() {
+-  int before = 1;
+-  { int inner = before; g(inner); }
++  
++  { int inner = x; g(inner); }
+   int after;
+-  return before;
++  return x;
+ }
+ int ordered(int m, int n) {
+   if (m && n++) n = m;
+
+
+// ============================================================
+// ==================  variant 11 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 11 / 77
+@@ -15,9 +15,9 @@
+ }
+ int later() {
+   int before = 1;
+-  { int inner = before; g(inner); }
++  { int inner = x; g(inner); }
+   int after;
+-  return before;
++  return x;
+ }
+ int ordered(int m, int n) {
+   if (m && n++) n = m;
+
+
+// ============================================================
+// ==================  variant 12 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 12 / 77
+@@ -14,10 +14,10 @@
+   return s.first + *pointer;
+ }
+ int later() {
+-  int before = 1;
+-  { int inner = before; g(inner); }
++  
++  { int inner = y; g(inner); }
+   int after;
+-  return before;
++  return y;
+ }
+ int ordered(int m, int n) {
+   if (m && n++) n = m;
+
+
+// ============================================================
+// ==================  variant 13 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 13 / 77
+@@ -15,9 +15,9 @@
+ }
+ int later() {
+   int before = 1;
+-  { int inner = before; g(inner); }
++  { int inner = y; g(inner); }
+   int after;
+-  return before;
++  return y;
+ }
+ int ordered(int m, int n) {
+   if (m && n++) n = m;
+
+
+// ============================================================
+// ==================  variant 14 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 14 / 77
+@@ -15,7 +15,7 @@
+ }
+ int later() {
+   int before = 1;
+-  { int inner = before; g(inner); }
++  {  g(x); }
+   int after;
+   return before;
+ }
+
+
+// ============================================================
+// ==================  variant 15 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 15 / 77
+@@ -15,7 +15,7 @@
+ }
+ int later() {
+   int before = 1;
+-  { int inner = before; g(inner); }
++  {  g(before); }
+   int after;
+   return before;
+ }
+
+
+// ============================================================
+// ==================  variant 16 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 16 / 77
+@@ -15,7 +15,7 @@
+ }
+ int later() {
+   int before = 1;
+-  { int inner = before; g(inner); }
++  {  g(y); }
+   int after;
+   return before;
+ }
+
+
+// ============================================================
+// ==================  variant 17 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 17 / 77
+@@ -20,7 +20,7 @@
+   return before;
+ }
+ int ordered(int m, int n) {
+-  if (m && n++) n = m;
+-  return n ? m++ : 0;
++  if (x && n++) n = x;
++  return n ? x++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 18 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 18 / 77
+@@ -20,7 +20,7 @@
+   return before;
+ }
+ int ordered(int m, int n) {
+-  if (m && n++) n = m;
++  if (x && n++) n = x;
+   return n ? m++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 19 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 19 / 77
+@@ -20,7 +20,7 @@
+   return before;
+ }
+ int ordered(int m, int n) {
+-  if (m && n++) n = m;
+-  return n ? m++ : 0;
++  if (n && n++) n = n;
++  return n ? n++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 20 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 20 / 77
+@@ -20,7 +20,7 @@
+   return before;
+ }
+ int ordered(int m, int n) {
+-  if (m && n++) n = m;
++  if (n && n++) n = n;
+   return n ? m++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 21 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 21 / 77
+@@ -20,7 +20,7 @@
+   return before;
+ }
+ int ordered(int m, int n) {
+-  if (m && n++) n = m;
+-  return n ? m++ : 0;
++  if (y && n++) n = y;
++  return n ? y++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 22 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 22 / 77
+@@ -20,7 +20,7 @@
+   return before;
+ }
+ int ordered(int m, int n) {
+-  if (m && n++) n = m;
++  if (y && n++) n = y;
+   return n ? m++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 23 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 23 / 77
+@@ -20,7 +20,7 @@
+   return before;
+ }
+ int ordered(int m, int n) {
+-  if (m && n++) n = m;
+-  return n ? m++ : 0;
++  if (m && x++) x = m;
++  return x ? m++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 24 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 24 / 77
+@@ -20,7 +20,7 @@
+   return before;
+ }
+ int ordered(int m, int n) {
+-  if (m && n++) n = m;
+-  return n ? m++ : 0;
++  if (m && m++) m = m;
++  return m ? m++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 25 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 25 / 77
+@@ -20,7 +20,7 @@
+   return before;
+ }
+ int ordered(int m, int n) {
+-  if (m && n++) n = m;
+-  return n ? m++ : 0;
++  if (m && y++) y = m;
++  return y ? m++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 26 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 26 / 77
+@@ -1,6 +1,6 @@
+ int x, y = 1, *pointer;
+ struct S { int first, second; } s, t;
+-int one(int parameter) { return x + parameter; }
++int one(int parameter) { return parameter + parameter; }
+ int two(int hides) {
+   int y = 2;
+   x = hides;
+
+
+// ============================================================
+// ==================  variant 27 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 27 / 77
+@@ -3,7 +3,7 @@
+ int one(int parameter) { return x + parameter; }
+ int two(int hides) {
+   int y = 2;
+-  x = hides;
++  hides = hides;
+   x++;
+   return x + y + one(x);
+ }
+
+
+// ============================================================
+// ==================  variant 28 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 28 / 77
+@@ -4,7 +4,7 @@
+ int two(int hides) {
+   int y = 2;
+   x = hides;
+-  x++;
++  hides++;
+   return x + y + one(x);
+ }
+ int old_style(m, n) short m; { return m; }
+
+
+// ============================================================
+// ==================  variant 29 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 29 / 77
+@@ -5,7 +5,7 @@
+   int y = 2;
+   x = hides;
+   x++;
+-  return x + y + one(x);
++  return hides + y + one(x);
+ }
+ int old_style(m, n) short m; { return m; }
+ int fields() {
+
+
+// ============================================================
+// ==================  variant 30 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 30 / 77
+@@ -5,7 +5,7 @@
+   int y = 2;
+   x = hides;
+   x++;
+-  return x + y + one(x);
++  return x + y + one(hides);
+ }
+ int old_style(m, n) short m; { return m; }
+ int fields() {
+
+
+// ============================================================
+// ==================  variant 31 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 31 / 77
+@@ -3,7 +3,7 @@
+ int one(int parameter) { return x + parameter; }
+ int two(int hides) {
+   int y = 2;
+-  x = hides;
++  y = hides;
+   x++;
+   return x + y + one(x);
+ }
+
+
+// ============================================================
+// ==================  variant 32 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 32 / 77
+@@ -4,7 +4,7 @@
+ int two(int hides) {
+   int y = 2;
+   x = hides;
+-  x++;
++  y++;
+   return x + y + one(x);
+ }
+ int old_style(m, n) short m; { return m; }
+
+
+// ============================================================
+// ==================  variant 33 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 33 / 77
+@@ -5,7 +5,7 @@
+   int y = 2;
+   x = hides;
+   x++;
+-  return x + y + one(x);
++  return y + y + one(x);
+ }
+ int old_style(m, n) short m; { return m; }
+ int fields() {
+
+
+// ============================================================
+// ==================  variant 34 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 34 / 77
+@@ -5,7 +5,7 @@
+   int y = 2;
+   x = hides;
+   x++;
+-  return x + y + one(x);
++  return x + y + one(y);
+ }
+ int old_style(m, n) short m; { return m; }
+ int fields() {
+
+
+// ============================================================
+// ==================  variant 35 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 35 / 77
+@@ -1,6 +1,6 @@
+ int x, y = 1, *pointer;
+ struct S { int first, second; } s, t;
+-int one(int parameter) { return x + parameter; }
++int one(int parameter) { return y + parameter; }
+ int two(int hides) {
+   int y = 2;
+   x = hides;
+
+
+// ============================================================
+// ==================  variant 36 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 36 / 77
+@@ -9,7 +9,7 @@
+ }
+ int old_style(m, n) short m; { return m; }
+ int fields() {
+-  s.first = 1;
++  t.first = 1;
+   t = s;
+   return s.first + *pointer;
+ }
+
+
+// ============================================================
+// ==================  variant 37 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 37 / 77
+@@ -10,7 +10,7 @@
+ int old_style(m, n) short m; { return m; }
+ int fields() {
+   s.first = 1;
+-  t = s;
++  t = t;
+   return s.first + *pointer;
+ }
+ int later() {
+
+
+// ============================================================
+// ==================  variant 38 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 38 / 77
+@@ -11,7 +11,7 @@
+ int fields() {
+   s.first = 1;
+   t = s;
+-  return s.first + *pointer;
++  return t.first + *pointer;
+ }
+ int later() {
+   int before = 1;
+
+
+// ============================================================
+// ==================  variant 39 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 39 / 77
+@@ -10,7 +10,7 @@
+ int old_style(m, n) short m; { return m; }
+ int fields() {
+   s.first = 1;
+-  t = s;
++  s = s;
+   return s.first + *pointer;
+ }
+ int later() {
+
+
+// ============================================================
+// ==================  variant 40 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 40 / 77
+@@ -9,7 +9,7 @@
+ }
+ int old_style(m, n) short m; { return m; }
+ int fields() {
+-  s.first = 1;
++  s.second = 1;
+   t = s;
+   return s.first + *pointer;
+ }
+
+
+// ============================================================
+// ==================  variant 41 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 41 / 77
+@@ -11,7 +11,7 @@
+ int fields() {
+   s.first = 1;
+   t = s;
+-  return s.first + *pointer;
++  return s.second + *pointer;
+ }
+ int later() {
+   int before = 1;
+
+
+// ============================================================
+// ==================  variant 42 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 42 / 77
+@@ -5,7 +5,7 @@
+   int y = 2;
+   x = hides;
+   x++;
+-  return x + y + one(x);
++  return x + y + two(x);
+ }
+ int old_style(m, n) short m; { return m; }
+ int fields() {
+
+
+// ============================================================
+// ==================  variant 43 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 43 / 77
+@@ -1,6 +1,6 @@
+ int x, y = 1, *pointer;
+ struct S { int first, second; } s, t;
+-int one(int parameter) { return x + parameter; }
++int one(int parameter) { return x + x; }
+ int two(int hides) {
+   int y = 2;
+   x = hides;
+
+
+// ============================================================
+// ==================  variant 44 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 44 / 77
+@@ -1,6 +1,6 @@
+ int x, y = 1, *pointer;
+ struct S { int first, second; } s, t;
+-int one(int parameter) { return x + parameter; }
++int one(int parameter) { return x + y; }
+ int two(int hides) {
+   int y = 2;
+   x = hides;
+
+
+// ============================================================
+// ==================  variant 45 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 45 / 77
+@@ -3,7 +3,7 @@
+ int one(int parameter) { return x + parameter; }
+ int two(int hides) {
+   int y = 2;
+-  x = hides;
++  x = x;
+   x++;
+   return x + y + one(x);
+ }
+
+
+// ============================================================
+// ==================  variant 46 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 46 / 77
+@@ -3,7 +3,7 @@
+ int one(int parameter) { return x + parameter; }
+ int two(int hides) {
+   int y = 2;
+-  x = hides;
++  x = y;
+   x++;
+   return x + y + one(x);
+ }
+
+
+// ============================================================
+// ==================  variant 47 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 47 / 77
+@@ -5,7 +5,7 @@
+   int y = 2;
+   x = hides;
+   x++;
+-  return x + y + one(x);
++  return x + hides + one(x);
+ }
+ int old_style(m, n) short m; { return m; }
+ int fields() {
+
+
+// ============================================================
+// ==================  variant 48 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 48 / 77
+@@ -7,7 +7,7 @@
+   x++;
+   return x + y + one(x);
+ }
+-int old_style(m, n) short m; { return m; }
++int old_style(m, n) short m; { return x; }
+ int fields() {
+   s.first = 1;
+   t = s;
+
+
+// ============================================================
+// ==================  variant 49 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 49 / 77
+@@ -7,7 +7,7 @@
+   x++;
+   return x + y + one(x);
+ }
+-int old_style(m, n) short m; { return m; }
++int old_style(m, n) short m; { return y; }
+ int fields() {
+   s.first = 1;
+   t = s;
+
+
+// ============================================================
+// ==================  variant 50 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 50 / 77
+@@ -7,7 +7,7 @@
+   x++;
+   return x + y + one(x);
+ }
+-int old_style(m, n) short m; { return m; }
++int old_style(m, n) short m; { return n; }
+ int fields() {
+   s.first = 1;
+   t = s;
+
+
+// ============================================================
+// ==================  variant 51 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 51 / 77
+@@ -15,7 +15,7 @@
+ }
+ int later() {
+   int before = 1;
+-  { int inner = before; g(inner); }
++  { int inner = x; g(inner); }
+   int after;
+   return before;
+ }
+
+
+// ============================================================
+// ==================  variant 52 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 52 / 77
+@@ -17,7 +17,7 @@
+   int before = 1;
+   { int inner = before; g(inner); }
+   int after;
+-  return before;
++  return x;
+ }
+ int ordered(int m, int n) {
+   if (m && n++) n = m;
+
+
+// ============================================================
+// ==================  variant 53 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 53 / 77
+@@ -15,7 +15,7 @@
+ }
+ int later() {
+   int before = 1;
+-  { int inner = before; g(inner); }
++  { int inner = inner; g(inner); }
+   int after;
+   return before;
+ }
+
+
+// ============================================================
+// ==================  variant 54 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 54 / 77
+@@ -15,7 +15,7 @@
+ }
+ int later() {
+   int before = 1;
+-  { int inner = before; g(inner); }
++  { int inner = y; g(inner); }
+   int after;
+   return before;
+ }
+
+
+// ============================================================
+// ==================  variant 55 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 55 / 77
+@@ -17,7 +17,7 @@
+   int before = 1;
+   { int inner = before; g(inner); }
+   int after;
+-  return before;
++  return y;
+ }
+ int ordered(int m, int n) {
+   if (m && n++) n = m;
+
+
+// ============================================================
+// ==================  variant 56 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 56 / 77
+@@ -17,7 +17,7 @@
+   int before = 1;
+   { int inner = before; g(inner); }
+   int after;
+-  return before;
++  return after;
+ }
+ int ordered(int m, int n) {
+   if (m && n++) n = m;
+
+
+// ============================================================
+// ==================  variant 57 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 57 / 77
+@@ -15,7 +15,7 @@
+ }
+ int later() {
+   int before = 1;
+-  { int inner = before; g(inner); }
++  { int inner = before; g(x); }
+   int after;
+   return before;
+ }
+
+
+// ============================================================
+// ==================  variant 58 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 58 / 77
+@@ -15,7 +15,7 @@
+ }
+ int later() {
+   int before = 1;
+-  { int inner = before; g(inner); }
++  { int inner = before; g(before); }
+   int after;
+   return before;
+ }
+
+
+// ============================================================
+// ==================  variant 59 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 59 / 77
+@@ -15,7 +15,7 @@
+ }
+ int later() {
+   int before = 1;
+-  { int inner = before; g(inner); }
++  { int inner = before; g(y); }
+   int after;
+   return before;
+ }
+
+
+// ============================================================
+// ==================  variant 60 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 60 / 77
+@@ -20,7 +20,7 @@
+   return before;
+ }
+ int ordered(int m, int n) {
+-  if (m && n++) n = m;
++  if (x && n++) n = m;
+   return n ? m++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 61 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 61 / 77
+@@ -20,7 +20,7 @@
+   return before;
+ }
+ int ordered(int m, int n) {
+-  if (m && n++) n = m;
++  if (m && n++) n = x;
+   return n ? m++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 62 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 62 / 77
+@@ -21,6 +21,6 @@
+ }
+ int ordered(int m, int n) {
+   if (m && n++) n = m;
+-  return n ? m++ : 0;
++  return n ? x++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 63 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 63 / 77
+@@ -20,7 +20,7 @@
+   return before;
+ }
+ int ordered(int m, int n) {
+-  if (m && n++) n = m;
++  if (n && n++) n = m;
+   return n ? m++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 64 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 64 / 77
+@@ -20,7 +20,7 @@
+   return before;
+ }
+ int ordered(int m, int n) {
+-  if (m && n++) n = m;
++  if (m && n++) n = n;
+   return n ? m++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 65 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 65 / 77
+@@ -21,6 +21,6 @@
+ }
+ int ordered(int m, int n) {
+   if (m && n++) n = m;
+-  return n ? m++ : 0;
++  return n ? n++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 66 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 66 / 77
+@@ -20,7 +20,7 @@
+   return before;
+ }
+ int ordered(int m, int n) {
+-  if (m && n++) n = m;
++  if (y && n++) n = m;
+   return n ? m++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 67 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 67 / 77
+@@ -20,7 +20,7 @@
+   return before;
+ }
+ int ordered(int m, int n) {
+-  if (m && n++) n = m;
++  if (m && n++) n = y;
+   return n ? m++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 68 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 68 / 77
+@@ -21,6 +21,6 @@
+ }
+ int ordered(int m, int n) {
+   if (m && n++) n = m;
+-  return n ? m++ : 0;
++  return n ? y++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 69 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 69 / 77
+@@ -20,7 +20,7 @@
+   return before;
+ }
+ int ordered(int m, int n) {
+-  if (m && n++) n = m;
++  if (m && x++) n = m;
+   return n ? m++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 70 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 70 / 77
+@@ -20,7 +20,7 @@
+   return before;
+ }
+ int ordered(int m, int n) {
+-  if (m && n++) n = m;
++  if (m && n++) x = m;
+   return n ? m++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 71 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 71 / 77
+@@ -21,6 +21,6 @@
+ }
+ int ordered(int m, int n) {
+   if (m && n++) n = m;
+-  return n ? m++ : 0;
++  return x ? m++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 72 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 72 / 77
+@@ -20,7 +20,7 @@
+   return before;
+ }
+ int ordered(int m, int n) {
+-  if (m && n++) n = m;
++  if (m && m++) n = m;
+   return n ? m++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 73 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 73 / 77
+@@ -20,7 +20,7 @@
+   return before;
+ }
+ int ordered(int m, int n) {
+-  if (m && n++) n = m;
++  if (m && n++) m = m;
+   return n ? m++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 74 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 74 / 77
+@@ -21,6 +21,6 @@
+ }
+ int ordered(int m, int n) {
+   if (m && n++) n = m;
+-  return n ? m++ : 0;
++  return m ? m++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 75 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 75 / 77
+@@ -20,7 +20,7 @@
+   return before;
+ }
+ int ordered(int m, int n) {
+-  if (m && n++) n = m;
++  if (m && y++) n = m;
+   return n ? m++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 76 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 76 / 77
+@@ -20,7 +20,7 @@
+   return before;
+ }
+ int ordered(int m, int n) {
+-  if (m && n++) n = m;
++  if (m && n++) y = m;
+   return n ? m++ : 0;
+ }
+ 
+
+
+// ============================================================
+// ==================  variant 77 / 77 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 77 / 77
+@@ -21,6 +21,6 @@
+ }
+ int ordered(int m, int n) {
+   if (m && n++) n = m;
+-  return n ? m++ : 0;
++  return y ? m++ : 0;
+ }
+ 

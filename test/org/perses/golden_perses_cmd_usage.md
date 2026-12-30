@@ -161,6 +161,7 @@ Usage: org.perses.Main [options]
 | Flag | Description | Default |
 | --- | --- | --- |
 | `--enable-astra` | Enable the astra reducers (program transformations on the AST of the language, to produce smaller reduction output at the cost of more property tests). It has no effect on a language that has no astra reducers. | `true` |
+| `--enable-identifier-replacer` | Near the end of the pipeline, replace uses of a variable, function or field with another one of the same kind, so that more declarations can be deleted. Available for C and C++; other languages ignore it. It reduces some programs further but can double the time on a program that is already small. Requires --enable-astra true. | `false` |
 
 ## Verbosity
 

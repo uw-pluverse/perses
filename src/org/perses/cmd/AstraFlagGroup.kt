@@ -36,5 +36,22 @@ class AstraFlagGroup : AbstractCommandLineFlagGroup(groupName = "Astra Reducer C
   )
   var enableAstra = true
 
-  override fun validate() = Unit
+  @Parameter(
+    names = ["--enable-identifier-replacer"],
+    description =
+      "Near the end of the pipeline, replace uses of a variable, function or field with another " +
+        "one of the same kind, so that more declarations can be deleted. Available for C and " +
+        "C++; other languages ignore it. It reduces some programs further but can double the " +
+        "time on a program that is already small. Requires --enable-astra true.",
+    arity = 1,
+    order = 1,
+  )
+  var enableIdentifierReplacer = false
+
+  override fun validate() {
+    require(!enableIdentifierReplacer || enableAstra) {
+      "--enable-identifier-replacer true rejects --enable-astra false: the identifier replacer " +
+        "is one of the astra reducers."
+    }
+  }
 }

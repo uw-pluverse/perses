@@ -9,6 +9,7 @@ kt_jvm_library(
     srcs = [
         "AstraCxxReducer.kt",
         "AstraCxxReducerAnnotation.kt",
+        "CxxIdentifierReplacementReducerAnnotation.kt",
     ],
     deps = [
         "//:guava",

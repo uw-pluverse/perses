@@ -6,7 +6,11 @@ package(default_visibility = ["//visibility:public"])
 # (//astra/core) and the perses reduction framework -- never on a language-specific module.
 kt_jvm_library(
     name = "reducer",
-    srcs = ["AbstractAstraReducer.kt"],
+    srcs = [
+        "AbstractAstraReducer.kt",
+        "AbstractTransformationBasedReducer.kt",
+        "SingleEditAstraReducer.kt",
+    ],
     deps = [
         "//:guava",
         "//astra/core/src/org/perses/astra:core",

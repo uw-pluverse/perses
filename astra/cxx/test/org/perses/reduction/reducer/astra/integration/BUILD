@@ -90,6 +90,34 @@ reduction_golden_test(
     test_script = "default_main_r.sh",
 )
 
+sanity_test(
+    name = "identifier_replacer_prog_sanity_test",
+    source_files = ["identifier_replacer_prog.c"],
+    test_script = "identifier_replacer_r.sh",
+)
+
+# The property needs two increments. Only the identifier replacer can make both use the same
+# variable, which allows deleting the declaration of the other one.
+reduction_golden_test(
+    name = "identifier_replacer_enabled",
+    golden_reduced_file = "golden_reduced_with_identifier_replacer.c",
+    other_flags = {
+        "--enable-astra": "true",
+        "--enable-identifier-replacer": "true",
+    },
+    source_file = "identifier_replacer_prog.c",
+    test_script = "identifier_replacer_r.sh",
+)
+
+# The counterpart of identifier_replacer_enabled with the default of the flag.
+reduction_golden_test(
+    name = "identifier_replacer_disabled",
+    golden_reduced_file = "golden_reduced_without_identifier_replacer.c",
+    other_flags = {"--enable-astra": "true"},
+    source_file = "identifier_replacer_prog.c",
+    test_script = "identifier_replacer_r.sh",
+)
+
 # The counterpart of astra_enabled_with_default_main_reducer: the same seed and property, but
 # with --enable-astra false. The progress golden has no astra step in the plan,
 # and the reduced golden keeps the `int base = 42;` variable that only astra's copy-propagation

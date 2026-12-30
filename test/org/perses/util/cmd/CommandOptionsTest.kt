@@ -152,6 +152,17 @@ class CommandOptionsTest {
   }
 
   @Test
+  fun testIdentifierReplacerWithoutAstraIsRejected() {
+    val flags =
+      PersesCommandOptions().astraFlags.apply {
+        enableAstra = false
+        enableIdentifierReplacer = true
+      }
+    val e = assertThrows(IllegalArgumentException::class.java) { flags.validate() }
+    assertThat(e).hasMessageThat().contains("--enable-astra false")
+  }
+
+  @Test
   fun testCopyParameterValuesFrom() {
     val filled = PersesCommandOptions()
     val empty = PersesCommandOptions()

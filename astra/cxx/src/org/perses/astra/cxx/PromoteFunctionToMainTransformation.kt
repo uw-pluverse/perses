@@ -203,15 +203,6 @@ class PromoteFunctionToMainTransformation(
     return current
   }
 
-  /** The declarator that holds the name, e.g. `f` in `int (*f(void))(int)`. */
-  private fun innermostDeclarator(declarator: IASTDeclarator): IASTDeclarator {
-    var current = declarator
-    while (current.nestedDeclarator != null) {
-      current = current.nestedDeclarator
-    }
-    return current
-  }
-
   private fun SingleTextReplacement.overlaps(other: SingleTextReplacement): Boolean =
     offset < other.offset + other.length && other.offset < offset + length
 
