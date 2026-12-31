@@ -20,6 +20,13 @@ alter_transformation_golden_test(
 )
 
 alter_transformation_golden_test(
+    name = "promote_function_to_main_return_zero",
+    golden_file = "promote_function_to_main_return_zero.golden",
+    input_files = ["promote_function_to_main_return_zero.c"],
+    transformation = "org.perses.alter.cxx.PromoteFunctionToMainTransformation",
+)
+
+alter_transformation_golden_test(
     name = "promote_function_to_main_keeps_statements",
     golden_file = "promote_function_to_main_keeps_statements.golden",
     input_files = ["promote_function_to_main_keeps_statements.c"],

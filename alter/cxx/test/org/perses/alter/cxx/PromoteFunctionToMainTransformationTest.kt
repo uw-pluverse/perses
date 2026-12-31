@@ -47,6 +47,12 @@ class PromoteFunctionToMainTransformationTest {
   }
 
   @Test
+  fun testReturnWithoutValueReturnsZero() {
+    val variants = transformation.transform("void f() { g(); return; } int main() { f(); }")
+    assertThat(variants.map { it.trim() }).contains("int main() { g(); return 0; }")
+  }
+
+  @Test
   fun testStatementsOfMainAreKept() {
     val variants = transformation.transform("void f() { g(); } int main() { h(); f(); return 0; }")
     assertThat(variants.map { it.trim() }).contains("int main() { h();  g();  return 0; }")

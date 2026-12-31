@@ -1,0 +1,133 @@
+// number of variants: 5
+
+
+// ============================================================
+// ==================  original program  ==================
+// ============================================================
+int a;
+void f(void) {
+  if (a)
+    return;
+  a++;
+  return;
+}
+int g(void) { return a; }
+int main(void) {
+  a = 1;
+  f();
+}
+
+
+// ============================================================
+// ==================  variant 1 / 5 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 1 / 5
+@@ -1,13 +1,10 @@
+ int a;
+-void f(void) {
++void main(void) {
+   if (a)
+     return;
+   a++;
+   return;
+ }
+ int g(void) { return a; }
+-int main(void) {
+-  a = 1;
+-  f();
+-}
+ 
++
+
+
+// ============================================================
+// ==================  variant 2 / 5 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 2 / 5
+@@ -1,13 +1,10 @@
+ int a;
+-void f(void) {
++void main(void) { a = 1; 
+   if (a)
+     return;
+   a++;
+   return;
+ }
+ int g(void) { return a; }
+-int main(void) {
+-  a = 1;
+-  f();
+-}
+ 
++
+
+
+// ============================================================
+// ==================  variant 3 / 5 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 3 / 5
+@@ -1,13 +1,10 @@
+ int a;
+-void f(void) {
++int main(void) {
+   if (a)
+-    return;
++    return 0;
+   a++;
+-  return;
++  return 0;
+ }
+ int g(void) { return a; }
+-int main(void) {
+-  a = 1;
+-  f();
+-}
+ 
++
+
+
+// ============================================================
+// ==================  variant 4 / 5 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 4 / 5
+@@ -1,13 +1,10 @@
+ int a;
+-void f(void) {
++int main(void) { a = 1; 
+   if (a)
+-    return;
++    return 0;
+   a++;
+-  return;
++  return 0;
+ }
+ int g(void) { return a; }
+-int main(void) {
+-  a = 1;
+-  f();
+-}
+ 
++
+
+
+// ============================================================
+// ==================  variant 5 / 5 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 5
+@@ -5,9 +5,6 @@
+   a++;
+   return;
+ }
+-int g(void) { return a; }
+-int main(void) {
+-  a = 1;
+-  f();
+-}
++int main(void) { return a; }
+ 
++

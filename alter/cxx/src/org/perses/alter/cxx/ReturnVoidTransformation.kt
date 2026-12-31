@@ -22,7 +22,6 @@ import org.eclipse.cdt.core.dom.ast.IASTFunctionDeclarator
 import org.eclipse.cdt.core.dom.ast.IASTFunctionDefinition
 import org.eclipse.cdt.core.dom.ast.IASTReturnStatement
 import org.eclipse.cdt.core.dom.ast.IASTSimpleDeclaration
-import org.eclipse.cdt.core.dom.ast.IASTStatement
 import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
 import org.eclipse.cdt.core.dom.ast.IFunction
 import org.perses.alter.SingleTextReplacement
@@ -32,9 +31,11 @@ import org.perses.alter.Transformation
  * A translation of CReduce's `ReturnVoid` (clang_delta) transformation.
  *
  * It makes a non-void function return `void`: it replaces the function's return type with `void`
- * (across every declaration of that function) and strips the `return` keyword from each return
- * statement in the body, keeping the returned expression (which may have side effects). Call sites
- * are left untouched. One variant is produced per function.
+ * (across every declaration of that function) and changes each return statement in the body. Call
+ * sites are left untouched. Two variants are produced per function:
+ * - `return x;` becomes `x;`, as in CReduce. This keeps the side effects of `x`, but the function no
+ *   longer returns there.
+ * - `return x;` becomes `return;`, which CReduce does not try.
  *
  * Like CReduce, the return type is replaced by deleting everything from the start of the declaration
  * up to the function name and inserting `void ` (so a leading storage-class specifier such as
@@ -93,19 +94,37 @@ class ReturnVoidTransformation(
 
     val transformations = ImmutableList.builder<Transformation>()
     for (group in groups.values) {
-      buildGroupTransformation(group)?.let { transformations.add(it) }
+      buildVariant(group, ::removeReturnKeyword)?.let { transformations.add(it) }
+      if (group.definitions.any { returnsValue(it) }) {
+        buildVariant(group, ::removeReturnValue)?.let { transformations.add(it) }
+      }
     }
     return transformations.build()
   }
 
-  private fun buildGroupTransformation(group: FunctionGroup): Transformation? {
+  private fun returnsValue(definition: IASTFunctionDefinition): Boolean {
+    var found = false
+    definition.body?.forEachStatement {
+      found = found || (it is IASTReturnStatement && it.returnValue != null)
+    }
+    return found
+  }
+
+  private fun buildVariant(
+    group: FunctionGroup,
+    changeReturn: (IASTReturnStatement) -> SingleTextReplacement?,
+  ): Transformation? {
     val replacements = ArrayList<SingleTextReplacement>()
     for (i in group.declarators.indices) {
       replaceReturnTypeWithVoid(group.containers[i], group.declarators[i])
         ?.let { replacements.add(it) }
     }
     for (definition in group.definitions) {
-      definition.body?.let { collectReturnKeywordRemovals(it, replacements) }
+      definition.body?.forEachStatement { statement ->
+        if (statement is IASTReturnStatement) {
+          changeReturn(statement)?.let { replacements.add(it) }
+        }
+      }
     }
     return multiReplacementOrNull(replacements)
   }
@@ -126,30 +145,22 @@ class ReturnVoidTransformation(
     return SingleTextReplacement(offset = start, length = nameStart - start, replacement = "void ")
   }
 
-  /** Removes the `return` keyword from every return statement reachable within [body]. */
-  private fun collectReturnKeywordRemovals(
-    body: IASTStatement,
-    out: MutableList<SingleTextReplacement>,
-  ) {
-    body.forEachStatement { statement ->
-      if (statement is IASTReturnStatement) {
-        val location = statement.fileLocation
-        if (location != null) {
-          val value = statement.returnValue
-          val valueOffset = value?.fileLocation?.nodeOffset
-          // Delete `return` (and any trailing space up to the kept expression). With no value or
-          // an unlocatable one, fall back to deleting the literal 6-char `return` keyword.
-          val deleteLength =
-            if (valueOffset != null && valueOffset > location.nodeOffset) {
-              valueOffset - location.nodeOffset
-            } else {
-              RETURN_KEYWORD_LENGTH
-            }
-          deletion(location.nodeOffset, deleteLength)?.let { out.add(it) }
-        }
+  private fun removeReturnKeyword(statement: IASTReturnStatement): SingleTextReplacement? {
+    val offset = statement.fileLocation?.nodeOffset ?: return null
+    val valueOffset = statement.returnValue?.fileLocation?.nodeOffset
+    // Delete `return` and any space up to the kept expression. With no value or an unlocatable one,
+    // fall back to deleting the keyword.
+    val length =
+      if (valueOffset != null && valueOffset > offset) {
+        valueOffset - offset
+      } else {
+        RETURN_KEYWORD_LENGTH
       }
-    }
+    return deletion(offset, length)
   }
+
+  private fun removeReturnValue(statement: IASTReturnStatement): SingleTextReplacement? =
+    replaceNode(statement, "return;")
 
   private companion object {
     const val RETURN_KEYWORD_LENGTH = 6

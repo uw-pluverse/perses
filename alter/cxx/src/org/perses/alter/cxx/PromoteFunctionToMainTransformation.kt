@@ -45,7 +45,8 @@ import org.perses.alter.Transformation
  * For every function definition other than `main`, there is one variant that keeps the return type of
  * `f`, and a second one that makes it `int` (also dropping specifiers such as `static`) if it is
  * spelled differently. Both are needed: a program may depend on the type, as above, while many
- * property tests reject `void main`. Variants are emitted only when `main` is defined.
+ * property tests reject `void main`. When the type becomes `int`, each `return;` in the body of `f`
+ * becomes `return 0;`. Variants are emitted only when `main` is defined.
  *
  * If `main` has statements, each of these gets a counterpart that keeps them:
  * `void f() { s } int main() { return 0; }` becomes `int main() { s return 0; }`. A statement of `main`
@@ -87,7 +88,8 @@ class PromoteFunctionToMainTransformation(
       val sameType = declarations.mapNotNull { replaceNode(it, MAIN) }
       val changesType = declarations.any { replaceTypeAndNameWithIntMain(it) != null }
       val intType =
-        declarations.mapNotNull { replaceTypeAndNameWithIntMain(it) ?: replaceNode(it, MAIN) }
+        declarations.mapNotNull { replaceTypeAndNameWithIntMain(it) ?: replaceNode(it, MAIN) } +
+          returnZero(definition)
 
       for (declarationRewrites in if (changesType) {
         listOf(
@@ -170,6 +172,16 @@ class PromoteFunctionToMainTransformation(
       length = end - start,
       replacement = "int $MAIN",
     )
+  }
+
+  private fun returnZero(definition: IASTFunctionDefinition): List<SingleTextReplacement> {
+    val replacements = ArrayList<SingleTextReplacement>()
+    definition.body?.forEachStatement {
+      if (it is IASTReturnStatement && it.returnValue == null) {
+        replaceNode(it, "return 0;")?.let(replacements::add)
+      }
+    }
+    return replacements
   }
 
   /** Deletions of every declaration of [main], or null if one of them cannot be located. */
