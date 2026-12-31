@@ -11,5 +11,14 @@ int main(void) {
   }
   f();
   for (; b;) b--;
+  if (a) {
+    b = 5;
+    while (b > a) b--;
+  } else {
+    int k = 2;
+    while (k) {
+      k--;
+    }
+  }
   return 0;
 }

@@ -1,4 +1,4 @@
-// number of variants: 4
+// number of variants: 6
 
 
 // ============================================================
@@ -17,15 +17,24 @@ int main(void) {
   }
   f();
   for (; b;) b--;
+  if (a) {
+    b = 5;
+    while (b > a) b--;
+  } else {
+    int k = 2;
+    while (k) {
+      k--;
+    }
+  }
   return 0;
 }
 
 
 // ============================================================
-// ==================  variant 1 / 4 (unified diff against the original)  ==================
+// ==================  variant 1 / 6 (unified diff against the original)  ==================
 // ============================================================
 --- original
-+++ variant 1 / 4
++++ variant 1 / 6
 @@ -1,7 +1,7 @@
  int a, b;
  void f(void) {
@@ -39,10 +48,10 @@ int main(void) {
 
 
 // ============================================================
-// ==================  variant 2 / 4 (unified diff against the original)  ==================
+// ==================  variant 2 / 6 (unified diff against the original)  ==================
 // ============================================================
 --- original
-+++ variant 2 / 4
++++ variant 2 / 6
 @@ -4,8 +4,8 @@
    for (; a < 3; a++) b++;
  }
@@ -57,10 +66,10 @@ int main(void) {
 
 
 // ============================================================
-// ==================  variant 3 / 4 (unified diff against the original)  ==================
+// ==================  variant 3 / 6 (unified diff against the original)  ==================
 // ============================================================
 --- original
-+++ variant 3 / 4
++++ variant 3 / 6
 @@ -9,8 +9,8 @@
      a++;
      for (;;) break;
@@ -69,16 +78,16 @@ int main(void) {
 -  for (; b;) b--;
 +  
 +  for (f(); b;) b--;
-   return 0;
- }
- 
+   if (a) {
+     b = 5;
+     while (b > a) b--;
 
 
 // ============================================================
-// ==================  variant 4 / 4 (unified diff against the original)  ==================
+// ==================  variant 4 / 6 (unified diff against the original)  ==================
 // ============================================================
 --- original
-+++ variant 4 / 4
++++ variant 4 / 6
 @@ -6,8 +6,8 @@
  int main(void) {
    int i = 0, j;
@@ -90,3 +99,43 @@ int main(void) {
    }
    f();
    for (; b;) b--;
+
+
+// ============================================================
+// ==================  variant 5 / 6 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 5 / 6
+@@ -11,10 +11,7 @@
+   }
+   f();
+   for (; b;) b--;
+-  if (a) {
+-    b = 5;
+-    while (b > a) b--;
+-  } else {
++  if (a) for (b = 5; b > a;) b--; else {
+     int k = 2;
+     while (k) {
+       k--;
+
+
+// ============================================================
+// ==================  variant 6 / 6 (unified diff against the original)  ==================
+// ============================================================
+--- original
++++ variant 6 / 6
+@@ -14,12 +14,9 @@
+   if (a) {
+     b = 5;
+     while (b > a) b--;
+-  } else {
+-    int k = 2;
+-    while (k) {
++  } else for (int k = 2; k;) {
+       k--;
+     }
+-  }
+   return 0;
+ }
+ 
