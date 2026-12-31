@@ -6237,6 +6237,7 @@ FixPt[3][alter_cxx_reducer](23/68)  InlineTagDefinitionTransformation produced 0
 FixPt[3][alter_cxx_reducer](23/68)  SimplifyStructUnionDeclTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  MoveGlobalVarTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  UnifyFunctionDeclTransformation produced 0 candidate variant(s).
+FixPt[3][alter_cxx_reducer](23/68)  MoveStatementIntoForHeaderTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  ReplaceFunctionDefWithDeclTransformation produced 1 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  An edit (description=AST transformation: ReplaceFunctionDefWithDeclTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[3][alter_cxx_reducer](23/68)  AggregateToScalarTransformation produced 0 candidate variant(s).
@@ -6355,6 +6356,7 @@ FixPt[3][alter_cxx_reducer](23/68)  InlineTagDefinitionTransformation produced 0
 FixPt[3][alter_cxx_reducer](23/68)  SimplifyStructUnionDeclTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  MoveGlobalVarTransformation produced 0 candidate variant(s).
 FixPt[3][alter_cxx_reducer](23/68)  UnifyFunctionDeclTransformation produced 0 candidate variant(s).
+FixPt[3][alter_cxx_reducer](23/68)  MoveStatementIntoForHeaderTransformation produced 0 candidate variant(s).
 ===================Node reduction is done===================
 
 Succeeded to reduce node 1 from 33 to 23
@@ -8190,6 +8192,7 @@ FixPt[5][alter_cxx_reducer](23/68)  InlineTagDefinitionTransformation produced 0
 FixPt[5][alter_cxx_reducer](23/68)  SimplifyStructUnionDeclTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  MoveGlobalVarTransformation produced 0 candidate variant(s).
 FixPt[5][alter_cxx_reducer](23/68)  UnifyFunctionDeclTransformation produced 0 candidate variant(s).
+FixPt[5][alter_cxx_reducer](23/68)  MoveStatementIntoForHeaderTransformation produced 0 candidate variant(s).
 ===================Node reduction is done===================
 
 Failed to reduce node 1
@@ -8592,6 +8595,7 @@ FixPt[8][alter_cxx_reducer](23/68)  InlineTagDefinitionTransformation produced 0
 FixPt[8][alter_cxx_reducer](23/68)  SimplifyStructUnionDeclTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  MoveGlobalVarTransformation produced 0 candidate variant(s).
 FixPt[8][alter_cxx_reducer](23/68)  UnifyFunctionDeclTransformation produced 0 candidate variant(s).
+FixPt[8][alter_cxx_reducer](23/68)  MoveStatementIntoForHeaderTransformation produced 0 candidate variant(s).
 ===================Node reduction is done===================
 
 Failed to reduce node 1

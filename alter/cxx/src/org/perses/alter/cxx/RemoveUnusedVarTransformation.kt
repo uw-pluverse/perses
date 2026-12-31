@@ -86,7 +86,7 @@ class RemoveUnusedVarTransformation(
     // A sole declarator with no type body removes the whole declaration statement; otherwise remove
     // only this declarator (plus an adjacent comma when it is one of a group), keeping any type body.
     return if (declaration.declarators.size == 1 && !definesType) {
-      deleteNode(enclosingStatementOrDeclaration(declaration))
+      deleteDeclaration(declaration)
     } else {
       deleteListElementWithComma(declaration.declarators, index)
     }

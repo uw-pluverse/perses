@@ -8,6 +8,7 @@ int g;
 int main() {
   int x, y, z;
   int s = 1;
+  for (int i = 0; g; g--) ;
   return y;
 }
 
@@ -17,12 +18,14 @@ int main() {
 // ============================================================
 --- original
 +++ variant 1 / 4
-@@ -1,4 +1,4 @@
--int g;
-+
+@@ -1,6 +1,6 @@
+ int g;
  int main() {
-   int x, y, z;
+-  int x, y, z;
++  int y, z;
    int s = 1;
+   for (int i = 0; g; g--) ;
+   return y;
 
 
 // ============================================================
@@ -34,10 +37,10 @@ int main() {
  int g;
  int main() {
 -  int x, y, z;
-+  int y, z;
++  int x, y;
    int s = 1;
+   for (int i = 0; g; g--) ;
    return y;
- }
 
 
 // ============================================================
@@ -45,12 +48,13 @@ int main() {
 // ============================================================
 --- original
 +++ variant 3 / 4
-@@ -1,6 +1,6 @@
+@@ -1,7 +1,7 @@
  int g;
  int main() {
--  int x, y, z;
-+  int x, y;
-   int s = 1;
+   int x, y, z;
+-  int s = 1;
++  
+   for (int i = 0; g; g--) ;
    return y;
  }
 
@@ -60,12 +64,12 @@ int main() {
 // ============================================================
 --- original
 +++ variant 4 / 4
-@@ -1,7 +1,7 @@
- int g;
+@@ -2,7 +2,7 @@
  int main() {
    int x, y, z;
--  int s = 1;
-+  
+   int s = 1;
+-  for (int i = 0; g; g--) ;
++  for (; g; g--) ;
    return y;
  }
  

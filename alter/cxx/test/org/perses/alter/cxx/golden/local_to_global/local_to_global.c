@@ -3,6 +3,9 @@ int helper(int a) {
   z = a;
   return z;
 }
+void loop(int n) {
+  for (int i = 0; i < n; i++) helper(i);
+}
 int main() {
   int x = 5;
   int *p, y = 2;

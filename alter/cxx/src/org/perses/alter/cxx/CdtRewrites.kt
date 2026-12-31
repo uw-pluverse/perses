@@ -499,6 +499,12 @@ internal fun enclosingStatementOrDeclaration(declaration: IASTSimpleDeclaration)
   return if (parent is IASTDeclarationStatement) parent else declaration
 }
 
+/** Deletes [declaration] with its `;`, except in the header of a `for` loop, which needs the `;`. */
+internal fun deleteDeclaration(declaration: IASTSimpleDeclaration): SingleTextReplacement? {
+  val node = enclosingStatementOrDeclaration(declaration)
+  return if (node.parent is IASTForStatement) replaceNode(node, ";") else deleteNode(node)
+}
+
 /**
  * Removes the [index]-th declarator of [declaration]: when it is the sole declarator, the whole
  * declaration (its enclosing statement/declaration, which spans the trailing `;` or, for a struct
@@ -509,7 +515,7 @@ internal fun removeDeclaratorAt(
   index: Int,
 ): SingleTextReplacement? =
   if (declaration.declarators.size == 1) {
-    deleteNode(enclosingStatementOrDeclaration(declaration))
+    deleteDeclaration(declaration)
   } else {
     deleteListElementWithComma(declaration.declarators, index)
   }

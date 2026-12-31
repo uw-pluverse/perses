@@ -46,6 +46,7 @@ import org.perses.alter.cxx.MergeNestedIfsTransformation
 import org.perses.alter.cxx.MoveBreakToLoopConditionTransformation
 import org.perses.alter.cxx.MoveFunctionBodyTransformation
 import org.perses.alter.cxx.MoveGlobalVarTransformation
+import org.perses.alter.cxx.MoveStatementIntoForHeaderTransformation
 import org.perses.alter.cxx.MoveStepToLoopConditionTransformation
 import org.perses.alter.cxx.ParamToGlobalTransformation
 import org.perses.alter.cxx.ParamToLocalTransformation
@@ -245,6 +246,8 @@ class AlterCxxReducer(
       SimplifyStructUnionDeclTransformation(dialect),
       MoveGlobalVarTransformation(dialect),
       UnifyFunctionDeclTransformation(dialect),
+      // Not a CReduce pass; last, as the declaration-merging passes above cannot reach into a loop header.
+      MoveStatementIntoForHeaderTransformation(dialect),
     )
 }
 

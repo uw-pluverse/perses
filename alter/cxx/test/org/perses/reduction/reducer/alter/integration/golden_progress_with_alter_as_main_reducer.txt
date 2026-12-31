@@ -10889,6 +10889,7 @@ FixPt[1][alter_cxx_reducer](183/337)  UnifyFunctionDeclTransformation produced 1
 ------------------------------------------------------------
 
 
+FixPt[1][alter_cxx_reducer](183/337)  MoveStatementIntoForHeaderTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](183/337)  ReplaceFunctionDefWithDeclTransformation produced 2 candidate variant(s).
 =========Testing the following program (147): fail==========
 
@@ -11669,6 +11670,7 @@ Edit: AnyNodeReplace:[replace_781024_with_785654]
 
 
 FixPt[1][alter_cxx_reducer](165/337)  UnifyFunctionDeclTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](165/337)  MoveStatementIntoForHeaderTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  ReplaceFunctionDefWithDeclTransformation produced 2 candidate variant(s).
 =========Testing the following program (168): fail==========
 
@@ -12024,6 +12026,7 @@ FixPt[1][alter_cxx_reducer](165/337)  MoveGlobalVarTransformation produced 1 can
 
 
 FixPt[1][alter_cxx_reducer](165/337)  UnifyFunctionDeclTransformation produced 0 candidate variant(s).
+FixPt[1][alter_cxx_reducer](165/337)  MoveStatementIntoForHeaderTransformation produced 0 candidate variant(s).
 ===================Node reduction is done===================
 
 Succeeded to reduce node 1 from 337 to 165
@@ -12154,6 +12157,7 @@ FixPt[2][alter_cxx_reducer](165/337)  SimplifyStructUnionDeclTransformation prod
 FixPt[2][alter_cxx_reducer](165/337)  MoveGlobalVarTransformation produced 1 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  An edit (description=AST transformation: MoveGlobalVarTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[2][alter_cxx_reducer](165/337)  UnifyFunctionDeclTransformation produced 0 candidate variant(s).
+FixPt[2][alter_cxx_reducer](165/337)  MoveStatementIntoForHeaderTransformation produced 0 candidate variant(s).
 ===================Node reduction is done===================
 
 Failed to reduce node 4
