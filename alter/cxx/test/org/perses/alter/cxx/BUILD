@@ -633,6 +633,17 @@ kt_jvm_test(
 )
 
 kt_jvm_test(
+    name = "EmptyBlockToSemicolonTransformationTest",
+    srcs = ["EmptyBlockToSemicolonTransformationTest.kt"],
+    test_class = "org.perses.alter.cxx.EmptyBlockToSemicolonTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//alter/cxx/src/org/perses/alter/cxx",
+    ],
+)
+
+kt_jvm_test(
     name = "RemoveNegationFromConditionalTransformationTest",
     srcs = ["RemoveNegationFromConditionalTransformationTest.kt"],
     test_class = "org.perses.alter.cxx.RemoveNegationFromConditionalTransformationTest",

@@ -22,6 +22,7 @@ kt_jvm_library(
         "ConditionalToLogicalTransformation.kt",
         "CopyPropagationTransformation.kt",
         "CountDownLoopTransformation.kt",
+        "EmptyBlockToSemicolonTransformation.kt",
         "EmptyStructToIntTransformation.kt",
         "ExpressionPropagationTransformation.kt",
         "FoldAssignmentIntoDeclarationTransformation.kt",

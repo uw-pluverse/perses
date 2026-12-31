@@ -31,6 +31,7 @@ import org.perses.alter.cxx.ConditionToNegationTransformation
 import org.perses.alter.cxx.ConditionalToLogicalTransformation
 import org.perses.alter.cxx.CopyPropagationTransformation
 import org.perses.alter.cxx.CountDownLoopTransformation
+import org.perses.alter.cxx.EmptyBlockToSemicolonTransformation
 import org.perses.alter.cxx.EmptyStructToIntTransformation
 import org.perses.alter.cxx.ExpressionPropagationTransformation
 import org.perses.alter.cxx.FoldAssignmentIntoDeclarationTransformation
@@ -201,6 +202,9 @@ class AlterCxxReducer(
       MoveBreakToLoopConditionTransformation(dialect),
       // Not a CReduce pass; before merge-nested-ifs, as `if (a) ; else if (b) s` turns into nested ones.
       RemoveEmptyThenBranchTransformation(dialect),
+      // Not a CReduce pass; after remove-empty-then-branch, which can negate more conditions while the
+      // branch is still `{}`.
+      EmptyBlockToSemicolonTransformation(dialect),
       // Not a CReduce pass; before condition-to-negation, which can shrink the new `&&` further.
       MergeNestedIfsTransformation(dialect),
       // Not a CReduce pass; before condition-to-negation, which can shrink the `&&` or `||` further.
