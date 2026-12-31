@@ -73,6 +73,7 @@ import org.perses.alter.cxx.RenameVarTransformation
 import org.perses.alter.cxx.ReplaceArrayAccessWithIndexTransformation
 import org.perses.alter.cxx.ReplaceArrayIndexVarTransformation
 import org.perses.alter.cxx.ReplaceCallExprTransformation
+import org.perses.alter.cxx.ReplaceEarlyExitTransformation
 import org.perses.alter.cxx.ReplaceFunctionDefWithDeclTransformation
 import org.perses.alter.cxx.ReplaceGotoTransformation
 import org.perses.alter.cxx.ReplaceOneLevelTypedefTypeTransformation
@@ -201,6 +202,9 @@ class AlterCxxReducer(
       ForToWhileTransformation(dialect),
       // Not a CReduce pass; after unwrap-loop, which can remove a loop with a `break` altogether.
       MoveBreakToLoopConditionTransformation(dialect),
+      // Not a CReduce pass; before merge-nested-ifs, as the rest of the block it puts under an `if` can
+      // be another `if`.
+      ReplaceEarlyExitTransformation(dialect),
       // Not a CReduce pass; before merge-nested-ifs, as `if (a) ; else if (b) s` turns into nested ones.
       RemoveEmptyThenBranchTransformation(dialect),
       // Not a CReduce pass; after remove-empty-then-branch, which can negate more conditions while the

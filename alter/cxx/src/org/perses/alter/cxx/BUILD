@@ -67,6 +67,7 @@ kt_jvm_library(
         "ReplaceArrayAccessWithIndexTransformation.kt",
         "ReplaceArrayIndexVarTransformation.kt",
         "ReplaceCallExprTransformation.kt",
+        "ReplaceEarlyExitTransformation.kt",
         "ReplaceFunctionDefWithDeclTransformation.kt",
         "ReplaceGotoTransformation.kt",
         "ReplaceIdentifierTransformation.kt",

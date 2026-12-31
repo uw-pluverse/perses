@@ -633,6 +633,17 @@ kt_jvm_test(
 )
 
 kt_jvm_test(
+    name = "ReplaceEarlyExitTransformationTest",
+    srcs = ["ReplaceEarlyExitTransformationTest.kt"],
+    test_class = "org.perses.alter.cxx.ReplaceEarlyExitTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//alter/cxx/src/org/perses/alter/cxx",
+    ],
+)
+
+kt_jvm_test(
     name = "MoveStatementIntoForHeaderTransformationTest",
     srcs = ["MoveStatementIntoForHeaderTransformationTest.kt"],
     test_class = "org.perses.alter.cxx.MoveStatementIntoForHeaderTransformationTest",
