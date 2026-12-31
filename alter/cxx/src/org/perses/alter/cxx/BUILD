@@ -52,6 +52,7 @@ kt_jvm_library(
         "RemoveArrayTransformation.kt",
         "RemoveEmptyThenBranchTransformation.kt",
         "RemoveEnumMemberValueTransformation.kt",
+        "RemoveNegationFromConditionalTransformation.kt",
         "RemoveNestedFunctionTransformation.kt",
         "RemovePointerTransformation.kt",
         "RemoveUnusedEnumMemberTransformation.kt",

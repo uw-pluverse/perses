@@ -7437,6 +7437,7 @@ FixPt[1][alter_cxx_reducer](228/337)  ConditionToNegationTransformation produced
 ------------------------------------------------------------
 
 
+FixPt[1][alter_cxx_reducer](228/337)  RemoveNegationFromConditionalTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](228/337)  TypedefToTypeTransformation produced 3 candidate variant(s).
 ==========Testing the following program (97): pass==========
 
@@ -11447,6 +11448,7 @@ FixPt[1][alter_cxx_reducer](170/337)  ConditionToNegationTransformation produced
 ------------------------------------------------------------
 
 
+FixPt[1][alter_cxx_reducer](170/337)  RemoveNegationFromConditionalTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  TypedefToTypeTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  ReplaceSimpleTypedefTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](170/337)  ReplaceOneLevelTypedefTypeTransformation produced 0 candidate variant(s).
@@ -11904,6 +11906,7 @@ FixPt[1][alter_cxx_reducer](165/337)  ConditionToNegationTransformation produced
 ------------------------------------------------------------
 
 
+FixPt[1][alter_cxx_reducer](165/337)  RemoveNegationFromConditionalTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  TypedefToTypeTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  ReplaceSimpleTypedefTransformation produced 0 candidate variant(s).
 FixPt[1][alter_cxx_reducer](165/337)  ReplaceOneLevelTypedefTypeTransformation produced 0 candidate variant(s).
@@ -12117,6 +12120,7 @@ FixPt[2][alter_cxx_reducer](165/337)  ConditionalToLogicalTransformation produce
 FixPt[2][alter_cxx_reducer](165/337)  ConditionToNegationTransformation produced 2 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  An edit (description=AST transformation: ConditionToNegationTransformation) is skipped in AlterCxxReducer because it was visited before.
 FixPt[2][alter_cxx_reducer](165/337)  An edit (description=AST transformation: ConditionToNegationTransformation) is skipped in AlterCxxReducer because it was visited before.
+FixPt[2][alter_cxx_reducer](165/337)  RemoveNegationFromConditionalTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  TypedefToTypeTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  ReplaceSimpleTypedefTransformation produced 0 candidate variant(s).
 FixPt[2][alter_cxx_reducer](165/337)  ReplaceOneLevelTypedefTypeTransformation produced 0 candidate variant(s).

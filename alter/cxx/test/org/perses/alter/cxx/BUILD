@@ -633,6 +633,17 @@ kt_jvm_test(
 )
 
 kt_jvm_test(
+    name = "RemoveNegationFromConditionalTransformationTest",
+    srcs = ["RemoveNegationFromConditionalTransformationTest.kt"],
+    test_class = "org.perses.alter.cxx.RemoveNegationFromConditionalTransformationTest",
+    deps = [
+        "//:guava",
+        "//:truth",
+        "//alter/cxx/src/org/perses/alter/cxx",
+    ],
+)
+
+kt_jvm_test(
     name = "AssignmentToReturnTransformationTest",
     srcs = ["AssignmentToReturnTransformationTest.kt"],
     test_class = "org.perses.alter.cxx.AssignmentToReturnTransformationTest",

@@ -58,6 +58,7 @@ import org.perses.alter.cxx.RemoveAddrTakenTransformation
 import org.perses.alter.cxx.RemoveArrayTransformation
 import org.perses.alter.cxx.RemoveEmptyThenBranchTransformation
 import org.perses.alter.cxx.RemoveEnumMemberValueTransformation
+import org.perses.alter.cxx.RemoveNegationFromConditionalTransformation
 import org.perses.alter.cxx.RemoveNestedFunctionTransformation
 import org.perses.alter.cxx.RemovePointerTransformation
 import org.perses.alter.cxx.RemoveUnusedEnumMemberTransformation
@@ -206,6 +207,8 @@ class AlterCxxReducer(
       ConditionalToLogicalTransformation(dialect),
       // Not a CReduce pass; after the loop passes, as count-down-loop needs the `i < n` of the loop.
       ConditionToNegationTransformation(dialect),
+      // Not a CReduce pass; after condition-to-negation, which creates the `!` it removes.
+      RemoveNegationFromConditionalTransformation(dialect),
       TypedefToTypeTransformation(dialect),
       ReplaceSimpleTypedefTransformation(dialect),
       ReplaceOneLevelTypedefTypeTransformation(dialect),
