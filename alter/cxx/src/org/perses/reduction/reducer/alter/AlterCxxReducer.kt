@@ -36,6 +36,7 @@ import org.perses.alter.cxx.EmptyStructToIntTransformation
 import org.perses.alter.cxx.ExpressionPropagationTransformation
 import org.perses.alter.cxx.FoldAssignmentIntoDeclarationTransformation
 import org.perses.alter.cxx.FoldBuiltinSizeofTransformation
+import org.perses.alter.cxx.FoldConstantExpressionTransformation
 import org.perses.alter.cxx.ForToWhileTransformation
 import org.perses.alter.cxx.InlineTagDefinitionTransformation
 import org.perses.alter.cxx.LiftAssignmentExprTransformation
@@ -135,12 +136,9 @@ class AlterCxxReducer(
   // it grows the program (it introduces a temporary), and CReduce likewise disables binop-simplification
   // by default (its descriptor is commented out in creduce.in).
   //
-  // FoldConstantExpressionTransformation is not scheduled here either: folding cannot be undone, and
-  // doing it before the other passes have converged can end in a larger program. See
+  // GlobalToLocalTransformation is not scheduled here either: it makes some programs smaller and others
+  // larger, and local-to-global can move its variables back out. See
   // https://github.com/chengniansun/perses-private/issues/1061
-  //
-  // Neither is GlobalToLocalTransformation, for the same issue: scheduled here, it makes some programs
-  // smaller and others larger, and local-to-global can move its variables back out.
   override val transformations: ImmutableList<out FileBasedProgramTransformation> =
     ImmutableList.of(
       ReplaceFunctionDefWithDeclTransformation(dialect),
@@ -223,6 +221,8 @@ class AlterCxxReducer(
       ReplaceOneLevelTypedefTypeTransformation(dialect),
       // Not a CReduce pass; inlining a typedef above can expose `sizeof` of a built-in type.
       FoldBuiltinSizeofTransformation(dialect),
+      // Not a CReduce pass; after fold-builtin-sizeof, which turns `sizeof` into a literal.
+      FoldConstantExpressionTransformation(dialect),
       RemoveUnusedStructFieldTransformation(dialect),
       EmptyStructToIntTransformation(dialect),
       RemovePointerTransformation(dialect),
