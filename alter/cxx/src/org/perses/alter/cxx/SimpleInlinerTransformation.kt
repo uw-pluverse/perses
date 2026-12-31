@@ -19,8 +19,10 @@ package org.perses.alter.cxx
 import com.google.common.collect.ImmutableList
 import org.eclipse.cdt.core.dom.ast.ASTTypeUtil
 import org.eclipse.cdt.core.dom.ast.IASTArraySubscriptExpression
+import org.eclipse.cdt.core.dom.ast.IASTBinaryExpression
 import org.eclipse.cdt.core.dom.ast.IASTCastExpression
 import org.eclipse.cdt.core.dom.ast.IASTCompoundStatement
+import org.eclipse.cdt.core.dom.ast.IASTConditionalExpression
 import org.eclipse.cdt.core.dom.ast.IASTExpression
 import org.eclipse.cdt.core.dom.ast.IASTFieldReference
 import org.eclipse.cdt.core.dom.ast.IASTFunctionCallExpression
@@ -31,9 +33,11 @@ import org.eclipse.cdt.core.dom.ast.IASTNode
 import org.eclipse.cdt.core.dom.ast.IASTReturnStatement
 import org.eclipse.cdt.core.dom.ast.IASTStandardFunctionDeclarator
 import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit
+import org.eclipse.cdt.core.dom.ast.IASTTypeIdExpression
 import org.eclipse.cdt.core.dom.ast.IASTUnaryExpression
 import org.eclipse.cdt.core.dom.ast.IBasicType
 import org.eclipse.cdt.core.dom.ast.ICompositeType
+import org.eclipse.cdt.core.dom.ast.IEnumerator
 import org.eclipse.cdt.core.dom.ast.IFunction
 import org.eclipse.cdt.core.dom.ast.IFunctionType
 import org.eclipse.cdt.core.dom.ast.IProblemType
@@ -56,7 +60,7 @@ import org.perses.alter.Transformation
  * definition (old-style ones such as `f(x) long x; { ... }` included, where a parameter without a type
  * is `int`), the call is not recursive (callee != caller), and every argument is a "simple" argument
  * expression (a literal, identifier, member access, parenthesized/cast/array-subscript thereof) —
- * mirroring CReduce's `isValidArgExpr`.
+ * mirroring CReduce's `isValidArgExpr` — or a constant such as `~100` or `sizeof(int) * 2`.
  *
  * As CReduce notes, this is source-level inlining and may be unsound; per the //alter prime directive
  * variants are filtered downstream and need not be valid. Intentional divergences (only the variant
@@ -223,7 +227,11 @@ class SimpleInlinerTransformation(
   private fun hasSimpleArguments(call: IASTFunctionCallExpression): Boolean =
     call.arguments.all { (it as? IASTExpression)?.let(::isSimpleArgument) ?: false }
 
-  /** Mirrors CReduce's `isValidArgExpr`: literal / identifier / member / cast / paren / subscript. */
+  /**
+   * Mirrors CReduce's `isValidArgExpr`: literal / identifier / member / cast / paren / subscript.
+   * Constants are allowed too. Otherwise folding the simple `(short)0xBCD1` into `-17199` would keep
+   * the call from being inlined.
+   */
   private fun isSimpleArgument(expression: IASTExpression): Boolean =
     when (expression) {
       is IASTLiteralExpression -> true
@@ -231,10 +239,29 @@ class SimpleInlinerTransformation(
       is IASTFieldReference -> true
       is IASTCastExpression -> isSimpleArgument(expression.operand)
       is IASTUnaryExpression ->
-        expression.operator == IASTUnaryExpression.op_bracketedPrimary &&
+        if (expression.operator == IASTUnaryExpression.op_bracketedPrimary) {
           isSimpleArgument(expression.operand)
+        } else {
+          isConstant(expression)
+        }
       is IASTArraySubscriptExpression ->
         (expression.argument as? IASTExpression)?.let(::isSimpleArgument) ?: false
+      else -> isConstant(expression)
+    }
+
+  /** Whether [expression] has only literals, enum members and `sizeof` as operands. */
+  private fun isConstant(expression: IASTExpression?): Boolean =
+    when (expression) {
+      is IASTLiteralExpression, is IASTTypeIdExpression -> true
+      is IASTIdExpression -> expression.name.resolveBinding() is IEnumerator
+      is IASTCastExpression -> isConstant(expression.operand)
+      is IASTUnaryExpression ->
+        expression.operator == IASTUnaryExpression.op_sizeof || isConstant(expression.operand)
+      is IASTBinaryExpression -> isConstant(expression.operand1) && isConstant(expression.operand2)
+      is IASTConditionalExpression ->
+        isConstant(expression.logicalConditionExpression) &&
+          isConstant(expression.positiveResultExpression) &&
+          isConstant(expression.negativeResultExpression)
       else -> false
     }
 

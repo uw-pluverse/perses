@@ -46,4 +46,43 @@ class SimpleInlinerTransformationTest {
       },
     ).isTrue()
   }
+
+  @Test
+  fun testCallWithConstantArgumentIsInlined() {
+    val constants =
+      listOf(
+        "-5",
+        "!10",
+        "~100",
+        "-1.5",
+        "(1 + 2) * 3",
+        "sizeof(int) * 2",
+        "sizeof x + 1",
+        "A | 4",
+        "A ? 1 : 2",
+      )
+    for (constant in constants) {
+      val source =
+        """
+        enum { A };
+        int x;
+        int sq(int a) { return a * a; }
+        int main() { return sq($constant); }
+        """.trimIndent()
+      assertThat(transformation.transform(source).single()).contains("int a = ($constant);")
+    }
+  }
+
+  @Test
+  fun testCallWithComputedArgumentIsNotInlined() {
+    for (argument in listOf("-x", "x + 1", "x++", "1 ? x : 2")) {
+      val source =
+        """
+        int x;
+        int sq(int a) { return a * a; }
+        int main() { return sq($argument); }
+        """.trimIndent()
+      assertThat(transformation.transform(source)).isEmpty()
+    }
+  }
 }

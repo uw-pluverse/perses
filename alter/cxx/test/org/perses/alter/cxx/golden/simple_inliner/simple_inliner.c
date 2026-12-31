@@ -16,6 +16,7 @@ void use(void) {
   voidf(sink);
   sink = multiret(sink);
   sink = sq(sink + 1);
+  sink = two(-5, ~100);
   sink = undef(sink);
   if (g)
     sink = sq(g);
