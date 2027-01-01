@@ -3,6 +3,7 @@
 import unittest
 
 import generate_release_notes
+import release
 
 
 class TagParsingTest(unittest.TestCase):
@@ -98,6 +99,33 @@ class NotesRenderingTest(unittest.TestCase):
         notes = generate_release_notes.render_notes('v2.8', ['docs: readme'])
         self.assertIn('Maintenance release.', notes)
         self.assertNotIn('##', notes)
+
+
+class CheckVersionInfoTest(unittest.TestCase):
+    COMMIT = 'a81e111a4bace7c1cf38ce50df9b8b93d5c1d064'
+
+    def check(self, version='2.9', commit=COMMIT, status='Clean'):
+        release.check_version_info(
+            f'org.perses.Main version {version}\n'
+            f'Git Version: {commit}\n'
+            'Git Branch: master\n'
+            f'Git Status: {status}\n',
+            'v2.9', self.COMMIT)
+
+    def test_matching_jar_is_accepted(self):
+        self.check()
+
+    def test_wrong_version_is_rejected(self):
+        with self.assertRaisesRegex(Exception, 'version 2.9'):
+            self.check(version='2.8')
+
+    def test_stale_commit_is_rejected(self):
+        with self.assertRaisesRegex(Exception, 'Git Version'):
+            self.check(commit='44038e949f9882e901a3b17039249e4cf9e1e12b')
+
+    def test_modified_tree_is_rejected(self):
+        with self.assertRaisesRegex(Exception, 'Git Status: Clean'):
+            self.check(status='Modified')
 
 
 if __name__ == '__main__':

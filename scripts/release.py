@@ -51,9 +51,15 @@ def check_head_is_pushed() -> str:
     return head
 
 
-def _build_binary(binary_name:str, build_path:str) -> None:
+def _build_binary(binary_name:str, build_path:str, target_commit:str) -> None:
     print("----- Building %s binary..." % binary_name)
-    build_command = ['bazelisk', 'build', build_path]
+    # --embed_label attaches a text to the build. Perses never reads it; it is
+    # only here to make Bazel regenerate the version class, which holds the
+    # commit that --version prints. Bazel does not do that when only the commit
+    # has changed, so the jar could report the commit of an earlier build. It
+    # does when the label changes, and using the commit as the label makes it
+    # change with every commit.
+    build_command = ['bazelisk', 'build', f'--embed_label={target_commit}', build_path]
 
     subprocess.check_call(
         build_command,
@@ -61,36 +67,38 @@ def _build_binary(binary_name:str, build_path:str) -> None:
         stderr=subprocess.DEVNULL)
 
 
-def build_perses_binary() -> str:
-    _build_binary(binary_name='perses', build_path='//src/org/perses:perses_deploy.jar')
+def build_perses_binary(target_commit: str) -> str:
+    _build_binary(binary_name='perses', build_path='//src/org/perses:perses_deploy.jar', target_commit=target_commit)
     return 'bazel-bin/src/org/perses/perses_deploy.jar'
 
 
-def build_kitten_binary() -> str:
-    _build_binary(binary_name='kitten', build_path='//kitten/src/org/perses/fuzzer:kitten_deploy.jar')
+def build_kitten_binary(target_commit: str) -> str:
+    _build_binary(binary_name='kitten', build_path='//kitten/src/org/perses/fuzzer:kitten_deploy.jar', target_commit=target_commit)
     return 'bazel-bin/kitten/src/org/perses/fuzzer/kitten_deploy.jar'
 
 
-def build_kitten_organizer_binary() -> str:
-    _build_binary(binary_name='kitten_organizer', build_path='//kitten/src/org/perses/fuzzer/organizer:kitten_organizer_deploy.jar')
+def build_kitten_organizer_binary(target_commit: str) -> str:
+    _build_binary(binary_name='kitten_organizer', build_path='//kitten/src/org/perses/fuzzer/organizer:kitten_organizer_deploy.jar', target_commit=target_commit)
     return 'bazel-bin/kitten/src/org/perses/fuzzer/organizer/kitten_organizer_deploy.jar'
 
 
-def check_version(jar_path: str, release_version: str):
-    # return True if perses version is consistent with current releasing version
-    command = ['java', '-jar', f'{jar_path}', '--version', ]
-    version_info = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout.read()
+def check_version_info(version_info: str, release_version: str, target_commit: str) -> None:
+    lines = version_info.splitlines()
+    for expected in (
+            f'version {release_version.removeprefix("v")}',
+            f'Git Version: {target_commit}',
+            'Git Status: Clean'):
+        if not any(line.endswith(expected) for line in lines):
+            raise Exception(
+                f"ERROR: the built jar does not report '{expected}'. "
+                f"Its --version output is:\n{version_info}")
 
-    version_info = version_info.decode(encoding='utf-8')
-    perses_version_number = version_info.splitlines()[0].split()[-1]
 
-    print(f"===== Perses version: v{perses_version_number}; Release version: {release_version}")
-
-    assert release_version.startswith('v'), release_version
-    if perses_version_number != release_version[1:]:
-        raise Exception("Error: Perses version check fails. Update version info in source code and commit.")
-    print("===== * PASSED : Version check")
-    return
+def check_version(jar_path: str, release_version: str, target_commit: str) -> None:
+    version_info = subprocess.check_output(
+        ['java', '-jar', jar_path, '--version'], stderr=subprocess.DEVNULL, text=True)
+    check_version_info(version_info, release_version, target_commit)
+    print(f"===== * PASSED : Version check of {jar_path}")
 
 
 def check_third_party_licenses() -> None:
@@ -176,11 +184,12 @@ def main():
     notes_file = prepare_notes_file(flags.notes_file, tag_name)
 
     # get built binary path
-    perses_binary_path = build_perses_binary()
-    check_version(perses_binary_path, tag_name)
+    perses_binary_path = build_perses_binary(target_commit)
+    check_version(perses_binary_path, tag_name, target_commit)
 
-    kitten_binary_path = build_kitten_binary()
-    kitten_organizer_binary_path = build_kitten_organizer_binary()
+    kitten_binary_path = build_kitten_binary(target_commit)
+    check_version(kitten_binary_path, tag_name, target_commit)
+    kitten_organizer_binary_path = build_kitten_organizer_binary(target_commit)
 
     # release
     call_gh_release(
