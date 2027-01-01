@@ -34,3 +34,23 @@ release_jar_digest() {
   fi
   echo "${digest#sha256:}"
 }
+
+# Prints the version that users currently get from the store's stable channel.
+stable_version() {
+  snapcraft status "$SNAP_NAME" --track latest --arch "$(dpkg --print-architecture)" \
+    | awk '$3 == "stable" {print $4; exit}'
+}
+
+# Fails unless this host can publish VERSION: logged in, and not yet on stable.
+check_store_is_ready() {
+  snapcraft whoami >/dev/null 2>&1 || {
+    echo "error: not logged in to the store; run 'snapcraft login' in a terminal." >&2
+    return 1
+  }
+  local current
+  current="$(stable_version)"
+  if [ "$current" = "$VERSION" ]; then
+    echo "error: $SNAP_NAME $VERSION is already on the stable channel." >&2
+    return 1
+  fi
+}

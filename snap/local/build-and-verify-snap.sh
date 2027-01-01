@@ -30,4 +30,4 @@ echo "== 3/3 Cross-distro check"
 
 sha256sum "$SNAP_FILE" | awk '{print $1}' > "$SNAP_FILE.verified"
 echo "== All checks passed: $SNAP_FILE"
-echo "   Upload with: snap/local/upload-snap.sh"
+echo "   Publish with: snap/local/upload-snap.sh"

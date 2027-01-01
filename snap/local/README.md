@@ -32,15 +32,22 @@ to keep the snap small; `javac` and the compiler API still work without it.
 After the GitHub release for the current `VERSION` exists:
 
 ```bash
+snap/local/publish-snap.sh
+```
+
+It asks for the sudo password at the start, and runs two scripts that can
+also be run on their own:
+
+```bash
 snap/local/build-and-verify-snap.sh   # build from the release jar, install-test (sudo), cross-distro check
-snap/local/upload-snap.sh             # upload the verified snap; prints the release command
+snap/local/upload-snap.sh             # upload the verified snap and release it to stable
 ```
 
 `build-and-verify-snap.sh` stops at the first failure and, only when every
 check passes, writes `<snap>.verified`. `upload-snap.sh` refuses a snap without
-a matching marker or whose jar is not the release jar. It uploads without
-releasing; run the `snapcraft release` command it prints once the revision is
-approved. The sections below describe each step.
+a matching marker or whose jar is not the release jar. The store
+reviews each upload automatically, and the script fails if the new version is
+not on `stable` afterwards. The sections below describe each step.
 
 ## Layout
 
@@ -49,8 +56,9 @@ snap/
 ├── snapcraft.yaml              # the recipe (must live in snap/, repo root, or build-aux/snap/)
 └── local/                      # snapcraft-recognized dir; left untouched, referenced via source:
     ├── README.md               # this file
+    ├── publish-snap.sh             # build-and-verify-snap → upload-snap
     ├── build-and-verify-snap.sh    # release build → verify-snap → verify-distros → .verified marker
-    ├── upload-snap.sh              # checks the marker and release jar, then snapcraft upload
+    ├── upload-snap.sh              # checks the marker and release jar, then uploads and releases to stable
     ├── lib.sh                      # paths, version and release-digest lookup shared by the scripts
     ├── build-snap-from-release.sh  # download release jar → check digest → snapcraft pack
     ├── build-snap-from-source.sh   # bazelisk build → stage jar → snapcraft pack (testing only)
@@ -171,18 +179,17 @@ version exist, in that order, so the VERSION file and the tag agree.
    snapcraft register perses      # if taken, pick e.g. perses-reducer and update name: in snapcraft.yaml
    ```
 
-2. Upload, then release to a channel:
+2. Upload the verified snap and release it to `stable`:
 
    ```bash
-   snap/local/upload-snap.sh                        # snapcraft upload; prints the revision number
-   snapcraft release perses <revision> stable
+   snap/local/upload-snap.sh
    ```
 
-   Keep the two steps separate: a classic revision waits in manual review
-   until the store grants it, and `--release` would only fail at that step.
+   If the upload works but the release does not, find the revision number with
+   `snapcraft revisions perses` and run `snapcraft release perses <revision> stable`.
 
-   Channels: `stable`, `candidate`, `beta`, `edge`. Use `edge`/`beta` for
-   pre-releases and promote later with
+   Channels: `stable`, `candidate`, `beta`, `edge`. For a pre-release, run
+   `snapcraft upload --release=edge <snap>` by hand and promote it later with
    `snapcraft release perses <revision> stable`.
 
 ### One-time: classic-confinement approval
