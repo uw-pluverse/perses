@@ -150,22 +150,10 @@ reduction_golden_test(
     test_script = "finishing_reducer_r.sh",
 )
 
-# Nothing else moves the global into main and joins it with its first assignment.
+# Nothing but the finishing stage moves the global into main and joins it with its first assignment.
 reduction_golden_test(
-    name = "finishing_stage_enabled",
-    golden_reduced_file = "golden_reduced_with_finishing_stage.c",
-    other_flags = {
-        "--enable-alter": "true",
-        "--enable-finishing-stage": "true",
-    },
-    source_file = "finishing_reducer_prog.c",
-    test_script = "finishing_reducer_r.sh",
-)
-
-# The counterpart of finishing_stage_enabled with the default of the flag.
-reduction_golden_test(
-    name = "finishing_stage_disabled",
-    golden_reduced_file = "golden_reduced_without_finishing_stage.c",
+    name = "finishing_stage",
+    golden_reduced_file = "golden_reduced_by_finishing_stage.c",
     other_flags = {"--enable-alter": "true"},
     source_file = "finishing_reducer_prog.c",
     test_script = "finishing_reducer_r.sh",

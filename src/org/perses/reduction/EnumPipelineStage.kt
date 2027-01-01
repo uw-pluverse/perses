@@ -66,10 +66,10 @@ enum class EnumPipelineStage(
   FINE_GRIT_SFC(excludedFromGlobalFixpoint = true),
 
   /**
-   * AST rewrites that save a last few tokens but take away options from the stages above, with
-   * --enable-finishing-stage. For example, a global variable moved into a function can no longer be
-   * merged with another global. With `--global-fixpoint`, one more loop follows if it changed the
-   * program.
+   * AST rewrites that save a last few tokens but take away options from the stages above. For
+   * example, a global variable moved into a function can no longer be merged with another global.
+   * Skipped if --enable-alter is false. With `--global-fixpoint`, one more loop follows if it changed
+   * the program.
    */
   FINISHING(excludedFromGlobalFixpoint = true),
 }

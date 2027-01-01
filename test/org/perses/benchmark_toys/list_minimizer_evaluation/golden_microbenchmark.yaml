@@ -112,4 +112,4 @@ recordingContext:
     \n  enableMimirForRegularNode: true\n  enableMimirDeleteDefWithAllItsConcreteUses:\
     \ false\n  javaLanguageServerCmd: \"start_jdtls.sh\"\n  clanguageServerCmd: \"\
     clangd-18\"\nalterFlags:\n  groupName: \"Alter Reducer Control\"\n  enableAlter:\
-    \ false\n  enableIdentifierReplacer: false\n  enableFinishingStage: false\n"
+    \ false\n  enableIdentifierReplacer: false\n"

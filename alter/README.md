@@ -62,9 +62,8 @@ bazelisk run //src/org/perses:perses -- \
 
 | Flag | Default | Effect |
 | --- | --- | --- |
-| `--enable-alter` | `true` | Runs the reducer of the input's language right after the main reducer, and the cross-file transformations after the per-file reduction. No effect on a language without an Alter reducer. |
+| `--enable-alter` | `true` | Runs the reducer of the input's language right after the main reducer, and the cross-file transformations after the per-file reduction. For C and C++, also runs transformations at the end of the pipeline that would hinder the other reducers earlier. No effect on a language without an Alter reducer. |
 | `--enable-identifier-replacer` | `false` | For C and C++, also replaces uses of an identifier with another one of the same kind near the end of the pipeline. Off because of its cost. Requires `--enable-alter true`. |
-| `--enable-finishing-stage` | `false` | For C and C++, runs transformations at the end of the pipeline that would hinder the other reducers earlier, such as moving a global variable into the function that uses it. The main loop then runs once more if the program changed. Requires `--enable-alter true`. |
 
 Like the other reducers, the Alter reducers can also be the main reducer, with
 `--alg alter_cxx_reducer` or `--alg alter_java_reducer`, whatever the value of `--enable-alter`.

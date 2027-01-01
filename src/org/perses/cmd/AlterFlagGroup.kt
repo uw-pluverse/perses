@@ -48,26 +48,10 @@ class AlterFlagGroup : AbstractCommandLineFlagGroup(groupName = "Alter Reducer C
   )
   var enableIdentifierReplacer = false
 
-  @Parameter(
-    names = ["--enable-finishing-stage"],
-    description =
-      "At the end of the pipeline, apply program transformations that save a last few tokens " +
-        "but would hinder the reducers before it, such as moving a global variable into the " +
-        "function that uses it. Available for C and C++; other languages ignore it. Requires " +
-        "--enable-alter true.",
-    arity = 1,
-    order = 2,
-  )
-  var enableFinishingStage = false
-
   override fun validate() {
     require(!enableIdentifierReplacer || enableAlter) {
       "--enable-identifier-replacer true rejects --enable-alter false: the identifier replacer " +
         "is one of the alter reducers."
-    }
-    require(!enableFinishingStage || enableAlter) {
-      "--enable-finishing-stage true rejects --enable-alter false: the finishing stage runs an " +
-        "alter reducer."
     }
   }
 }

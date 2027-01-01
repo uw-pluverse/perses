@@ -430,9 +430,8 @@ abstract class AbstractProgramReductionDriver(
         AlterRegistry
           .finishingReducerFor(languageKind())
           // --alg may choose it as the main algorithm; it must not run twice.
-          ?.takeIf {
-            cmd.alterFlags.enableFinishingStage && it != atomicMainReducerStep.reducer
-          }?.let { repeatWithCleanup(it, cleanupReducerStep) }
+          ?.takeIf { cmd.alterFlags.enableAlter && it != atomicMainReducerStep.reducer }
+          ?.let { repeatWithCleanup(it, cleanupReducerStep) }
     }
 
   private val globalFixpointEnabled: Boolean
