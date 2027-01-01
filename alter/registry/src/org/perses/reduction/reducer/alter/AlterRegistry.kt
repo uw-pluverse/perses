@@ -86,6 +86,10 @@ object AlterRegistry {
   fun identifierReplacerFor(language: LanguageKind): AbstractAlterReducerAnnotation? =
     identifierReplacers[language]
 
+  /** Runs last, as its transformations take away options from the other reducers. */
+  fun finishingReducerFor(language: LanguageKind): AbstractAlterReducerAnnotation? =
+    finishingReducers[language]
+
   fun crossFileTransformationsFor(
     languages: Collection<LanguageKind>,
   ): ImmutableList<CrossFileProgramTransformation> =

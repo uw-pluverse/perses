@@ -276,11 +276,13 @@ abstract class AbstractProgramReductionDriver(
 
     val mainPlan =
       if (globalFixpointEnabled) {
+        val finishingStage = EnumPipelineStage.FINISHING
         val (slowStages, repeatedStages) =
-          EnumPipelineStage.entries.partition { it.excludedFromGlobalFixpoint }
+          (EnumPipelineStage.entries - finishingStage).partition { it.excludedFromGlobalFixpoint }
         ReducerExecutionPlan.globalFixpoint(
           repeatedSteps = concatenate(buildStages(repeatedStages)),
           slowSteps = buildStages(slowStages).takeIf { it.isNotEmpty() }?.let { concatenate(it) },
+          finishingSteps = buildStages(listOf(finishingStage)).singleOrNull(),
         )
       } else {
         concatenate(buildStages(EnumPipelineStage.entries))
@@ -423,6 +425,14 @@ abstract class AbstractProgramReductionDriver(
           steps = sfcReducerAnnotations().map { repeatWithCleanup(it, cleanupReducerStep) },
           overallFixpoint = cmd.sfcFlags.enableFixpoint,
         )
+
+      EnumPipelineStage.FINISHING ->
+        AlterRegistry
+          .finishingReducerFor(languageKind())
+          // --alg may choose it as the main algorithm; it must not run twice.
+          ?.takeIf {
+            cmd.alterFlags.enableFinishingStage && it != atomicMainReducerStep.reducer
+          }?.let { repeatWithCleanup(it, cleanupReducerStep) }
     }
 
   private val globalFixpointEnabled: Boolean

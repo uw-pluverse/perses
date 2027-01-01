@@ -33,18 +33,20 @@ class ReducerExecutionPlan(
 
     /**
      * Repeats [repeatedSteps] to a fixpoint, then runs [slowSteps] once. If they changed the program,
-     * even without shrinking it, [repeatedSteps] get a second fixpoint to build on the change.
+     * even without shrinking it, [repeatedSteps] get a second fixpoint to build on the change. The
+     * same goes for [finishingSteps] after that.
      */
     fun globalFixpoint(
       repeatedSteps: AbstractExecutionPlanStep,
       slowSteps: AbstractExecutionPlanStep?,
+      finishingSteps: AbstractExecutionPlanStep? = null,
     ): AbstractExecutionPlanStep {
       val loop = makeSureToWrapWithFixpoint(repeatedSteps)
-      return if (slowSteps == null) {
-        loop
-      } else {
-        concatenate(loop, ifProgressed(slowSteps) { loop })
-      }
+      return concatenate(
+        loop,
+        slowSteps?.let { ifProgressed(it) { loop } },
+        finishingSteps?.let { ifProgressed(it) { loop } },
+      )
     }
 
     fun concatenate(steps: List<AbstractExecutionPlanStep>): AbstractExecutionPlanStep =

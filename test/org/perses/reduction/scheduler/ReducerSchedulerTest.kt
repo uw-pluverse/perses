@@ -319,6 +319,33 @@ class ReducerSchedulerTest {
   }
 
   @Test
+  fun testTheGlobalFixpointLoopsAgainAfterTheFinishingSteps() {
+    val plan =
+      globalFixpoint(
+        repeatedSteps = atomic(FAKE_REDUCER),
+        slowSteps = atomic(SLOW_REDUCER),
+        finishingSteps = atomic(OTHER_REDUCER),
+      )
+    assertThat(plan.toDefinition().prettyPrint()).isEqualTo(
+      """
+      fixpoint (smaller) {
+          fake
+      }
+      if (slow) {
+          fixpoint (smaller) {
+              fake
+          }
+      }
+      if (other) {
+          fixpoint (smaller) {
+              fake
+          }
+      }
+      """.trimIndent(),
+    )
+  }
+
+  @Test
   fun testAPlanListsEveryReducerItCanRunInOrder() {
     val plan =
       ReducerExecutionPlan(

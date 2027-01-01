@@ -163,6 +163,17 @@ class CommandOptionsTest {
   }
 
   @Test
+  fun testFinishingStageWithoutAlterIsRejected() {
+    val flags =
+      PersesCommandOptions().alterFlags.apply {
+        enableAlter = false
+        enableFinishingStage = true
+      }
+    val e = assertThrows(IllegalArgumentException::class.java) { flags.validate() }
+    assertThat(e).hasMessageThat().contains("--enable-alter false")
+  }
+
+  @Test
   fun testCopyParameterValuesFrom() {
     val filled = PersesCommandOptions()
     val empty = PersesCommandOptions()
