@@ -132,3 +132,20 @@ reduction_golden_test(
     source_file = "default_main_prog.c",
     test_script = "default_main_r.sh",
 )
+
+sanity_test(
+    name = "finishing_reducer_prog_sanity_test",
+    source_files = ["finishing_reducer_prog.c"],
+    test_script = "finishing_reducer_r.sh",
+)
+
+# Runs only the finishing reducer, selected by its short name to cover its registration.
+reduction_golden_test(
+    name = "alter_cxx_finishing_reducer_integration",
+    enable_token_reducer = False,
+    golden_reduced_file = "golden_reduced_with_finishing_reducer_as_main_reducer.c",
+    other_flags = {"--enable-latra": "false"},
+    reduction_algorithm = "alter_cxx_finishing_reducer",
+    source_file = "finishing_reducer_prog.c",
+    test_script = "finishing_reducer_r.sh",
+)

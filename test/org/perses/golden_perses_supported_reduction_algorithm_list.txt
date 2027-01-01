@@ -7,575 +7,579 @@ All available reduction algorithms:
     desc : Perform fine-grit language-specific program transformations.
     class: org.perses.reduction.reducer.latra.FineGritLatraReducerAnnotation
 
- 3: alter_cxx_identifier_replacer
+ 3: alter_cxx_finishing_reducer
+    desc : Apply the C/C++ AST transformations that save tokens only at the end of a reduction.
+    class: org.perses.reduction.reducer.alter.AlterCxxFinishingReducerAnnotation
+
+ 4: alter_cxx_identifier_replacer
     desc : Replace the uses of a C/C++ variable, function or field with another one of the same kind.
     class: org.perses.reduction.reducer.alter.CxxIdentifierReplacementReducerAnnotation
 
- 4: alter_cxx_reducer
+ 5: alter_cxx_reducer
     desc : Apply C/C++ AST transformations as a reduction step.
     class: org.perses.reduction.reducer.alter.AlterCxxReducerAnnotation
 
- 5: alter_java_reducer
+ 6: alter_java_reducer
     desc : Apply Java AST transformations as a reduction step.
     class: org.perses.reduction.reducer.alter.AlterJavaReducerAnnotation
 
- 6: canonical_concurrent_state_line_slicer
+ 7: canonical_concurrent_state_line_slicer
     desc : A canonical-facade concurrent state based line slicer
     class: org.perses.reduction.reducer.token.CanonicalConcurrentStateBasedLineSlicer$CompositeReducerAnnotation
 
- 7: canonical_concurrent_state_line_slicer@1
+ 8: canonical_concurrent_state_line_slicer@1
     desc : A canonical-facade concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.CanonicalConcurrentStateBasedLineSlicer$Companion$CanonicalConcurrentStateLineSlicerAnnotation
 
- 8: canonical_concurrent_state_line_slicer@10
+ 9: canonical_concurrent_state_line_slicer@10
     desc : A canonical-facade concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.CanonicalConcurrentStateBasedLineSlicer$Companion$CanonicalConcurrentStateLineSlicerAnnotation
 
- 9: canonical_concurrent_state_line_slicer@11
+10: canonical_concurrent_state_line_slicer@11
     desc : A canonical-facade concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.CanonicalConcurrentStateBasedLineSlicer$Companion$CanonicalConcurrentStateLineSlicerAnnotation
 
-10: canonical_concurrent_state_line_slicer@12
+11: canonical_concurrent_state_line_slicer@12
     desc : A canonical-facade concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.CanonicalConcurrentStateBasedLineSlicer$Companion$CanonicalConcurrentStateLineSlicerAnnotation
 
-11: canonical_concurrent_state_line_slicer@13
+12: canonical_concurrent_state_line_slicer@13
     desc : A canonical-facade concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.CanonicalConcurrentStateBasedLineSlicer$Companion$CanonicalConcurrentStateLineSlicerAnnotation
 
-12: canonical_concurrent_state_line_slicer@14
+13: canonical_concurrent_state_line_slicer@14
     desc : A canonical-facade concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.CanonicalConcurrentStateBasedLineSlicer$Companion$CanonicalConcurrentStateLineSlicerAnnotation
 
-13: canonical_concurrent_state_line_slicer@15
+14: canonical_concurrent_state_line_slicer@15
     desc : A canonical-facade concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.CanonicalConcurrentStateBasedLineSlicer$Companion$CanonicalConcurrentStateLineSlicerAnnotation
 
-14: canonical_concurrent_state_line_slicer@16
+15: canonical_concurrent_state_line_slicer@16
     desc : A canonical-facade concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.CanonicalConcurrentStateBasedLineSlicer$Companion$CanonicalConcurrentStateLineSlicerAnnotation
 
-15: canonical_concurrent_state_line_slicer@2
+16: canonical_concurrent_state_line_slicer@2
     desc : A canonical-facade concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.CanonicalConcurrentStateBasedLineSlicer$Companion$CanonicalConcurrentStateLineSlicerAnnotation
 
-16: canonical_concurrent_state_line_slicer@3
+17: canonical_concurrent_state_line_slicer@3
     desc : A canonical-facade concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.CanonicalConcurrentStateBasedLineSlicer$Companion$CanonicalConcurrentStateLineSlicerAnnotation
 
-17: canonical_concurrent_state_line_slicer@4
+18: canonical_concurrent_state_line_slicer@4
     desc : A canonical-facade concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.CanonicalConcurrentStateBasedLineSlicer$Companion$CanonicalConcurrentStateLineSlicerAnnotation
 
-18: canonical_concurrent_state_line_slicer@5
+19: canonical_concurrent_state_line_slicer@5
     desc : A canonical-facade concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.CanonicalConcurrentStateBasedLineSlicer$Companion$CanonicalConcurrentStateLineSlicerAnnotation
 
-19: canonical_concurrent_state_line_slicer@6
+20: canonical_concurrent_state_line_slicer@6
     desc : A canonical-facade concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.CanonicalConcurrentStateBasedLineSlicer$Companion$CanonicalConcurrentStateLineSlicerAnnotation
 
-20: canonical_concurrent_state_line_slicer@7
+21: canonical_concurrent_state_line_slicer@7
     desc : A canonical-facade concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.CanonicalConcurrentStateBasedLineSlicer$Companion$CanonicalConcurrentStateLineSlicerAnnotation
 
-21: canonical_concurrent_state_line_slicer@8
+22: canonical_concurrent_state_line_slicer@8
     desc : A canonical-facade concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.CanonicalConcurrentStateBasedLineSlicer$Companion$CanonicalConcurrentStateLineSlicerAnnotation
 
-22: canonical_concurrent_state_line_slicer@9
+23: canonical_concurrent_state_line_slicer@9
     desc : A canonical-facade concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.CanonicalConcurrentStateBasedLineSlicer$Companion$CanonicalConcurrentStateLineSlicerAnnotation
 
-23: canonical_line_based_concurrent_token_slicer
+24: canonical_line_based_concurrent_token_slicer
     desc : 
     class: org.perses.reduction.reducer.token.CanonicalLineBasedConcurrentTokenSlicer$CompositeReducerAnnotation
 
-24: canonical_line_based_concurrent_token_slicer@1
+25: canonical_line_based_concurrent_token_slicer@1
     desc : canonical-facade line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.CanonicalLineBasedConcurrentTokenSlicer$CanonicalLineBasedConcurrentTokenSlicerAnnotation
 
-25: canonical_line_based_concurrent_token_slicer@10
+26: canonical_line_based_concurrent_token_slicer@10
     desc : canonical-facade line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.CanonicalLineBasedConcurrentTokenSlicer$CanonicalLineBasedConcurrentTokenSlicerAnnotation
 
-26: canonical_line_based_concurrent_token_slicer@11
+27: canonical_line_based_concurrent_token_slicer@11
     desc : canonical-facade line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.CanonicalLineBasedConcurrentTokenSlicer$CanonicalLineBasedConcurrentTokenSlicerAnnotation
 
-27: canonical_line_based_concurrent_token_slicer@12
+28: canonical_line_based_concurrent_token_slicer@12
     desc : canonical-facade line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.CanonicalLineBasedConcurrentTokenSlicer$CanonicalLineBasedConcurrentTokenSlicerAnnotation
 
-28: canonical_line_based_concurrent_token_slicer@13
+29: canonical_line_based_concurrent_token_slicer@13
     desc : canonical-facade line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.CanonicalLineBasedConcurrentTokenSlicer$CanonicalLineBasedConcurrentTokenSlicerAnnotation
 
-29: canonical_line_based_concurrent_token_slicer@14
+30: canonical_line_based_concurrent_token_slicer@14
     desc : canonical-facade line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.CanonicalLineBasedConcurrentTokenSlicer$CanonicalLineBasedConcurrentTokenSlicerAnnotation
 
-30: canonical_line_based_concurrent_token_slicer@15
+31: canonical_line_based_concurrent_token_slicer@15
     desc : canonical-facade line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.CanonicalLineBasedConcurrentTokenSlicer$CanonicalLineBasedConcurrentTokenSlicerAnnotation
 
-31: canonical_line_based_concurrent_token_slicer@16
+32: canonical_line_based_concurrent_token_slicer@16
     desc : canonical-facade line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.CanonicalLineBasedConcurrentTokenSlicer$CanonicalLineBasedConcurrentTokenSlicerAnnotation
 
-32: canonical_line_based_concurrent_token_slicer@2
+33: canonical_line_based_concurrent_token_slicer@2
     desc : canonical-facade line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.CanonicalLineBasedConcurrentTokenSlicer$CanonicalLineBasedConcurrentTokenSlicerAnnotation
 
-33: canonical_line_based_concurrent_token_slicer@3
+34: canonical_line_based_concurrent_token_slicer@3
     desc : canonical-facade line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.CanonicalLineBasedConcurrentTokenSlicer$CanonicalLineBasedConcurrentTokenSlicerAnnotation
 
-34: canonical_line_based_concurrent_token_slicer@4
+35: canonical_line_based_concurrent_token_slicer@4
     desc : canonical-facade line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.CanonicalLineBasedConcurrentTokenSlicer$CanonicalLineBasedConcurrentTokenSlicerAnnotation
 
-35: canonical_line_based_concurrent_token_slicer@5
+36: canonical_line_based_concurrent_token_slicer@5
     desc : canonical-facade line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.CanonicalLineBasedConcurrentTokenSlicer$CanonicalLineBasedConcurrentTokenSlicerAnnotation
 
-36: canonical_line_based_concurrent_token_slicer@6
+37: canonical_line_based_concurrent_token_slicer@6
     desc : canonical-facade line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.CanonicalLineBasedConcurrentTokenSlicer$CanonicalLineBasedConcurrentTokenSlicerAnnotation
 
-37: canonical_line_based_concurrent_token_slicer@7
+38: canonical_line_based_concurrent_token_slicer@7
     desc : canonical-facade line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.CanonicalLineBasedConcurrentTokenSlicer$CanonicalLineBasedConcurrentTokenSlicerAnnotation
 
-38: canonical_line_based_concurrent_token_slicer@8
+39: canonical_line_based_concurrent_token_slicer@8
     desc : canonical-facade line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.CanonicalLineBasedConcurrentTokenSlicer$CanonicalLineBasedConcurrentTokenSlicerAnnotation
 
-39: canonical_line_based_concurrent_token_slicer@9
+40: canonical_line_based_concurrent_token_slicer@9
     desc : canonical-facade line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.CanonicalLineBasedConcurrentTokenSlicer$CanonicalLineBasedConcurrentTokenSlicerAnnotation
 
-40: canonical_sequential_line_slicer
+41: canonical_sequential_line_slicer
     desc : 
     class: org.perses.reduction.reducer.token.CanonicalLineBasedTokenSlicer$META
 
-41: concurrent_state_ddmin
+42: concurrent_state_ddmin
     desc : A parallel ddmin
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedDeltaReducer$META
 
-42: concurrent_state_line_slicer
+43: concurrent_state_line_slicer
     desc : A concurrent state based line slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedLineSlicer$CompositeReducerAnnotation
 
-43: concurrent_state_line_slicer@1
+44: concurrent_state_line_slicer@1
     desc : A concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedLineSlicer$Companion$ConcurrentStateLineSlicerAnnotation
 
-44: concurrent_state_line_slicer@10
+45: concurrent_state_line_slicer@10
     desc : A concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedLineSlicer$Companion$ConcurrentStateLineSlicerAnnotation
 
-45: concurrent_state_line_slicer@11
+46: concurrent_state_line_slicer@11
     desc : A concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedLineSlicer$Companion$ConcurrentStateLineSlicerAnnotation
 
-46: concurrent_state_line_slicer@12
+47: concurrent_state_line_slicer@12
     desc : A concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedLineSlicer$Companion$ConcurrentStateLineSlicerAnnotation
 
-47: concurrent_state_line_slicer@13
+48: concurrent_state_line_slicer@13
     desc : A concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedLineSlicer$Companion$ConcurrentStateLineSlicerAnnotation
 
-48: concurrent_state_line_slicer@14
+49: concurrent_state_line_slicer@14
     desc : A concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedLineSlicer$Companion$ConcurrentStateLineSlicerAnnotation
 
-49: concurrent_state_line_slicer@15
+50: concurrent_state_line_slicer@15
     desc : A concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedLineSlicer$Companion$ConcurrentStateLineSlicerAnnotation
 
-50: concurrent_state_line_slicer@16
+51: concurrent_state_line_slicer@16
     desc : A concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedLineSlicer$Companion$ConcurrentStateLineSlicerAnnotation
 
-51: concurrent_state_line_slicer@2
+52: concurrent_state_line_slicer@2
     desc : A concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedLineSlicer$Companion$ConcurrentStateLineSlicerAnnotation
 
-52: concurrent_state_line_slicer@3
+53: concurrent_state_line_slicer@3
     desc : A concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedLineSlicer$Companion$ConcurrentStateLineSlicerAnnotation
 
-53: concurrent_state_line_slicer@4
+54: concurrent_state_line_slicer@4
     desc : A concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedLineSlicer$Companion$ConcurrentStateLineSlicerAnnotation
 
-54: concurrent_state_line_slicer@5
+55: concurrent_state_line_slicer@5
     desc : A concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedLineSlicer$Companion$ConcurrentStateLineSlicerAnnotation
 
-55: concurrent_state_line_slicer@6
+56: concurrent_state_line_slicer@6
     desc : A concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedLineSlicer$Companion$ConcurrentStateLineSlicerAnnotation
 
-56: concurrent_state_line_slicer@7
+57: concurrent_state_line_slicer@7
     desc : A concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedLineSlicer$Companion$ConcurrentStateLineSlicerAnnotation
 
-57: concurrent_state_line_slicer@8
+58: concurrent_state_line_slicer@8
     desc : A concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedLineSlicer$Companion$ConcurrentStateLineSlicerAnnotation
 
-58: concurrent_state_line_slicer@9
+59: concurrent_state_line_slicer@9
     desc : A concurrent state-based line slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedLineSlicer$Companion$ConcurrentStateLineSlicerAnnotation
 
-59: concurrent_state_token_slicer
+60: concurrent_state_token_slicer
     desc : A concurrent state-based token slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedTokenSlicer$CompositeReducerAnnotation
 
-60: concurrent_state_token_slicer@1
+61: concurrent_state_token_slicer@1
     desc : A concurrent state-based token slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedTokenSlicer$ConcurrentStateTokenSlicerAnnotation
 
-61: concurrent_state_token_slicer@10
+62: concurrent_state_token_slicer@10
     desc : A concurrent state-based token slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedTokenSlicer$ConcurrentStateTokenSlicerAnnotation
 
-62: concurrent_state_token_slicer@11
+63: concurrent_state_token_slicer@11
     desc : A concurrent state-based token slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedTokenSlicer$ConcurrentStateTokenSlicerAnnotation
 
-63: concurrent_state_token_slicer@12
+64: concurrent_state_token_slicer@12
     desc : A concurrent state-based token slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedTokenSlicer$ConcurrentStateTokenSlicerAnnotation
 
-64: concurrent_state_token_slicer@13
+65: concurrent_state_token_slicer@13
     desc : A concurrent state-based token slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedTokenSlicer$ConcurrentStateTokenSlicerAnnotation
 
-65: concurrent_state_token_slicer@14
+66: concurrent_state_token_slicer@14
     desc : A concurrent state-based token slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedTokenSlicer$ConcurrentStateTokenSlicerAnnotation
 
-66: concurrent_state_token_slicer@15
+67: concurrent_state_token_slicer@15
     desc : A concurrent state-based token slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedTokenSlicer$ConcurrentStateTokenSlicerAnnotation
 
-67: concurrent_state_token_slicer@16
+68: concurrent_state_token_slicer@16
     desc : A concurrent state-based token slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedTokenSlicer$ConcurrentStateTokenSlicerAnnotation
 
-68: concurrent_state_token_slicer@2
+69: concurrent_state_token_slicer@2
     desc : A concurrent state-based token slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedTokenSlicer$ConcurrentStateTokenSlicerAnnotation
 
-69: concurrent_state_token_slicer@3
+70: concurrent_state_token_slicer@3
     desc : A concurrent state-based token slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedTokenSlicer$ConcurrentStateTokenSlicerAnnotation
 
-70: concurrent_state_token_slicer@4
+71: concurrent_state_token_slicer@4
     desc : A concurrent state-based token slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedTokenSlicer$ConcurrentStateTokenSlicerAnnotation
 
-71: concurrent_state_token_slicer@5
+72: concurrent_state_token_slicer@5
     desc : A concurrent state-based token slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedTokenSlicer$ConcurrentStateTokenSlicerAnnotation
 
-72: concurrent_state_token_slicer@6
+73: concurrent_state_token_slicer@6
     desc : A concurrent state-based token slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedTokenSlicer$ConcurrentStateTokenSlicerAnnotation
 
-73: concurrent_state_token_slicer@7
+74: concurrent_state_token_slicer@7
     desc : A concurrent state-based token slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedTokenSlicer$ConcurrentStateTokenSlicerAnnotation
 
-74: concurrent_state_token_slicer@8
+75: concurrent_state_token_slicer@8
     desc : A concurrent state-based token slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedTokenSlicer$ConcurrentStateTokenSlicerAnnotation
 
-75: concurrent_state_token_slicer@9
+76: concurrent_state_token_slicer@9
     desc : A concurrent state-based token slicer
     class: org.perses.reduction.reducer.token.ConcurrentStateBasedTokenSlicer$ConcurrentStateTokenSlicerAnnotation
 
-76: concurrent_token_slicer
+77: concurrent_token_slicer
     desc : 
     class: org.perses.reduction.reducer.token.ConcurrentTokenSlicer$CompositeReducerAnnotation
 
-77: concurrent_token_slicer@1
+78: concurrent_token_slicer@1
     desc : concurrent token slicer
     class: org.perses.reduction.reducer.token.ConcurrentTokenSlicer$ConcurrentTokenSlicerAnnotation
 
-78: concurrent_token_slicer@10
+79: concurrent_token_slicer@10
     desc : concurrent token slicer
     class: org.perses.reduction.reducer.token.ConcurrentTokenSlicer$ConcurrentTokenSlicerAnnotation
 
-79: concurrent_token_slicer@11
+80: concurrent_token_slicer@11
     desc : concurrent token slicer
     class: org.perses.reduction.reducer.token.ConcurrentTokenSlicer$ConcurrentTokenSlicerAnnotation
 
-80: concurrent_token_slicer@12
+81: concurrent_token_slicer@12
     desc : concurrent token slicer
     class: org.perses.reduction.reducer.token.ConcurrentTokenSlicer$ConcurrentTokenSlicerAnnotation
 
-81: concurrent_token_slicer@13
+82: concurrent_token_slicer@13
     desc : concurrent token slicer
     class: org.perses.reduction.reducer.token.ConcurrentTokenSlicer$ConcurrentTokenSlicerAnnotation
 
-82: concurrent_token_slicer@14
+83: concurrent_token_slicer@14
     desc : concurrent token slicer
     class: org.perses.reduction.reducer.token.ConcurrentTokenSlicer$ConcurrentTokenSlicerAnnotation
 
-83: concurrent_token_slicer@15
+84: concurrent_token_slicer@15
     desc : concurrent token slicer
     class: org.perses.reduction.reducer.token.ConcurrentTokenSlicer$ConcurrentTokenSlicerAnnotation
 
-84: concurrent_token_slicer@16
+85: concurrent_token_slicer@16
     desc : concurrent token slicer
     class: org.perses.reduction.reducer.token.ConcurrentTokenSlicer$ConcurrentTokenSlicerAnnotation
 
-85: concurrent_token_slicer@2
+86: concurrent_token_slicer@2
     desc : concurrent token slicer
     class: org.perses.reduction.reducer.token.ConcurrentTokenSlicer$ConcurrentTokenSlicerAnnotation
 
-86: concurrent_token_slicer@3
+87: concurrent_token_slicer@3
     desc : concurrent token slicer
     class: org.perses.reduction.reducer.token.ConcurrentTokenSlicer$ConcurrentTokenSlicerAnnotation
 
-87: concurrent_token_slicer@4
+88: concurrent_token_slicer@4
     desc : concurrent token slicer
     class: org.perses.reduction.reducer.token.ConcurrentTokenSlicer$ConcurrentTokenSlicerAnnotation
 
-88: concurrent_token_slicer@5
+89: concurrent_token_slicer@5
     desc : concurrent token slicer
     class: org.perses.reduction.reducer.token.ConcurrentTokenSlicer$ConcurrentTokenSlicerAnnotation
 
-89: concurrent_token_slicer@6
+90: concurrent_token_slicer@6
     desc : concurrent token slicer
     class: org.perses.reduction.reducer.token.ConcurrentTokenSlicer$ConcurrentTokenSlicerAnnotation
 
-90: concurrent_token_slicer@7
+91: concurrent_token_slicer@7
     desc : concurrent token slicer
     class: org.perses.reduction.reducer.token.ConcurrentTokenSlicer$ConcurrentTokenSlicerAnnotation
 
-91: concurrent_token_slicer@8
+92: concurrent_token_slicer@8
     desc : concurrent token slicer
     class: org.perses.reduction.reducer.token.ConcurrentTokenSlicer$ConcurrentTokenSlicerAnnotation
 
-92: concurrent_token_slicer@9
+93: concurrent_token_slicer@9
     desc : concurrent token slicer
     class: org.perses.reduction.reducer.token.ConcurrentTokenSlicer$ConcurrentTokenSlicerAnnotation
 
-93: ddmin
+94: ddmin
     desc : 
     class: org.perses.reduction.reducer.token.DeltaDebuggingReducer$META
 
-94: delimiter_pair
+95: delimiter_pair
     desc : delete matching (), {} and [] pairs, keeping their contents
     class: org.perses.reduction.reducer.token.DelimiterPairReducer$META
 
-95: dyck_node_reducer
+96: dyck_node_reducer
     desc : 
     class: org.perses.reduction.reducer.PersesNodeReducerAnnotations$Dyck
 
-96: hdd
+97: hdd
     desc : A variant of HDD.
     class: org.perses.reduction.reducer.hdd.HDDReducerAnnotations$Hdd
 
-97: hdd-mimir
+98: hdd-mimir
     desc : A variant of HDD with Mimir enabled.
     class: org.perses.reduction.reducer.hdd.HDDReducerAnnotations$HddWithMimir
 
-98: line_based_concurrent_token_slicer
+99: line_based_concurrent_token_slicer
     desc : 
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$CompositeReducerAnnotation
 
-99: line_based_concurrent_token_slicer@1
+100: line_based_concurrent_token_slicer@1
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-100: line_based_concurrent_token_slicer@10
+101: line_based_concurrent_token_slicer@10
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-101: line_based_concurrent_token_slicer@11
+102: line_based_concurrent_token_slicer@11
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-102: line_based_concurrent_token_slicer@12
+103: line_based_concurrent_token_slicer@12
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-103: line_based_concurrent_token_slicer@13
+104: line_based_concurrent_token_slicer@13
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-104: line_based_concurrent_token_slicer@14
+105: line_based_concurrent_token_slicer@14
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-105: line_based_concurrent_token_slicer@15
+106: line_based_concurrent_token_slicer@15
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-106: line_based_concurrent_token_slicer@16
+107: line_based_concurrent_token_slicer@16
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-107: line_based_concurrent_token_slicer@2
+108: line_based_concurrent_token_slicer@2
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-108: line_based_concurrent_token_slicer@3
+109: line_based_concurrent_token_slicer@3
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-109: line_based_concurrent_token_slicer@4
+110: line_based_concurrent_token_slicer@4
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-110: line_based_concurrent_token_slicer@5
+111: line_based_concurrent_token_slicer@5
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-111: line_based_concurrent_token_slicer@6
+112: line_based_concurrent_token_slicer@6
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-112: line_based_concurrent_token_slicer@7
+113: line_based_concurrent_token_slicer@7
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-113: line_based_concurrent_token_slicer@8
+114: line_based_concurrent_token_slicer@8
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-114: line_based_concurrent_token_slicer@9
+115: line_based_concurrent_token_slicer@9
     desc : line-based concurrent token slicer
     class: org.perses.reduction.reducer.token.LineBasedConcurrentTokenSlicer$LineBasedConcurrentTokenSlicerAnnotation
 
-115: llm_based_data_type_elimination_reducer
+116: llm_based_data_type_elimination_reducer
     desc : Invoke LLMs for data type elimination.
     class: org.perses.reduction.reducer.lpr.LlmBasedDataTypeEliminationReducer$META
 
-116: llm_based_data_type_simplification_reducer
+117: llm_based_data_type_simplification_reducer
     desc : Invoke LLMs for data type simplification.
     class: org.perses.reduction.reducer.lpr.LlmBasedDataTypeSimplificationReducer$META
 
-117: llm_based_function_inlining_reducer
+118: llm_based_function_inlining_reducer
     desc : Invoke LLMs for function inlining.
     class: org.perses.reduction.reducer.lpr.LlmBasedFunctionInliningReducer$META
 
-118: llm_based_loop_unrolling_reducer
+119: llm_based_loop_unrolling_reducer
     desc : Invoke LLMs for loop unrolling.
     class: org.perses.reduction.reducer.lpr.LlmBasedLoopUnrollingReducer$META
 
-119: llm_based_variable_elimination_reducer
+120: llm_based_variable_elimination_reducer
     desc : Invoke LLMs for variable elimination.
     class: org.perses.reduction.reducer.lpr.LlmBasedVariableEliminationReducer$META
 
-120: mimir
+121: mimir
     desc : 
     class: org.perses.reduction.reducer.PersesNodeReducerAnnotations$Mimir
 
-121: node-bfs
+122: node-bfs
     desc : 
     class: org.perses.reduction.reducer.PersesNodeReducerAnnotations$Bfs
 
-122: node-dfs
+123: node-dfs
     desc : 
     class: org.perses.reduction.reducer.PersesNodeReducerAnnotations$Dfs
 
-123: node_priority
+124: node_priority
     desc : 
     class: org.perses.reduction.reducer.PersesNodeReducerAnnotations$PrioritizedDfs
 
-124: node_priority-bfs
+125: node_priority-bfs
     desc : 
     class: org.perses.reduction.reducer.PersesNodeReducerAnnotations$PrioritizedBfs
 
-125: pristine_dyck_node_reducer
+126: pristine_dyck_node_reducer
     desc : 
     class: org.perses.reduction.reducer.PersesNodeReducerAnnotations$PristineDyck
 
-126: pristine_hdd
+127: pristine_hdd
     desc : 
     class: org.perses.reduction.reducer.hdd.PristineHDDReducer$META
 
-127: sequential_line_slicer
+128: sequential_line_slicer
     desc : 
     class: org.perses.reduction.reducer.token.LineBasedTokenSlicer$META
 
-128: sfc_identifier_use_elimination
+129: sfc_identifier_use_elimination
     desc : Get rid of one use of an identifier by replacing an ancestor of it with a smaller subtree of another alternative, built without the subtrees that contain the use.
     class: org.perses.reduction.reducer.sfc.IdentifierUseEliminationReducer$META
 
-129: sfc_smaller_structure_replacement
+130: sfc_smaller_structure_replacement
     desc : Replace a subtree with a smaller subtree of another alternative of the same rule, spelling again the content of the subtrees under the original one.
     class: org.perses.reduction.reducer.sfc.SmallerStructureReplacementReducer$META
 
-130: sfc_structure_canonicalization
+131: sfc_structure_canonicalization
     desc : Replace a subtree with a subtree of the same size that comes from an alternative the grammar spells earlier, so that programs converge on the same structures.
     class: org.perses.reduction.reducer.sfc.StructureCanonicalizationReducer$META
 
-131: subtree_replacer
+132: subtree_replacer
     desc : Randomly pick up a subtree, and replace it with another subtree of the same type.
     class: org.perses.reduction.reducer.vulcan.SubTreeReplacementReducer$META
 
-132: token_canonicalizer
+133: token_canonicalizer
     desc : 
     class: org.perses.reduction.reducer.trec.TokenCanonicalizer$META
 
-133: token_pattern_reducer
+134: token_pattern_reducer
     desc : traverse all the sets that contain a fixed number (pattern size) of consecutive nodes in each level of the parse tree, and try all possible patterns of deletions.
     class: org.perses.reduction.reducer.pattern.LocalExhaustivePatternReducer$META
 
-134: token_replacer
+135: token_replacer
     desc : Randomly pick up an identifier or a set of identifiers, and replace it with another identifier.
     class: org.perses.reduction.reducer.vulcan.IdentifierReplacementReducer$META
 
-135: token_slicer
+136: token_slicer
     desc : 
     class: org.perses.reduction.reducer.token.TokenSlicer$META
 
-136: topformflat
+137: topformflat
     desc : topformflat chunking, swept over C-Reduce's brace-nesting levels
     class: org.perses.reduction.reducer.line.TopFormFlatReducer$CompositeReducerAnnotation
 
-137: topformflat@0
+138: topformflat@0
     desc : topformflat chunking at brace-nesting level 0
     class: org.perses.reduction.reducer.line.TopFormFlatReducer$TopFormFlatLevelAnnotation
 
-138: topformflat@1
+139: topformflat@1
     desc : topformflat chunking at brace-nesting level 1
     class: org.perses.reduction.reducer.line.TopFormFlatReducer$TopFormFlatLevelAnnotation
 
-139: topformflat@10
+140: topformflat@10
     desc : topformflat chunking at brace-nesting level 10
     class: org.perses.reduction.reducer.line.TopFormFlatReducer$TopFormFlatLevelAnnotation
 
-140: topformflat@2
+141: topformflat@2
     desc : topformflat chunking at brace-nesting level 2
     class: org.perses.reduction.reducer.line.TopFormFlatReducer$TopFormFlatLevelAnnotation
 
-141: topformflat@3
+142: topformflat@3
     desc : topformflat chunking at brace-nesting level 3
     class: org.perses.reduction.reducer.line.TopFormFlatReducer$TopFormFlatLevelAnnotation
 
-142: topformflat@4
+143: topformflat@4
     desc : topformflat chunking at brace-nesting level 4
     class: org.perses.reduction.reducer.line.TopFormFlatReducer$TopFormFlatLevelAnnotation
 
-143: topformflat@6
+144: topformflat@6
     desc : topformflat chunking at brace-nesting level 6
     class: org.perses.reduction.reducer.line.TopFormFlatReducer$TopFormFlatLevelAnnotation
 
-144: topformflat@8
+145: topformflat@8
     desc : topformflat chunking at brace-nesting level 8
     class: org.perses.reduction.reducer.line.TopFormFlatReducer$TopFormFlatLevelAnnotation
 
-145: tree_slicer
+146: tree_slicer
     desc : 
     class: org.perses.reduction.reducer.NonSyntacticSingleTreeNodeReducer$META
 

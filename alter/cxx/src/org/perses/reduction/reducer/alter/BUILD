@@ -7,6 +7,7 @@ package(default_visibility = ["//visibility:public"])
 kt_jvm_library(
     name = "alter",
     srcs = [
+        "AlterCxxFinishingReducerAnnotation.kt",
         "AlterCxxReducer.kt",
         "AlterCxxReducerAnnotation.kt",
         "CxxIdentifierReplacementReducerAnnotation.kt",

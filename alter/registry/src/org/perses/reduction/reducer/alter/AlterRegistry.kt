@@ -53,6 +53,14 @@ object AlterRegistry {
       CxxIdentifierReplacementReducerAnnotation,
     )
 
+  private val finishingReducers: ImmutableMap<LanguageKind, AbstractAlterReducerAnnotation> =
+    ImmutableMap.of(
+      LanguageC,
+      AlterCxxFinishingReducerAnnotation,
+      LanguageCpp,
+      AlterCxxFinishingReducerAnnotation,
+    )
+
   private val crossFileTransformations:
     ImmutableMap<LanguageKind, ImmutableList<CrossFileProgramTransformation>> =
     ImmutableMap.of(
@@ -68,7 +76,9 @@ object AlterRegistry {
     )
 
   val allReducers: ImmutableList<AbstractAlterReducerAnnotation> =
-    ImmutableList.copyOf((reducers.values + identifierReplacers.values).distinct())
+    ImmutableList.copyOf(
+      (reducers.values + identifierReplacers.values + finishingReducers.values).distinct(),
+    )
 
   fun reducerFor(language: LanguageKind): AbstractAlterReducerAnnotation? = reducers[language]
 

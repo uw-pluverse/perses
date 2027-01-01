@@ -136,9 +136,7 @@ class AlterCxxReducer(
   // it grows the program (it introduces a temporary), and CReduce likewise disables binop-simplification
   // by default (its descriptor is commented out in creduce.in).
   //
-  // GlobalToLocalTransformation is not scheduled here either: it makes some programs smaller and others
-  // larger, and local-to-global can move its variables back out. See
-  // https://github.com/chengniansun/perses-private/issues/1061
+  // GlobalToLocalTransformation is not scheduled here either: AlterCxxFinishingReducer has it.
   override val transformations: ImmutableList<out FileBasedProgramTransformation> =
     ImmutableList.of(
       ReplaceFunctionDefWithDeclTransformation(dialect),
