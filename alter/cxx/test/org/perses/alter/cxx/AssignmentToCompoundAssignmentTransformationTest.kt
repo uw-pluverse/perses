@@ -34,4 +34,12 @@ class AssignmentToCompoundAssignmentTransformationTest {
     val variants = transformation.transform(source)
     assertThat(variants).contains("unsigned c; int main() { c >>= 1; return c; }")
   }
+
+  @Test
+  fun testTargetAsRightOperandBecomesCompound() {
+    val source = "char b; int main() { b = 1 + b; }"
+
+    val variants = transformation.transform(source)
+    assertThat(variants).contains("char b; int main() { b += 1; }")
+  }
 }

@@ -23,10 +23,11 @@ import org.perses.alter.SingleTextReplacement
 import org.perses.alter.Transformation
 
 /**
- * Rewrites `x = x op e` to `x op= e`, one variant per such assignment, for the ten operators that
- * have a compound form. The left operand of `op` must have the same text as `x`; since `op` is the
- * top-level operator of the right-hand side, `e` is its whole right operand and the meaning is kept
- * (apart from `x` being evaluated once). It saves one token. CReduce has no counterpart.
+ * Rewrites `x = x op e` and `x = e op x` to `x op= e`, one variant per such assignment, for the ten
+ * operators that have a compound form. One operand of `op` must have the same text as `x`; `op` is the
+ * top-level operator of the right-hand side, so `e` is the whole other operand. It saves at least two
+ * tokens. The second form changes the meaning of operators such as `-`, which is fine for a
+ * reduction. CReduce has no counterpart.
  */
 class AssignmentToCompoundAssignmentTransformation(
   dialect: CdtDialect = CdtDialect.C,
@@ -50,15 +51,20 @@ class AssignmentToCompoundAssignmentTransformation(
     val value = assignment.operand2 as? IASTBinaryExpression ?: return null
     val compound = COMPOUND_OPERATORS[value.operator] ?: return null
     val target = assignment.operand1 ?: return null
-    if (value.operand1?.rawSignature != target.rawSignature) {
-      return null
-    }
+    val left = value.operand1 ?: return null
+    val right = value.operand2 ?: return null
+    val other =
+      when (target.rawSignature) {
+        left.rawSignature -> right
+        right.rawSignature -> left
+        else -> return null
+      }
     val targetEnd = target.fileLocation?.nodeEnd ?: return null
-    val rightOperandOffset = value.operand2?.fileLocation?.nodeOffset ?: return null
+    val valueEnd = value.fileLocation?.nodeEnd ?: return null
     return SingleTextReplacement(
       offset = targetEnd,
-      length = rightOperandOffset - targetEnd,
-      replacement = " $compound ",
+      length = valueEnd - targetEnd,
+      replacement = " $compound ${other.rawSignature}",
     )
   }
 
